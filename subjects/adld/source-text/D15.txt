@@ -1,0 +1,814 @@
+ADLD & CO :UNIT 5
+                    MEMORY (NOTES #2)
+                                                                             Abstract
+    Read Material Unit 5 Memory Notes #1 (PPT) along with this to cover the full syllabus.
+                          Reference book is “Computer Organization” by Carl Hamacher
+{Page 1-6: brief summary of memory, 7 to 21 few model questions
+     with answers, refer notes #1 for other sample questions and
+                                                       solutions}
+
+Dr K Badari Nath, Associate Professor, Department Of CSE,RVCE
+                                                                Badarinath.kb@rvce.edu.inADLD &CO : Unit 5: Memory System
+1. The Memory System – Basic Concepts
+1.1 Role of Memory in a Computer System
+The memory system stores instructions and data required by the CPU during program
+execution. Since no single memory technology can simultaneously provide high speed,
+low cost, and large capacity, computer systems use a memory hierarchy.
+
+1.2 Memory Hierarchy
+Memory hierarchy is an arrangement of memory units in increasing order of access time
+and decreasing order of cost per bit.
+
+ Level Memory Type                        Speed         Cost      Capacity
+ 1        Registers                       Very High Very High Very Small
+ 2        Cache (L1, L2, L3)              High          High      Small
+ 3        Main Memory (RAM)               Medium        Medium    Large
+ 4        Secondary Memory (SSD/HDD) Low                Low       Very Large
+
+Principle of Locality enables efficient use of hierarchy: - Temporal Locality: Recently
+accessed data is likely to be accessed again - Spatial Locality: Nearby memory locations
+are likely to be accessed
+
+1.3 Memory Performance Parameters
+     •   Access Time: Time to read or write a memory location
+     •   Cycle Time: Minimum time between two successive accesses
+     •   Bandwidth: Amount of data transferred per unit time
+
+2. Semiconductor RAM Memories
+2.1 Random Access Memory (RAM)
+RAM allows data to be accessed in equal time irrespective of location.
+
+2.2 Static RAM (SRAM)
+Characteristics: - Uses flip-flops (6T cell) - Faster than DRAM - No refresh required - Low
+density, high cost
+Applications: - Cache memory - Register files
+Advantages: - Very fast access - Simple control logicDisadvantages: - High power consumption - Expensive
+
+2.3 Dynamic RAM (DRAM)
+Characteristics: - Uses capacitor and transistor (1T1C) - Requires periodic refresh -
+Slower than SRAM - High density, low cost
+Applications: - Main memory
+Advantages: - Large capacity - Low cost per bit
+Disadvantages: - Refresh overhead - Slower access
+
+2.4 DRAM Organization
+   •   Memory arranged in rows and columns
+   •   Uses RAS (Row Address Strobe) and CAS (Column Address Strobe)
+   •   Multiplexed addressing reduces pin count
+
+3. Cache Memory
+3.1 Introduction to Cache Memory
+Cache memory is a small, high-speed memory placed between CPU and main memory to
+reduce average memory access time.
+Key Terms: - Cache Hit: Data found in cache - Cache Miss: Data not found in cache - Hit
+Ratio (h): Fraction of memory accesses found in cache
+
+3.2 Cache Performance
+Average Memory Access Time (AMAT):
+AMAT = Hit Time + (Miss Rate × Miss Penalty)
+Where: - Miss Rate = 1 − Hit Ratio - Miss Penalty = Time to fetch from main memory
+
+4. Cache Mapping Functions
+Mapping function decides where a block of main memory is placed in cache.
+
+4.1 Direct Mapping
+Concept: Each block of main memory maps to exactly one cache line.
+Mapping Formula: Cache Line = (Main Memory Block Number) mod (Number of Cache
+Lines)Address Format: - Tag | Line | Word
+Advantages: - Simple hardware - Fast access
+Disadvantages: - High conflict misses
+Example: If cache has 16 lines, block 20 maps to line = 20 mod 16 = 4
+
+4.2 Fully Associative Mapping
+Concept: Any block of main memory can be placed in any cache line.
+Address Format: - Tag | Word
+Advantages: - No conflict misses
+Disadvantages: - Complex hardware - Expensive (associative search)
+
+4.3 Set-Associative Mapping
+Concept: Combination of direct and associative mapping.
+
+   •   Cache divided into sets
+   •   Each set contains multiple lines
+Mapping Formula: Set Number = (Block Number) mod (Number of Sets)
+Address Format: - Tag | Set | Word
+Advantages: - Reduced conflict misses - Balanced hardware complexity
+Common Types: - 2-way set associative - 4-way set associative
+
+5. Examples of Mapping Techniques
+Example 1: Direct Mapping
+   •   Cache size = 4 KB
+   •   Block size = 16 bytes
+   •   Main memory = 64 KB
+Number of cache lines = 4096 / 16 = 256 lines
+Address bits: - Word offset = log2(16) = 4 bits - Line bits = log2(256) = 8 bits - Tag bits =
+Remaining bitsExample 2: 2-Way Set Associative Mapping
+   •   Cache lines = 8
+   •   Sets = 4
+Block 10 maps to set = 10 mod 4 = 2
+Block can be placed in either line of set 2
+
+6. Cache Replacement Policies
+When cache is full, one block must be replaced.
+Common Policies: - LRU (Least Recently Used) - FIFO (First In First Out) - Random
+Replacement
+
+7. Cache Write Policies
+7.1 Write-Through
+   •   Data written to cache and main memory simultaneously
+   •   Simple but slow
+
+7.2 Write-Back
+   •   Data written only to cache
+   •   Main memory updated on replacement
+   •   Uses dirty bit
+
+8. Performance Considerations
+8.1 Factors Affecting Cache Performance
+   •   Cache size
+   •   Block size
+   •   Associativity
+   •   Replacement policy
+   •   Write policy
+
+8.2 Trade-offs
+   •   Larger cache → better hit rate but higher cost•   Larger block size → better spatial locality but more miss penalty
+  •   Higher associativity → fewer conflicts but slower access
+
+9. Summary
+  •   Memory hierarchy bridges speed–cost gap
+  •   SRAM used for cache, DRAM for main memory
+  •   Cache improves CPU performance significantly
+  •   Mapping techniques define block placement
+  •   Performance depends on hit ratio and design choices***********************Model Questions***********************
+Explain the structure and operation of SRAM and DRAM memories.
+Compare their performance characteristics.
+1. Static Random Access Memory (SRAM)
+
+Structure of SRAM
+
+   •   An SRAM cell is implemented using bistable latching circuitry.
+
+   •   A typical SRAM cell uses 6 transistors (6T):
+
+          o   Two cross-coupled inverters to store 1 bit
+
+          o   Two access transistors controlled by the word line
+
+   •   Bit lines (BL and BL̅) are used for read/write operations.
+
+SRAM Cell (conceptual):
+
+   •   Stored data remains stable as long as power is supplied.
+
+   •   No refresh circuitry is required.
+
+Operation of SRAM
+
+   •   Read Operation:
+
+          o   Word line is activated.
+
+          o   Stored value is sensed directly from the latch through bit lines.
+
+   •   Write Operation:
+
+          o   Desired value is forced onto bit lines.
+
+          o   Word line activation overwrites previous data.
+
+Key Point (Hamacher emphasis):
+SRAM is fast because data is stored in a stable latch and does not require refresh.
+
+2. Dynamic Random Access Memory (DRAM)
+
+Structure of DRAM
+
+   •   A DRAM cell uses 1 transistor and 1 capacitor (1T–1C).•    The capacitor stores charge representing data:
+
+           o   Charged capacitor → logic ‘1’
+
+           o   Discharged capacitor → logic ‘0’
+
+DRAM Cell (conceptual):
+
+   •    Much simpler and smaller than SRAM cell
+
+   •    Higher packing density
+
+Operation of DRAM
+
+   •    Read Operation:
+
+           o   Word line activates the access transistor.
+
+           o   Charge from capacitor is sensed by sense amplifier.
+
+           o   Read is destructive → data must be rewritten.
+
+   •    Write Operation:
+
+           o   Charge is either stored or removed from the capacitor.
+
+   •    Refresh Operation:
+
+           o   Due to charge leakage, each cell must be periodically refreshed.
+
+           o   Refresh cycles introduce performance overhead.
+
+DRAM Organization
+
+   •    Uses row and column multiplexing
+
+   •    Address supplied in two parts using:
+
+           o   RAS (Row Address Strobe)
+
+           o   CAS (Column Address Strobe)
+
+Feature               SRAM             DRAM
+
+Cell Structure        6 transistors    1 transistor + 1 capacitor
+
+Speed                 Very high        Lower than SRAMFeature              SRAM            DRAM
+
+Refresh Required     No              Yes
+
+Read Operation       Non-destructive Destructive
+
+Power Consumption Higher             Lower
+
+Density              Low             High
+
+Cost per Bit         High            Low
+
+Control Circuitry    Simple          Complex (refresh, RAS/CAS)
+
+Typical Access Time Few ns           Tens of ns
+
+Applications         Cache memory Main memory
+
+Summary :
+
+   •   SRAM offers very high speed and is used where performance is critical (cache
+       memory).
+
+   •   DRAM provides high density and low cost, making it suitable for large main
+       memory systems.
+
+   •   Modern computer systems use SRAM for cache and DRAM for main memory,
+       achieving an optimal balance between speed, cost, and capacity.
+
+   SRAM and DRAM Organization/Construction Principle
+
+        VDD
+
+          |
+
+       ┌───┴───┐
+
+       │ Inverter│
+
+       │ (I1) │
+
+       └───┬───┘
+
+          │Q│
+
+BL ──┬───┤Access T1│
+
+  │ (Word Line)
+
+  │           │
+
+  │           └─────────┐
+
+  │                │
+
+  │               ┌───┴───┐
+
+  │               │ Inverter│
+
+  │               │ (I2) │
+
+  │               └───┬───┘
+
+  │                │ Q̅
+
+  │                │
+
+BL̅ ─┴───┤Access T2──────────┘
+
+       (Word Line)
+
+Labels to mention:
+
+   •     I1 & I2 → Cross-coupled inverters (latch)
+
+   •     Access Transistors (T1, T2) → Controlled by Word Line
+
+   •     BL, BL̅ → Bit lines
+
+   •     Q, Q̅ → Stored data
+
+Key Point to Write:
+
+Data is stored in a bistable latch and remains valid as long as power is supplied. No refresh
+is required.DRAM Cell, DRAM Cell – 1 Transistor, 1 Capacitor (1T–1C)
+
+       Bit Line (BL)
+
+          |
+
+          |
+
+       ┌────┴────┐
+
+       │ Access │
+
+       │Transistor│
+
+       └────┬────┘
+
+          │
+
+       Word Line (WL)
+
+          │
+
+          │
+
+        ┌───┴───┐
+
+        │Capacitor│
+
+        │ (C) │
+
+        └───┬───┘
+
+          |
+
+         GND
+
+Labels to mention:
+
+   •   Access Transistor → Connects capacitor to bit line
+
+   •   Capacitor (C) → Stores charge (data)
+
+   •   Word Line (WL) → Selects memory cell
+
+   •   Bit Line (BL) → Used for read/write
+
+Key Point to Write:
+
+Stored charge leaks with time; hence periodic refresh is required. Read operation is
+destructive.DRAM Organization with RAS and CAS (as per Hamacher reference book) (refer PPT
+notes).
+
+   Address Bus
+
+     |
+
+         ┴
+  ┌──────┴──────┐
+
+  │ Address MUX │
+
+         ┬
+  └──────┬──────┘
+
+     │
+
+         ┴
+   ┌────┴────┐
+
+   │ Row Addr │ ← RAS
+
+   └─────────┘
+
+     |
+
+  Memory Cell Array
+
+     |
+
+         ┴
+   ┌────┴────┐
+
+   │Column Addr│ ← CAS
+
+   └─────────┘
+
+     |
+
+  Sense AmplifierExplain cache memory organization. Describe all cache
+mapping techniques with suitable examples. (also refer PPT
+notes)
+Explain cache memory organization. Describe all cache mapping techniques with
+suitable examples.
+
+1. Cache Memory Organization
+
+Cache memory is a small, high-speed semiconductor memory placed between the
+CPU and main memory to reduce the average memory access time.
+
+Organization of Cache Memory
+
+   •   Main memory is divided into blocks
+
+   •   Cache is divided into lines
+
+   •   Each cache line stores:
+
+          o   One block of data
+
+          o   Tag → identifies which main memory block is stored
+
+          o   Valid bit → indicates whether the line contains valid data
+
+          o   (Optional) Dirty bit → used in write-back cache
+
+Cache Operation
+
+   1. CPU generates a memory address
+
+   2. Address is divided into Tag, Line (or Set), and Word fields
+
+   3. Tag is compared with cache tag
+
+   4. On match → Cache hit
+
+   5. On mismatch → Cache miss, block fetched from main memory
+
+General Cache Address Format
+
+| Tag | Line / Set | Word Offset |2. Cache Mapping Techniques
+
+Cache mapping defines where a block of main memory is placed in cache.
+
+2.1 Direct Mapping
+
+Concept
+
+   •   Each main memory block maps to exactly one cache line
+
+Mapping Function
+
+Cache Line=(Block Number)mod(Number of Cache Lines)
+
+Address Format
+
+| Tag | Line | Word |
+
+Example
+
+   •   Cache lines = 8
+
+   •   Main memory block = 13
+
+13mod8=5
+
+➡ Block 13 is stored only in cache line 5
+➡
+
+Advantages
+
+   •   Simple hardware
+
+   •   Fast access
+
+Disadvantages
+
+   •   High conflict misses
+
+2.2 Fully Associative Mapping
+
+Concept
+
+   •   Any main memory block can be placed in any cache line
+
+Address Format| Tag | Word |
+
+Operation
+
+   •   Tag of requested block is compared with all cache tags simultaneously
+
+   •   Requires associative (CAM) memory
+
+Example
+
+   •   Block 13 can be stored in any cache line
+
+Advantages
+
+   •   Eliminates conflict misses
+
+   •   High flexibility
+
+Disadvantages
+
+   •   Expensive hardware
+
+   •   Slower due to tag comparisons
+
+2.3 Set-Associative Mapping
+
+Concept
+
+   •   Cache is divided into sets
+
+   •   Each set contains multiple lines
+
+   •   A block maps to a specific set but can occupy any line within that set
+
+Mapping Function
+
+Set Number=(Block Number)mod(Number of Sets)
+
+Address Format
+
+| Tag | Set | Word |
+
+Example (2-Way Set Associative)
+
+   •   Cache lines = 8 → Sets = 4
+
+   •   Block number = 10
+
+10mod4=2➡ Block 10 can be placed in either line of Set 2
+➡
+
+Advantages
+
+   •   Reduced conflict misses
+
+   •   Balanced cost and performance
+
+Disadvantages
+
+   •   More complex than direct mapping
+
+3. Comparison of Cache Mapping Techniques
+
+Feature           Direct           Fully Associative Set-Associative
+
+Block Placement Fixed line         Any line           Any line in set
+
+Hardware Cost     Low              Very High          Medium
+
+Conflict Misses High               None               Low
+
+Access Speed      Fast             Slow               Moderate
+
+Practical Use     Simple systems Rare                 Most processors
+
+4. Conclusion
+
+   •   Cache memory significantly improves system performance
+
+   •   Direct mapping is simple but suffers from conflicts
+
+   •   Fully associative mapping provides best hit ratio but is costly
+
+   •   Set-associative mapping offers the best trade-off and is widely used in modern
+       CPUsIllustrate the memory hierarchy using a neat diagram and justify
+the need for a hierarchical memory organization in modern
+computers
+Memory Hierarchy : The memory hierarchy is an arrangement of different memory
+units in a computer system in increasing order of access time and decreasing order of
+cost per bit. It is designed to provide the CPU with fast access to data at minimum
+cost. Neat Diagram of Memory Hierarchy
+
+    ┌──────────────┐
+
+    │ Registers │ ← Fastest, costliest, very small
+
+    └──────────────┘
+
+       ↑
+
+    ┌──────────────┐
+
+    │ Cache      │ (L1, L2, L3)
+
+    └──────────────┘
+
+       ↑
+
+    ┌──────────────┐
+
+    │ Main Memory │ (DRAM)
+
+    └──────────────┘
+
+       ↑
+
+    ┌──────────────┐
+
+    │ Secondary │ (SSD / HDD)
+
+    │ Storage    │
+
+    └──────────────┘
+
+       ↑
+
+    ┌──────────────┐
+
+    │ Tertiary   │ (Backup storage)Characteristics of Memory Hierarchy
+
+   •   Speed decreases from top to bottom
+
+   •   Cost per bit decreases from top to bottom
+
+   •   Storage capacity increases from top to bottom
+
+Justification for Hierarchical Memory Organization
+
+1. Speed–Cost Trade-off
+
+   •   Fast memories (registers, cache) are very expensive and cannot be used in
+       large sizes
+
+   •   Slow memories (secondary storage) are cheap but have high access time
+
+   •   A hierarchical organization balances speed and cost
+
+2. Principle of Locality
+
+Programs exhibit locality of reference, which justifies hierarchy.
+
+   •   Temporal Locality
+       Recently accessed data is likely to be accessed again
+
+   •   Spatial Locality
+       Data near recently accessed locations is likely to be accessed
+
+Cache memory exploits these properties to improve performance.
+
+3. Improved System Performance
+
+   •   Frequently accessed data is stored in higher levels
+
+   •   Reduces average memory access time
+
+   •   Minimizes CPU idle time
+
+4. Efficient Use of Fast Memory
+
+   •   Small high-speed memories are used effectively
+
+   •   Large slow memories provide bulk storage
+
+   •   Results in optimal utilization of resources
+
+Memory hierarchy is essential in modern computers to overcome the limitations of single-
+memory systems. By combining different types of memory, it provides high performance, large
+capacity, and low cost, making it a fundamental concept in computer organization.What is semiconductor memory? List different types of
+semiconductor RAM.
+Semiconductor Memory
+
+Semiconductor memory is a type of computer memory in which data is stored using
+semiconductor devices such as transistors and capacitors, fabricated using
+integrated circuit (IC) technology.
+
+Key Characteristics:
+
+   •   High speed of operation
+
+   •   Random access capability
+
+   •   Compact size and reliability
+
+   •   Used as main memory and cache memory in modern computers
+
+Semiconductor memories can be volatile (data lost when power is OFF) or non-
+volatile.
+
+Types of Semiconductor RAM
+
+RAM (Random Access Memory) is a volatile semiconductor memory in which data can
+be read or written in equal time, regardless of the memory location.
+
+1. Static RAM (SRAM)
+
+   •   Stores data using flip-flops (bistable latches)
+
+   •   Does not require refresh
+
+   •   Very fast but expensive
+
+   •   Used in cache memory
+
+2. Dynamic RAM (DRAM)
+
+   •   Stores data as charge on a capacitor
+
+   •   Requires periodic refresh
+
+   •   Slower than SRAM but cheaper
+
+   •   Used as main memorySummary Table
+
+Type Storage Method Refresh      Speed     Application
+SRAM Flip-flops    Not required Very high Cache memory
+DRAM Capacitor     Required     Moderate Main memory
+
+Conclusion
+
+Semiconductor memory forms the backbone of modern computer systems. Among
+semiconductor RAMs, SRAM provides high speed while DRAM offers high density and
+low cost, making both essential at different levels of the memory hierarchy.Derive the Average Memory Access Time (AMAT) equation.
+Analyze the effect of hit ratio on system performance.
+Average Memory Access Time (AMAT)
+
+Average Memory Access Time (AMAT) is the average time taken by the processor to
+access a memory location, considering both cache hits and cache misses.
+
+Derivation of AMAT Equation
+
+Let:
+
+   •   h = Hit ratio (probability of finding data in cache)
+
+   •   1 − h = Miss rate
+
+   •   Tₕ = Cache hit time
+
+   •   Tₘ = Miss penalty (time to fetch data from main memory)
+
+Case 1: Cache Hit
+
+   •   Data is found in cache
+
+   •   Time taken = Tₕ
+
+   •   Probability = h
+
+Case 2: Cache Miss
+
+   •   Data is not found in cache
+
+   •   Time taken = Tₕ + Tₘ
+
+   •   Probability = (1 − h)
+
+   •   Average Memory Access Time
+
+   AMAT = h(Th)+(1−h)(Th+Tm)
+
+Expanding,
+
+   •   AMAT= AMAT=Th+(1−h)Tm
+
+Final AMAT Equation:
+
+                 AMAT= Hit Time + (Miss Rate × Miss Penalty)
+
+Effect of Hit Ratio on System Performance1. High Hit Ratio (h → 1)
+
+   •   Miss rate becomes very small
+
+   •   AMAT approaches cache hit time
+
+   •   CPU spends minimal time waiting for memory
+
+   •   System performance improves significantly
+
+2. Low Hit Ratio (h → 0)
+
+   •   Miss rate increases
+
+   •   More accesses go to slow main memory
+
+   •   AMAT increases sharply
+
+   •   CPU idle time increases, reducing performance
+
+3. Quantitative Analysis (Example)
+
+Assume:
+
+   •   Cache hit time = 1 ns
+
+   •   Miss penalty = 50 ns
+
+Hit Ratio (h) AMAT
+
+0.9       1 + (0.1 × 50) = 6 ns
+
+0.7       1 + (0.3 × 50) = 16ns
+
+0.5       1 + (0.5 × 50) = 26ns
+
+Even a small reduction in hit ratio causes a large increase in AMAT.
+
+Conclusion
+
+   •   AMAT is a key performance metric in memory systems
+
+   •   Hit ratio has a dominant effect on system performance
+
+   •   Improving cache design to increase hit ratio significantly reduces AMAT and
+       enhances overall CPU performance

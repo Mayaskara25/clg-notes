@@ -1,5 +1,5 @@
 {
-  "_about": "Study packs for ADLD Unit 5: which faculty-source pages cover each guide section. Page numbers are PDF pages. Reviewed by hand from the page headings (2026-11-21).",
+  "_about": "Study packs for ADLD Unit 5: which faculty-source pages cover each guide section. Page numbers are PDF pages. Reviewed by hand from the page headings (2026-11-21; 2026 decks and memory notes #2 added on 2026-12-12).",
   "drop_lines": [
     "^R\\.?\\s*V\\.?\\s+College\\s+of\\s+Engineering(?:\\s*®|,\\s*Bengaluru)?\\s*$",
     "^Department\\s*of\\s*Computer\\s*Science\\s*(?:and|&)\\s*Engineering(?:\\s*\\(Data\\s+Science\\s*(?:and|&)\\s*Cyber\\s+Security\\)|,\\s*RVCE(?:\\s+\\d{1,2})?)?\\s*$",
@@ -40,11 +40,13 @@
       "D13": "20"
     },
     "memory-basics": {
-      "D14": "2-5"
+      "D14": "2-5",
+      "D15": "2,17-18"
     },
     "ram": {
       "D14": "6-9,11,13-15",
-      "Q2": "39"
+      "Q2": "39",
+      "D15": "2-3,7-12,19-20"
     },
     "memory-design": {
       "D14": "18-22,42-43",
@@ -55,20 +57,22 @@
     },
     "cache": {
       "D14": "29-35,37",
-      "Q1": "24"
+      "Q1": "24",
+      "D15": "3-6,13-16"
     },
     "cache-examples": {
       "D14": "38-41",
-      "Q1": "24"
+      "Q1": "24",
+      "D15": "3-6,21-22"
     },
     "io-devices": {
-      "D12": "30",
+      "D12": "35",
       "Q5": "26-29"
     },
     "interrupts": {},
     "dma": {},
     "u5-solved": {
-      "D13": "12,16-19",
+      "D13": "12,16-19,21",
       "D14": "17,22,38-41",
       "Q1": "24",
       "Q2": "29,39"

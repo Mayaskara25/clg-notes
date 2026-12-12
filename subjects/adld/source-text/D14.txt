@@ -1,21 +1,20 @@
 Prepared by Dr K Badari Nath, Associate Professor,
-              Computer Science & Engineering, RV College Of Engineering
+                    Computer Science & Engineering, RV College Of Engineering
 
- FCSD – Foundations Of Computer System Design
-Unit 5 : Memory System
-The Memory System: Basic Concepts, Semiconductor RAM Memories, Cache
-Memories- Mapping Functions, Examples of Mapping Techniques, Performance
-Considerations.
+ADLD&CO – Applied Digital Logic Design & Computer Organization
+      Unit 5 : Memory System
+      The Memory System: Basic Concepts, Semiconductor RAM Memories, Cache
+      Memories- Mapping Functions, Examples of Mapping Techniques, Performance
+      Considerations. (no cache replacement algorithms)
 
-• CIE/SEE Question solutions are included
+      • CIE/SEE Question solutions are included
 
-• Reference: Chapter – The Memory System
-    (Book:”Computer Organization and Embedded Systems” by Carl Hamacher )
+      • Reference: Chapter – The Memory System
+          (Book:”Computer Organization and Embedded Systems” by Carl Hamacher )
 
-   *https://www.youtube.com/@drkbadarinath4636
-                 (for lecture videos)
+         for additional solutions, Refer Unit 5- Memory Notes #2
 
-                          Prepared By Dr K Badari Nath, RV College Of Engg.   1Processor & Memory Interface
+                                Prepared By Dr K Badari Nath, RV College Of Engg.   1Processor & Memory Interface
 The maximum size of the memory that can be used in any
 computer is determined by the addressing scheme. For
 example, a computer that generates 16-bit addresses is
@@ -134,8 +133,8 @@ Static Memories :          as power is applied are static memories
                               value on bit line b and its complement on b and activates the word line.
                               This forces the cell into the corresponding state, which the cell retains
                               when the word line is deactivated
-                    Prepared By Dr K Badari Nath, RV College Of Engg.                               9A CMOS realization of the cell i is given in Figure. Transistor pairs
-CMOS Cell                         (T3, T5) and (T4, T6) form the inverters in the latch. For example, in
+                    Prepared By Dr K Badari Nath, RV College Of Engg.                               9CMOS Cell                         A CMOS realization of the cell i is given in Figure. Transistor pairs
+                                  (T3, T5) and (T4, T6) form the inverters in the latch. For example, in
                                   state 1, the voltage at point X is maintained high by having
                                   transistors T3 and T6 on, while T4 and T5 are off. If T1 and T2 are
                                   turned on, bit lines b and b will have high and low signals,
@@ -156,10 +155,10 @@ CMOS Cell                         (T3, T5) and (T4, T6) form the inverters in th
                                   accessed very quickly. Access times on the order of a few
                                   nanoseconds are found in commercially available chips. SRAMs are
                                   used in applications where speed is of critical concern.
-            Prepared By Dr K Badari Nath, RV College Of Engg.                               10Asynchronous DRAMs vs SRAMs
+            Prepared By Dr K Badari Nath, RV College Of Engg.                              10Asynchronous DRAMs vs SRAMs
 
     ❑ Static RAMs (SRAMs):
-       ◆ Consist of circuits that are capable of retaining their state as long as
+       ◆ Consist of circuits that are capable of retaining their state as long   as
          the power is applied.
        ◆ Volatile memories, because their contents are lost when power is
          interrupted.
@@ -173,7 +172,7 @@ CMOS Cell                         (T3, T5) and (T4, T6) form the inverters in th
       ◆ Contents may be refreshed while accessing them for reading.
        ◆ Main memory
 
-                            Prepared By Dr K Badari Nath, RV College Of Engg.       11❑ Both static and dynamic RAMs are volatile, that is, it will retain the information
+                            Prepared By Dr K Badari Nath, RV College Of Engg.         11❑ Both static and dynamic RAMs are volatile, that is, it will retain the information
   as long as power supply is applied.
 ❑ A dynamic memory cell is simpler and smaller than a static memory cell.
   Thus a DRAM is more dense, i.e., packing density is high
@@ -185,7 +184,7 @@ CMOS Cell                         (T3, T5) and (T4, T6) form the inverters in th
 ❑ SRAM cells are generally faster than the DRAM cells. Therefore, to construct faster
   memory modules (like cache memory) SRAM is used
 
-                            Prepared By Dr K Badari Nath, RV College Of Engg.     12A single-transistor dynamic memory cell
+                            Prepared By Dr K Badari Nath, RV College Of Engg.      12A single-transistor dynamic memory cell
 Static RAMs are fast, but their cells require several transistors.
 Less expensive and higher density RAMs can be implemented
 with simpler cells. But, these simpler cells do not retain their
@@ -210,9 +209,9 @@ Reading the contents of a cell automatically refreshes its contents. Since the w
                                              Prepared By Dr K Badari Nath, RV College Of Engg.                         13
 in a selected row are read and refreshed at the same timeThe cells are organized in the form of a 16K × 16K array. The 16,384 cells
 in each row are divided into 2,048 groups of 8, forming 2,048 bytes of
-                                                                                                            256-Megabit
-data.                                                                                                asynchronous DRAM chip,
-Therefore, 14 address bits are needed to select a row, and another 11                                  configured as 32M × 8
+                                                                                                             256-Megabit
+data.                                                                                                 asynchronous DRAM chip,
+Therefore, 14 address bits are needed to select a row, and another 11                                   configured as 32M × 8
 bits are needed to specify a group of 8 bits in the selected row. In total, a
 25-bit address is needed to access a byte in this memory.
 
@@ -233,8 +232,8 @@ Sense/Write circuits is selected. If the R/W control signal indicates a Read
 operation, the output values of the selected circuits are transferred to
 the data lines, D7−0. For a Write operation, the information on the D7−0
 lines is transferred to the selected circuits, then Prepared
-                                                    used toByoverwrite      theRV College Of Engg.
-                                                             Dr K Badari Nath,                                             14In the early 1990s, developments in memory technology resulted
+                                                    used toBy overwrite      theRV College Of Engg.
+                                                              Dr K Badari Nath,                                             14In the early 1990s, developments in memory technology resulted
 in DRAMs whose operation is synchronized with a clock signal.
                                                                                        Synchronous DRAM
 Such memories are known as synchronous DRAMs (SDRAMs).
@@ -335,10 +334,10 @@ organization of the memory chips.
                               Prepared By Dr K Badari Nath, RV College Of Engg.   21Structure of large memories: Static memories
                                                                                      Implement a memory unit of 2M
           21-bit                                                                     words of 32 bits each.
-                                                                                     Use 512x8 static memory chips.
          addresses              19-bit internal chip address
    A0
    A1
+                                                                                     Use 512x8 static memory chips.
                                                                                      Each column consists of 4 chips.
    A19
    A20
@@ -355,11 +354,12 @@ organization of the memory chips.
                    512K × 8
                   memory chip
                                                                                      select the row, by activating the
-                                                                                     four Chip Select signals.
                                    D31-24            D 23-           D 15-8   D7-0
-                                     16
+                                     16                                              four Chip Select signals.
+                                                                                     19 bits are used to access specific
                                           512 K× 8 memory
-                                          chip                                       19 bits are used to access specific
+                                          chip
+
                                  19-bit                        8-bit data
                                                                                      byte locations inside the selected
                                 address                      input/output            chip.
@@ -402,7 +402,7 @@ CO-UNIT-V-MEMORY SYSTEM                                        47Read-Only-Memo
    ❑ Volatile / non-volatile memory
    ❑ ROM
    ❑ PROM: programmable ROM
-                     Bit line
+                    Bit line
 
                                           Word line
 
@@ -680,18 +680,18 @@ chips.
 Answer:          a) 128M = 27·220 = 227, so the minimum MAR size is 27 bits.
                  b) The MBR size is 32 bits.
                  c) 128M·32 / 16M·8 = 8·4 = 32 chips.
-You are asked to implement a 128M by 32 memory (1M = 2 20),
+You are asked to implement a 128M by 32 memory (1M = 220),
     using only 16M by 8 memory chips.
    a) What is the minimum size of the MAR?
    b) What is the size of the MBR?
    c) How many 16M by 8 chips are required for this design?
-ANSWER:       Remember that 128M =27  220 = 227 and that 16M = 224.
+ANSWER:       Remember that 128M =27 • 220 = 227 and that 16M = 224.
    a) To address 128M = 227 entries, we need a 27-bit MAR.
    b) Since each entry is 32-bits, we have a 32-bit MBR.
                                            Prepared By Dr K Badari Nath, RV College Of Engg.   42Design a 16K-by-8 memory using 2K-by-4 memory chips. Arrange the chips in
          an 8 by 2 array (8 rows of 2 columns) and design the decoding circuitry.
 
-number of chips needed as (16K  8) / (2K  4) =
+number of chips needed as (16K • 8) / (2K • 4) =
                              128K / 8K = 16
 We are given a collection of 2K-by-4 memory chips. As
 2K = 211, each of these chips has eleven address lines,
@@ -703,4 +703,37 @@ denoted A13 through A0. The memory to be designed
 has eight data lines, denoted D7 through D0, and
 necessary control lines.
 
-                                          Prepared By Dr K Badari Nath, RV College Of Engg.   43
+                                          Prepared By Dr K Badari Nath, RV College Of Engg.   431. Discuss Direct Mapped, Associative Mapped and Set Associative Mapped Cache Memory System with suitable diagrams
+(SEE 2014)
+2. Consider main memory size of 4GB, Cache Size of 16MB and block size of 1KB determine the tag size for an 8 way
+associative cache. (SEE 2014).
+3. Discuss the different Read Only Memory Types and their features. [CIE]
+4. Identify and investigate all the memory types available under RAM and ROM, which are used in building embedded
+systems and Personal Computers. Also clearly mention the application/use of each type of memory.[CIE]
+5. Name the different Cache mapping techniques. (SEE)
+6. Compare SRAM and DRAM memories (SEE)
+7. Explain memory hierarchy with diagram
+8. Explain cache mapping techniques with example
+9. Explain the structure and operation of SRAM and DRAM memories. Compare their performance characteristics.
+10. Explain cache memory organization. Describe all cache mapping techniques with suitable examples.
+11. A computer uses a cache of size 4 KB with a block size of 16 bytes and main memory of 64 KB. Assuming direct mapping:
+12. Determine the number of cache lines, Obtain the address format, Find the cache line for a given memory block
+13. Derive the Average Memory Access Time (AMAT) equation. Analyze the effect of hit ratio on system performance.
+14. Compare direct-mapped, fully associative, and set-associative caches in terms of hardware complexity and performance.
+15. Describe direct mapping cache technique with address format and example.
+
+                                            Prepared By Dr K Badari Nath, RV College Of Engg.                    4416. Explain fully associative mapping technique. Discuss its advantages and limitations.
+17. Explain set-associative mapping technique with a neat diagram.
+18. Explain the internal organization of DRAM and the role of RAS and CAS signals.
+19. Compare SRAM and DRAM with respect to cell structure, speed, cost, and applications.
+20. Explain the memory hierarchy with a neat diagram and justify its organization
+21. Define access time, memory cycle time, and memory bandwidth.
+22. What is semiconductor memory? List different types of semiconductor RAM.
+23. Explain the basic cell structure of SRAM. Explain the basic cell structure of DRAM.
+24. What is cache memory? Why is it placed between CPU and main memory?
+25. Why does DRAM require refresh?
+26. Define cache hit, cache miss, and hit ratio.
+27. What is a cache block (line)?
+28. State the Average Memory Access Time (AMAT) equation
+
+                                           Prepared By Dr K Badari Nath, RV College Of Engg.   45

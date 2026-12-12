@@ -35,14 +35,14 @@
       "source": "Applied Digital Logic Design - Unit 4 - Exam Notes.html",
       "title": "Computer Structure & Instruction Sets",
       "topics": "functional units, processor registers, performance, memory locations and addressing, RTN, instruction formats, addressing modes, assembly language, stacks and subroutines, ARM and x86",
-      "updated": "2026-11-24"
+      "updated": "2026-12-12"
     },
     {
       "n": 5,
       "source": "Applied Digital Logic Design - Unit 5 - Exam Notes.html",
       "title": "Processing Unit, Memory & I/O",
       "topics": "datapath and control signals, hardwired and microprogrammed control, pipelining, memory hierarchy, RAM chips, cache mapping, virtual memory, interrupts, DMA",
-      "updated": "2026-11-24"
+      "updated": "2026-12-12"
     },
     {
       "n": "Lab",
@@ -54,6 +54,14 @@
     }
   ],
   "changelog": [
+    {
+      "date": "2026-12-12",
+      "units": [
+        4,
+        5
+      ],
+      "text": "Merged the faculty's 2026 Unit 4 and Unit 5 notes into the guides. Unit 4: the CPI form of the performance equation; the handwritten 1/2/3-address programs (they correct the earlier x⁴ + 2x + 6 answer); new solved problems for counting negative numbers (SEE 2024, listing corrected), averaging the final marks in five-word TABLE records, SP/FP after a call (slide answer corrected to SP = 1976), and LR/PC on a call; and the deck's question list. Unit 5: memory notes #2 merged into the topics it covers: a hierarchy table with a justification answer, 6T/1T–1C cells and destructive DRAM reads, a fuller SRAM vs DRAM comparison, cache line organisation, mapping rules with examples, a comparison of the three mappings, an AMAT derivation with the effect of hit ratio, and cache trade-offs. Also new worked answers for 4 KB direct-mapped and 8-way tag-size problems, ADD (R6), R3 (SEE 2025) and MOVE R0, LOCA (SEE 2024), and both decks' SEE/CIE question lists. Page references, study packs and source PDFs now follow the 2026 decks."
+    },
     {
       "date": "2026-11-25",
       "units": [
@@ -408,7 +416,7 @@
     {
       "id": "D12",
       "kind": "deck",
-      "title": "Basic structure of computers and instruction set architecture",
+      "title": "Basic structure of computers and instruction set architecture (2026 edition, with CIE/SEE solutions)",
       "by": "Dr K. Badari Nath",
       "file": "unit4-computer-structure-and-instruction-sets.pdf",
       "units": [
@@ -419,7 +427,7 @@
     {
       "id": "D13",
       "kind": "deck",
-      "title": "Basic processing unit and control",
+      "title": "Basic processing unit and control (2026 edition, with SEE/CIE questions)",
       "by": "Dr K. Badari Nath",
       "file": "unit5a-basic-processing-unit.pdf",
       "units": [
@@ -429,9 +437,19 @@
     {
       "id": "D14",
       "kind": "deck",
-      "title": "The memory system: memory chips, cache and performance",
+      "title": "The memory system: memory chips, cache and performance (notes #1, 2026 edition, with SEE/CIE questions)",
       "by": "Dr K. Badari Nath",
       "file": "unit5b-memory-system.pdf",
+      "units": [
+        5
+      ]
+    },
+    {
+      "id": "D15",
+      "kind": "notes",
+      "title": "The memory system: summary and model answers (notes #2, 2026)",
+      "by": "Dr K. Badari Nath",
+      "file": "unit5-memory-notes-2.pdf",
       "units": [
         5
       ]

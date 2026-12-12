@@ -1,5 +1,5 @@
 {
-  "_about": "Study packs for ADLD Unit 4: which faculty-source pages cover each guide section. Page numbers are PDF pages. Reviewed by hand from the page headings (2026-11-21).",
+  "_about": "Study packs for ADLD Unit 4: which faculty-source pages cover each guide section. Page numbers are PDF pages. Reviewed by hand from the page headings (2026-11-21; D12 remapped to the 2026 deck on 2026-12-12).",
   "drop_lines": [
     "^R\\.?\\s*V\\.?\\s+College\\s+of\\s+Engineering(?:\\s*®|,\\s*Bengaluru)?\\s*$",
     "^Department\\s*of\\s*Computer\\s*Science\\s*(?:and|&)\\s*Engineering(?:\\s*\\(Data\\s+Science\\s*(?:and|&)\\s*Cyber\\s+Security\\)|,\\s*RVCE(?:\\s+\\d{1,2})?)?\\s*$",
@@ -26,46 +26,46 @@
       "Q1": "23"
     },
     "performance": {
-      "D12": "7-11,44-46",
+      "D12": "7-12,50-52",
       "Q1": "17",
       "Q2": "29"
     },
     "memory-locations": {
-      "D12": "12-15,47",
+      "D12": "13-16,53",
       "D6": "5"
     },
     "memory-operations": {
-      "D12": "16",
+      "D12": "17",
       "Q5": "22,24"
     },
     "instructions": {
-      "D12": "17-20,48-49,53",
+      "D12": "18-22,54-55,59",
       "Q5": "2-4,8-10",
       "D6": "6,37-40,48-49",
       "Q2": "30"
     },
     "addressing-modes": {
-      "D12": "21-25,52,57",
+      "D12": "23-28,56,58",
       "Q5": "12-17,21",
       "Q1": "14",
       "Q2": "32"
     },
     "assembly": {
-      "D12": "26-29,55",
+      "D12": "29-34",
       "Q5": "20,22-26",
       "Q1": "14-15",
       "Q2": "33-34"
     },
     "stacks": {
-      "D12": "32",
+      "D12": "36-37",
       "Q5": "30"
     },
     "subroutines": {
-      "D12": "34-38,56",
+      "D12": "39-43,60-61",
       "Q2": "39"
     },
     "stack-frame": {
-      "D12": "39-43",
+      "D12": "44-49",
       "Q2": "39"
     },
     "arm-x86": {},
@@ -73,7 +73,7 @@
       "D12": "8"
     },
     "u4-solved": {
-      "D12": "50,53-54,56",
+      "D12": "21,32-34,55-56,62",
       "Q1": "15-16,23-24",
       "Q2": "33-34,39"
     }

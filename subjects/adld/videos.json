@@ -2871,7 +2871,7 @@
       },
       {
         "section": "cache",
-        "sub": "11.2 Cache operation: hits, misses and write policies",
+        "sub": "11.2 Cache organisation and operation: hits, misses and write policies",
         "videos": [
           {
             "id": "Ez_kyBS-y5w",

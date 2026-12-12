@@ -1,22 +1,27 @@
 Prepared by Dr K Badari Nath, Associate Professor,
-                           Computer Science & Engineering, RV College Of Engineering
+                                    Computer Science & Engineering, RV College Of Engineering
 
-        FCSD – Foundations Of Computer System Design
-Unit 5 : Basic Processing Unit
-Fundamental Concepts, Instruction Execution, Hardware Components, Instruction
-Fetch and Execution Steps, Multiple-Bus Organization, Control Signals, Hardwired
-Control, Basic organization of a Microprogrammed Control Unit.
-• CIE/SEE Question solutions are included
+    ADLD&CO – Applied Digital Logic Design & Computer Organization
+     Unit 5 : Basic Processing Unit
+     Fundamental Concepts, Instruction Execution, Hardware Components, Instruction
+     Fetch and Execution Steps, Multiple-Bus Organization, Control Signals, Hardwired
+     Control, Basic organization of a Microprogrammed Control Unit.
+     • CIE/SEE Question solutions are included
 
-• Reference: Chapter – Basic Processing Unit
-    (Book:”Computer Organization and Embedded Systems” by Carl Hamacher )
+     • Reference: Chapter – Basic Processing Unit
+         (Book:”Computer Organization and Embedded Systems” by Carl Hamacher )
 
-    *https://www.youtube.com/@drkbadarinath4636
-                  (for lecture videos)
-In this presentation we focus on the processing unit, which executes machine-language instructions and coordinates
- the activities of other units in a computer. We examine its internal structure and show how it performs the tasks of
-                                    fetching, decoding, and executing such instructions.
-                                        Prepared By Dr K Badari Nath, RV College Of Engg.                       1Processor & Memory Interface
+          *https://www.youtube.com/@drkbadarinath4636
+                        (for lecture videos)
+      In this presentation we focus on the processing unit, which executes machine-language instructions and coordinates
+       the activities of other units in a computer. We examine its internal structure and show how it performs the tasks of
+                                          fetching, decoding, and executing such instructions.
+
+UNIT5: http://youtu.be/mmykWRNjPns?si=ypFx8UHSblQ0FgRk
+Title: Applied Digital Logic Design and Computer
+                                            PreparedOrganization
+                                                    By Dr K Badari Nath, Unit5    Processor
+                                                                         RV College Of Engg. Design                     1Processor & Memory Interface
 The maximum size of the memory that can be used in any
 computer is determined by the addressing scheme. For
 example, a computer that generates 16-bit addresses is
@@ -239,4 +244,24 @@ instruction set of a computer are stored in a special
 memory called the control store. To read the control
 words sequentially, a micro programPrepared
                                       counter        is used
-                                            By Dr K Badari Nath, RV College Of Engg.   20
+                                            By Dr K Badari Nath, RV College Of Engg.   20SEE/CEE SAMPLE QUESTIONS…
+
+Illustrate with the neat diagrams, the working of Single bus and Three Bus organizations of the Datapath inside the
+processor. [SEE EXAM,2024]
+
+Draw the Neat diagram of three Bus organization of the Datapath inside the processor and describe the execution
+of the instruction ADD R0, R1, R2 with reference to the diagram [SEE EXAM, 2024 FASTTRACK]
+
+Write the control sequence, with comments for the execution of the following instructions, using Single bus and
+three bus datapaths.
+                   ADD (R6),R3 [SEE EXAM,2025]
+
+Write the control sequence for Single-Bus and Three-Bus Processor Datapath for execution of the following
+instruction: ADD R0, R1, R7. Instruction is stored in the memory. Give the comments for every sequence.
+[CIE,2024]
+
+With a neat diagram of connections between the processor and memory , list and explain the basic steps needed
+to execute the machine instruction MOVE R0,LOCA in terms of transfer between the components of processor,
+memory and some control commands.[SEE, 2024]
+
+                                            Prepared By Dr K Badari Nath, RV College Of Engg.                         21
