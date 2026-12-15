@@ -6,23 +6,32 @@
   ],
   "sections": {
     "fs-structure": {
-      "D9": "3-4,6-7,9,13,16-17"
+      "D9": "3-4,6-7,9,13,16-17",
+      "D10": "2-6,8"
     },
     "fs-operations": {
-      "D9": "10-12,14,17"
+      "D9": "10-12,14,17",
+      "D10": "7,9-12"
     },
     "fs-directory": {
-      "D9": "8"
+      "D9": "8",
+      "D10": "13-14"
     },
-    "fs-allocation": {},
+    "fs-allocation": {
+      "D10": "15"
+    },
     "fs-fat": {},
     "fs-ntfs": {
       "D9": "16"
     },
     "fs-ext": {},
     "fs-vfs": {},
-    "prot-goals": {},
-    "prot-domain": {},
+    "prot-goals": {
+      "D10": "16-17"
+    },
+    "prot-domain": {
+      "D10": "18"
+    },
     "prot-matrix": {},
     "prot-impl": {},
     "prot-control": {

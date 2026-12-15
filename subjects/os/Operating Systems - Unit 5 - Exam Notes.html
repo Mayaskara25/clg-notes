@@ -67,7 +67,7 @@ document.documentElement.setAttribute('data-theme',m?'dark':'light')})();</scrip
 <span class="kicker">CS235AT · Operating Systems · Semester III</span>
 <h1>Unit V — File Systems, Case Studies and System Protection</h1>
 <p class="desc">How the OS turns a disk full of numbered blocks into named files you can open, share and protect. Follow one file from its name to its bytes, compare how FAT, NTFS and ext actually store it, and learn the access-matrix model that decides who may touch it.</p>
-<div class="meta"><span>📘 <b>13</b> syllabus topics</span><span>📊 <b>22</b> diagrams</span><span>🧮 <b>31</b> worked questions</span><span>⏱ <b>9</b> teaching hours</span></div>
+<div class="meta"><span>📘 <b>13</b> syllabus topics</span><span>📊 <b>22</b> diagrams</span><span>🧮 <b>33</b> worked questions</span><span>⏱ <b>9</b> teaching hours</span></div>
 <div class="part-divider">File Systems</div>
 <div class="index-grid">
 <a class="index-card" href="#fs-structure" style="--card-color:var(--blue)"><span class="num">5.1</span><h3>File-system structure</h3><p>Files and attributes, the layered design, and the on-disk and in-memory structures.</p></a>
@@ -99,26 +99,26 @@ document.documentElement.setAttribute('data-theme',m?'dark':'light')})();</scrip
 <p>Every line of the Unit V syllabus is listed below with the section that teaches it and where the material comes from. <span class="tag-core">class</span> means your faculty slides or papers cover it; <span class="tag-book">textbook</span> means only the reference book does, so the guide labels it.</p>
 <div class="table-scroll" role="region" tabindex="0" aria-label="Unit V syllabus coverage">
 <table><thead><tr><th scope="col">Syllabus line</th><th scope="col">Taught in</th><th scope="col">Sources</th></tr></thead><tbody>
-<tr><td><strong>File Systems:</strong> File System Structure</td><td><a href="#fs-structure">5.1</a></td><td><span class="tag-core">class</span> Unit 5 deck pp. 3–9, 13, 15–17 · Silberschatz §§11.1, 12.1–12.2</td></tr>
-<tr><td>File Operations</td><td><a href="#fs-operations">5.2</a></td><td><span class="tag-core">class</span> deck pp. 10–14, 17–18 · Silberschatz §§11.1.2, 11.2 · Kerrisk ch. 4–5, 55</td></tr>
-<tr><td>Directory Implementation</td><td><a href="#fs-directory">5.3</a></td><td><span class="tag-core">class</span> deck p. 8 (structures) · <span class="tag-book">textbook</span> Silberschatz §12.3 (linear list, hash table)</td></tr>
-<tr><td>Allocation Methods</td><td><a href="#fs-allocation">5.4</a></td><td><span class="tag-book">textbook</span> Silberschatz §§12.4–12.5 · asked in 6 papers</td></tr>
+<tr><td><strong>File Systems:</strong> File System Structure</td><td><a href="#fs-structure">5.1</a></td><td><span class="tag-core">class</span> faculty Unit V deck (2026) slides 2–6 · older Unit 5 deck pp. 3–9, 13, 15–17 · Tanenbaum ch. 4 slides 2–7, 15 · Silberschatz §§11.1, 12.1–12.2</td></tr>
+<tr><td>File Operations</td><td><a href="#fs-operations">5.2</a></td><td><span class="tag-core">class</span> faculty deck slides 7–12 · older deck pp. 10–14, 17–18 · Tanenbaum slides 8–10 · Silberschatz §§11.1.2, 11.2 · Kerrisk ch. 4–5, 55</td></tr>
+<tr><td>Directory Implementation</td><td><a href="#fs-directory">5.3</a></td><td><span class="tag-core">class</span> faculty deck slides 13–14 (structures) · Tanenbaum slides 11–14, 20–21, 44–46 · Silberschatz ch. 12 slide 17 and §12.3 (linear list, hash table)</td></tr>
+<tr><td>Allocation Methods</td><td><a href="#fs-allocation">5.4</a></td><td><span class="tag-core">class</span> faculty deck slide 15 (points of comparison) · Tanenbaum slides 16–19, 29–30 · Silberschatz ch. 12 slides 18–39, §§12.4–12.5 · asked in 6 papers</td></tr>
 <tr><td><strong>Case Study:</strong> NTFS</td><td><a href="#fs-ntfs">5.6</a></td><td><span class="tag-core">class</span> deck p. 16 (MFT mention) · <span class="tag-book">textbook</span> Silberschatz §19.5</td></tr>
-<tr><td>FAT / FAT32 / exFAT</td><td><a href="#fs-fat">5.5</a></td><td><span class="tag-book">textbook</span> Silberschatz §§12.4.2, 19.5; exFAT not in your materials</td></tr>
-<tr><td>ext2 / ext3 / ext4</td><td><a href="#fs-ext">5.7</a></td><td><span class="tag-book">textbook</span> Silberschatz §18.7.2–18.7.3 · Kerrisk §§14.3–14.6; ext4 detail not in your materials</td></tr>
-<tr><td>Virtual File System (VFS)</td><td><a href="#fs-vfs">5.8</a></td><td><span class="tag-book">textbook</span> Silberschatz §§12.2.3, 18.7.1 · Kerrisk §14.5 · asked in SEE 2025</td></tr>
-<tr><td><strong>System Protection:</strong> Goals</td><td><a href="#prot-goals">5.9</a></td><td><span class="tag-book">textbook</span> Silberschatz §14.1</td></tr>
-<tr><td>Principles</td><td><a href="#prot-goals">5.9</a></td><td><span class="tag-book">textbook</span> Silberschatz §14.2</td></tr>
-<tr><td>Domain of Protection</td><td><a href="#prot-domain">5.10</a></td><td><span class="tag-book">textbook</span> Silberschatz §14.3</td></tr>
-<tr><td>Access Matrix</td><td><a href="#prot-matrix">5.11</a></td><td><span class="tag-book">textbook</span> Silberschatz §14.4</td></tr>
-<tr><td>Implementation of the Access Matrix</td><td><a href="#prot-impl">5.12</a></td><td><span class="tag-book">textbook</span> Silberschatz §§14.5, 14.7</td></tr>
-<tr><td>Access Control</td><td><a href="#prot-control">5.13</a></td><td><span class="tag-core">class</span> deck p. 13 (protection attribute) · Silberschatz §§11.6, 14.6</td></tr>
+<tr><td>FAT / FAT32 / exFAT</td><td><a href="#fs-fat">5.5</a></td><td><span class="tag-core">class</span> Tanenbaum slides 18, 42–43 (MS-DOS FAT) · Silberschatz §§12.4.2, 19.5; exFAT not in your materials</td></tr>
+<tr><td>ext2 / ext3 / ext4</td><td><a href="#fs-ext">5.7</a></td><td><span class="tag-core">class</span> Tanenbaum slides 19, 24, 44–46 (i-nodes, journaling, UNIX V7) · Silberschatz §18.7.2–18.7.3 · Kerrisk §§14.3–14.6; ext4 detail not in your materials</td></tr>
+<tr><td>Virtual File System (VFS)</td><td><a href="#fs-vfs">5.8</a></td><td><span class="tag-core">class</span> Linux VFS slides (21 slides) · Tanenbaum slides 25–26 · Silberschatz ch. 12 slides 14–16, §§12.2.3, 18.7.1 · Kerrisk §14.5 · asked in SEE 2025</td></tr>
+<tr><td><strong>System Protection:</strong> Goals</td><td><a href="#prot-goals">5.9</a></td><td><span class="tag-core">class</span> faculty deck slide 16 · Silberschatz ch. 14 slide 4, §14.1</td></tr>
+<tr><td>Principles</td><td><a href="#prot-goals">5.9</a></td><td><span class="tag-core">class</span> faculty deck slide 17 · Silberschatz ch. 14 slides 5–6, §14.2</td></tr>
+<tr><td>Domain of Protection</td><td><a href="#prot-domain">5.10</a></td><td><span class="tag-core">class</span> faculty deck slide 18 · Silberschatz ch. 14 slides 7–10, §14.3</td></tr>
+<tr><td>Access Matrix</td><td><a href="#prot-matrix">5.11</a></td><td><span class="tag-core">class</span> Silberschatz ch. 14 slides 11–17, §14.4</td></tr>
+<tr><td>Implementation of the Access Matrix</td><td><a href="#prot-impl">5.12</a></td><td><span class="tag-core">class</span> Silberschatz ch. 14 slides 18–24, 26–27, §§14.5, 14.7</td></tr>
+<tr><td>Access Control</td><td><a href="#prot-control">5.13</a></td><td><span class="tag-core">class</span> Silberschatz ch. 14 slide 25 · older deck p. 13 (protection attribute) · Silberschatz §§11.6, 14.6</td></tr>
 </tbody></table>
 </div>
-<p><strong>Coverage: 14 of 14 syllabus lines are taught</strong> (Goals and Principles share 5.9). Supporting topics that the syllabus does not name but past papers ask are marked <span class="tag-support">supporting</span>: file attributes and types, access methods, logical directory structures, free-space management, file locking, revocation and authentication.</p>
-<div class="callout clarify"><span class="label">How the sources combine / where this guide fills gaps</span>The only Unit 5 faculty deck you have is the older 19-slide set. It teaches files, attributes, operations, access methods, simple directories and the on-disk and in-memory structures, but it stops there: it has no allocation methods, no case studies, no VFS and nothing on protection. Those topics are written here from Silberschatz (9th edition), with Kerrisk's <em>Linux Programming Interface</em> for the C programs and ext2 detail. A few case-study facts (exFAT, ext4 extents, FAT entry widths) are in none of your materials; each such passage carries a "Not in your materials" label. The past papers (2024–25 CIE-III and SEE, six older SEEs and the 2025–26 CIE-III) decide what gets worked examples.</div>
-<div class="callout key"><span class="label">Scope</span>Disk scheduling (SSTF, SCAN, LOOK), deadlocks and security attacks appear in some old papers but are not in the current syllabus, so they are left out. File-handling system calls also appear in <a href="../unit-1/#system-calls">Unit I (system calls)</a>; here they are taught from the file-system side, with complete programs.</div>
-<p class="source-note">Sources: current syllabus image · Unit 5 deck · Silberschatz, <em>Operating System Concepts</em>, 9th ed. · Kerrisk, <em>The Linux Programming Interface</em> · Arpaci-Dusseau, <em>Three Easy Pieces</em> (examples only).</p>
+<p><strong>Coverage: 14 of 14 syllabus lines are taught, and all 14 are now in your class material</strong> (Goals and Principles share 5.9). Supporting topics that the syllabus does not name but past papers ask are marked <span class="tag-support">supporting</span>: file attributes and types, access methods, logical directory structures, free-space management, file locking, revocation and authentication.</p>
+<div class="callout clarify"><span class="label">How the sources combine / where this guide fills gaps</span><strong>Updated December 2026.</strong> The faculty have now shared a new 22-slide Unit V deck written for this syllabus, together with the Silberschatz chapter 12 (file-system implementation) and chapter 14 (protection) slides, Tanenbaum's <em>Modern Operating Systems</em> chapter 4 slides, and a 21-slide deck on the Linux VFS (from <em>Understanding the Linux Kernel</em>, ch. 12). The new faculty deck gives short definitions and lists — file concept, structure, attributes, operations, types, access methods, directory structures, the points on which to compare allocation methods, and the goals, principles and domain of protection — and ends with paging problems that belong to <a href="../unit-3/#memory-ex-faculty-u5">Unit III</a>. Where its wording differs from the textbook, both are given below and the faculty list is marked "faculty deck". The detailed explanations still follow Silberschatz (9th edition), with Kerrisk's <em>Linux Programming Interface</em> for the C programs and ext2 detail. A few case-study facts (exFAT, ext4 extents, FAT entry widths) are in none of your materials; each such passage carries a "Not in your materials" label. The past papers (2024–25 CIE-III and SEE, six older SEEs and the 2025–26 CIE-III) decide what gets worked examples.</div>
+<div class="callout key"><span class="label">Scope</span>Disk scheduling (SSTF, SCAN, LOOK), deadlocks and security attacks appear in some old papers but are not in the current syllabus, so they are left out. The Tanenbaum and Silberschatz chapter slides also cover backups, consistency checking, the buffer cache, disk quotas, CD-ROM file systems (ISO 9660), NFS and WAFL; these are not syllabus topics and are not taught here. File-handling system calls also appear in <a href="../unit-1/#system-calls">Unit I (system calls)</a>; here they are taught from the file-system side, with complete programs.</div>
+<p class="source-note">Sources: current syllabus image · faculty Unit V deck (2026) · older Unit 5 deck · Tanenbaum ch. 4 slides · Linux VFS slides · Silberschatz ch. 12 and ch. 14 slides · Silberschatz, <em>Operating System Concepts</em>, 9th ed. · Kerrisk, <em>The Linux Programming Interface</em> · Arpaci-Dusseau, <em>Three Easy Pieces</em> (examples only).</p>
 <a class="backtotop" href="#index">↑ Back to contents</a></section>
 
 <section class="page section" id="fs-structure" style="--accent:var(--blue);--accent-soft:var(--blue-soft)">
@@ -174,6 +174,22 @@ document.documentElement.setAttribute('data-theme',m?'dark':'light')})();</scrip
 <li><strong>Character special files</strong> — model serial I/O devices such as terminals, printers and network interfaces.</li>
 <li><strong>Block special files</strong> — model disks and other block devices.</li>
 </ul>
+<p>The faculty deck (slide 8) gives the usual extension for each common type:</p>
+<div class="table-scroll" role="region" tabindex="0" aria-label="Common file types and extensions">
+<table><thead><tr><th scope="col">File type</th><th scope="col">Usual extension</th><th scope="col">Function</th></tr></thead><tbody>
+<tr><td>Executable</td><td>exe, com, bin or none</td><td>Ready-to-run machine-language program</td></tr>
+<tr><td>Object</td><td>obj, o</td><td>Compiled machine language, not linked</td></tr>
+<tr><td>Source code</td><td>c, cc, java, pas, asm, a</td><td>Source code in various languages</td></tr>
+<tr><td>Batch</td><td>bat, sh</td><td>Commands to the command interpreter</td></tr>
+<tr><td>Text</td><td>txt, doc</td><td>Textual data, documents</td></tr>
+<tr><td>Word processor</td><td>wp, tex, rtf, doc</td><td>Various word-processor formats</td></tr>
+<tr><td>Library</td><td>lib, a, so, dll</td><td>Libraries of routines for programmers</td></tr>
+<tr><td>Print or view</td><td>ps, pdf, jpg</td><td>ASCII or binary file in a format for printing or viewing</td></tr>
+<tr><td>Archive</td><td>arc, zip, tar</td><td>Related files grouped into one file, sometimes compressed, for archiving or storage</td></tr>
+<tr><td>Multimedia</td><td>mpeg, mov, rm, mp3, mp4</td><td>Binary file containing audio or audio/video information</td></tr>
+</tbody></table>
+</div>
+<div class="callout clarify"><span class="label">Clarifying an error in the source</span>On the deck's table (copied from an early printing of Silberschatz Fig 11.3) the cells have slipped: the <em>library</em> row also lists "mpeg, mov, rm", and the <em>print or view</em> row repeats "arc, zip, tar" from the archive row. The corrected values are shown above. "rrf" on the slide is a misprint for rtf.</div>
 <p>Windows identifies the type mainly from the extension; UNIX uses the extension only as a hint and stores a small type field in the inode, plus magic numbers inside binary files.</p>
 
 <h2>File structure: how the bytes are organised</h2>
@@ -184,7 +200,15 @@ document.documentElement.setAttribute('data-theme',m?'dark':'light')})();</scrip
 <li><strong>Tree of records.</strong> Records of varying length each have a <em>key</em> in a fixed position, and the tree is kept sorted on the key so that a record can be found quickly by key. Large mainframes used this for commercial data processing.</li>
 </ol>
 <div class="callout clarify"><span class="label">Clarifying an error in the source</span>The Unit 5 deck (slide 6) prints the description of the second structure ("a sequence of records of a fixed length…") again under "File Structure 3". Its picture shows the real third structure: a tree of keyed records (Ant, Fox, Pig at the root, with children such as Cat, Cow, Dog). Use the tree description above for the third structure.</div>
+<p><strong>The faculty deck's classification (slide 4, from Silberschatz).</strong> The new deck classifies file structure by how much the OS knows about it:</p>
+<ul>
+<li><strong>None</strong> — the file is just a sequence of words or bytes (UNIX, Windows).</li>
+<li><strong>Simple record structure</strong> — the file is a sequence of records: <em>lines</em> (text files), <em>fixed-length</em> records or <em>variable-length</em> records.</li>
+<li><strong>Complex structures</strong> — a <em>formatted document</em> (such as a word-processor file) or a <em>relocatable load file</em> (an object file that the linker and loader understand).</li>
+</ul>
+<p>The deck also notes that a file is a sequence of bits, bytes, lines or records whose meaning is defined by its creator: a <strong>text file</strong> is a sequence of characters organised in lines, a <strong>source file</strong> a sequence of functions, and an <strong>executable file</strong> a series of code sections that the loader can bring into memory. Both classifications are accepted; Tanenbaum's three (byte sequence, fixed records, tree) map onto "none", "simple record" and "complex".</p>
 
+<div class="callout key"><span class="label">Faculty deck definition (slides 2 and 5)</span>A <strong>file system</strong> is the method an operating system uses to organise, store, retrieve, name and manage files on secondary storage devices such as HDDs, SSDs and USB drives. It consists of two parts: a <strong>collection of files</strong> (each storing related data) and a <strong>directory structure</strong> (which organises the files and holds information about them). The deck lists six components, top to bottom: application programs, logical file system, file-organization module, basic file system, I/O control and storage devices — exactly the layers of Fig 1 below.</div>
 <h2>The layered file system</h2>
 <p>A file system is built in layers. Each layer uses only the services of the layer below it and offers new services to the layer above. Follow one request — <em>"read bytes 5000–5999 of <code>notes.txt</code>"</em> — down the stack in Fig 1:</p>
 <div class="svg-wrap wide"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" role="img" aria-label="Layered file system: application programs, logical file system, file-organization module, basic file system, I/O control, devices">
@@ -643,6 +667,7 @@ int main(void)
 <li><strong>Sequential access</strong> — records are processed in order, one after another, like a tape. <code>read next</code> reads the next portion and advances the pointer; <code>write next</code> appends and advances; <code>reset</code> (rewind) returns to the beginning; some systems allow skipping n records forward or back. Editors and compilers access files this way, and it is by far the most common method.</li>
 <li><strong>Direct (relative) access</strong> — the file is a numbered sequence of fixed-length logical records (blocks), and a program can read or write them in any order: read block 14, then 59, then write 17. Operations take the block number: <code>read n</code>, <code>write n</code>, or <code>position to n</code> followed by <code>read next</code>. The number is <em>relative</em> to the start of the file (0, 1, 2…), so the OS, not the user, decides where the file is on disk. Databases use it: compute which block holds a record, then fetch it immediately. Sequential access is easy to simulate on top of direct access by keeping a current position <code>cp</code>: reset sets <code>cp = 0</code>; read next is <code>read cp; cp = cp + 1</code>.</li>
 <li><strong>Indexed sequential access</strong> — built on direct access. The file is kept <em>sorted by a key</em>, and a small <strong>index</strong> holds the first key of each block. To find a record, search the index (in memory), then read the one block it names. If the index itself grows too large, an index of the index is built: IBM's <strong>ISAM</strong> uses a small master index pointing to blocks of a secondary index, which point to the file blocks.</li>
+<li><strong>Index and relative files</strong> (faculty deck slide 12, Silberschatz Fig 11.6) — the same idea drawn with two files. The <em>index file</em> holds keys in sorted order (last names: Adams, Arthur, Asher, …, Smith) with a <em>logical record number</em> beside each. The <em>relative file</em> is a direct-access file of full records (name, social-security number, age). To find Smith: search the index for "Smith", read its logical record number n, then <code>read n</code> from the relative file — one direct access.</li>
 </ul>
 <div class="qbox" id="q-isam"><div class="qmeta"><span class="qsrc">Silberschatz §11.2.3 example · verified</span><span class="marks">worked example</span></div>
 <div class="qtext">A retail-price file has records of a 10-digit product code and a 6-digit price (16 bytes). Blocks are 1,024 bytes and the file holds 120,000 records sorted by code. How large is the file and its index of first codes, and how much work does a lookup take?</div>
@@ -761,6 +786,21 @@ hash table, 64 slots:       average chain = 1000 / 64 = <span class="c1">15.625<
 <p>The hash table wins by more than an order of magnitude, which is why modern file systems index large directories: NTFS uses a B+ tree per directory (<a href="#fs-ntfs">5.6</a>) and ext3/ext4 use a hashed B-tree called HTree (<a href="#fs-ext">5.7</a>).</p>
 </div>
 <p><strong>What a directory entry holds.</strong> In FAT, each 32-byte entry holds the name, the attributes, the first cluster number and the size — so the directory entry <em>is</em> the FCB. In UNIX file systems an entry holds only the name and the <strong>inode number</strong> (ext2 also stores the entry length and name length); all other attributes live in the inode, which is what allows hard links.</p>
+<h2 id="fs-v7-lookup">A worked lookup: the UNIX V7 directory <span class="tag-support">supporting</span></h2>
+<p>Tanenbaum's slides (Figs 4-14, 4-33 to 4-35) show both ways of storing a directory entry: (a) a fixed-size entry that holds the name, the attributes and the disk addresses (MS-DOS, <a href="#fs-fat">5.5</a>), or (b) an entry that holds only the name and an <strong>i-node number</strong>, with the attributes in the i-node (UNIX). A UNIX V7 entry is just <strong>16 bytes</strong>: a 2-byte i-node number and a 14-byte name. So V7 allowed at most 2<sup>16</sup> − 1 = 65,535 files per file system (i-node 0 marks an unused entry), and names of at most 14 characters. Long names are handled in later systems either in-line with a length field, or in a heap at the end of the directory with fixed-size entries that point to them (Tanenbaum Fig 4-15).</p>
+<div class="qbox" id="q-v7-lookup"><div class="qmeta"><span class="qsrc">Tanenbaum slide 46 (Fig 4-35)</span><span class="marks">4–6 marks</span></div>
+<div class="qtext">Explain, step by step, how UNIX finds the i-node of <code>/usr/ast/mbox</code>.</div>
+<div class="ans-label">Answer</div>
+<div class="formula-block">root directory (i-node 1, location known at mount time)
+   search for "usr"   → entry (6, usr)          → i-node 6
+i-node 6 says /usr is in block 132
+   search block 132 for "ast"  → entry (26, ast) → i-node 26
+i-node 26 says /usr/ast is in block 406
+   search block 406 for "mbox" → entry (60, mbox) → i-node <span class="c1">60</span>
+read i-node 60 into the in-memory i-node table; it holds mbox's attributes and block addresses</div>
+<p>Each step reads one i-node and one directory block, checking that the user has search (x) permission on each directory. A relative path such as <code>ast/mbox</code> starts from the current directory's i-node instead of the root; the entries "." and ".." in every directory let a path move to the same or the parent directory. Linux caches the results of these steps as dentries (<a href="#fs-vfs">5.8</a>).</p>
+</div>
+<p>The system calls that manage directories (Tanenbaum slide 14) are: <code>create</code>, <code>delete</code>, <code>opendir</code>, <code>closedir</code>, <code>readdir</code>, <code>rename</code>, <code>link</code> (a new name for an existing file, increasing the i-node's link count) and <code>unlink</code> (remove a name; the file itself is deleted only when the count reaches 0).</p>
 <div class="callout key"><span class="label">Exam tip</span>If asked for "directory implementation", give both methods with their create/delete/search behaviour and one disadvantage each (linear search; fixed size and collisions). If the question says "directory structure", draw Fig 6 and explain the five structures. Many answers lose marks by mixing the two.</div>
 <a class="backtotop" href="#index">↑ Back to contents</a></section>
 
@@ -1041,11 +1081,13 @@ byte 10,000,000: 10,000,000 = 2441 × 4096 + <span class="c1">1664</span> → bl
 <tr><td>Direct access to block i</td><td>1 read (b + i)</td><td>i + 1 reads</td><td>walk i table entries, 1 read</td><td>index + 1 read</td></tr>
 <tr><td>External fragmentation</td><td>Yes; needs compaction</td><td>None</td><td>None</td><td>None</td></tr>
 <tr><td>Wasted space</td><td>Over-allocation for growth</td><td>Pointer in every block</td><td>Table at volume start</td><td>Whole index block per file</td></tr>
+<tr><td>Pointer overhead</td><td>None (two numbers per file)</td><td>One pointer in every data block (4 bytes of 512 = 0.78%)</td><td>One table entry per cluster, kept apart from the data</td><td>One whole index block per file, even for a tiny file</td></tr>
 <tr><td>File growth</td><td>Hard; size declared at creation</td><td>Easy</td><td>Easy</td><td>Easy, up to the index limit</td></tr>
 <tr><td>Reliability</td><td>Good</td><td>One bad pointer loses the rest</td><td>FAT damage is severe (two copies kept)</td><td>Index loss loses the file</td></tr>
 <tr><td>Used by</td><td>CD-ROM (ISO 9660), extents in NTFS/ext4</td><td>(rare in pure form)</td><td>MS-DOS, FAT32, exFAT</td><td>UNIX UFS, ext2/ext3</td></tr>
 </tbody></table>
 </div>
+<div class="callout key"><span class="label">Faculty deck slide 15: the points to compare</span>The deck asks you to compare the allocation methods on <strong>file access</strong> (sequential and direct rows), <strong>storage</strong> (what the directory or FCB stores, and the wasted-space row), <strong>pointer overhead</strong>, <strong>fragmentation</strong>, <strong>adding to a file to expand its storage</strong> (file growth), <strong>overhead</strong> (wasted space and reliability) and an <strong>example</strong> of where each is used (the "used by" row). Every point has a row in the table above, so a comparison answer can follow it line by line.</div>
 <div class="qbox" id="q-alloc-compare"><div class="qmeta"><span class="qsrc">Paper A Q9a · Paper B Q9a, Q1.11 · Paper F Q8c (2019–2023 SEEs)</span><span class="marks">1–8 marks</span></div>
 <div class="qtext">List the three disk-space-allocation methods. / Compare the contiguous and linked (and indexed) file allocation methods. / Explain any two file allocation methods.</div>
 <div class="ans-label">How to answer</div>
@@ -1162,6 +1204,32 @@ indexed:     read the index block, then the data block → <span class="c1">2 re
 <p>Part (b) shows why FAT32 slows down on large volumes: to find free space or follow a long chain efficiently, the OS wants this 32 MB table cached, and finding the free count without FSInfo means scanning all of it.</p>
 </div>
 
+<h2 id="fs-msdos">The MS-DOS file system in Tanenbaum's slides</h2>
+<p>Tanenbaum (slides 42–43) describes FAT as the MS-DOS file system. Its <strong>32-byte directory entry</strong> is the whole FCB:</p>
+<div class="table-scroll" role="region" tabindex="0" aria-label="MS-DOS directory entry fields">
+<table><thead><tr><th scope="col">Field</th><th scope="col">File name</th><th scope="col">Extension</th><th scope="col">Attributes</th><th scope="col">Reserved</th><th scope="col">Time</th><th scope="col">Date</th><th scope="col">First block number</th><th scope="col">Size</th></tr></thead><tbody>
+<tr><td>Bytes</td><td>8</td><td>3</td><td>1</td><td>10</td><td>2</td><td>2</td><td>2</td><td>4</td></tr>
+</tbody></table>
+</div>
+<p>8 + 3 + 1 + 10 + 2 + 2 + 2 + 4 = 32 bytes. The first block number leads into the FAT chain; the 4-byte size field is why a FAT file is limited to 4 GB − 1. (FAT32 uses 2 of the reserved bytes for the high half of a 32-bit first-cluster number.) The largest partition depends on the entry width and the block (cluster) size:</p>
+<div class="table-scroll" role="region" tabindex="0" aria-label="Maximum MS-DOS partition size for each block size">
+<table><thead><tr><th scope="col">Block size</th><th scope="col">FAT-12</th><th scope="col">FAT-16</th><th scope="col">FAT-32</th></tr></thead><tbody>
+<tr><td>0.5 KB</td><td>2 MB</td><td>—</td><td>—</td></tr>
+<tr><td>1 KB</td><td>4 MB</td><td>—</td><td>—</td></tr>
+<tr><td>2 KB</td><td>8 MB</td><td>128 MB</td><td>—</td></tr>
+<tr><td>4 KB</td><td>16 MB</td><td>256 MB</td><td>1 TB</td></tr>
+<tr><td>8 KB</td><td>—</td><td>512 MB</td><td>2 TB</td></tr>
+<tr><td>16 KB</td><td>—</td><td>1024 MB</td><td>2 TB</td></tr>
+<tr><td>32 KB</td><td>—</td><td>2048 MB</td><td>2 TB</td></tr>
+</tbody></table>
+</div>
+<div class="formula-block">partition size = number of FAT entries × block size
+FAT-12: 2<sup>12</sup> = 4096 entries × 4 KB  = <span class="c1">16 MB</span>
+FAT-16: 2<sup>16</sup> = 65,536 entries × 2 KB = <span class="c1">128 MB</span>
+FAT-32: 2<sup>28</sup> entries × 4 KB          = <span class="c1">1 TB</span>
+        2<sup>28</sup> × 8 KB would be 2 TB, and the 32-bit sector count caps
+        every larger block size at 2<sup>32</sup> × 512 B = <span class="c1">2 TB</span></div>
+<p>The dashes are combinations MS-DOS did not allow (Tanenbaum's "forbidden" boxes). This table uses Tanenbaum's practical limits, so FAT-12 stops at 16 MB; the 32 MB in the earlier table assumes FAT-12 with 8 KB clusters. Every value above was recomputed in code.</p>
 <h2>exFAT <span class="tag-book">not in your materials</span></h2>
 <p><strong>exFAT</strong> (Extended FAT, Microsoft, 2006) was designed for flash media that are too large for FAT32 but where NTFS is too heavy. It is the required file system for SDXC memory cards. It keeps the FAT idea but fixes its main limits:</p>
 <ul>
@@ -1314,6 +1382,7 @@ byte offset of VCN 5 = 2501 × 4096 = <span class="c1">10,244,096</span></div>
 <p><strong>The problem ext2 left open:</strong> a crash in the middle of an update (say, an inode written but not the bitmap) leaves inconsistent metadata, so after every crash <code>fsck</code> must check the <em>entire</em> file system. That takes seconds on a small disk but hours on a large one.</p>
 
 <h2>ext3: ext2 plus a journal</h2>
+<p><strong>Why a journal is needed (Tanenbaum slide 24).</strong> Removing a file in UNIX takes three separate disk updates: (1) remove the file from its directory; (2) release the i-node to the pool of free i-nodes; (3) return all its disk blocks to the pool of free blocks. A crash between steps leaves the file system inconsistent: after step 1 alone, the i-node and blocks are lost (allocated but unreachable); if step 2 were done first, the directory would point to a free i-node that could be reused by another file. A journaling file system first writes a log entry listing the three actions, then performs them, then erases the entry. After a crash, the log is replayed, so the operation is either completed or never seen. Replay is safe only because each action is <strong>idempotent</strong> — doing it twice has the same effect as once.</p>
 <p><strong>Journaling</strong> writes every change to the file system first to a <strong>journal</strong> (log), sequentially, as a <strong>transaction</strong>:</p>
 <div class="svg-wrap wide"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 236" role="img" aria-label="Journaling: write transaction to journal, commit, checkpoint to home locations, free the journal space; crash cases">
 <defs><marker id="ar16" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#4C3F91"/></marker></defs>
@@ -1444,6 +1513,53 @@ ext4:  one extent covers ≤ 32,768 blocks → 262,144 / 32,768 = <span class="c
 <li><strong>dentry object</strong> — represents an individual <strong>directory entry</strong>. <code>/usr/include/stdio.h</code> has four: <code>/</code>, <code>usr</code>, <code>include</code> and <code>stdio.h</code>. Translating a path means walking these one by one, reading each directory; the <strong>dentry cache</strong> makes repeated lookups far faster than reading the directories from disk.</li>
 </ul>
 <p><strong>How dispatch works.</strong> For the file object, the function table (<code>struct file_operations</code> in <code>/usr/include/linux/fs.h</code>) contains entries such as <code>open()</code>, <code>read()</code>, <code>write()</code> and <code>mmap()</code>. Each file system fills in its own functions. The VFS calls "the <code>read</code> entry of this file's table" without knowing or caring whether the file is on a local disk, across the network, a socket or a directory: the right function is always in the same slot.</p>
+<h2 id="fs-vfs-linux">More from the Linux VFS slides</h2>
+<p>The VFS slides (from <em>Understanding the Linux Kernel</em>, ch. 12) add these details to the picture above.</p>
+<p><strong>The common file model.</strong> The VFS is a common interface to several kinds of file system: <em>disk-based</em> (ext2/ext3, ReiserFS, System V, UFS, MINIX, VxFS, VFAT, NTFS, ISO 9660 CD-ROM, UDF DVD, HPFS, HFS), <em>network</em> (NFS, Coda, AFS, CIFS, NCP) and <em>special</em> (<code>/proc</code>). Each file system's implementation must translate its own physical organisation into the VFS's common file model. The slide's example is <code>cp /floppy/TEST /tmp/test</code>, where <code>/floppy</code> is an MS-DOS disk and <code>/tmp</code> is ext2. <code>cp</code> itself only loops over <code>open()</code>, <code>read(inf, buf, 4096)</code>, <code>write(outf, buf, i)</code> and <code>close()</code>; the VFS calls the MS-DOS read routine for the first file and the ext2 write routine for the second. A system call like <code>read()</code> becomes <code>file-&gt;f_op-&gt;read(…)</code>.</p>
+<p><strong>System calls handled by the VFS</strong> (slides 6–8), grouped as on the slides:</p>
+<ul>
+<li><strong>File system:</strong> <code>mount()</code>, <code>umount()</code>, <code>sysfs()</code>, <code>statfs()</code>, <code>ustat()</code>.</li>
+<li><strong>Directories:</strong> <code>chroot()</code>, <code>chdir()</code>, <code>getcwd()</code>, <code>mkdir()</code>, <code>rmdir()</code>, <code>getdents()</code>, <code>readdir()</code>, <code>link()</code>, <code>unlink()</code>, <code>rename()</code>.</li>
+<li><strong>Links:</strong> <code>readlink()</code>, <code>symlink()</code>.</li>
+<li><strong>Files:</strong> <code>chown()</code>, <code>chmod()</code>, <code>utime()</code>, <code>stat()</code>, <code>access()</code>, <code>open()</code>, <code>close()</code>, <code>creat()</code>, <code>umask()</code>, <code>dup()</code>, <code>fcntl()</code>, <code>select()</code>, <code>poll()</code>, <code>truncate()</code>, <code>lseek()</code>, <code>read()</code>, <code>write()</code>, <code>readv()</code>, <code>writev()</code>, <code>sendfile()</code>.</li>
+<li><strong>Others:</strong> asynchronous I/O (<code>io_setup()</code>, <code>io_submit()</code>), <code>pread64()</code>/<code>pwrite64()</code>, <code>mmap()</code>/<code>munmap()</code>, <code>fsync()</code>/<code>sync()</code>, <code>flock()</code>, and the extended-attribute calls (<code>setxattr()</code>, <code>getxattr()</code>, <code>listxattr()</code>, <code>removexattr()</code>).</li>
+</ul>
+<p><strong>The function tables of each object.</strong></p>
+<div class="table-scroll" role="region" tabindex="0" aria-label="Linux VFS objects and their operation tables">
+<table><thead><tr><th scope="col">Object (kernel structure)</th><th scope="col">Its operations table</th><th scope="col">Typical operations</th></tr></thead><tbody>
+<tr><td>Superblock (<code>super_block</code>)</td><td><code>super_operations</code></td><td><code>alloc_inode</code>, <code>destroy_inode</code>, <code>read_inode</code>, <code>write_inode</code>, <code>delete_inode</code>, <code>put_super</code>, <code>write_super</code>, <code>sync_fs</code>, <code>statfs</code>, <code>remount_fs</code>, <code>umount_begin</code></td></tr>
+<tr><td>Inode (<code>inode</code>)</td><td><code>inode_operations</code></td><td><code>create</code>, <code>lookup</code>, <code>link</code>, <code>unlink</code>, <code>symlink</code>, <code>mkdir</code>, <code>rmdir</code>, <code>mknod</code>, <code>rename</code>, <code>readlink</code>, <code>follow_link</code>, <code>truncate</code>, <code>permission</code>, <code>setattr</code>, <code>getattr</code>, xattr calls</td></tr>
+<tr><td>File (<code>file</code>)</td><td><code>file_operations</code></td><td><code>llseek</code>, <code>read</code>, <code>write</code>, <code>aio_read</code>, <code>readdir</code>, <code>poll</code>, <code>ioctl</code>, <code>mmap</code>, <code>open</code>, <code>flush</code>, <code>release</code>, <code>fsync</code>, <code>lock</code>, <code>sendfile</code>, <code>flock</code></td></tr>
+<tr><td>Dentry (<code>dentry</code>)</td><td><code>dentry_operations</code></td><td><code>d_revalidate</code>, <code>d_hash</code>, <code>d_compare</code>, <code>d_delete</code>, <code>d_release</code>, <code>d_iput</code></td></tr>
+</tbody></table>
+</div>
+<p><strong>Dentry states and the dentry cache.</strong> A dentry object is always in one of four states:</p>
+<ul>
+<li><strong>Free</strong> — holds no valid information and is not used by the VFS.</li>
+<li><strong>Unused</strong> — not in use by the kernel at the moment (its use count is 0), but it still points to a valid inode and is kept in the cache in case the name is looked up again. It can be discarded if memory is needed.</li>
+<li><strong>In use</strong> — used by the kernel (use count &gt; 0) and points to a valid inode; it cannot be discarded.</li>
+<li><strong>Negative</strong> — the name does <em>not</em> exist: the dentry has no inode. It records a failed lookup, so a repeated lookup of a missing file (for example a program searching several directories for a library) is answered from memory.</li>
+</ul>
+<p>The <strong>dentry cache</strong> is the set of dentry objects in these states plus a <strong>hash table</strong> that finds the dentry for a given (parent directory, name) quickly. It also keeps the matching inodes in memory, so it acts as an inode cache too.</p>
+<p><strong>Files associated with a process.</strong> Each process descriptor has two fields for files:</p>
+<ul>
+<li><code>fs</code> → an <strong><code>fs_struct</code></strong>: the process's root directory, current working directory and <code>umask</code> (the default permission mask for new files).</li>
+<li><code>files</code> → a <strong><code>files_struct</code></strong>: the array of open file objects indexed by <strong>file descriptor</strong>. By convention fd 0 is standard input, fd 1 standard output and fd 2 standard error. <code>NR_OPEN</code> is the maximum number of descriptors a process can have, usually <strong>1,048,576</strong>. <code>dup()</code> makes two descriptors point to the same file object (shared offset), which is how the shell redirects output.</li>
+</ul>
+<p><strong>Special file systems</strong> (slide 13) are not stored on any disk; the kernel builds them in memory: <code>/proc</code> (a general access point to kernel data structures), <code>/sys</code> (a general access point to system data such as devices and drivers), <code>/dev/pts</code> (pseudo-terminal support) and <code>/proc/bus/usb</code> (USB devices).</p>
+<p><strong>File-system type registration</strong> (slide 14). Each file-system type, compiled into the kernel or loaded as a module, registers a <code>file_system_type</code> object with its name, flags (for example <code>FS_REQUIRES_DEV</code> for types that need a disk) and the function that reads its superblock. A type must be registered before any file system of that type can be mounted.</p>
+<p><strong>File-system handling and mounting</strong> (slide 15). At boot the kernel mounts the <strong>root file system</strong>; every other file system is attached at a <strong>mount point</strong>, a directory of an already-mounted file system. Linux keeps one <strong>mounted file-system descriptor</strong> (<code>vfsmount</code>) per mount, so the same file system can be mounted several times at different points. Since Linux 2.6 each process may have its own <strong>namespace</strong> — its own tree of mounted file systems — which is the basis of containers.</p>
+<p><strong>Pathname lookup</strong> (slide 16) turns a path into an inode. <code>path_lookup()</code> returns a <code>nameidata</code> structure (the dentry and mount found). It starts at <code>current-&gt;fs-&gt;root</code> for an absolute path or at the current directory for a relative one, then for each component: checks search (x) permission on the directory, looks the name up in the dentry cache, and asks the file system's <code>lookup()</code> only on a miss. It must handle "." and "..", crossing into a file system mounted on a directory, and symbolic links (followed recursively, with a limit on nesting so that link loops end). <em>Parent pathname lookup</em> stops at the last directory, which is what <code>create</code>, <code>unlink</code> and <code>rename</code> need.</p>
+<div class="qbox" id="q-vfs-open"><div class="qmeta"><span class="qsrc">VFS slide 17 · implementation of VFS system calls</span><span class="marks">4–6 marks</span></div>
+<div class="qtext">Explain how the VFS implements <code>open()</code>, <code>read()</code>, <code>write()</code> and <code>close()</code>.</div>
+<div class="ans-label">Answer</div>
+<ol>
+<li><strong><code>open(path, flags)</code></strong> — copy the path name from user space; find an unused descriptor in the process's <code>files_struct</code>; perform <a href="#fs-vfs-linux">pathname lookup</a> to get the dentry and inode, checking permissions and creating the file if <code>O_CREAT</code> is given; allocate a <strong>file object</strong>, set its offset to 0 and its <code>f_op</code> to the inode's default file operations, and call <code>f_op-&gt;open</code> if the file system defines one; store the file object in the descriptor slot and return the descriptor.</li>
+<li><strong><code>read(fd, buf, n)</code> / <code>write(fd, buf, n)</code></strong> — find the file object from the descriptor; check that it was opened for reading (or writing) and that any mandatory lock allows the access; call <code>file-&gt;f_op-&gt;read</code> (or <code>write</code>) with the current offset; advance <code>f_pos</code> by the number of bytes transferred and return that number.</li>
+<li><strong><code>close(fd)</code></strong> — clear the descriptor slot, release the process's POSIX locks on the file, and drop one reference to the file object; when no references remain, call <code>f_op-&gt;release</code> and free the file object (the dentry and inode may stay cached).</li>
+</ol>
+</div>
+<p><strong>File locking in Linux</strong> (slide 18). <em>Advisory</em> locks are the POSIX kind, set with the <code>fcntl()</code> system call; they can lock an arbitrary region of a file, and only processes that ask for locks are affected. <em>Mandatory</em> locks come from System V Release 3: the kernel checks every <code>open()</code>, <code>read()</code> and <code>write()</code> to make sure it does not violate a lock. Linux supports both, and also the BSD <code>flock()</code> call, which locks the whole file (see <a href="#fs-locking">file locking</a> in 5.2).</p>
 <div class="qbox" id="q-vfs-objects"><div class="qmeta"><span class="qsrc">SEE Feb/Mar 2025 · Q1.13</span><span class="marks">2 marks</span></div>
 <div class="qtext">What are the four main object types defined by the Linux VFS?</div>
 <div class="ans-label">Answer</div>
@@ -1464,7 +1580,7 @@ ext4:  one extent covers ≤ 32,768 blocks → 262,144 / 32,768 = <span class="c
 <section class="page section" id="prot-goals" style="--accent:var(--teal);--accent-soft:var(--teal-soft)">
 <div class="section-head"><span class="tag">5.9</span><h1>Goals and principles of protection</h1></div>
 <p class="section-sub">Why an OS needs protection, the difference between policy and mechanism, and the principle of least privilege.</p>
-<div class="callout clarify"><span class="label">Not in your materials — added for syllabus completeness</span>None of your faculty material covers system protection. Sections 5.9–5.13 follow Silberschatz, 9th ed., chapter 14 (§§14.1–14.7) and §11.6, using the book's own examples so you can check them.</div>
+<div class="callout clarify"><span class="label">Sources for 5.9–5.13</span>The faculty's new Unit V deck lists the goals, principles and domain of protection (slides 16–18), and the Silberschatz chapter 14 slides cover the whole of system protection. The detailed explanations in 5.9–5.13 follow Silberschatz, 9th ed., chapter 14 (§§14.1–14.7) and §11.6, using the book's own examples so you can check them. Where the faculty deck uses a different list, both are given.</div>
 <p><strong>Protection</strong> is a mechanism for controlling the access of programs, processes or users to the resources defined by a computer system — files, memory segments, the CPU, devices. The mechanism must give a way to <em>specify</em> the controls and a way to <em>enforce</em> them. Only processes that have the proper authorisation from the OS may operate on a resource.</p>
 <p><strong>Protection is not security.</strong> Protection is an <em>internal</em> problem: controlling access to resources by the users and programs already inside the system. <strong>Security</strong> is a measure of confidence that the integrity of the system and its data will be preserved, which also needs protection against <em>external</em> threats — intruders, malware, attacks. Security depends on protection, plus authentication, encryption and more.</p>
 <div class="callout key"><span class="label">One-mark answer (Paper B, Apr 2023, Q1.10): "What is authentication?"</span><strong>Authentication</strong> is verifying the identity of a user (or process) before granting access — proving that you are who you claim to be — using something the user knows (password), has (token, card) or is (fingerprint). It belongs to security; protection then decides what the authenticated user may do.</div>
@@ -1480,6 +1596,20 @@ ext4:  one extent covers ≤ 32,768 blocks → 262,144 / 32,768 = <span class="c
 </ol>
 <p><strong>Policy versus mechanism.</strong> <em>Mechanisms</em> determine <strong>how</strong> something is done; <em>policies</em> decide <strong>what</strong> is done. Keeping them separate gives flexibility: a policy change (say, "students may no longer print after 10 p.m.") should only need new settings, not a new mechanism. The <a href="#prot-matrix">access matrix</a> is the classic example of a general mechanism that can express many policies.</p>
 
+<h3>The faculty deck's list of goals (slide 16)</h3>
+<p>The deck defines protection as <em>a mechanism provided by an operating system to control the access of users and processes to system resources such as files, memory, CPU and devices</em>, and lists seven goals. Learn this list for the exam; the textbook goals above explain why they matter.</p>
+<div class="table-scroll" role="region" tabindex="0" aria-label="Faculty list of protection goals">
+<table><thead><tr><th scope="col">Goal</th><th scope="col">Meaning</th><th scope="col">Example</th></tr></thead><tbody>
+<tr><td>Prevent unauthorized access</td><td>Only users and processes with the right may use a resource</td><td>A student cannot read another student's files without permission</td></tr>
+<tr><td>Controlled sharing</td><td>Resources can be shared, but only in the ways the owner allows</td><td>A group may read a project file; only its owner may write it</td></tr>
+<tr><td>Data integrity</td><td>Data cannot be modified or deleted by those not allowed to</td><td>System binaries are writable only by root</td></tr>
+<tr><td>Confidentiality</td><td>Data cannot be read by those not allowed to</td><td><code>/etc/shadow</code> (password hashes) is readable only by root</td></tr>
+<tr><td>Availability</td><td>Resources remain usable by those entitled to them; one process cannot monopolise or destroy them</td><td>Quotas and CPU time limits stop one user filling the disk or hogging the CPU</td></tr>
+<tr><td>Process isolation</td><td>Each process works in its own address space and cannot interfere with another</td><td>Base/limit registers and page tables (<a href="../unit-3/">Unit III</a>); user mode versus kernel mode</td></tr>
+<tr><td>Resource management</td><td>The OS enforces policies on how resources are allocated and used</td><td>The access matrix records which domain may do what to each object</td></tr>
+</tbody></table>
+</div>
+<p>The Silberschatz chapter 14 slides put the same idea in one sentence: a computer consists of <strong>objects</strong> (hardware or software), each with a unique name and a well-defined set of operations, and the <strong>protection problem</strong> is to ensure that each object is accessed correctly and only by those processes that are allowed to do so.</p>
 <h2>Principles of protection</h2>
 <p>A guiding principle keeps design decisions consistent. The key, time-tested principle for protection is the <strong>principle of least privilege</strong>: programs, users and even systems should be given <strong>just enough privileges to perform their tasks</strong>, and no more.</p>
 <p><strong>Analogy:</strong> a security guard's passkey that opens only the public areas she guards limits the damage if the key is lost, stolen, misused or copied. A master key that opens everything makes any compromise a disaster. Likewise, if a buffer overflows in a system daemon that has least privilege, the daemon may fail, but the attacker should not gain control of the whole system.</p>
@@ -1492,10 +1622,19 @@ ext4:  one extent covers ≤ 32,768 blocks → 262,144 / 32,768 = <span class="c
 <li>limits each machine to the specific services, remote hosts and times it needs, using access-control lists.</li>
 </ul>
 <p>Least privilege helps but does not guarantee security: Windows 2000 had a complex protection scheme yet many security holes, partly because it had more code and services to protect. A related rule, the <strong>need-to-know principle</strong>, says that at any moment a process should be able to access only the resources it <em>currently</em> needs; it is introduced with <a href="#prot-domain">domains</a>.</p>
+<h3>The faculty deck's four principles (slide 17)</h3>
+<p>The deck lists four design principles. They come from Saltzer and Schroeder's classic list of protection principles.</p>
+<ol>
+<li><strong>Least privilege</strong> — give every program, user and system only the privileges its task needs, and no more (explained above). A web server runs as an unprivileged user, not as root.</li>
+<li><strong>Fail-safe defaults</strong> — base access decisions on <em>permission</em> rather than exclusion: the default is <strong>no access</strong>, and access is granted only when explicitly allowed. If the protection data is missing or a check fails, access is refused. Examples: a new file is created with restrictive permissions (set by <code>umask</code>); an object absent from the access matrix cannot be used; a firewall denies everything not listed.</li>
+<li><strong>Separation of privilege</strong> — where possible, a protection mechanism should need <strong>two or more independent conditions</strong> (two "keys") before granting access, so that one compromised condition is not enough. Examples: <code>sudo</code> requires the user to be listed in the sudoers file <em>and</em> to type a password; a bank locker needs the customer's key and the manager's key.</li>
+<li><strong>Recheck the privilege</strong> (called <em>complete mediation</em> in the textbook) — every access to every object must be checked against the current rights, not just the first access. Caching an earlier decision weakens protection: UNIX checks permissions only at <code>open()</code>, so if the owner removes write permission afterwards, a process that already holds a descriptor can keep writing. Capability-based systems need <a href="#prot-revocation">revocation</a> for the same reason.</li>
+</ol>
+<p><strong>The "grain" of privilege</strong> (Silberschatz ch. 14 slide 6). Privilege can be managed <em>rough-grained</em> — simpler, but least privilege is applied in large chunks: a traditional UNIX process has either the abilities of its user or of root — or <em>fine-grained</em> — more complex and more overhead, but more protective: file ACLs and role-based access control (<a href="#prot-control">5.13</a>). Privileges can be static (fixed for the life of the system or process) or dynamic (changed by the process as needed, by domain switching or privilege escalation). A domain can be a user, a process or a procedure.</p>
 <div class="qbox" id="q-goals"><div class="qmeta"><span class="qsrc">Likely question (syllabus topic; not yet in an available paper)</span><span class="marks">6–8 marks</span></div>
 <div class="qtext">Explain the goals and principles of protection in an operating system.</div>
 <div class="ans-label">How to answer</div>
-<p>Define protection and contrast it with security (2 lines). List the five goals above, each with one sentence. State policy versus mechanism with an example. Explain least privilege with the passkey analogy and three ways an OS applies it (separate accounts, enabling privileges only when needed, audit trails). Close with need-to-know as its run-time counterpart.</p>
+<p>Define protection (the faculty deck's definition) and contrast it with security (2 lines). <strong>Goals:</strong> list the faculty deck's seven goals — prevent unauthorized access, controlled sharing, data integrity, confidentiality, availability, process isolation, resource management — each with one example from the table; add the textbook point that protection enforces stated policies and that policy (what) is separate from mechanism (how). <strong>Principles:</strong> explain the four faculty principles — least privilege (passkey analogy), fail-safe defaults (default deny), separation of privilege (two keys), recheck the privilege (check every access) — with one example each. Close with need-to-know as the run-time counterpart of least privilege.</p>
 </div>
 <a class="backtotop" href="#index">↑ Back to contents</a></section>
 
@@ -1506,7 +1645,7 @@ ext4:  one extent covers ≤ 32,768 blocks → 262,144 / 32,768 = <span class="c
 <p>A process should access only resources it is <strong>authorised</strong> for, and at any time only those it <strong>currently requires</strong> to complete its task. The second requirement is the <strong>need-to-know principle</strong>. Example: when a process calls procedure <code>A()</code>, the procedure should access only its own variables and the parameters passed to it, not all of the process's variables; a compiler invoked to compile one file should access only the files related to that compilation, not arbitrary files.</p>
 
 <h2>Domain structure</h2>
-<p>A process operates within a <strong>protection domain</strong>, which specifies the resources it may access.</p>
+<p>A process operates within a <strong>protection domain</strong>, which specifies the resources it may access. The faculty deck (slide 18) puts it this way: <em>a domain of protection is a collection of access rights that specifies which resources a process or user can access and what operations it can perform</em>. A domain consists of <strong>objects</strong> (files, memory, printers, programs and other resources) and <strong>access rights</strong> (read, write, execute, delete, print, etc.).</p>
 <ul>
 <li>An <strong>access right</strong> is the ability to execute an operation on an object, written as an ordered pair <strong>&lt;object-name, rights-set&gt;</strong>. If domain D has &lt;file F, {read, write}&gt;, a process in D can read and write F, and do nothing else to it.</li>
 <li>A <strong>domain</strong> is a collection of access rights.</li>
@@ -1535,7 +1674,7 @@ ext4:  one extent covers ≤ 32,768 blocks → 262,144 / 32,768 = <span class="c
 <p>The familiar <strong>dual-mode</strong> design (kernel/user mode) is a system with just two domains: kernel mode can run privileged instructions and protects the OS from user processes. A multiprogrammed system needs more, because users must also be protected from one another. UNIX and MULTICS show two ways to do it.</p>
 
 <h2>Example: UNIX</h2>
-<p>In UNIX a domain is associated with the <strong>user</strong>, and switching domain means <strong>temporarily changing the user ID</strong>. Each file has an owner ID and a domain bit, the <strong>setuid bit</strong>. When a user executes a file whose setuid bit is on, the process's (effective) user ID becomes the <em>file owner's</em> for as long as the program runs; with the bit off, it stays the caller's.</p>
+<p>In UNIX a domain is associated with the <strong>user</strong>, and switching domain means <strong>temporarily changing the user ID</strong>. Each file has an owner ID and a domain bit, the <strong>setuid bit</strong>. When a user executes a file whose setuid bit is on, the process's (effective) user ID becomes the <em>file owner's</em> for as long as the program runs; with the bit off, it stays the caller's. The chapter 14 slides add two more ways to switch domain: the <code>su</code> command temporarily switches to another user's domain when that user's password is given, and the <code>sudo</code> prefix runs one command in another domain (usually root's) if the user's own domain is allowed to and the password is given.</p>
 <div class="qbox" id="q-setuid"><div class="qmeta"><span class="qsrc">Constructed example (Linux)</span><span class="marks">worked example</span></div>
 <div class="qtext">Ordinary users must change their own password, but the password hashes are in <code>/etc/shadow</code>, which only root may write. How does UNIX allow this without giving users root access?</div>
 <div class="ans-label">Answer</div>
@@ -1711,7 +1850,7 @@ capability list D4:  &lt;F1,{read,write}&gt;, &lt;F3,{read,write}&gt;</div>
 <p>Same information, three storage shapes: only the 7 non-empty cells of 16 are kept.</p>
 </div>
 
-<h2>Revocation of access rights <span class="tag-support">supporting</span></h2>
+<h2 id="prot-revocation">Revocation of access rights <span class="tag-support">supporting</span></h2>
 <p>In a dynamic system, rights sometimes need to be taken back. Four questions arise: <strong>immediate or delayed</strong>? <strong>selective or general</strong> (some users or all)? <strong>partial or total</strong> (some rights or all)? <strong>temporary or permanent</strong>?</p>
 <p>With <strong>access lists</strong>, revocation is easy: search the list and delete the rights. It is immediate and can be general or selective, total or partial, permanent or temporary. With <strong>capabilities</strong> it is hard, because they are spread through the system and must be found first. Schemes:</p>
 <ul>
@@ -1800,6 +1939,7 @@ chmod <span class="c1">764</span> book.tex     →  -rwxrw-r--  sara  text  book
 <tr><td>Pointer overhead in linked allocation</td><td>pointer ÷ block; effect of clusters</td><td><a href="#fs-allocation">0.78% vs 0.20%</a></td></tr>
 <tr><td>Free-space bit map</td><td>Bit string; first free block formula; bitmap size</td><td><a href="#q-bitmap">Bit-vector examples</a></td></tr>
 <tr><td>FAT memory and FAT32 limits</td><td>Entries × entry size; 2<sup>32</sup> − 1 file size</td><td><a href="#q-fat32-limit">32 GB volume, 6 GB file</a> · <a href="#q-fat-memory">1 TB disk</a></td></tr>
+<tr><td>MS-DOS partition limits</td><td>FAT entries × block size; 2 TB sector cap</td><td><a href="#fs-msdos">Tanenbaum Fig 4-32 table</a></td></tr>
 <tr><td>NTFS cluster addresses</td><td>LCN × cluster size; VCN → LCN through runs</td><td><a href="#q-ntfs-runs">Run-list example</a></td></tr>
 <tr><td>ext3 pointers versus ext4 extents</td><td>Count indirect blocks; extents of ≤ 32,768 blocks</td><td><a href="#q-ext-extents">1 GiB file</a></td></tr>
 <tr><td>Indexed sequential sizing</td><td>Records per block, index size, lookup cost</td><td><a href="#q-isam">Retail-price file</a></td></tr>
@@ -1824,8 +1964,8 @@ chmod <span class="c1">764</span> book.tex     →  -rwxrw-r--  sara  text  book
 <tr><td><a href="#fs-fat">FAT family</a></td><td>Directory entry = FCB (first cluster, size). FAT12/16/32 entry widths; FAT32 file ≤ 4 GB − 1; two FAT copies; no permissions, no journal. exFAT: 64-bit sizes, bitmap, contiguous files skip the FAT.</td><td>Claiming FAT32 has 32-bit cluster numbers (28 are used)</td></tr>
 <tr><td><a href="#fs-ntfs">NTFS</a></td><td>MFT record per file; typed attributes, resident or in runs (LCN, length); file reference = 48-bit number + 16-bit sequence; B+ tree directories; metadata are files; redo/undo log with checkpoints; ACL security.</td><td>Saying the log protects user data; it protects metadata</td></tr>
 <tr><td><a href="#fs-ext">ext2/3/4</a></td><td>ext2: block groups (superblock copy, descriptors, bitmaps, inode table, data), 12 + 3 pointers, fsck after crash. ext3: + journal (journal, ordered, writeback). ext4: extents (≤ 128 MiB each), 1 EiB volumes, 16 TiB files, delayed allocation.</td><td>Calling ext3 a new on-disk format; it is ext2 plus a journal</td></tr>
-<tr><td><a href="#fs-vfs">VFS</a></td><td>Three layers: syscall interface → VFS (generic interface, vnodes) → FS implementations. Linux objects: inode (file), file (open file), superblock (file system), dentry (directory entry); each has a function table.</td><td>Listing "directory object" instead of dentry</td></tr>
-<tr><td><a href="#prot-goals">Goals and principles</a></td><td>Prevent misuse; enforce policies; detect interface errors; separate policy (what) from mechanism (how). Least privilege: just enough privilege; need-to-know: only what is needed now.</td><td>Equating protection with security</td></tr>
+<tr><td><a href="#fs-vfs">VFS</a></td><td>Three layers: syscall interface → VFS (generic interface, vnodes) → FS implementations. Linux objects: inode (file), file (open file), superblock (file system), dentry (directory entry); each has a function table. Dentry states: free, unused, in use, negative; dentry cache = objects + hash table. Per process: fs_struct (root, cwd, umask), files_struct (fd 0/1/2). Special FSs: /proc, /sys, /dev/pts. Locks: advisory (fcntl), mandatory (System V), flock.</td><td>Listing "directory object" instead of dentry</td></tr>
+<tr><td><a href="#prot-goals">Goals and principles</a></td><td>Faculty goals: prevent unauthorized access, controlled sharing, integrity, confidentiality, availability, process isolation, resource management. Textbook: enforce policies; detect interface errors; policy (what) vs mechanism (how). Faculty principles: least privilege, fail-safe defaults (default deny), separation of privilege (two keys), recheck the privilege (check every access). Need-to-know: only what is needed now.</td><td>Equating protection with security</td></tr>
 <tr><td><a href="#prot-domain">Domains</a></td><td>Access right = &lt;object, rights-set&gt;; domain = set of rights; static vs dynamic; user/process/procedure as domain; UNIX setuid; MULTICS rings with brackets and gates.</td><td>Thinking an inner MULTICS ring has fewer privileges</td></tr>
 <tr><td><a href="#prot-matrix">Access matrix</a></td><td>Rows = domains, columns = objects, entry = rights. switch (domains as objects); copy * (same column), transfer, limited copy; owner (whole column); control (a row).</td><td>Letting copy move a right to a different object</td></tr>
 <tr><td><a href="#prot-impl">Implementation</a></td><td>Global table (triples), access lists (columns + default), capability lists (rows; protected; tags or split space), lock–key. Real systems: ACL at open, capability (descriptor) after. Revocation: easy for ACLs; capabilities need reacquisition, back-pointers, indirection or keys.</td><td>Mixing up which slice is the ACL (column) and which the capability list (row)</td></tr>

@@ -68,7 +68,7 @@ document.documentElement.setAttribute('data-theme',m?'dark':'light')})();</scrip
 <div class="kicker">Operating Systems · CS235AT · Unit IV</div>
 <h1>Virtual memory</h1>
 <p class="desc">A program can use a large address space even when RAM is limited. Follow one memory access to see how the OS brings pages in, chooses pages to evict, and keeps several processes running.</p>
-<div class="meta"><span><b>7</b> syllabus topics</span><span><b>31</b> worked examples</span><span><b>8</b> diagrams</span><span><b>9</b> syllabus hours</span></div>
+<div class="meta"><span><b>7</b> syllabus topics</span><span><b>33</b> worked examples</span><span><b>8</b> diagrams</span><span><b>9</b> syllabus hours</span></div>
 <nav class="index-grid" aria-label="Syllabus topics"><a class="index-card" href="#vm-demand"><h3>Demand paging</h3><p>Follow a missing page from the first access to the restarted instruction, the hardware it needs, and copy-on-write.</p></a>
 <a class="index-card" href="#vm-fifo"><h3>FIFO replacement</h3><p>Track arrival order and see how more frames can produce more faults.</p></a>
 <a class="index-card" href="#vm-optimal"><h3>Optimal replacement</h3><p>Look ahead to find the page you can wait longest to use again.</p></a>
@@ -88,10 +88,11 @@ document.documentElement.setAttribute('data-theme',m?'dark':'light')})();</scrip
 <tr><td><a href="#vm-allocation">Allocation of frames</a></td><td>Minimum frames, equal/proportional/priority allocation, and local versus global replacement.</td></tr>
 <tr><td><a href="#vm-thrashing">Thrashing</a></td><td>Explain the CPU utilization curve and how working sets or page-fault frequency guide the OS.</td></tr>
 </tbody></table>
-<div class="callout clarify"><span class="label">How the sources fit together</span>The combined Unit III/IV deck ends after basic page replacement. Its diagrams explain demand paging and dirty-page write-back. The older Unit 4 deck supplies the named algorithms, frame allocation, and thrashing. Silberschatz fills in aging, minimum frames, demand-paging hardware, copy-on-write (§9.3) and counting-based replacement (§9.4.6). The CIE and SEE papers, including the 2025–26 CIE-III, guide the worked practice. Copy-on-write and LFU/MFU are outside the named syllabus but asked in that paper, so they are marked as supporting topics.</div>
+<div class="callout clarify"><span class="label">How the sources fit together</span>The faculty's updated Unit III/IV deck (December 2026, 151 pages) now covers the whole unit: pp. 99–125 teach demand paging, copy-on-write and basic page replacement; the new pp. 126–151 add FIFO, Optimal, LRU, LRU approximation, counting and page-buffering algorithms, frame allocation, NUMA, thrashing and the working-set model. Its first 125 pages are the same as the earlier deck, so older page references still hold. The older Unit 4 deck supplies more worked examples and PFF, and the Silberschatz chapter 9 slides follow the same order. Silberschatz fills in aging, minimum frames, demand-paging hardware, copy-on-write (§9.3) and counting-based replacement (§9.4.6). The CIE and SEE papers, including the 2025–26 CIE-III, guide the worked practice. Copy-on-write and LFU/MFU are outside the named syllabus but asked in that paper, so they are marked as supporting topics.</div>
 <ul>
 <li>Current syllabus image</li>
-<li>Combined Unit III/IV deck · PDF pp. 99–125</li>
+<li>Updated Unit III/IV deck (Dec 2026) · PDF pp. 99–151</li>
+<li>Silberschatz chapter 9 slides (same order as the deck)</li>
 <li>Previous-year Unit 4 deck · PDF pp. 53–89</li>
 <li>Silberschatz, <em>Operating System Concepts</em>, 9th ed. · Ch. 9, especially §§9.1–9.2 and 9.4–9.6</li>
 <li>Arpaci-Dusseau &amp; Arpaci-Dusseau, <em>Operating Systems: Three Easy Pieces</em> · Chs. 21–22</li>
@@ -272,7 +273,8 @@ p   = page faults ÷ memory references</div>
 <tr><td>11</td><td>4</td><td>4 · 1 · 2 · 3</td><td><strong>Fault</strong></td><td>5</td></tr>
 <tr><td>12</td><td>5</td><td>4 · 5 · 2 · 3</td><td><strong>Fault</strong></td><td>1</td></tr>
 </tbody></table></div></details><p>FIFO faults more often with the larger pool on this string. Compare both sequences of arrivals to see where the two queues diverge.</p></article>
-<p class="source-note">Old deck pp. 75–78 · Silberschatz §9.4.2.</p>
+<div class="callout clarify"><span class="label">The reference string on the updated deck</span>Deck pp. 127–130 print the string as <code>7,0,1,2,0,3,0,4,2,3,0,3,<strong>0,3</strong>,2,1,2,0,1,7,0,1</code> (22 references, with an extra "0, 3"); this guide and Silberschatz use the 20-reference version. The extra two references are hits under every policy, so the totals the deck quotes are unchanged: <strong>FIFO 15, Optimal 9, LRU 12</strong> (checked in code for both strings). The deck's Belady string <code>1,2,3,4,1,2,5,1,2,3,4,5</code> gives 9 faults with 3 frames and 10 with 4.</div>
+<p class="source-note">Updated deck pp. 127–130 · old deck pp. 75–78 · Silberschatz §9.4.2.</p>
 <a class="backtotop" href="#index">↑ Back to contents</a>
 </section>
 
@@ -309,7 +311,7 @@ p   = page faults ÷ memory references</div>
 <tr><td>19</td><td>0</td><td>7 · 0 · 1</td><td>Hit</td><td>–</td></tr>
 <tr><td>20</td><td>1</td><td>7 · 0 · 1</td><td>Hit</td><td>–</td></tr>
 </tbody></table></div></details></article>
-<p class="source-note">Old deck p. 79 · Silberschatz §9.4.3 · OSTEP ch. 22.</p>
+<p class="source-note">Updated deck p. 131 · old deck p. 79 · Silberschatz §9.4.3 · OSTEP ch. 22.</p>
 <a class="backtotop" href="#index">↑ Back to contents</a>
 </section>
 
@@ -327,6 +329,7 @@ p   = page faults ÷ memory references</div>
 <tr><td>Timestamp / counter</td><td>Write the current logical time into the page’s last-use field.</td><td>Find the smallest last-use time. The basic method scans resident entries.</td></tr>
 <tr><td>Recency stack / doubly linked list</td><td>Move the accessed page to the most-recent end. With a direct node lookup, the move uses a fixed number of pointer updates.</td><td>Take the least-recent end. The victim is directly available.</td></tr>
 </tbody></table>
+<p>The updated deck (p. 133) adds the textbook detail that moving a page to the top of the doubly linked stack can need up to <strong>six pointer changes</strong>: two to unlink it from its neighbours and up to four to relink it at the top (its own two pointers, the old top's back pointer and the head). Each update is therefore more expensive, but no search is needed to find the victim. LRU and Optimal are both <strong>stack algorithms</strong>, so neither suffers from Belady's anomaly.</p>
 <p>Both methods need to observe every reference to give exact order. Doing this on the ordinary access path is expensive. The shared recency order also explains why LRU avoids Belady’s anomaly. A cache with more frames keeps a longer prefix of that order, so every page held with fewer frames is also held with more frames.</p>
 <article class="qbox" id="standard-lru"><div class="qmeta"><span class="qsrc">2024–25 CIE-III Test Q1a · shared trace</span><span class="marks">Worked example</span></div>
 <p class="qtext">Use 3 frames. Start with empty frames. Reference string: <code>7, 0, 1, 2, 0, 3, 0, 4, 2, 3, 0, 3, 2, 1, 2, 0, 1, 7, 0, 1</code>.</p><div class="ans-label">Worked solution</div>
@@ -352,7 +355,7 @@ p   = page faults ÷ memory references</div>
 <tr><td>19</td><td>0</td><td>1 · 0 · 7</td><td>Hit</td><td>–</td></tr>
 <tr><td>20</td><td>1</td><td>1 · 0 · 7</td><td>Hit</td><td>–</td></tr>
 </tbody></table></div></details></article>
-<p class="source-note">Old deck pp. 80–82 · Silberschatz §9.4.4 · OSTEP ch. 22.</p>
+<p class="source-note">Updated deck pp. 132–134 · old deck pp. 80–82 · Silberschatz §9.4.4 · OSTEP ch. 22.</p>
 <a class="backtotop" href="#index">↑ Back to contents</a>
 </section>
 <section class="page section" id="vm-approx">
@@ -381,7 +384,7 @@ p   = page faults ÷ memory references</div>
 </tbody></table>
 <h2>Additional reference bits (aging)</h2>
 <p>Aging keeps a short history for each page. At each timer tick, shift its history right, insert the current <code>R</code> at the most significant end, then clear <code>R</code> for the next interval. A recent touch adds more to the unsigned value than an older touch. Evict the page with the smallest history value. The OS can use a rule such as FIFO to break ties. Multiple accesses within one interval still appear as one bit.</p>
-<div class="callout clarify"><span class="label">Textbook supplement</span>Additional-reference-bits aging comes from Silberschatz §9.4.5.1. The older slides teach Clock and enhanced second chance.</div>
+<div class="callout clarify"><span class="label">Source note</span>The updated deck lists the additional-reference-bits algorithm by name (p. 129) but explains only the single reference bit, second chance and enhanced second chance (pp. 135–137). The shift-register detail above is from Silberschatz §9.4.5.1.</div>
 <article class="qbox" id="clock-3"><div class="qmeta"><span class="qsrc">Worked trace using the Clock rule</span><span class="marks">Worked example</span></div>
 <p class="qtext">Trace <code>1, 2, 3, 1, 4, 2, 5</code> with 3 empty frames and the hand at slot 0. An access sets R to 1. A hit leaves the hand in place.</p><div class="ans-label">Worked solution</div>
 <p>At the fault on page 4, all bits are set. The hand clears all three, returns to slot 0, and replaces page 1. The next hit on 2 sets its bit again. At the fault on 5 the hand clears 2’s bit and evicts page 3 from the next slot, whose bit is still clear.</p><div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable worked table"><table class=trace><thead><tr><th scope="col">Step</th><th scope="col">Page</th><th scope="col">Frames</th><th scope="col">R bits</th><th scope="col">Next hand</th><th scope="col">Action</th></tr></thead><tbody>
@@ -432,7 +435,19 @@ p   = page faults ÷ memory references</div>
 <tr><td><strong>Total</strong></td><td><strong>5 faults</strong></td><td><strong>7 faults</strong></td></tr>
 </tbody></table></div>
 <p>Rule of thumb: <strong>past frequency predicts future use</strong> → LFU wins. <strong>Past frequency is stale</strong> because the locality has changed → MFU (or LFU with decaying counts) wins.</p></article>
-<p class="source-note">Old deck pp. 83–85 · Silberschatz §§9.4.5–9.4.6 · OSTEP §22.8.</p>
+<h2 id="vm-buffering">Page-buffering algorithms and application control (supporting topic)</h2>
+<p>The updated deck (pp. 139–140) ends the replacement topic with two practical refinements that work alongside any of the policies above.</p>
+<ul>
+<li><strong>Keep a pool of free frames, always.</strong> On a fault, the wanted page is read into a frame from the pool at once, so the process does not wait for a victim to be chosen and written out. The victim is selected and, if dirty, written out later, when convenient, and its frame joins the pool.</li>
+<li><strong>Keep a list of modified pages.</strong> Whenever the paging device is otherwise idle, write a modified page out and clear its dirty bit. When that page is later chosen as a victim, it is clean and needs no write.</li>
+<li><strong>Remember what is in each free frame.</strong> Frames in the pool keep their old contents. If a page is referenced again before its frame is reused, it is taken straight back from the pool with no disk I/O. This reduces the penalty when the policy picked the wrong victim. (UNIX systems combine this with second chance.)</li>
+</ul>
+<p><strong>Applications and page replacement.</strong> All these algorithms make the OS <em>guess</em> future accesses. Some applications know better: a database manages its own buffers and knows which blocks it will need. If the OS also keeps a copy of each page as an I/O buffer, the same data sits in memory twice — <strong>double buffering</strong>. Such applications can ask for <strong>raw disk mode</strong>: the OS gives them a disk partition as a plain array of blocks with no file-system services, bypassing buffering, file locking, prefetching and space allocation, so the application manages memory and I/O itself.</p>
+<div class="qbox" id="q-page-buffering"><div class="qmeta"><span class="qsrc">Likely short question (updated deck pp. 139–140)</span><span class="marks">2–4 marks</span></div>
+<div class="qtext">What is page buffering? How does it reduce the cost of a page fault?</div>
+<div class="ans-label">Answer</div>
+<p>The OS always keeps a pool of free frames. On a fault the new page is read into a free frame immediately, so the process restarts without waiting for the victim to be written back; the victim is written out later and its frame added to the pool. Writing dirty pages out while the disk is idle makes future victims clean, and remembering which page each free frame held lets a wrongly evicted page be reclaimed without any disk read.</p></div>
+<p class="source-note">Updated deck pp. 135–140 · old deck pp. 83–85 · Silberschatz §§9.4.5–9.4.8 · OSTEP §22.8.</p>
 <a class="backtotop" href="#index">↑ Back to contents</a>
 </section>
 
@@ -461,6 +476,11 @@ Proportional share = m × sᵢ / Σsⱼ</div>
 <article class="qbox" id="allocation-equal"><div class="qmeta"><span class="qsrc">Old deck p. 87 · equal allocation</span><span class="marks">Worked example</span></div>
 <p class="qtext">Divide 100 available frames equally among 5 processes.</p><div class="ans-label">Worked solution</div>
 <p><code>100 ÷ 5 = 20</code> frames per process. This leaves 0 frames in reserve.</p></article>
+<article class="qbox" id="allocation-93"><div class="qmeta"><span class="qsrc">Updated deck p. 142 · Silberschatz §9.5.2</span><span class="marks">Worked example</span></div>
+<p class="qtext">93 frames are shared equally among 5 processes. How many frames does each get, and what happens to the rest?</p><div class="ans-label">Worked solution</div>
+<div class="formula-block">93 ÷ 5 = 18.6  →  each process gets ⌊93/5⌋ = <span class="c1">18</span> frames
+used = 5 × 18 = 90,   leftover = 93 − 90 = <span class="c1">3</span> frames</div>
+<p>The 3 leftover frames are kept as a <strong>free-frame buffer pool</strong> (see <a href="#vm-buffering">page buffering</a>). The deck notes that the <strong>minimum</strong> frames per process is fixed by the architecture (how many pages one instruction can touch), while the <strong>maximum</strong> is set by the amount of physical memory.</p></article>
 <article class="qbox" id="allocation-sensible"><div class="qmeta"><span class="qsrc">Constructed physically feasible example</span><span class="marks">Worked example</span></div>
 <p class="qtext">Compute proportional shares for 30 frames and process sizes 10, 50 pages.</p><div class="ans-label">Worked solution</div>
 <div class="formula-block">P1 share = 30 × 10/60 = 5 ≈ 5.00
@@ -481,7 +501,9 @@ P2 share = 50 × 5/15 = 50/3 ≈ 16.67</div><p>Exam answer: <strong>P1 ≈ 33, P
 <p class="qtext">Compute proportional shares for 100 frames and process sizes 2, 10 pages.</p><div class="ans-label">Worked solution</div>
 <div class="formula-block">P1 share = 100 × 2/12 = 50/3 ≈ 16.67
 P2 share = 100 × 10/12 = 250/3 ≈ 83.33</div><p>Answer: <strong>P1 ≈ 17, P2 ≈ 83</strong> frames (16.67 and 83.33 rounded to the nearest whole number, which uses all 100). <small>As above, processes this small could not actually use these shares. The slide's numbers are only an arithmetic exercise.</small></p></article>
-<p class="source-note">Old deck pp. 87–89 · Silberschatz §§9.5.1–9.5.3.</p>
+<h2 id="vm-numa">Non-uniform memory access (NUMA) (supporting topic)</h2>
+<p>So far every frame has been assumed equally fast. On a <strong>NUMA</strong> machine, the system has several boards, each with its own CPUs and memory, joined by a system bus or interconnect. A CPU reaches the memory on its own board faster than memory on another board. Frame allocation then has a second question: not only <em>how many</em> frames, but <em>which</em> ones. The OS tries to give a process frames that are close to the CPU it runs on, and the scheduler tries to keep the process on that CPU (Linux keeps separate free-frame lists per NUMA node; Solaris groups CPUs and memory into <em>lgroups</em>). The updated deck (p. 145) names the idea; the placement policies are from Silberschatz §9.5.4.</p>
+<p class="source-note">Updated deck pp. 141–145 · old deck pp. 87–89 · Silberschatz §§9.5.1–9.5.4.</p>
 <a class="backtotop" href="#index">↑ Back to contents</a>
 </section>
 
@@ -522,7 +544,7 @@ If D &gt; m, reduce the admitted load or suspend a process to free frames.</div>
 WS(t₁) = {1, 2, 5, 6, 7}    WSS = 5</div>
 <p>For practice, the textbook's t<sub>2</sub> comes after the 26th reference. The window is refs 17–26 = <code>3 4 4 4 3 4 3 4 4 4</code>, so WS(t<sub>2</sub>) = <strong>{3, 4}</strong>. The working set shrinks once the program settles into a smaller locality. At the end of the printed string (refs 21–30) it is {1, 2, 3, 4}.</p></article>
 <div class="callout key"><span class="label">Long-answer structure</span>Define thrashing, explain why too few frames for the current locality lead to repeated evictions, and draw the utilization curve. Then describe two controls, such as working-set admission and PFF. Explain when the OS suspends a process.</div>
-<p class="source-note">Old deck pp. 66–73 · Silberschatz §9.6 · OSTEP §22.11.</p>
+<p class="source-note">Updated deck pp. 146–151 · old deck pp. 66–73 · Silberschatz §9.6 · OSTEP §22.11.</p>
 <a class="backtotop" href="#index">↑ Back to contents</a>
 </section>
 
@@ -542,7 +564,7 @@ WS(t₁) = {1, 2, 5, 6, 7}    WSS = 5</div>
 <li><a href="#eat-new">Effective access time</a> and <a href="#eat-old">a rare-fault slowdown</a></li>
 <li><a href="#belady">FIFO with two frame counts</a> to show Belady’s anomaly</li>
 <li><a href="#clock-3">Clock with changing bits and hand</a> and <a href="#aging-4bit">aging with sampled histories</a></li>
-<li><a href="#allocation-equal">Equal allocation</a> and <a href="#allocation-sensible">proportional allocation</a></li>
+<li><a href="#allocation-equal">Equal allocation</a> (and <a href="#allocation-93">93 frames, 5 processes</a>) and <a href="#allocation-sensible">proportional allocation</a></li>
 <li><a href="#working-set-5">Count pages in a working-set window</a></li>
 </ul>
 <h2>Past-paper and slide variants</h2>

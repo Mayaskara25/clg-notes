@@ -28,22 +28,62 @@
       "source": "Operating Systems - Unit 3 - Exam Notes.html",
       "title": "Main Memory Management",
       "topics": "Address binding, base and limit registers, logical and physical addresses, dynamic loading, shared libraries, swapping, contiguous allocation, first/best/worst fit, fragmentation, paging, TLBs, hierarchical, hashed and inverted page tables, segmentation",
-      "updated": "2026-11-13"
+      "updated": "2026-12-15"
     },
-    {"n": 4, "source": "Operating Systems - Unit 4 - Exam Notes.html", "title": "Virtual Memory", "topics": "demand paging, page faults, effective access time, FIFO, optimal and LRU page replacement, Belady's anomaly, LRU approximation, second chance, frame allocation, thrashing, working-set model", "updated": "2026-11-21"},
-    {"n": 5, "source": "Operating Systems - Unit 5 - Exam Notes.html", "title": "File Systems & Protection", "topics": "file-system structure, file operations, directory implementation, contiguous, linked and indexed allocation, free-space management, FAT, NTFS, ext2/ext3/ext4, VFS, protection domains, access matrix, access control", "updated": "2026-11-21"}
+    {
+      "n": 4,
+      "source": "Operating Systems - Unit 4 - Exam Notes.html",
+      "title": "Virtual Memory",
+      "topics": "demand paging, page faults, effective access time, FIFO, optimal and LRU page replacement, Belady's anomaly, LRU approximation, second chance, frame allocation, thrashing, working-set model, page buffering, NUMA",
+      "updated": "2026-12-15"
+    },
+    {
+      "n": 5,
+      "source": "Operating Systems - Unit 5 - Exam Notes.html",
+      "title": "File Systems & Protection",
+      "topics": "file-system structure, file operations, directory implementation, contiguous, linked and indexed allocation, free-space management, FAT, NTFS, ext2/ext3/ext4, VFS, protection domains, access matrix, access control, file types and extensions, UNIX V7 path lookup, MS-DOS FAT limits, dentry states, protection goals and principles (least privilege, fail-safe defaults, separation of privilege, complete mediation)",
+      "updated": "2026-12-15"
+    }
   ],
   "changelog": [
-    {"date": "2026-11-21", "units": [4], "text": "Unit 4 published: virtual memory, demand paging, FIFO, optimal and LRU page replacement, LRU approximation, frame allocation and thrashing, with worked numericals and the 2025–26 CIE-3 questions."},
-    {"date": "2026-11-21", "units": [5], "text": "Unit 5 published: file systems, allocation methods, the FAT/NTFS/ext case studies, VFS and system protection, with 31 worked questions. Written before the faculty's new Unit 5 notes arrived, so parts come from Silberschatz and are labelled; it will be revised when they do."},
+    {
+      "date": "2026-12-15",
+      "units": [
+        3,
+        4,
+        5
+      ],
+      "text": "Merged the faculty's new material. Unit 5: the new Unit V deck (file concept, structure, extension table, index and relative files, allocation comparison points, the seven protection goals and four principles with examples, domain definition), Tanenbaum's file-system slides (UNIX V7 path lookup, MS-DOS directory entry and partition limits, why journaling is needed) and the Linux VFS slides (common file model, VFS system calls, operation tables, dentry states, per-process file tables, special file systems, mounting, pathname lookup, open/read/write/close, locking). Unit 4: the updated Unit III/IV deck (pp. 126–151): page buffering, raw disk mode, NUMA, the 93-frame equal-allocation example, LRU stack detail. Unit 3: the paging problems printed at the end of the Unit V deck."
+    },
     {
       "date": "2026-11-21",
-      "units": [2, 3],
+      "units": [
+        4
+      ],
+      "text": "Unit 4 published: virtual memory, demand paging, FIFO, optimal and LRU page replacement, LRU approximation, frame allocation and thrashing, with worked numericals and the 2025–26 CIE-3 questions."
+    },
+    {
+      "date": "2026-11-21",
+      "units": [
+        5
+      ],
+      "text": "Unit 5 published: file systems, allocation methods, the FAT/NTFS/ext case studies, VFS and system protection, with 31 worked questions. Written before the faculty's new Unit 5 notes arrived, so parts come from Silberschatz and are labelled; it will be revised when they do."
+    },
+    {
+      "date": "2026-11-21",
+      "units": [
+        2,
+        3
+      ],
       "text": "Unit 2: the real-time scheduling figure's title was invisible in dark mode; it is now readable, and its red deadline markers are brighter in dark mode. Unit 3 dark-mode figure colours now match the other units."
     },
     {
       "date": "2026-11-21",
-      "units": [1, 2, 3],
+      "units": [
+        1,
+        2,
+        3
+      ],
       "text": "Shared look across all guides: the sidebar has a ← All units back link and a Hide button, and phones and tablets get a ☰ Contents drawer. Dark-mode colours in Units 1–2 now match the other subjects."
     },
     {
@@ -232,7 +272,7 @@
     {
       "id": "D4",
       "kind": "deck",
-      "title": "Main and virtual memory: faculty slides",
+      "title": "Main and virtual memory: faculty slides (updated Dec 2026, 151 slides)",
       "by": "Dept. lecture material",
       "file": "main-virtual-memory.pdf",
       "units": [
@@ -292,6 +332,17 @@
       ]
     },
     {
+      "id": "D10",
+      "kind": "deck",
+      "title": "File systems and protection: faculty Unit V slides (2026)",
+      "by": "Dept. lecture material",
+      "file": "unit5-file-systems-protection.pdf",
+      "units": [
+        3,
+        5
+      ]
+    },
+    {
       "id": "Q1",
       "kind": "papers",
       "title": "CIE and SEE question papers and schemes, 2024–25",
@@ -334,9 +385,33 @@
       "units": [
         1,
         2,
-        3
+        3,
+        4,
+        5
       ],
-      "note": "Standard textbook. Not hosted; use your own copy."
+      "note": "Standard textbook. Not hosted; use your own copy. The faculty also shared the publisher's chapter 9, 12 and 14 slides."
+    },
+    {
+      "id": "B2",
+      "kind": "book",
+      "title": "Modern Operating Systems",
+      "by": "Andrew S. Tanenbaum",
+      "edition": "3rd ed.",
+      "units": [
+        5
+      ],
+      "note": "Reference textbook on the syllabus. The faculty shared the publisher's chapter 4 (file systems) slides; not hosted."
+    },
+    {
+      "id": "B3",
+      "kind": "book",
+      "title": "Understanding the Linux Kernel",
+      "by": "Daniel P. Bovet & Marco Cesati",
+      "edition": "3rd ed.",
+      "units": [
+        5
+      ],
+      "note": "Chapter 12 (the Virtual File System). The faculty shared a 21-slide lecture deck on it; not hosted."
     }
   ]
 }

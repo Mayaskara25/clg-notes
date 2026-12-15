@@ -1,0 +1,183 @@
+File-System
+
+●   File Systems:File System Structure, File Operations, Directory
+    Implementation, Allocation Methods. Case Study: NTFS,
+    FAT/FAT32/exFAT,ext2/ext3/ext4, Virtual File System(VFS),System
+
+●   Protection: Goals, Principles and Domain of Protection, Access Matrix,
+    Implementation of the Access Matrix, Access Control
+
+                           Operating System ConceptsFile system :concept
+
+●   A named collection of related information that is recorded on secondary
+    storage.
+●   Mechanism for online storage to access both data, programs
+●   File system consists:
+    Collection of files
+    Directory structure
+
+                            Operating System ConceptsFile Concept
+
+●   Contiguous logical address space
+
+●   Types:
+     ○   Data
+          ■ numeric
+          ■ character
+          ■ binary
+     ○   Program
+     ○   Free form: text files
+     ○   Formatted rigidly
+
+     ○   File is sequence of bits, bytes, lines records.
+     ○   Text file: sequence of characters organized in lines
+     ○   Source file: sequence of functions
+     ○   Executable file: series of code sections
+
+                                  Operating System ConceptsFile Structure
+
+●   None - sequence of words, bytes
+●   Simple record structure
+     ○   Lines
+     ○   Fixed length
+     ○   Variable length
+●   Complex Structures
+     ○   Formatted document
+     ○   Relocatable load file
+
+                                 Operating System ConceptsFile Structure
+
+A File System is a method used by an operating system to organize, store, retrieve, name, and manage
+files on secondary storage devices such as HDDs, SSDs, and USB drives.
+
+Main components of file system structure:
+Application Programs: Applications that create, read, write, and modify files.
+Logical File System: Manages file names, directories, metadata, permissions, and file control blocks.
+File Organization Module: Handles file allocation, free-space management, and logical-to-physical block
+mapping.
+Basic File System: Sends generic commands to read and write physical blocks.
+I/O Control: Contains device drivers and interrupt handlers.
+Storage Devices: Physical devices where files are stored.
+
+                                   Operating System ConceptsFile Attributes
+
+●   Name – only information kept in human-readable form.
+●   identifier- a number identifies the file within the file system.
+●   Type – needed for systems that support different types.
+●   Location – pointer to file location on device.
+●   Size – current file size.
+●   Protection – controls who can do reading, writing, executing.
+●   Time, date, and user identification – data for protection, security, and
+    usage monitoring.
+●   Information about files are kept in the directory structure, which is maintained
+    on the disk.
+
+●   Some recent file systems support extended file attributes. – like character
+    encoding
+
+                             Operating System ConceptsFile Operations
+
+●   Create
+●   Write
+●   Read
+●   Reposition within file – file seek
+●   Delete
+●   Truncate
+●   Open(Fi) – search the directory structure on disk for entry Fi, and move the
+    content of entry to memory.
+●   Close (Fi) – move the content of entry Fi in memory to directory structure on
+    disk.
+●   OS uses a Open File Table either perprocess table or system wide table
+●   File locks are used when several process share the same file : shared lock,
+    exclusive lock, mandatory lock,advisory lock
+
+                            Operating System ConceptsFile Types – Name, Extension
+
+Operating System Concepts● Methods
+Access Sequential Access
+          read next
+               write next
+               reset
+               no read after last write
+                    (rewrite)
+      ●   Direct Access
+               read n
+               write n
+               position to n
+                    read next
+                    write next
+               rewrite n
+          n = relative block number
+
+                          Operating System ConceptsSequential-access File
+
+Operating System ConceptsSimulation of Sequential Access on a Direct-access File
+
+Operating System ConceptsExample of Index and Relative Files
+
+Operating System ConceptsDirectory Structure
+
+ A Directory is a special structure maintained by the operating system to organize files
+                            and store information about them.
+          It maintains file names and references to their associated metadata.
+
+Types of directory structures:Directory StructurePoints to compare on File allocation methods
+
+ File access
+ Storage
+ Pointer overhead
+ Fragmentation
+ Adding files to expand storage
+ overhead
+ ExampleProtection
+
+ Protection is a mechanism provided by an Operating System to control the access of
+  users and processes to system resources such as files, memory, CPU, and devices.
+Goals
+Prevent unauthorized access
+Controlled sharing
+Data integrit
+Confidentiality
+Availability
+Process isolation
+Resource management:Principles of Protection
+
+Least privilege
+Fail-Safe Defaults
+Separation of Privilege
+Recheck the privelegeDomain of Protection
+
+ A Domain of Protection is a collection of access rights that specifies which
+ resources a process or user can access and what operations it can perform.
+ A domain consists of:
+•Objects: Files, memory, printers, programs, and other resources.
+•Access Rights: Read, Write, Execute, Delete, Print, etc.Solved problems
+
+  A system has:
+ •Logical address space = 16 KB
+ •Page size = 1 KB
+ •Logical address = 2500
+  Calculate:
+1.Page number
+2.OffsetA system has a page size of 1 KB. The page table is given below. Find the
+                      physical address for logical address 2500.
+Page Number                                    Frame Number
+0                                              5
+1                                              8
+2                                              3
+3                                              9
+4                                              6
+
+    Calculate page number.
+       Calculate offset.A computer system has:
+•Logical address space
+•Physical memory
+•Page size
+
+Calculate:
+Number of pages.
+Number of frames.
+Number of bits required for logical address.
+Number of bits required for physical address.Number of pages:
+
+Number of Frames:
