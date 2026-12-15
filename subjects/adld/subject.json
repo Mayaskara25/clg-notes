@@ -42,7 +42,7 @@
       "source": "Applied Digital Logic Design - Unit 5 - Exam Notes.html",
       "title": "Processing Unit, Memory & I/O",
       "topics": "datapath and control signals, hardwired and microprogrammed control, pipelining, memory hierarchy, RAM chips, cache mapping, virtual memory, interrupts, DMA",
-      "updated": "2026-12-12"
+      "updated": "2026-12-15"
     },
     {
       "n": "Lab",
@@ -54,6 +54,7 @@
     }
   ],
   "changelog": [
+    {"date": "2026-12-15", "units": [5], "text": "Unit 5 Fig 4 (three-bus datapath) redrawn: clear MUX inputs and select line, no overlapping lines, added the missing MDR and decoder outputs to bus A and the PC to incrementer path."},
     {
       "date": "2026-12-12",
       "units": [

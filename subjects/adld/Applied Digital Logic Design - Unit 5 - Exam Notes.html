@@ -347,50 +347,60 @@ document.documentElement.setAttribute('data-theme',m?'dark':'light')})();</scrip
 <section class="page section" id="multibus" style="--accent:var(--blue);--accent-soft:var(--blue-soft);"><div class="section-head"><span class="tag">4</span><h1>Multiple-Bus (Three-Bus) Organisation</h1></div>
 <p class="section-sub">Reading two registers and writing a third in one clock cycle; the control sequence and the comparison with a single bus. <span class="pill">U5a deck pp.16–17</span></p>
 <p>The single bus allows only one transfer per cycle, so even a register-to-register Add needs three execution steps and temporary registers Y and Z. A <strong>three-bus organisation</strong> connects the registers and the ALU through three buses: <strong>buses A and B</strong> carry source operands, <strong>bus C</strong> carries the result.</p>
-<div class="svg-wrap"><p class="diagram-hint">Swipe or scroll sideways to read the full diagram.</p><div class="diagram-scroll" tabindex="0" role="region" aria-label="Scrollable diagram"><svg viewBox="0 0 660 470" width="660" role="img" aria-label="Three-bus datapath with buses A, B and C">
+<div class="svg-wrap"><p class="diagram-hint">Swipe or scroll sideways to read the full diagram.</p><div class="diagram-scroll" tabindex="0" role="region" aria-label="Scrollable diagram"><svg viewBox="0 0 660 524" width="660" role="img" aria-label="Three-bus datapath. PC and register file drive buses; a MUX picks constant 4 or bus A for ALU input A; bus B feeds ALU input B; the ALU result goes on bus C. MDR and the register file drive buses A and B.">
 <defs><marker id="u5m4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5B6169"/></marker></defs>
-<rect x="56" y="30" width="10" height="390" fill="#E8EFF8" stroke="#1D4E89"/><text x="61" y="22" text-anchor="middle" font-size="12" font-weight="600" fill="#1D4E89">Bus A</text>
-<rect x="106" y="30" width="10" height="390" fill="#EEECF7" stroke="#4C3F91"/><text x="111" y="22" text-anchor="middle" font-size="12" font-weight="600" fill="#4C3F91">Bus B</text>
-<rect x="596" y="30" width="10" height="390" fill="#E4F3F0" stroke="#12796F"/><text x="601" y="22" text-anchor="middle" font-size="12" font-weight="600" fill="#12796F">Bus C</text>
-<g font-size="12.5" font-weight="600" fill="#1C1E21" text-anchor="middle">
-<rect x="210" y="8" width="100" height="24" rx="4" fill="#F7EEDD" stroke="#A66A0D"/><text x="260" y="25" font-size="11.5">Incrementer</text>
-<rect x="200" y="44" width="120" height="30" rx="4" fill="#FFFFFF" stroke="#1D4E89"/><text x="260" y="64">PC</text>
-<rect x="200" y="92" width="120" height="58" rx="4" fill="#FFFFFF" stroke="#1D4E89"/><text x="260" y="118">Register</text><text x="260" y="134">file</text>
-<rect x="200" y="290" width="110" height="28" rx="4" fill="#FFFFFF" stroke="#1D4E89"/><text x="255" y="309">IR</text>
-<rect x="200" y="334" width="150" height="28" rx="4" fill="#F6E9F0" stroke="#93316B"/><text x="275" y="353" font-size="11.5">Instruction decoder</text>
-<rect x="200" y="384" width="90" height="28" rx="4" fill="#EEECF7" stroke="#4C3F91"/><text x="245" y="403">MDR</text>
-<rect x="330" y="384" width="90" height="28" rx="4" fill="#EEECF7" stroke="#4C3F91"/><text x="375" y="403">MAR</text>
-</g>
-<line x1="260" y1="32" x2="260" y2="42" stroke="#5B6169" stroke-width="1.4" marker-end="url(#u5m4)"/>
-<line x1="200" y1="58" x2="118" y2="58" stroke="#4C3F91" stroke-width="1.6" marker-end="url(#u5m4)"/>
-<line x1="594" y1="62" x2="322" y2="62" stroke="#12796F" stroke-width="1.6" marker-end="url(#u5m4)"/>
-<line x1="200" y1="104" x2="68" y2="104" stroke="#1D4E89" stroke-width="1.6" marker-end="url(#u5m4)"/>
-<line x1="200" y1="126" x2="118" y2="126" stroke="#4C3F91" stroke-width="1.6" marker-end="url(#u5m4)"/>
-<line x1="594" y1="138" x2="322" y2="138" stroke="#12796F" stroke-width="1.6" marker-end="url(#u5m4)"/>
-<polygon points="195,176 265,176 255,198 205,198" fill="#F7EEDD" stroke="#A66A0D"/><text x="230" y="192" text-anchor="middle" font-size="11" font-weight="600" fill="#1C1E21">MUX</text>
-<line x1="68" y1="182" x2="197" y2="182" stroke="#1D4E89" stroke-width="1.6" marker-end="url(#u5m4)"/>
-<text x="290" y="172" font-size="11" fill="#1C1E21">Constant 4</text>
-<line x1="288" y1="178" x2="264" y2="184" stroke="#5B6169" stroke-width="1.2" marker-end="url(#u5m4)"/>
-<line x1="230" y1="198" x2="230" y2="216" stroke="#5B6169" stroke-width="1.6" marker-end="url(#u5m4)"/>
-<polyline points="118,208 300,208 300,216" fill="none" stroke="#4C3F91" stroke-width="1.6" marker-end="url(#u5m4)"/>
-<polygon points="195,218 335,218 310,266 220,266" fill="#F7EEDD" stroke="#A66A0D"/>
-<text x="226" y="232" font-size="11" fill="#5B6169">A</text><text x="300" y="232" font-size="11" fill="#5B6169">B</text>
-<text x="265" y="254" text-anchor="middle" font-size="13" font-weight="600" fill="#1C1E21">ALU</text>
-<polyline points="265,266 265,276 594,276" fill="none" stroke="#12796F" stroke-width="1.6" marker-end="url(#u5m4)"/>
-<text x="440" y="270" text-anchor="middle" font-size="11" fill="#12796F">result R (or R = A, R = B)</text>
-<line x1="594" y1="304" x2="312" y2="304" stroke="#12796F" stroke-width="1.6" marker-end="url(#u5m4)"/>
-<line x1="255" y1="318" x2="255" y2="332" stroke="#5B6169" stroke-width="1.4" marker-end="url(#u5m4)"/>
-<line x1="200" y1="398" x2="118" y2="398" stroke="#4C3F91" stroke-width="1.6" marker-end="url(#u5m4)"/>
-<polyline points="594,374 245,374 245,382" fill="none" stroke="#12796F" stroke-width="1.6" marker-end="url(#u5m4)"/>
-<line x1="594" y1="398" x2="422" y2="398" stroke="#12796F" stroke-width="1.6" marker-end="url(#u5m4)"/>
-<line x1="245" y1="414" x2="245" y2="446" stroke="#4C3F91" stroke-width="1.6" marker-start="url(#u5m4)" marker-end="url(#u5m4)"/>
-<line x1="375" y1="414" x2="375" y2="446" stroke="#4C3F91" stroke-width="1.6" marker-end="url(#u5m4)"/>
-<text x="245" y="462" text-anchor="middle" font-size="11" fill="#5B6169">memory data lines</text>
-<text x="375" y="462" text-anchor="middle" font-size="11" fill="#5B6169">address lines</text>
-</svg></div><div class="cap">Fig 4. Three-bus organisation (deck p.16). The register file has two output ports (to buses A and B) and one input port (from bus C).</div></div>
+<rect x="56" y="30" width="10" height="452" fill="#E8EFF8" stroke="#1D4E89"/><text x="61" y="22" text-anchor="middle" font-size="12" font-weight="600" fill="#1D4E89">Bus A</text>
+<rect x="106" y="30" width="10" height="452" fill="#EEECF7" stroke="#4C3F91"/><text x="111" y="22" text-anchor="middle" font-size="12" font-weight="600" fill="#4C3F91">Bus B</text>
+<rect x="596" y="30" width="10" height="452" fill="#E4F3F0" stroke="#12796F"/><text x="601" y="22" text-anchor="middle" font-size="12" font-weight="600" fill="#12796F">Bus C</text>
+<rect x="200" y="8" width="120" height="24" rx="4" fill="#F7EEDD" stroke="#A66A0D"/>
+<rect x="200" y="58" width="120" height="28" rx="4" fill="#FFFFFF" stroke="#1D4E89"/>
+<rect x="200" y="100" width="120" height="58" rx="4" fill="#FFFFFF" stroke="#1D4E89"/>
+<rect x="200" y="296" width="130" height="28" rx="4" fill="#F6E9F0" stroke="#93316B"/>
+<rect x="200" y="340" width="130" height="28" rx="4" fill="#FFFFFF" stroke="#1D4E89"/>
+<rect x="200" y="390" width="90" height="36" rx="4" fill="#EEECF7" stroke="#4C3F91"/>
+<rect x="330" y="450" width="90" height="28" rx="4" fill="#EEECF7" stroke="#4C3F91"/>
+<g font-size="12.5" font-weight="600" fill="#1C1E21" text-anchor="middle"><text x="260" y="24" font-size="11.5">Incrementer</text><text x="260" y="77">PC</text><text x="260" y="126">Register</text><text x="260" y="142">file</text><text x="265" y="314" font-size="11.5">Instruction decoder</text><text x="265" y="359">IR</text><text x="245" y="413">MDR</text><text x="375" y="469">MAR</text></g>
+<path d="M235,58 V34" fill="none" stroke="#5B6169" stroke-width="1.6" marker-end="url(#u5m4)"/>
+<path d="M285,32 V56" fill="none" stroke="#5B6169" stroke-width="1.6" marker-end="url(#u5m4)"/>
+<path d="M200,72 H118" fill="none" stroke="#4C3F91" stroke-width="1.6" marker-end="url(#u5m4)"/>
+<path d="M594,72 H322" fill="none" stroke="#12796F" stroke-width="1.6" marker-end="url(#u5m4)"/>
+<path d="M200,114 H119 A8,8 0 0 0 103,114 H68" fill="none" stroke="#1D4E89" stroke-width="1.6" marker-end="url(#u5m4)"/>
+<path d="M200,140 H118" fill="none" stroke="#4C3F91" stroke-width="1.6" marker-end="url(#u5m4)"/>
+<path d="M594,129 H322" fill="none" stroke="#12796F" stroke-width="1.6" marker-end="url(#u5m4)"/>
+<polygon points="200,180 224,192 224,226 200,238" fill="#F7EEDD" stroke="#A66A0D"/>
+<text x="212" y="209" text-anchor="middle" font-size="10" font-weight="600" fill="#1C1E21" transform="rotate(-90 212 209)" dy="3.5">MUX</text>
+<path d="M148,194 H198" fill="none" stroke="#5B6169" stroke-width="1.6" marker-end="url(#u5m4)"/>
+<text x="160" y="187" text-anchor="middle" font-size="11" fill="#1C1E21">Constant 4</text>
+<circle cx="66" cy="224" r="3.2" fill="#1D4E89"/>
+<path d="M66,224 H103 A8,8 0 0 1 119,224 H198" fill="none" stroke="#1D4E89" stroke-width="1.6" marker-end="url(#u5m4)"/>
+<path d="M212,164 V184" fill="none" stroke="#5B6169" stroke-width="1.6" marker-end="url(#u5m4)"/>
+<text x="166" y="173" text-anchor="middle" font-size="11" fill="#5B6169">Select (control)</text>
+<path d="M224,209 H260" fill="none" stroke="#5B6169" stroke-width="1.6" marker-end="url(#u5m4)"/>
+<polygon points="262,182 340,204 340,256 262,278 262,240 272,230 262,220" fill="#F7EEDD" stroke="#A66A0D"/>
+<text x="272" y="213" text-anchor="middle" font-size="11" fill="#5B6169">A</text>
+<text x="272" y="262" text-anchor="middle" font-size="11" fill="#5B6169">B</text>
+<text x="306" y="235" text-anchor="middle" font-size="13" font-weight="600" fill="#1C1E21">ALU</text>
+<text x="332" y="234" text-anchor="middle" font-size="11" fill="#5B6169">R</text>
+<circle cx="116" cy="258" r="3.2" fill="#4C3F91"/>
+<path d="M116,258 H260" fill="none" stroke="#4C3F91" stroke-width="1.6" marker-end="url(#u5m4)"/>
+<path d="M340,230 H594" fill="none" stroke="#12796F" stroke-width="1.6" marker-end="url(#u5m4)"/>
+<text x="466" y="223" text-anchor="middle" font-size="11" fill="#12796F">result R (or R = A, R = B)</text>
+<path d="M200,310 H119 A8,8 0 0 0 103,310 H68" fill="none" stroke="#1D4E89" stroke-width="1.6" marker-end="url(#u5m4)"/>
+<path d="M265,340 V326" fill="none" stroke="#5B6169" stroke-width="1.6" marker-end="url(#u5m4)"/>
+<path d="M594,354 H332" fill="none" stroke="#12796F" stroke-width="1.6" marker-end="url(#u5m4)"/>
+<path d="M200,398 H119 A8,8 0 0 0 103,398 H68" fill="none" stroke="#1D4E89" stroke-width="1.6" marker-end="url(#u5m4)"/>
+<path d="M200,418 H118" fill="none" stroke="#4C3F91" stroke-width="1.6" marker-end="url(#u5m4)"/>
+<path d="M594,408 H292" fill="none" stroke="#12796F" stroke-width="1.6" marker-end="url(#u5m4)"/>
+<path d="M594,464 H422" fill="none" stroke="#12796F" stroke-width="1.6" marker-end="url(#u5m4)"/>
+<line x1="245" y1="426" x2="245" y2="498" stroke="#4C3F91" stroke-width="1.6" marker-start="url(#u5m4)" marker-end="url(#u5m4)"/>
+<path d="M375,478 V498" fill="none" stroke="#4C3F91" stroke-width="1.6" marker-end="url(#u5m4)"/>
+<text x="245" y="514" text-anchor="middle" font-size="11" fill="#5B6169">memory data lines</text>
+<text x="375" y="514" text-anchor="middle" font-size="11" fill="#5B6169">address lines</text>
+</svg></div><div class="cap">Fig 4. Three-bus organisation (deck p.16). The register file and MDR can each drive bus A or bus B and are loaded from bus C. The MUX has two data inputs (constant 4, bus A) and one select line. A small arc means the lines cross without connecting.</div></div>
 <ul>
 <li>The <strong>register file</strong> allows the contents of two different registers to be accessed simultaneously and placed on buses A and B, and the data on bus C to be loaded into a third register, <strong>in the same clock cycle</strong>.</li>
 <li>Buses A and B feed the ALU's inputs (A through a MUX that can select the constant 4); the result goes on bus C.</li>
+<li><strong>MDR</strong> has two outputs to the internal buses, to A and to B (<code>MDR<sub>outB</sub></code> in step 3 below). It does not drive bus C: to copy MDR to a register, pass it through the ALU with <code>R = A</code> or <code>R = B</code>. The instruction decoder also drives bus A (deck p.16).</li>
 <li>An <strong>incrementer unit</strong> increments the PC by 4, so the ALU is not needed for that.</li>
 <li>The ALU can simply pass one of its two inputs unmodified to bus C: control signals <strong>R = A</strong> or <strong>R = B</strong>.</li>
 <li>No temporary registers (Y, Z) are needed for arithmetic.</li></ul>
