@@ -311,5 +311,5 @@ def cards(papers, base, solved):
     for pid, m, qs in papers:
         n, k = len(qs), solved[pid]
         out.append(f'<a class="paper" href="{base}{pid}/"><b>{e(m["title"])}</b><span>{e(m["date_text"])}</span>'
-                   f'<small>{"all " + str(n) if k == n else f"{k} of {n}"} questions solved</small></a>')
+                   + ("" if k == n else f"<small>{k} of {n} questions solved</small>") + "</a>")
     return "\n".join(out)

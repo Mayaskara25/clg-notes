@@ -35,17 +35,26 @@
       "source": "Operating Systems - Unit 4 - Exam Notes.html",
       "title": "Virtual Memory",
       "topics": "demand paging, page faults, effective access time, FIFO, optimal and LRU page replacement, Belady's anomaly, LRU approximation, second chance, frame allocation, thrashing, working-set model, page buffering, NUMA",
-      "updated": "2026-12-15"
+      "updated": "2026-12-23"
     },
     {
       "n": 5,
       "source": "Operating Systems - Unit 5 - Exam Notes.html",
       "title": "File Systems & Protection",
       "topics": "file-system structure, file operations, directory implementation, contiguous, linked and indexed allocation, free-space management, FAT, NTFS, ext2/ext3/ext4, VFS, protection domains, access matrix, access control, file types and extensions, UNIX V7 path lookup, MS-DOS FAT limits, dentry states, protection goals and principles (least privilege, fail-safe defaults, separation of privilege, complete mediation)",
-      "updated": "2026-12-15"
+      "updated": "2026-12-23"
     }
   ],
   "changelog": [
+    {
+      "date": "2026-12-23",
+      "units": [
+        4,
+        5
+      ],
+      "text": "Rewritten in simpler words, with full exam answers",
+      "detail": "Units 4 and 5 rewritten: basics first, short sentences, numbered page-fault figure, new figures (virtual memory, page replacement, Belady, Optimal, LRU, Clock, copy-on-write, local/global, working set, PFF), exam-style horizontal trace tables, full written answers for the past theory questions and for likely protection questions, one rounding rule for proportional allocation, repeated lists merged, C programs in one section, less common topics in closed Extra parts. No past question removed."
+    },
     {
       "date": "2026-12-23",
       "units": [],

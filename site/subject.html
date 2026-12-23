@@ -17,9 +17,8 @@
 <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle light and dark mode"><span id="themeIco">🌙</span><span id="themeLbl">Dark</span></button>
 <div class="wrap">
 <header>
-  <div class="crumb"><a href="../">← {{SITE_TITLE}} · all subjects</a></div>
-  <div class="eyebrow">{{COURSE}}</div>
-  <h1>{{TITLE}}</h1>
+  <div class="crumb"><a href="../">← All subjects</a></div>
+  <h1>{{COURSE}}</h1>
 </header>
 
 <div class="search" role="search"{{HIDE_IF_EMPTY}}>
@@ -28,7 +27,6 @@
 </div>
 
 <h2 class="h">Units</h2>
-<p class="links"><a href="sources/">📄 Sources</a>{{PAPERS_LINK}}</p>
 <div class="units">
 {{UNITS}}
 </div>
@@ -39,12 +37,9 @@
 {{CHANGELOG}}
 </ul>
 
-<div class="labs">{{LABS_BOX}}</div>
-
 <footer>
   <p>Found a mistake? Open the unit and press <b>✎ Suggest / report</b>.</p>
-  <p>Made for our class, not an official college document.</p>
-  <p>{{UPDATED}} · Version <code>{{VERSION}}</code> · <a href="https://github.com/{{REPO}}" target="_blank" rel="noopener">GitHub</a> · <a href="https://github.com/{{REPO}}/issues?q=is%3Aissue+in%3Atitle+%22{{ISSUE_Q}}%22" target="_blank" rel="noopener">Reports</a></p>
+  <p><a href="sources/">Sources</a> · {{UPDATED}} · Version <code>{{VERSION}}</code> · <a href="https://github.com/{{REPO}}" target="_blank" rel="noopener">GitHub</a> · <a href="https://github.com/{{REPO}}/issues?q=is%3Aissue+in%3Atitle+%22{{ISSUE_Q}}%22" target="_blank" rel="noopener">Reports</a></p>
 </footer>
 </div>
 <script>

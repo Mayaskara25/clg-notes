@@ -641,7 +641,7 @@ def main():
     answer_count, answer_skipped, fold_count, paper_answers = 0, 0, 0, 0
     for s in subjects:
         code, slug = s["code"], s["slug"]
-        cards, labs, guides = [], [], {}
+        cards, guides = [], {}
         for u in s["units"]:
             n, src = u["n"], os.path.join(s["dir"], u["source"])
             name = f"{code} Unit {n}"
@@ -699,15 +699,13 @@ def main():
             fold_count += folded
             built[path] = set(re.findall(r'id="([\w-]+)"', page))
 
-            stats = [f"{len(topics)} topics", f"{nfig} diagrams", f"{nq} worked examples", f"updated {human(u['updated'])}"]
+            tag = f"Unit {n}" if re.fullmatch(r"\d+\w?", str(n)) else str(n)
+            # DSA units have a lab section inside them; the ADLD lab guide is a unit of its own
+            lab = f'<a class="btn" href="{u["slug"]}/#{u["lab"]}">Lab</a>' if u.get("lab") and tag != "Lab" else ""
             cards.append(
-                f'<div class="unit" style="--accent:{u["accent"]}"><div class="no">UNIT {e(str(n))}</div>'
-                f'<div><h3><a href="{u["slug"]}/">{e(u["title"])}</a></h3><div class="topics">{e(u["topics"])}</div>'
-                f'<div class="stats">{"".join("<span>" + x + "</span>" for x in stats)}</div></div>'
-                f'<div class="acts"><a class="btn primary" href="{u["slug"]}/">Open</a>'
+                f'<div class="unit" style="--accent:{u["accent"]}"><span class="no">{e(tag)}</span>'
+                f'<h3><a href="{u["slug"]}/">{e(u["title"])}</a></h3><div class="acts">{lab}'
                 f'<a class="btn" href="{u["slug"]}/index.html" download="{e(u["source"], quote=True)}">Download</a></div></div>')
-            if u.get("lab"):
-                labs.append(f'      <li><a href="{u["slug"]}/#{u["lab"]}">Unit {e(str(n))} — {e(u["title"])}</a></li>')
 
         if not s["units"]:
             cards.append('<div class="empty">The notes for this subject are still being written. '
@@ -761,22 +759,19 @@ def main():
                 "SOURCES": groups, "THEME_HEAD": theme_head, "THEME_LINKS": theme_js, "ANALYTICS": analytics}, f"{code} papers"))
 
         check_changelog(s)
-        log = changelog_items(s["changelog"])
+        log = changelog_items(s["changelog"], limit=3)
         if not log:
             log = ['<li class="none">Nothing yet.</li>']
         all_log += [dict(x, code=code, slug=slug) for x in s["changelog"]]
         dates = [u["updated"] for u in s["units"]] + [x["date"] for x in s["changelog"]]
         latest = max(dates) if dates else None
 
-        labs_box = ""
-        if labs:
-            labs_box = '  <div class="box">\n    <h3>Lab programs</h3>\n    <ul>\n' + "\n".join(labs) + "\n    </ul>\n  </div>"
         page = fill(subject_t, {
             "STYLE": style, "TITLE": e(s["title"]), "COURSE": e(s["course"]), "CODE": e(code),
             "SITE_TITLE": e(cfg["title"]),
             "UPDATED": f"Updated {human(latest)}" if latest else "In progress",
             "ANALYTICS": analytics, "VERSION": ver, "REPO": cfg["repo"], "ISSUE_Q": code.replace(" ", "+"),
-            "UNITS": "\n".join(cards), "CHANGELOG": "\n".join(log), "LABS_BOX": labs_box, "PAPERS_BOX": papers_box, "PAPERS_LINK": '<a href="papers/">📝 Solved papers</a>' if plist else "",
+            "UNITS": "\n".join(cards), "CHANGELOG": "\n".join(log), "PAPERS_BOX": papers_box,
             "THEME_HEAD": theme_head, "THEME_LINKS": theme_js, "SEARCH_JS": search_js, "SEARCH_BASE": "../", "SEARCH_SCOPE": js_str(slug),
             "SEARCH_HINT": e(s.get("search_hint", "e.g. a topic, algorithm or definition")),
             "HIDE_IF_EMPTY": "" if s["units"] else " hidden",

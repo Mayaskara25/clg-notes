@@ -154,7 +154,7 @@ How does demand paging enable efficient memory usage in real-world systems such 
 <p><strong>Hardware support needed</strong></p>
 @@a
 <table><thead><tr><th>Hardware</th><th>Use</th></tr></thead><tbody><tr><td>Page table with a <strong>valid–invalid bit</strong></td><td>Tells if the page is in memory. If it is invalid, the hardware causes a page-fault trap.</td></tr><tr><td><strong>Secondary memory</strong> (swap space)</td><td>Holds the pages that are not in memory.</td></tr><tr><td><strong>Instruction restart</strong></td><td>The instruction that failed must run again after the page is loaded.</td></tr><tr><td>Reference bit and dirty bit</td><td>Help to choose a victim, and tell if it must be written back to disk.</td></tr></tbody></table>
-@@fig unit-4~A legal demand fault can be serviced|Steps to handle a page fault.
+@@fig unit-4~Steps in handling a page fault|Steps to handle a page fault.
 @@a
 <p><strong>10 pages, 4 frames</strong></p>
 @@a
