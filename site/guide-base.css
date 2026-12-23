@@ -75,7 +75,7 @@ td{padding:10px 13px;border-bottom:1px solid var(--line-soft);color:var(--body);
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:640px){.grid2{grid-template-columns:1fr}}
 .pill{display:inline-block;font-size:11.5px;font-weight:600;padding:2px 9px;border-radius:20px;background:var(--paper);color:var(--ink-soft);border:1px solid var(--line);margin:2px 4px 2px 0}
 
-/* ---- dark theme ---- */
+/* ---- dark theme (Midnight blue; the other dark themes are in site/themes.css, so dark rules must use var(--…), not hex) ---- */
 :root[data-theme="dark"]{
   color-scheme:dark;
   --body:#D6D4CE; --paper:#14161A; --surface:#1D2025; --ink:#ECEAE4; --ink-soft:#A8ADB5; --ink-faint:#7C828B;
@@ -83,32 +83,33 @@ td{padding:10px 13px;border-bottom:1px solid var(--line-soft);color:var(--body);
   --blue:#7FB0E8; --blue-soft:#1C2B3F; --indigo:#A99CEB; --indigo-soft:#2A2642; --teal:#4FC1B3; --teal-soft:#15302D;
   --plum:#E58BBD; --plum-soft:#3A2230; --amber:#E0A94C; --amber-soft:#3A2F18;
   --shadow:0 1px 2px rgba(0,0,0,.45),0 6px 20px rgba(0,0,0,.30);
+  --formula-bg:#101216; --svg-line:#3C4047;
 }
 /* diagrams: re-map the inline SVG palette for dark mode */
-:root[data-theme="dark"] svg [fill="#12796F" i]{fill:#4FC1B3}
-:root[data-theme="dark"] svg [fill="#1C1E21" i]{fill:#ECEAE4}
-:root[data-theme="dark"] svg [fill="#1D4E89" i]{fill:#7FB0E8}
-:root[data-theme="dark"] svg [fill="#2A2C2F" i]{fill:#D6D4CE}
-:root[data-theme="dark"] svg [fill="#4C3F91" i]{fill:#A99CEB}
-:root[data-theme="dark"] svg [fill="#5B6169" i]{fill:#A8ADB5}
+:root[data-theme="dark"] svg [fill="#12796F" i]{fill:var(--teal)}
+:root[data-theme="dark"] svg [fill="#1C1E21" i]{fill:var(--ink)}
+:root[data-theme="dark"] svg [fill="#1D4E89" i]{fill:var(--blue)}
+:root[data-theme="dark"] svg [fill="#2A2C2F" i]{fill:var(--body)}
+:root[data-theme="dark"] svg [fill="#4C3F91" i]{fill:var(--indigo)}
+:root[data-theme="dark"] svg [fill="#5B6169" i]{fill:var(--ink-soft)}
 :root[data-theme="dark"] svg [fill="#8A9096" i]{fill:#8A9096}
-:root[data-theme="dark"] svg [fill="#93316B" i]{fill:#E58BBD}
-:root[data-theme="dark"] svg [fill="#A66A0D" i]{fill:#E0A94C}
-:root[data-theme="dark"] svg [fill="#E4F3F0" i]{fill:#15302D}
-:root[data-theme="dark"] svg [fill="#E8EFF8" i]{fill:#1C2B3F}
-:root[data-theme="dark"] svg [fill="#EEECF7" i]{fill:#2A2642}
-:root[data-theme="dark"] svg [fill="#F6E9F0" i]{fill:#3A2230}
-:root[data-theme="dark"] svg [fill="#F7EEDD" i]{fill:#3A2F18}
-:root[data-theme="dark"] svg [fill="#FFFFFF" i]{fill:#1D2025}
-:root[data-theme="dark"] svg [stroke="#12796F" i]{stroke:#4FC1B3}
-:root[data-theme="dark"] svg [stroke="#1D4E89" i]{stroke:#7FB0E8}
-:root[data-theme="dark"] svg [stroke="#4C3F91" i]{stroke:#A99CEB}
-:root[data-theme="dark"] svg [stroke="#5B6169" i]{stroke:#A8ADB5}
+:root[data-theme="dark"] svg [fill="#93316B" i]{fill:var(--plum)}
+:root[data-theme="dark"] svg [fill="#A66A0D" i]{fill:var(--amber)}
+:root[data-theme="dark"] svg [fill="#E4F3F0" i]{fill:var(--teal-soft)}
+:root[data-theme="dark"] svg [fill="#E8EFF8" i]{fill:var(--blue-soft)}
+:root[data-theme="dark"] svg [fill="#EEECF7" i]{fill:var(--indigo-soft)}
+:root[data-theme="dark"] svg [fill="#F6E9F0" i]{fill:var(--plum-soft)}
+:root[data-theme="dark"] svg [fill="#F7EEDD" i]{fill:var(--amber-soft)}
+:root[data-theme="dark"] svg [fill="#FFFFFF" i]{fill:var(--surface)}
+:root[data-theme="dark"] svg [stroke="#12796F" i]{stroke:var(--teal)}
+:root[data-theme="dark"] svg [stroke="#1D4E89" i]{stroke:var(--blue)}
+:root[data-theme="dark"] svg [stroke="#4C3F91" i]{stroke:var(--indigo)}
+:root[data-theme="dark"] svg [stroke="#5B6169" i]{stroke:var(--ink-soft)}
 :root[data-theme="dark"] svg [stroke="#8A9096" i]{stroke:#8A9096}
-:root[data-theme="dark"] svg [stroke="#93316B" i]{stroke:#E58BBD}
-:root[data-theme="dark"] svg [stroke="#A66A0D" i]{stroke:#E0A94C}
-:root[data-theme="dark"] svg [stroke="#E4E0D3" i]{stroke:#3C4047}
-:root[data-theme="dark"] .formula-block{background:#101216;border:1px solid var(--line)}
+:root[data-theme="dark"] svg [stroke="#93316B" i]{stroke:var(--plum)}
+:root[data-theme="dark"] svg [stroke="#A66A0D" i]{stroke:var(--amber)}
+:root[data-theme="dark"] svg [stroke="#E4E0D3" i]{stroke:var(--svg-line)}
+:root[data-theme="dark"] .formula-block{background:var(--formula-bg);border:1px solid var(--line)}
 :root[data-theme="dark"] .index-card:hover{box-shadow:0 8px 26px rgba(0,0,0,.5)}
 code,pre,.mono,.formula-block{font-variant-ligatures:none;font-feature-settings:'liga' 0,'calt' 0}
 .theme-toggle{position:fixed;top:14px;right:16px;z-index:50;display:flex;align-items:center;gap:8px;padding:7px 13px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:600 12.5px 'Inter',system-ui,sans-serif;cursor:pointer;box-shadow:var(--shadow)}
@@ -119,14 +120,14 @@ code,pre,.mono,.formula-block{font-variant-ligatures:none;font-feature-settings:
 /* ---- components shared by several guides (legacy topics, scroll tables, toggles) ---- */
 .theme-toggle:hover{border-color:var(--ink-faint)}
 @media print{.theme-toggle{display:none}}
-:root[data-theme="dark"] svg [stroke="#1C1E21" i]{stroke:#ECEAE4}
-:root[data-theme="dark"] svg [fill="#E4E0D3" i]{fill:#3C4047}
-:root[data-theme="dark"] svg [stroke="#FFFFFF" i]{stroke:#1D2025}
-:root[data-theme="dark"] svg [stroke="#E8EFF8" i]{stroke:#1C2B3F}
-:root[data-theme="dark"] svg [stroke="#EEECF7" i]{stroke:#2A2642}
-:root[data-theme="dark"] svg [stroke="#E4F3F0" i]{stroke:#15302D}
-:root[data-theme="dark"] svg [stroke="#F6E9F0" i]{stroke:#3A2230}
-:root[data-theme="dark"] svg [stroke="#F7EEDD" i]{stroke:#3A2F18}
+:root[data-theme="dark"] svg [stroke="#1C1E21" i]{stroke:var(--ink)}
+:root[data-theme="dark"] svg [fill="#E4E0D3" i]{fill:var(--svg-line)}
+:root[data-theme="dark"] svg [stroke="#FFFFFF" i]{stroke:var(--surface)}
+:root[data-theme="dark"] svg [stroke="#E8EFF8" i]{stroke:var(--blue-soft)}
+:root[data-theme="dark"] svg [stroke="#EEECF7" i]{stroke:var(--indigo-soft)}
+:root[data-theme="dark"] svg [stroke="#E4F3F0" i]{stroke:var(--teal-soft)}
+:root[data-theme="dark"] svg [stroke="#F6E9F0" i]{stroke:var(--plum-soft)}
+:root[data-theme="dark"] svg [stroke="#F7EEDD" i]{stroke:var(--amber-soft)}
 [hidden]{display:none!important}
 .legacy-topic{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);margin:18px 0;overflow:hidden}
 .legacy-heading{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:15px 18px}

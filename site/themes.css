@@ -1,0 +1,103 @@
+/* The themes a reader can choose from the Theme menu. Shared by guides, papers and landing pages.
+   Two are not here: "Classic" is the plain :root block, and "Midnight blue" (data-dark="dark") the plain
+   :root[data-theme="dark"] block, of guide-base.css and landing.css.
+   To add a theme: add a block here with every token, a .theme-chip colour below, and its name in site/theme-head.js. */
+/* Warm charcoal: the dark theme used when the device asks for dark */
+:root[data-theme="dark"][data-dark="warm"]{
+  --body:#CFC9BD; --paper:#1B1A17; --surface:#24221F; --ink:#E4DED2; --ink-soft:#A39D91; --ink-faint:#958E82; --line:#3A3732; --line-soft:#302E2A; --blue:#8DB2DA; --blue-soft:#27303A; --indigo:#ADA3DC; --indigo-soft:#302C40; --teal:#6DBBAF; --teal-soft:#1F322E; --plum:#D994B8; --plum-soft:#3B2932; --amber:#D9A95C; --amber-soft:#3A301F; --formula-bg:#151412; --svg-line:#4A463F; --box-dark:#45413A; --code-bg:#151412; --mark:#3A301F;
+}
+/* Neutral grey */
+:root[data-theme="dark"][data-dark="grey"]{
+  --body:#C8C8C8; --paper:#181818; --surface:#222222; --ink:#DEDEDE; --ink-soft:#A0A0A0; --ink-faint:#949494; --line:#383838; --line-soft:#2D2D2D; --blue:#8AB2DE; --blue-soft:#25303C; --indigo:#ABA2DE; --indigo-soft:#2D2A3E; --teal:#68BCB0; --teal-soft:#1D312E; --plum:#D990B7; --plum-soft:#392730; --amber:#D8A858; --amber-soft:#382F1F; --formula-bg:#121212; --svg-line:#4A4A4A; --box-dark:#444444; --code-bg:#121212; --mark:#382F1F;
+}
+/* Soft dim: the gentlest contrast */
+:root[data-theme="dark"][data-dark="dim"]{
+  --body:#C9C5BB; --paper:#2A2926; --surface:#33322E; --ink:#DFDBD1; --ink-soft:#B4B0A5; --ink-faint:#A19C91; --line:#48463F; --line-soft:#3D3B36; --blue:#95B7DC; --blue-soft:#343D47; --indigo:#B4ABDF; --indigo-soft:#3C384B; --teal:#7CC1B6; --teal-soft:#2C3F3B; --plum:#DD9DBE; --plum-soft:#483640; --amber:#DCB06A; --amber-soft:#473D2B; --formula-bg:#21201D; --svg-line:#5A574D; --box-dark:#57544B; --code-bg:#21201D; --mark:#473D2B;
+}
+/* Black, for OLED screens */
+:root[data-theme="dark"][data-dark="black"]{
+  --body:#B8B8B4; --paper:#000000; --surface:#0F0F0F; --ink:#D2D2CE; --ink-soft:#8F8F8B; --ink-faint:#868682; --line:#2A2A2A; --line-soft:#1E1E1E; --blue:#7FA6D0; --blue-soft:#131F2C; --indigo:#9F96D0; --indigo-soft:#1F1C30; --teal:#5CAEA2; --teal-soft:#0F2421; --plum:#CB86AB; --plum-soft:#2B1A23; --amber:#CB9C50; --amber-soft:#2A2212; --formula-bg:#0A0A0A; --svg-line:#3A3A3A; --box-dark:#353535; --code-bg:#0A0A0A; --mark:#2A2212;
+}
+:root[data-theme="dark"]:is([data-dark="warm"],[data-dark="grey"],[data-dark="dim"],[data-dark="black"]) .formula-block:not(.code):not(.asm){color:var(--body)}
+
+/* Sepia */
+:root[data-light="sepia"]{
+  --body:#43382A; --paper:#EFE4CE; --surface:#F8F0DF; --ink:#33291D; --ink-soft:#655744; --ink-faint:#6E5F49; --line:#DCCDB0; --line-soft:#E6DAC1; --blue:#234F82; --blue-soft:#DFE3E2; --indigo:#4F4189; --indigo-soft:#E5DEE3; --teal:#146358; --teal-soft:#DBE6D8; --plum:#8A2F62; --plum-soft:#F0DCDB; --amber:#7F4E08; --amber-soft:#F0DDB4; --mark:#F0DDB4;
+}
+/* Soft grey */
+:root[data-light="mist"]{
+  --body:#333538; --paper:#E3E4E5; --surface:#EFF0F0; --ink:#232528; --ink-soft:#54585E; --ink-faint:#5F6369; --line:#CDCFD1; --line-soft:#D8DADB; --blue:#1D4B82; --blue-soft:#D9E2ED; --indigo:#493D8A; --indigo-soft:#E0DEEE; --teal:#0F645B; --teal-soft:#D5E7E4; --plum:#8A2D64; --plum-soft:#EDDDE6; --amber:#7D4F08; --amber-soft:#EEE3CC; --mark:#EEE3CC;
+}
+/* Clean white */
+:root[data-light="white"]{
+  --body:#1F2124; --paper:#FFFFFF; --surface:#F8F8F8; --ink:#0F1113; --ink-soft:#50555B; --ink-faint:#6A6F75; --line:#DDDDDD; --line-soft:#E9E9E9; --blue:#174A86; --blue-soft:#E6EEF8; --indigo:#463A8C; --indigo-soft:#ECEAF7; --teal:#0D6A61; --teal-soft:#E0F2EF; --plum:#8B2A64; --plum-soft:#F6E7EF; --amber:#895608; --amber-soft:#F8EED9; --mark:#F8EED9;
+}
+/* Pale green */
+:root[data-light="green"]{
+  --body:#2B352D; --paper:#E1EADD; --surface:#EEF4EB; --ink:#1E2820; --ink-soft:#4F5C51; --ink-faint:#5B685D; --line:#C8D5C3; --line-soft:#D5DFD0; --blue:#1D4C80; --blue-soft:#D8E4EB; --indigo:#483E88; --indigo-soft:#DFDFEC; --teal:#0E6354; --teal-soft:#CFE6DC; --plum:#862E60; --plum-soft:#EDDDE4; --amber:#774C08; --amber-soft:#ECE4C6; --mark:#ECE4C6;
+}
+/* diagrams are drawn in the Classic colours: re-map them for the other light themes */
+:root[data-light] svg [fill="#12796F" i]{fill:var(--teal)}
+:root[data-light] svg [stroke="#12796F" i]{stroke:var(--teal)}
+:root[data-light] svg [fill="#1C1E21" i]{fill:var(--ink)}
+:root[data-light] svg [stroke="#1C1E21" i]{stroke:var(--ink)}
+:root[data-light] svg [fill="#1D4E89" i]{fill:var(--blue)}
+:root[data-light] svg [stroke="#1D4E89" i]{stroke:var(--blue)}
+:root[data-light] svg [fill="#2A2C2F" i]{fill:var(--body)}
+:root[data-light] svg [stroke="#2A2C2F" i]{stroke:var(--body)}
+:root[data-light] svg [fill="#4C3F91" i]{fill:var(--indigo)}
+:root[data-light] svg [stroke="#4C3F91" i]{stroke:var(--indigo)}
+:root[data-light] svg [fill="#5B6169" i]{fill:var(--ink-soft)}
+:root[data-light] svg [stroke="#5B6169" i]{stroke:var(--ink-soft)}
+:root[data-light] svg [fill="#8A9096" i]{fill:var(--ink-faint)}
+:root[data-light] svg [stroke="#8A9096" i]{stroke:var(--ink-faint)}
+:root[data-light] svg [fill="#8A8F96" i]{fill:var(--ink-faint)}
+:root[data-light] svg [stroke="#8A8F96" i]{stroke:var(--ink-faint)}
+:root[data-light] svg [fill="#93316B" i]{fill:var(--plum)}
+:root[data-light] svg [stroke="#93316B" i]{stroke:var(--plum)}
+:root[data-light] svg [fill="#A66A0D" i]{fill:var(--amber)}
+:root[data-light] svg [stroke="#A66A0D" i]{stroke:var(--amber)}
+:root[data-light] svg [fill="#E4F3F0" i]{fill:var(--teal-soft)}
+:root[data-light] svg [stroke="#E4F3F0" i]{stroke:var(--teal-soft)}
+:root[data-light] svg [fill="#E8EFF8" i]{fill:var(--blue-soft)}
+:root[data-light] svg [stroke="#E8EFF8" i]{stroke:var(--blue-soft)}
+:root[data-light] svg [fill="#EEECF7" i]{fill:var(--indigo-soft)}
+:root[data-light] svg [stroke="#EEECF7" i]{stroke:var(--indigo-soft)}
+:root[data-light] svg [fill="#F6E9F0" i]{fill:var(--plum-soft)}
+:root[data-light] svg [stroke="#F6E9F0" i]{stroke:var(--plum-soft)}
+:root[data-light] svg [fill="#F7E3EC" i]{fill:var(--plum-soft)}
+:root[data-light] svg [stroke="#F7E3EC" i]{stroke:var(--plum-soft)}
+:root[data-light] svg [fill="#F7EEDD" i]{fill:var(--amber-soft)}
+:root[data-light] svg [stroke="#F7EEDD" i]{stroke:var(--amber-soft)}
+:root[data-light] svg [fill="#FFFFFF" i]{fill:var(--surface)}
+:root[data-light] svg [stroke="#FFFFFF" i]{stroke:var(--surface)}
+:root[data-light] svg [fill="#FFF" i]{fill:var(--surface)}
+:root[data-light] svg [stroke="#FFF" i]{stroke:var(--surface)}
+:root[data-light] svg [fill="#F6F4EE" i]{fill:var(--paper)}
+:root[data-light] svg [stroke="#F6F4EE" i]{stroke:var(--paper)}
+:root[data-light] svg [fill="#E4E0D3" i]{fill:var(--line)}
+:root[data-light] svg [stroke="#E4E0D3" i]{stroke:var(--line)}
+:root[data-light] svg [fill="#EDEAE0" i]{fill:var(--line-soft)}
+:root[data-light] svg [stroke="#EDEAE0" i]{stroke:var(--line-soft)}
+
+/* theme menu */
+.theme-menu{position:fixed;top:56px;right:16px;z-index:62;width:204px;max-height:calc(100vh - 72px);overflow-y:auto;padding:6px;border-radius:12px;border:1px solid var(--line);background:var(--surface);box-shadow:0 12px 34px rgba(0,0,0,.28)}
+.theme-menu .grp{font:700 10.5px 'Inter',system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-faint);padding:7px 9px 3px}
+.theme-menu[hidden]{display:none}
+.theme-menu button{display:flex;align-items:center;gap:10px;width:100%;padding:6px 9px;border:0;border-radius:8px;background:none;color:var(--ink);font:500 13.5px 'Inter',system-ui,sans-serif;text-align:left;cursor:pointer}
+.theme-menu button:hover{background:var(--paper)}
+.theme-menu button:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
+.theme-menu button[aria-checked="true"]{font-weight:700}
+.theme-menu button[aria-checked="true"]::after{content:"✓";margin-left:auto;color:var(--blue)}
+.theme-chip{display:inline-flex;align-items:center;justify-content:center;width:26px;height:20px;flex-shrink:0;border-radius:6px;border:1px solid var(--ink-faint);font:600 11px 'Newsreader',Georgia,serif;line-height:1}
+.theme-chip[data-chip="light"]{background:#F6F4EE;color:#1C1E21}
+.theme-chip[data-chip="dark"]{background:#14161A;color:#ECEAE4}
+.theme-chip[data-chip="warm"]{background:#1B1A17;color:#E4DED2}
+.theme-chip[data-chip="grey"]{background:#181818;color:#DEDEDE}
+.theme-chip[data-chip="dim"]{background:#2A2926;color:#DFDBD1}
+.theme-chip[data-chip="black"]{background:#000000;color:#D2D2CE}
+.theme-chip[data-chip="sepia"]{background:#EFE4CE;color:#33291D}
+.theme-chip[data-chip="mist"]{background:#E3E4E5;color:#232528}
+.theme-chip[data-chip="white"]{background:#FFFFFF;color:#0F1113}
+.theme-chip[data-chip="green"]{background:#E1EADD;color:#1E2820}
+@media print{.theme-menu{display:none}}

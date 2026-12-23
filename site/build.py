@@ -556,9 +556,22 @@ def status(s):
     return f"{n} unit{'s' if n != 1 else ''}"
 
 
-def changelog_items(entries, code=None, slug=None, limit=10):
+CHANGE_MAX = 60
+
+
+def check_changelog(s):
+    """Readers see `text`, so it stays a short one-liner. `detail` is only a record and is never shown."""
+    for x in s["changelog"]:
+        if len(x.get("text", "")) > CHANGE_MAX:
+            err(f"{s['slug']}: changelog text of {x['date']} is over {CHANGE_MAX} characters. Write a one-liner such as "
+                "\"YouTube videos added\" and move the rest to \"detail\"")
+        if not x.get("text") and not x.get("detail"):
+            err(f"{s['slug']}: changelog entry of {x['date']} has neither text nor detail")
+
+
+def changelog_items(entries, code=None, slug=None, limit=5):
     out = []
-    for entry in sorted(entries, key=lambda x: x["date"], reverse=True)[:limit]:
+    for entry in sorted((x for x in entries if x.get("text")), key=lambda x: x["date"], reverse=True)[:limit]:
         tags = ""
         if code:
             tags += f'<a class="s" href="{slug}/">{e(code)}</a>'
@@ -576,16 +589,16 @@ def main():
     subject_t = read(os.path.join(SITE, "subject.html"))
     sources_t = read(os.path.join(SITE, "sources.html"))
     paper_t = read(os.path.join(SITE, "paper.html"))
-    theme_js = read(os.path.join(SITE, "theme-links.js"))
+    theme_js = read(os.path.join(SITE, "theme-menu.js"))
     search_js = read(os.path.join(SITE, "search.js"))
     style = read(os.path.join(SITE, "landing.css"))
     code_style = read(os.path.join(SITE, "code-highlight.css"))
     guide_base = read(os.path.join(SITE, "guide-base.css"))
     sidebar_top_t = read(os.path.join(SITE, "sidebar-top.html"))
     base_rules = set(css_rules(guide_base))
-    # runs after each guide's own OS-preference script, so an explicit ?theme= wins before first paint
-    theme_head = ("<script>(function(){try{var t=new URLSearchParams(location.search).get('theme');"
-                  "if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}})();</script>\n")
+    # goes last in <head>: after each guide's own light/dark script and styles, so the reader's theme wins before first paint
+    theme_head = ("<style>\n" + read(os.path.join(SITE, "themes.css")) + "</style>\n<script>"
+                  + read(os.path.join(SITE, "theme-head.js")) + "</script>\n")
 
     # visitor counts (GoatCounter: no cookies, no login); skipped for localhost and saved copies
     gc = cfg.get("goatcounter")
@@ -745,8 +758,9 @@ def main():
                 "STYLE": style, "TITLE": e(s["title"]), "CODE": e(code), "SITE_TITLE": e(cfg["title"]), "PAGE_KIND": "Question papers", "PAGE_NAME": "Solved papers",
                 "PAGE_SUB": "Each page starts with the question paper. Below it, every question is solved in the same way as in the notes.",
                 "PAGE_FOOT": "Answers are taken from the unit notes where the same question is solved there.",
-                "SOURCES": groups, "THEME_LINKS": theme_js, "ANALYTICS": analytics}, f"{code} papers"))
+                "SOURCES": groups, "THEME_HEAD": theme_head, "THEME_LINKS": theme_js, "ANALYTICS": analytics}, f"{code} papers"))
 
+        check_changelog(s)
         log = changelog_items(s["changelog"])
         if not log:
             log = ['<li class="none">Nothing yet.</li>']
@@ -759,11 +773,11 @@ def main():
             labs_box = '  <div class="box">\n    <h3>Lab programs</h3>\n    <ul>\n' + "\n".join(labs) + "\n    </ul>\n  </div>"
         page = fill(subject_t, {
             "STYLE": style, "TITLE": e(s["title"]), "COURSE": e(s["course"]), "CODE": e(code),
-            "SUBTITLE": e(s.get("subtitle", "")), "SITE_TITLE": e(cfg["title"]),
-            "UPDATED": f"Last updated <b>{human(latest)}</b>" if latest else "<b>In progress</b>",
+            "SITE_TITLE": e(cfg["title"]),
+            "UPDATED": f"Updated {human(latest)}" if latest else "In progress",
             "ANALYTICS": analytics, "VERSION": ver, "REPO": cfg["repo"], "ISSUE_Q": code.replace(" ", "+"),
-            "UNITS": "\n".join(cards), "CHANGELOG": "\n".join(log), "LABS_BOX": labs_box, "PAPERS_BOX": papers_box, "PAPERS_LINK": '<p><a href="papers/">📝 Solved papers — each question paper with every answer below it</a></p>\n' if plist else "",
-            "THEME_LINKS": theme_js, "SEARCH_JS": search_js, "SEARCH_BASE": "../", "SEARCH_SCOPE": js_str(slug),
+            "UNITS": "\n".join(cards), "CHANGELOG": "\n".join(log), "LABS_BOX": labs_box, "PAPERS_BOX": papers_box, "PAPERS_LINK": '<a href="papers/">📝 Solved papers</a>' if plist else "",
+            "THEME_HEAD": theme_head, "THEME_LINKS": theme_js, "SEARCH_JS": search_js, "SEARCH_BASE": "../", "SEARCH_SCOPE": js_str(slug),
             "SEARCH_HINT": e(s.get("search_hint", "e.g. a topic, algorithm or definition")),
             "HIDE_IF_EMPTY": "" if s["units"] else " hidden",
         }, f"{code} landing")
@@ -773,7 +787,7 @@ def main():
             "STYLE": style, "TITLE": e(s["title"]), "CODE": e(code), "SITE_TITLE": e(cfg["title"]),
             "PAGE_KIND": "Source register", "PAGE_NAME": "Sources", "PAGE_SUB": "These are the materials the notes were built from.",
             "PAGE_FOOT": "Faculty PDFs open and download from GitHub. Textbooks are cited only; use your own copy.",
-            "SOURCES": source_groups(cfg, s), "THEME_LINKS": theme_js, "ANALYTICS": analytics,
+            "SOURCES": source_groups(cfg, s), "THEME_HEAD": theme_head, "THEME_LINKS": theme_js, "ANALYTICS": analytics,
         }, f"{code} sources")
         write(os.path.join(OUT, slug, "sources", "index.html"), source_page)
         source_path = f"{slug}/sources/"
@@ -790,21 +804,27 @@ def main():
         subject_cards.append(
             f'<a class="subject {ready}" href="{slug}/" style="--accent:{s["accent"]}">'
             f'<div class="code">{e(code)}</div><h3>{e_course}</h3>'
-            f'<div class="status">{e(status(s))}' + (f' · updated {human(latest)}' if latest and s["units"] else "") + '</div>'
-            + (f'<div class="units-list">{" · ".join(e(u["title"]) for u in s["units"])}</div>' if s["units"] else "")
-            + '</a>')
+            f'<div class="status">{e(status(s))}' + '</div></a>')
 
     dates = [x["date"] for x in all_log] + [u["updated"] for s in subjects for u in s["units"]]
     latest = max(dates) if dates else date.today().isoformat()
+    # the same news for several subjects on one day is one line with several subject tags
+    news = {}
+    for x in sorted((x for x in all_log if x.get("text")), key=lambda x: x["date"], reverse=True):
+        key = (x["date"], x["text"]) if not x.get("units") else (x["date"], x["text"], x["slug"])
+        news.setdefault(key, []).append(x)
     home_log = []
-    for entry in sorted(all_log, key=lambda x: x["date"], reverse=True)[:12]:
-        home_log += changelog_items([entry], code=entry["code"], slug=entry["slug"])
+    for group in list(news.values())[:5]:
+        first, *rest = group
+        item = changelog_items([first], code=first["code"], slug=first["slug"])[0]
+        more = "".join(f'<a class="s" href="{x["slug"]}/">{e(x["code"])}</a>' for x in rest)
+        home_log.append(item.replace("</a>", "</a>" + more, 1))
     home = fill(home_t, {
-        "STYLE": style, "TITLE": e(cfg["title"]), "SUBTITLE": e(cfg["subtitle"]),
+        "STYLE": style, "TITLE": e(cfg["title"]),
         "UPDATED_HUMAN": human(latest), "VERSION": ver, "REPO": cfg["repo"], "ANALYTICS": analytics,
         "SUBJECTS": "\n".join(subject_cards),
         "CHANGELOG": "\n".join(home_log) or '<li class="none">Nothing yet.</li>',
-        "THEME_LINKS": theme_js, "SEARCH_JS": search_js, "SEARCH_BASE": "", "SEARCH_SCOPE": "",
+        "THEME_HEAD": theme_head, "THEME_LINKS": theme_js, "SEARCH_JS": search_js, "SEARCH_BASE": "", "SEARCH_SCOPE": "",
     }, "home")
     write(os.path.join(OUT, "index.html"), home)
     write(os.path.join(OUT, "search.json"), json.dumps(search, ensure_ascii=False, separators=(",", ":")))

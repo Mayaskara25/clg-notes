@@ -11,11 +11,8 @@
 {{STYLE}}
 </style>
 <meta name="color-scheme" content="light dark">
-<script>(function(){var m=false,t=null;try{m=matchMedia("(prefers-color-scheme: dark)").matches}catch(e){}
-try{t=new URLSearchParams(location.search).get("theme")}catch(e){}
-document.documentElement.setAttribute("data-theme",(t==="light"||t==="dark")?t:(m?"dark":"light"))})();</script>
 <title>{{CODE}} Sources — {{SITE_TITLE}}</title>
-</head>
+{{THEME_HEAD}}</head>
 <body>
 <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle light and dark mode"><span id="themeIco">🌙</span><span id="themeLbl">Dark</span></button>
 <div class="wrap">
@@ -31,9 +28,6 @@ document.documentElement.setAttribute("data-theme",(t==="light"||t==="dark")?t:(
 <footer>{{PAGE_FOOT}}</footer>
 </div>
 <script>
-(function(){var r=document.documentElement,b=document.getElementById("themeToggle"),i=document.getElementById("themeIco"),l=document.getElementById("themeLbl");
- function paint(){var d=r.getAttribute("data-theme")==="dark";i.textContent=d?"☀️":"🌙";l.textContent=d?"Light":"Dark";b.setAttribute("aria-pressed",d)}
- b.addEventListener("click",function(){r.setAttribute("data-theme",r.getAttribute("data-theme")==="dark"?"light":"dark");paint()});paint()})();
 {{THEME_LINKS}}
 </script>
 {{ANALYTICS}}

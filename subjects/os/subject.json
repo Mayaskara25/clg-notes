@@ -49,7 +49,8 @@
     {
       "date": "2026-12-23",
       "units": [],
-      "text": "Added solved papers: CIE-I (November 2025) and CIE-III (January 2026). Each page shows the question paper, then every question with a full answer."
+      "text": "Solved question papers added",
+      "detail": "Added solved papers: CIE-I (November 2025) and CIE-III (January 2026). Each page shows the question paper, then every question with a full answer."
     },
     {
       "date": "2026-12-15",
@@ -58,21 +59,24 @@
         4,
         5
       ],
-      "text": "Merged the faculty's new material. Unit 5: the new Unit V deck (file concept, structure, extension table, index and relative files, allocation comparison points, the seven protection goals and four principles with examples, domain definition), Tanenbaum's file-system slides (UNIX V7 path lookup, MS-DOS directory entry and partition limits, why journaling is needed) and the Linux VFS slides (common file model, VFS system calls, operation tables, dentry states, per-process file tables, special file systems, mounting, pathname lookup, open/read/write/close, locking). Unit 4: the updated Unit III/IV deck (pp. 126–151): page buffering, raw disk mode, NUMA, the 93-frame equal-allocation example, LRU stack detail. Unit 3: the paging problems printed at the end of the Unit V deck."
+      "text": "Updated from the latest faculty notes",
+      "detail": "Merged the faculty's new material. Unit 5: the new Unit V deck (file concept, structure, extension table, index and relative files, allocation comparison points, the seven protection goals and four principles with examples, domain definition), Tanenbaum's file-system slides (UNIX V7 path lookup, MS-DOS directory entry and partition limits, why journaling is needed) and the Linux VFS slides (common file model, VFS system calls, operation tables, dentry states, per-process file tables, special file systems, mounting, pathname lookup, open/read/write/close, locking). Unit 4: the updated Unit III/IV deck (pp. 126–151): page buffering, raw disk mode, NUMA, the 93-frame equal-allocation example, LRU stack detail. Unit 3: the paging problems printed at the end of the Unit V deck."
     },
     {
       "date": "2026-11-21",
       "units": [
         4
       ],
-      "text": "Unit 4 published: virtual memory, demand paging, FIFO, optimal and LRU page replacement, LRU approximation, frame allocation and thrashing, with worked numericals and the 2025–26 CIE-3 questions."
+      "text": "Unit 4 added",
+      "detail": "Unit 4 published: virtual memory, demand paging, FIFO, optimal and LRU page replacement, LRU approximation, frame allocation and thrashing, with worked numericals and the 2025–26 CIE-3 questions."
     },
     {
       "date": "2026-11-21",
       "units": [
         5
       ],
-      "text": "Unit 5 published: file systems, allocation methods, the FAT/NTFS/ext case studies, VFS and system protection, with 31 worked questions. Written before the faculty's new Unit 5 notes arrived, so parts come from Silberschatz and are labelled; it will be revised when they do."
+      "text": "Unit 5 added",
+      "detail": "Unit 5 published: file systems, allocation methods, the FAT/NTFS/ext case studies, VFS and system protection, with 31 worked questions. Written before the faculty's new Unit 5 notes arrived, so parts come from Silberschatz and are labelled; it will be revised when they do."
     },
     {
       "date": "2026-11-21",
@@ -80,7 +84,7 @@
         2,
         3
       ],
-      "text": "Unit 2: the real-time scheduling figure's title was invisible in dark mode; it is now readable, and its red deadline markers are brighter in dark mode. Unit 3 dark-mode figure colours now match the other units."
+      "detail": "Unit 2: the real-time scheduling figure's title was invisible in dark mode; it is now readable, and its red deadline markers are brighter in dark mode. Unit 3 dark-mode figure colours now match the other units."
     },
     {
       "date": "2026-11-21",
@@ -89,21 +93,23 @@
         2,
         3
       ],
-      "text": "Shared look across all guides: the sidebar has a ← All units back link and a Hide button, and phones and tablets get a ☰ Contents drawer. Dark-mode colours in Units 1–2 now match the other subjects."
+      "detail": "Shared look across all guides: the sidebar has a ← All units back link and a Hide button, and phones and tablets get a ☰ Contents drawer. Dark-mode colours in Units 1–2 now match the other subjects."
     },
     {
       "date": "2026-11-17",
       "units": [
         2
       ],
-      "text": "Rewrote 2.7 Real-Time CPU Scheduling so the theory matches the worked problems: added the periodic task model (period, execution, deadline, utilization, hyperperiod), the Liu–Layland RMS bound and the EDF U ≤ 1 test, a drawing recipe, the Silberschatz P1/P2 example where RMS misses a deadline and EDF does not (new Fig 8a), and a summary table of the three task sets. Removed the leftover correction note."
+      "text": "Real-time scheduling rewritten",
+      "detail": "Rewrote 2.7 Real-Time CPU Scheduling so the theory matches the worked problems: added the periodic task model (period, execution, deadline, utilization, hyperperiod), the Liu–Layland RMS bound and the EDF U ≤ 1 test, a drawing recipe, the Silberschatz P1/P2 example where RMS misses a deadline and EDF does not (new Fig 8a), and a summary table of the three task sets. Removed the leftover correction note."
     },
     {
       "date": "2026-11-14",
       "units": [
         2
       ],
-      "text": "Redrew the dining philosophers figure with evenly spaced seats, readable labels and indexed chopsticks matching the semaphore code; highlighted P0’s required pair."
+      "text": "Dining philosophers diagram redrawn",
+      "detail": "Redrew the dining philosophers figure with evenly spaced seats, readable labels and indexed chopsticks matching the semaphore code; highlighted P0’s required pair."
     },
     {
       "date": "2026-11-13",
@@ -112,7 +118,8 @@
         2,
         3
       ],
-      "text": "Added 45 more Neso Academy and Gate Smashers video links (solved scheduling, synchronization and memory problems, plus topic lectures) to the Videos buttons."
+      "text": "More YouTube videos added",
+      "detail": "Added 45 more Neso Academy and Gate Smashers video links (solved scheduling, synchronization and memory problems, plus topic lectures) to the Videos buttons."
     },
     {
       "date": "2026-11-12",
@@ -121,7 +128,7 @@
         2,
         3
       ],
-      "text": "Tables wrap naturally on desktop; text comparisons and question indexes use labelled rows on phones, with scrolling reserved for wide numerical tables."
+      "detail": "Tables wrap naturally on desktop; text comparisons and question indexes use labelled rows on phones, with scrolling reserved for wide numerical tables."
     },
     {
       "date": "2026-11-11",
@@ -130,7 +137,7 @@
         2,
         3
       ],
-      "text": "More questions split into clear givens and parts; given data now shows above the hidden answer."
+      "detail": "More questions split into clear givens and parts; given data now shows above the hidden answer."
     },
     {
       "date": "2026-11-11",
@@ -139,7 +146,8 @@
         2,
         3
       ],
-      "text": "Questions are easier to read, and answers are now hidden until you press Show answer (or use the Answers switch)."
+      "text": "Answers are now hidden until you open them",
+      "detail": "Questions are easier to read, and answers are now hidden until you press Show answer (or use the Answers switch)."
     },
     {
       "date": "2026-11-10",
@@ -148,7 +156,7 @@
         2,
         3
       ],
-      "text": "Removed citation text that duplicated the source chips."
+      "detail": "Removed citation text that duplicated the source chips."
     },
     {
       "date": "2026-11-10",
@@ -157,7 +165,7 @@
         2,
         3
       ],
-      "text": "Added source chips to topic sections and sourced worked questions; derived examples remain labelled in the audit."
+      "detail": "Added source chips to topic sections and sourced worked questions; derived examples remain labelled in the audit."
     },
     {
       "date": "2026-11-10",
@@ -166,7 +174,7 @@
         2,
         3
       ],
-      "text": "Existing source citations now link to the original PDFs and textbook entries on the Sources page."
+      "detail": "Existing source citations now link to the original PDFs and textbook entries on the Sources page."
     },
     {
       "date": "2026-11-09",
@@ -174,7 +182,7 @@
         1,
         2
       ],
-      "text": "Added consistent syntax highlighting to C, Java and pseudocode snippets, with readable colors in light/dark themes and offline downloads."
+      "detail": "Added consistent syntax highlighting to C, Java and pseudocode snippets, with readable colors in light/dark themes and offline downloads."
     },
     {
       "date": "2026-11-09",
@@ -183,7 +191,8 @@
         2,
         3
       ],
-      "text": "Added a ▶ Revision videos button at the top of each unit: long GATE Wallah crash-course sessions for that unit plus two whole-OS one-shots."
+      "text": "Revision videos added",
+      "detail": "Added a ▶ Revision videos button at the top of each unit: long GATE Wallah crash-course sessions for that unit plus two whole-OS one-shots."
     },
     {
       "date": "2026-11-09",
@@ -192,7 +201,8 @@
         2,
         3
       ],
-      "text": "Added ▶ Videos buttons: 80 checked YouTube videos (Neso Academy, Gate Smashers, Jenny's Lectures, GATE Wallah and others) linked to the sections and headings they explain, with solved-problem videos tagged and a note where a video differs from the notes."
+      "text": "YouTube videos added",
+      "detail": "Added ▶ Videos buttons: 80 checked YouTube videos (Neso Academy, Gate Smashers, Jenny's Lectures, GATE Wallah and others) linked to the sections and headings they explain, with solved-problem videos tagged and a note where a video differs from the notes."
     },
     {
       "date": "2026-11-09",
@@ -201,14 +211,16 @@
         2,
         3
       ],
-      "text": "Added questions from past RVCE SEE papers (2019–2023) and the 2024-25 CIE/SEE. Unit 1: fork() with || / && and fork vs vfork, plus an older-SEE question bank. Unit 2: six more worked SEE problems (LRTF, CPU utilization with I/O, three full scheduling sets, RR q=4 on the flagship set), and earlier examples now name the paper they came from. Unit 3: new past-paper question bank and four worked examples (single-request fits, EAT with TLB time, paging arithmetic, shared compiler)."
+      "text": "Past SEE and CIE questions added",
+      "detail": "Added questions from past RVCE SEE papers (2019–2023) and the 2024-25 CIE/SEE. Unit 1: fork() with || / && and fork vs vfork, plus an older-SEE question bank. Unit 2: six more worked SEE problems (LRTF, CPU utilization with I/O, three full scheduling sets, RR q=4 on the flagship set), and earlier examples now name the paper they came from. Unit 3: new past-paper question bank and four worked examples (single-request fits, EAT with TLB time, paging arithmetic, shared compiler)."
     },
     {
       "date": "2026-11-09",
       "units": [
         2
       ],
-      "text": "Six new worked examples from the CIE-2 solved question bank: fractional-arrival FCFS/SJF/SRTF, priority with an SRTF tie-break, RMS vs EDF above the RMS bound, a combined SRTF/priority/RR set with response time, two GATE-style quick numericals, and two-semaphore lock ordering. Indexed in the question bank."
+      "text": "More solved CIE-2 questions",
+      "detail": "Six new worked examples from the CIE-2 solved question bank: fractional-arrival FCFS/SJF/SRTF, priority with an SRTF tie-break, RMS vs EDF above the RMS bound, a combined SRTF/priority/RR set with response time, two GATE-style quick numericals, and two-semaphore lock ordering. Indexed in the question bank."
     },
     {
       "date": "2026-11-09",
@@ -216,21 +228,23 @@
         2,
         3
       ],
-      "text": "Removed duplicate copies of topics that only moved between units (old Unit 2 threads → Unit 1; old Unit 3 synchronization → Unit 2), each replaced by a link to its new home. Topics dropped from the new syllabus stay available behind View/Hide."
+      "detail": "Removed duplicate copies of topics that only moved between units (old Unit 2 threads → Unit 1; old Unit 3 synchronization → Unit 2), each replaced by a link to its new home. Topics dropped from the new syllabus stay available behind View/Hide."
     },
     {
       "date": "2026-11-09",
       "units": [
         3
       ],
-      "text": "Unit 3 aligned to the faculty's new-syllabus main-memory slides: memory-hardware background, MFT/MVT, the slides' fixed-partition fit examples, 50-percent rule, modern and mobile swapping, static vs dynamic linking, TLB/PTLR details, and the structure of the page table (hierarchical, hashed, inverted)."
+      "text": "Updated from the latest faculty slides",
+      "detail": "Unit 3 aligned to the faculty's new-syllabus main-memory slides: memory-hardware background, MFT/MVT, the slides' fixed-partition fit examples, 50-percent rule, modern and mobile swapping, static vs dynamic linking, TLB/PTLR details, and the structure of the page table (hierarchical, hashed, inverted)."
     },
     {
       "date": "2026-11-09",
       "units": [
         2
       ],
-      "text": "Unit 2 synchronization (2.8–2.15) aligned to the faculty's updated slides: data-access vs control synchronization, disabling interrupts, bounded-waiting test_and_set algorithm, unbounded vs bounded buffers, first/second readers–writers problems, slide variable names (rw_mutex, read_count) and code."
+      "text": "Updated from the latest faculty slides",
+      "detail": "Unit 2 synchronization (2.8–2.15) aligned to the faculty's updated slides: data-access vs control synchronization, disabling interrupts, bounded-waiting test_and_set algorithm, unbounded vs bounded buffers, first/second readers–writers problems, slide variable names (rw_mutex, read_count) and code."
     },
     {
       "date": "2026-11-07",
@@ -239,7 +253,8 @@
         2,
         3
       ],
-      "text": "Units 1–3 added for the CS235AT syllabus: OS foundations, processes and threads; CPU scheduling and synchronization; main memory management. Units 4–5 remain in progress."
+      "text": "Units 1 to 3 added",
+      "detail": "Units 1–3 added for the CS235AT syllabus: OS foundations, processes and threads; CPU scheduling and synchronization; main memory management. Units 4–5 remain in progress."
     }
   ],
   "sources": [

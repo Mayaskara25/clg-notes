@@ -56,29 +56,41 @@
   "changelog": [
     {
       "date": "2026-12-23",
+      "units": [
+        2
+      ],
+      "text": "Fixed the adder/subtractor diagram (Fig 11)",
+      "detail": "Unit 2 Fig 11 (IC 7483 as adder/subtractor): the XOR gates now point down, so M and each B input enter the gates correctly."
+    },
+    {
+      "date": "2026-12-23",
       "units": [],
-      "text": "Added solved papers: CIE-I, CIE-II and Improvement Test of 2026-27 and of 2025-26. Each page shows the question paper, then every question with a full answer."
+      "text": "Solved question papers added",
+      "detail": "Added solved papers: CIE-I, CIE-II and Improvement Test of 2026-27 and of 2025-26. Each page shows the question paper, then every question with a full answer."
     },
     {
       "date": "2026-12-23",
       "units": [
         1
       ],
-      "text": "Unit 1 rewritten in simpler words, with every step of every method shown. Many more solved numericals: signed addition and overflow, add-and-shift, Booth, Radix-4 Booth, restoring and non-restoring division, IEEE 754, and Quine-McCluskey with and without don't-cares. Every past question on the unit now has a full answer. All diagrams and K-maps are redrawn. Corrected: 13 × (−6) had −10 written as the multiplier, the VEM had C and C′ swapped, and one prime implicant list was incomplete."
+      "text": "Rewritten in simpler words, with more solved numericals",
+      "detail": "Unit 1 rewritten in simpler words, with every step of every method shown. Many more solved numericals: signed addition and overflow, add-and-shift, Booth, Radix-4 Booth, restoring and non-restoring division, IEEE 754, and Quine-McCluskey with and without don't-cares. Every past question on the unit now has a full answer. All diagrams and K-maps are redrawn. Corrected: 13 × (−6) had −10 written as the multiplier, the VEM had C and C′ swapped, and one prime implicant list was incomplete."
     },
     {
       "date": "2026-12-23",
       "units": [
         2
       ],
-      "text": "Unit 2 rewritten in reading order and in simpler words. The clock and every symbol come first, then latches, then each flip-flop (SR, D, JK, T) with its circuit, truth, characteristic and excitation tables, and only then race-around, master-slave and edge triggering. The separate “2026 faculty notes” sections are merged into their topics. New diagrams: all master-slave flip-flops in logic gates only, the positive-edge D flip-flop, and the universal shift register with its MUXes at the bottom. Corrected the JK K-map, where one loop covered a 0. The Lab guide links now show the new Unit 2 section numbers."
+      "text": "Rewritten in an easier order",
+      "detail": "Unit 2 rewritten in reading order and in simpler words. The clock and every symbol come first, then latches, then each flip-flop (SR, D, JK, T) with its circuit, truth, characteristic and excitation tables, and only then race-around, master-slave and edge triggering. The separate “2026 faculty notes” sections are merged into their topics. New diagrams: all master-slave flip-flops in logic gates only, the positive-edge D flip-flop, and the universal shift register with its MUXes at the bottom. Corrected the JK K-map, where one loop covered a 0. The Lab guide links now show the new Unit 2 section numbers."
     },
     {
       "date": "2026-12-15",
       "units": [
         5
       ],
-      "text": "Unit 5 Fig 4 (three-bus datapath) redrawn: clear MUX inputs and select line, no overlapping lines, added the missing MDR and decoder outputs to bus A and the PC to incrementer path."
+      "text": "Datapath diagram redrawn",
+      "detail": "Unit 5 Fig 4 (three-bus datapath) redrawn: clear MUX inputs and select line, no overlapping lines, added the missing MDR and decoder outputs to bus A and the PC to incrementer path."
     },
     {
       "date": "2026-12-12",
@@ -86,7 +98,8 @@
         4,
         5
       ],
-      "text": "Merged the faculty's 2026 Unit 4 and Unit 5 notes into the guides. Unit 4: the CPI form of the performance equation; the handwritten 1/2/3-address programs (they correct the earlier x⁴ + 2x + 6 answer); new solved problems for counting negative numbers (SEE 2024, listing corrected), averaging the final marks in five-word TABLE records, SP/FP after a call (slide answer corrected to SP = 1976), and LR/PC on a call; and the deck's question list. Unit 5: memory notes #2 merged into the topics it covers: a hierarchy table with a justification answer, 6T/1T–1C cells and destructive DRAM reads, a fuller SRAM vs DRAM comparison, cache line organisation, mapping rules with examples, a comparison of the three mappings, an AMAT derivation with the effect of hit ratio, and cache trade-offs. Also new worked answers for 4 KB direct-mapped and 8-way tag-size problems, ADD (R6), R3 (SEE 2025) and MOVE R0, LOCA (SEE 2024), and both decks' SEE/CIE question lists. Page references, study packs and source PDFs now follow the 2026 decks."
+      "text": "Updated from the latest faculty notes",
+      "detail": "Merged the faculty's 2026 Unit 4 and Unit 5 notes into the guides. Unit 4: the CPI form of the performance equation; the handwritten 1/2/3-address programs (they correct the earlier x⁴ + 2x + 6 answer); new solved problems for counting negative numbers (SEE 2024, listing corrected), averaging the final marks in five-word TABLE records, SP/FP after a call (slide answer corrected to SP = 1976), and LR/PC on a call; and the deck's question list. Unit 5: memory notes #2 merged into the topics it covers: a hierarchy table with a justification answer, 6T/1T–1C cells and destructive DRAM reads, a fuller SRAM vs DRAM comparison, cache line organisation, mapping rules with examples, a comparison of the three mappings, an AMAT derivation with the effect of hit ratio, and cache trade-offs. Also new worked answers for 4 KB direct-mapped and 8-way tag-size problems, ADD (R6), R3 (SEE 2025) and MOVE R0, LOCA (SEE 2024), and both decks' SEE/CIE question lists. Page references, study packs and source PDFs now follow the 2026 decks."
     },
     {
       "date": "2026-11-25",
@@ -94,7 +107,8 @@
         2,
         "Lab"
       ],
-      "text": "Moved Lab Experiments 1–4 out of Unit 2 into a dedicated Lab Experiments guide covering all 12 CS234AI experiments (combinational & sequential trainer-kit ICs, 74192 counters, USR/Ring/Johnson, Mod-N synchronous counters, Logisim 4-bit CPU & ALP traces, Verilog 4-bit CLA & comparator on FPGA, and PC motherboard memory/I/O standards), with direct links to the extracted 2025–26 CIE-I, CIE-II and Improvement exam questions."
+      "text": "New lab guide with all 12 experiments",
+      "detail": "Moved Lab Experiments 1–4 out of Unit 2 into a dedicated Lab Experiments guide covering all 12 CS234AI experiments (combinational & sequential trainer-kit ICs, 74192 counters, USR/Ring/Johnson, Mod-N synchronous counters, Logisim 4-bit CPU & ALP traces, Verilog 4-bit CLA & comparator on FPGA, and PC motherboard memory/I/O standards), with direct links to the extracted 2025–26 CIE-I, CIE-II and Improvement exam questions."
     },
     {
       "date": "2026-11-24",
@@ -102,7 +116,8 @@
         4,
         5
       ],
-      "text": "Readability & formatting upgrade for first-time readers across Units 4 and 5: notation & operand-order refreshers, proper subscripts/superscripts on registers, control signals (PCout/MARin/MDRinE/Zin), bus lines and formulas, operand-order badges, unhid core Unit 4 definitions (ISA, N/Z/V/C, Add-N), five new diagrams (32-bit word layout, PC-relative branch, LISTADD stack levels, data-hazard forwarding, 1K × 1 memory chip), highlighted microprogram control words & cache hits, fixed semicolon-chained assembly highlighting, and eliminated horizontal scrollbars on desktop code blocks."
+      "text": "Made easier to read",
+      "detail": "Readability & formatting upgrade for first-time readers across Units 4 and 5: notation & operand-order refreshers, proper subscripts/superscripts on registers, control signals (PCout/MARin/MDRinE/Zin), bus lines and formulas, operand-order badges, unhid core Unit 4 definitions (ISA, N/Z/V/C, Add-N), five new diagrams (32-bit word layout, PC-relative branch, LISTADD stack levels, data-hazard forwarding, 1K × 1 memory chip), highlighted microprogram control words & cache hits, fixed semicolon-chained assembly highlighting, and eliminated horizontal scrollbars on desktop code blocks."
     },
     {
       "date": "2026-11-22",
@@ -110,7 +125,8 @@
         4,
         5
       ],
-      "text": "Added 69 checked YouTube videos beside matching topics, 34 in Unit 4 and 35 in Unit 5. Includes addressing modes, pipeline timing, CPU control, cache mapping, interrupts and DMA, with worked examples and notes on relevant differences."
+      "text": "YouTube videos added",
+      "detail": "Added 69 checked YouTube videos beside matching topics, 34 in Unit 4 and 35 in Unit 5. Includes addressing modes, pipeline timing, CPU control, cache mapping, interrupts and DMA, with worked examples and notes on relevant differences."
     },
     {
       "date": "2026-11-21",
@@ -118,7 +134,8 @@
         4,
         5
       ],
-      "text": "Units 4 and 5 published: instruction set architecture and assembly language (Unit 4), and CPU control, memory, cache and I/O (Unit 5), with every 2025–26 improvement-test question answered. Interrupts, DMA and ARM/x86 come from Hamacher and are labelled; they will be revised when the faculty's latest notes arrive."
+      "text": "Units 4 and 5 added",
+      "detail": "Units 4 and 5 published: instruction set architecture and assembly language (Unit 4), and CPU control, memory, cache and I/O (Unit 5), with every 2025–26 improvement-test question answered. Interrupts, DMA and ARM/x86 come from Hamacher and are labelled; they will be revised when the faculty's latest notes arrive."
     },
     {
       "date": "2026-11-21",
@@ -127,7 +144,7 @@
         2,
         3
       ],
-      "text": "Shared look across all guides: the sidebar has a ← All units back link and a Hide button, and phones get a ☰ Contents drawer. Dark-mode colours in Units 1–2 now match the other subjects."
+      "detail": "Shared look across all guides: the sidebar has a ← All units back link and a Hide button, and phones get a ☰ Contents drawer. Dark-mode colours in Units 1–2 now match the other subjects."
     },
     {
       "date": "2026-11-14",
@@ -136,44 +153,39 @@
         2,
         3
       ],
-      "text": "Added 61 checked Engineering Funda videos beside matching topics: 13 in Unit 1, 39 in Unit 2 and 9 in Unit 3. Includes double-precision IEEE 754, decoder basics and counter-design examples, with notes on relevant notation and circuit differences."
+      "text": "More YouTube videos added",
+      "detail": "Added 61 checked Engineering Funda videos beside matching topics: 13 in Unit 1, 39 in Unit 2 and 9 in Unit 3. Includes double-precision IEEE 754, decoder basics and counter-design examples, with notes on relevant notation and circuit differences."
     },
     {
       "date": "2026-11-13",
       "units": [
         3
       ],
-      "text": "§2 counter question (J = K = Q̄A): the question now spells out that B is fed from A's complement output, and a note shows the answer if it were fed from QA (10 instead of 11). Answer unchanged, as it matches the faculty figure."
+      "detail": "§2 counter question (J = K = Q̄A): the question now spells out that B is fed from A's complement output, and a note shows the answer if it were fed from QA (10 instead of 11). Answer unchanged, as it matches the faculty figure."
     },
     {
       "date": "2026-11-12",
       "units": [
         3
       ],
-      "text": "Readability rewrite for first-time readers: flip-flop/clock refresher, examples before definitions, a small D-flip-flop mod-3 counter before the JK design, a 111 detector to explain states, D analysis before JK, glossary and self-check questions, three new diagrams, sideways-scrolling diagrams on phones. Fixed P6.38's self-correction verdict."
+      "text": "Made easier to read",
+      "detail": "Readability rewrite for first-time readers: flip-flop/clock refresher, examples before definitions, a small D-flip-flop mod-3 counter before the JK design, a 111 detector to explain states, D analysis before JK, glossary and self-check questions, three new diagrams, sideways-scrolling diagrams on phones. Fixed P6.38's self-correction verdict."
     },
     {
       "date": "2026-11-11",
       "units": [
         2
       ],
-      "text": "Unit 2 aligned to the 2026 faculty notes: truth/characteristic/excitation tables and excitation equations, the five-step flip-flop conversion with eight cases (new: JK to SR), frequency dividers, race-around and master-slave operation with the faculty's CIE 2025 answer, two decoder-function questions (x = a′, y = 1; P = x ⊕ y ⊕ z), encoders and a decoder + encoder binary-to-Gray converter, and the CIE 2024/2025 flip-flop and shift-register questions; 2 new figures. The slide answer to the CIE 2025 shift-register question (9 clocks) could not be reproduced and is flagged."
+      "text": "Updated from the latest faculty notes",
+      "detail": "Unit 2 aligned to the 2026 faculty notes: truth/characteristic/excitation tables and excitation equations, the five-step flip-flop conversion with eight cases (new: JK to SR), frequency dividers, race-around and master-slave operation with the faculty's CIE 2025 answer, two decoder-function questions (x = a′, y = 1; P = x ⊕ y ⊕ z), encoders and a decoder + encoder binary-to-Gray converter, and the CIE 2024/2025 flip-flop and shift-register questions; 2 new figures. The slide answer to the CIE 2025 shift-register question (9 clocks) could not be reproduced and is flagged."
     },
     {
       "date": "2026-11-11",
       "units": [
         3
       ],
-      "text": "Unit 3 aligned to the 2026 faculty material (counters slides, handwritten Unit III and Mealy/Moore notes, Dr K. Badari Nath's three counter lectures): the four ripple configurations, mod-N by clear, f_max, the CIE 2025 / CIE-II 2025 / SEE 2024 counter questions, the self-correcting T design from the lecture, 1101 / 111 / 101 sequence detectors (Mealy and Moore), Mealy-to-Moore conversion and four analysis examples; 10 new figures. Six slips in the faculty answers are corrected and marked."
-    },
-    {
-      "date": "2026-11-11",
-      "units": [
-        1,
-        2,
-        3
-      ],
-      "text": "More questions split into clear givens and parts; given data now shows above the hidden answer."
+      "text": "Updated from the latest faculty notes",
+      "detail": "Unit 3 aligned to the 2026 faculty material (counters slides, handwritten Unit III and Mealy/Moore notes, Dr K. Badari Nath's three counter lectures): the four ripple configurations, mod-N by clear, f_max, the CIE 2025 / CIE-II 2025 / SEE 2024 counter questions, the self-correcting T design from the lecture, 1101 / 111 / 101 sequence detectors (Mealy and Moore), Mealy-to-Moore conversion and four analysis examples; 10 new figures. Six slips in the faculty answers are corrected and marked."
     },
     {
       "date": "2026-11-11",
@@ -182,7 +194,17 @@
         2,
         3
       ],
-      "text": "Questions are easier to read, and answers are now hidden until you press Show answer (or use the Answers switch)."
+      "detail": "More questions split into clear givens and parts; given data now shows above the hidden answer."
+    },
+    {
+      "date": "2026-11-11",
+      "units": [
+        1,
+        2,
+        3
+      ],
+      "text": "Answers are now hidden until you open them",
+      "detail": "Questions are easier to read, and answers are now hidden until you press Show answer (or use the Answers switch)."
     },
     {
       "date": "2026-11-10",
@@ -191,7 +213,7 @@
         2,
         3
       ],
-      "text": "Removed citation text that duplicated the source chips."
+      "detail": "Removed citation text that duplicated the source chips."
     },
     {
       "date": "2026-11-10",
@@ -200,7 +222,7 @@
         2,
         3
       ],
-      "text": "Added source chips to topic sections and sourced worked questions; derived examples remain labelled in the audit."
+      "detail": "Added source chips to topic sections and sourced worked questions; derived examples remain labelled in the audit."
     },
     {
       "date": "2026-11-10",
@@ -209,28 +231,31 @@
         2,
         3
       ],
-      "text": "Existing source citations now link to the original PDFs and textbook entries on the Sources page."
+      "detail": "Existing source citations now link to the original PDFs and textbook entries on the Sources page."
     },
     {
       "date": "2026-11-10",
       "units": [
         2
       ],
-      "text": "Solved the CIE-I 2026 (12-10-2026) Unit 2 questions: Q3a 4:1 MUX realisation of Σm(1,3,4,6,10,12,13,14), Q3b analysis of the given MUX (F = A′B + BC′ + AB′C), Q4b three-sensor 3:8 decoder (Y0 = D1+D2+D4, Y1 = D3+D5+D6, Y2 = D7), with two new figures; Q4a (4-bit CLA) linked in the question bank."
+      "text": "CIE-I questions solved",
+      "detail": "Solved the CIE-I 2026 (12-10-2026) Unit 2 questions: Q3a 4:1 MUX realisation of Σm(1,3,4,6,10,12,13,14), Q3b analysis of the given MUX (F = A′B + BC′ + AB′C), Q4b three-sensor 3:8 decoder (Y0 = D1+D2+D4, Y1 = D3+D5+D6, Y2 = D7), with two new figures; Q4a (4-bit CLA) linked in the question bank."
     },
     {
       "date": "2026-11-10",
       "units": [
         1
       ],
-      "text": "Unit 1 aligned to Dr K.B. Ramesh's Computer Arithmetic notes: teacher's trace layouts and worked examples (unsigned multiplication, Booth, restoring division), overflow rule, sign extension, IEEE 754 double precision, Radix-4 Modified Booth naming, and all five Unit-1 questions from CIE-I 2026 solved."
+      "text": "Updated from the latest faculty notes",
+      "detail": "Unit 1 aligned to Dr K.B. Ramesh's Computer Arithmetic notes: teacher's trace layouts and worked examples (unsigned multiplication, Booth, restoring division), overflow rule, sign extension, IEEE 754 double precision, Radix-4 Modified Booth naming, and all five Unit-1 questions from CIE-I 2026 solved."
     },
     {
       "date": "2026-11-10",
       "units": [
         2
       ],
-      "text": "Shift registers (§7.1) aligned to the 2026 faculty notes: Q3–Q0 / P3–P0 notation, Load/Shift 0 = shift, applications, shift-left SISO, circular SR, USR operation + worked example, and the CIE-II 2024/2025 register designs (§7.2.1)."
+      "text": "Updated from the latest faculty notes",
+      "detail": "Shift registers (§7.1) aligned to the 2026 faculty notes: Q3–Q0 / P3–P0 notation, Load/Shift 0 = shift, applications, shift-left SISO, circular SR, USR operation + worked example, and the CIE-II 2024/2025 register designs (§7.2.1)."
     },
     {
       "date": "2026-11-09",
@@ -238,7 +263,7 @@
         1,
         2
       ],
-      "text": "Light/dark toggle moved to the top-right so it no longer covers the Suggest / report button."
+      "detail": "Light/dark toggle moved to the top-right so it no longer covers the Suggest / report button."
     },
     {
       "date": "2026-11-08",
@@ -247,7 +272,8 @@
         2,
         3
       ],
-      "text": "Added ▶ Videos buttons: 104 hand-checked short videos from Neso Academy, ALL ABOUT ELECTRONICS and Gate Smashers, with a note where a video differs from the notes."
+      "text": "YouTube videos added",
+      "detail": "Added ▶ Videos buttons: 104 hand-checked short videos from Neso Academy, ALL ABOUT ELECTRONICS and Gate Smashers, with a note where a video differs from the notes."
     },
     {
       "date": "2026-11-07",
@@ -256,7 +282,8 @@
         2,
         3
       ],
-      "text": "First ADLD release: Unit 1, Unit 2 (combinational + sequential halves in one guide) and Unit 3, aligned to the new syllabus."
+      "text": "Units 1 to 3 added",
+      "detail": "First ADLD release: Unit 1, Unit 2 (combinational + sequential halves in one guide) and Unit 3, aligned to the new syllabus."
     }
   ],
   "sources": [

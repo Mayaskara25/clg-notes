@@ -15,32 +15,32 @@ pre.formula-block.code{white-space:pre;tab-size:4;border:1px solid var(--line);m
 .formula-block .tn{color:#F2A97F}.formula-block .ts{color:#E8D58A}.formula-block .tm{color:#F2C88F}
 .formula-block .tc{color:#7C8591;font-style:italic}
 /* inline SVG diagrams use hard-coded attribute colours; remap them in dark mode */
-:root[data-theme="dark"] svg [fill="#1C1E21"]{fill:#E8EAED}
-:root[data-theme="dark"] svg [fill="#5B6169"]{fill:#A3A9B2}
-:root[data-theme="dark"] svg [fill="#8A9096"]{fill:#8D939C}
-:root[data-theme="dark"] svg [stroke="#5B6169"]{stroke:#A3A9B2}
-:root[data-theme="dark"] svg [stroke="#8A9096"]{stroke:#7C838D}
-:root[data-theme="dark"] svg [stroke="#1C1E21"]{stroke:#E8EAED}
-:root[data-theme="dark"] svg [stroke="#E4E0D3"]{stroke:#2D3138}
-:root[data-theme="dark"] svg [fill="#FFFFFF"],:root[data-theme="dark"] svg rect[fill="#fff"],:root[data-theme="dark"] svg g[fill="#fff"]{fill:#1D2026}
-:root[data-theme="dark"] svg [fill="#F6F4EE"]{fill:#14161A}
-:root[data-theme="dark"] svg [fill="#EDEAE0"]{fill:#262A31}
-:root[data-theme="dark"] svg [fill="#E8EFF8"]{fill:#1E2B3E}
-:root[data-theme="dark"] svg [fill="#EEECF7"]{fill:#272440}
-:root[data-theme="dark"] svg [fill="#E4F3F0"]{fill:#16302D}
-:root[data-theme="dark"] svg [fill="#F6E9F0"]{fill:#3A2233}
-:root[data-theme="dark"] svg [fill="#F7EEDD"]{fill:#3A2D14}
-:root[data-theme="dark"] svg [stroke="#1D4E89"]{stroke:#6AA3E8}
-:root[data-theme="dark"] svg [stroke="#4C3F91"]{stroke:#9A8FE8}
-:root[data-theme="dark"] svg [stroke="#12796F"]{stroke:#3DB8A9}
-:root[data-theme="dark"] svg [stroke="#93316B"]{stroke:#DB78B2}
-:root[data-theme="dark"] svg [stroke="#A66A0D"]{stroke:#E0A23C}
+:root[data-theme="dark"] svg [fill="#1C1E21"]{fill:var(--ink)}
+:root[data-theme="dark"] svg [fill="#5B6169"]{fill:var(--ink-soft)}
+:root[data-theme="dark"] svg [fill="#8A9096"]{fill:var(--ink-faint)}
+:root[data-theme="dark"] svg [stroke="#5B6169"]{stroke:var(--ink-soft)}
+:root[data-theme="dark"] svg [stroke="#8A9096"]{stroke:var(--ink-faint)}
+:root[data-theme="dark"] svg [stroke="#1C1E21"]{stroke:var(--ink)}
+:root[data-theme="dark"] svg [stroke="#E4E0D3"]{stroke:var(--svg-line)}
+:root[data-theme="dark"] svg [fill="#FFFFFF"],:root[data-theme="dark"] svg rect[fill="#fff"],:root[data-theme="dark"] svg g[fill="#fff"]{fill:var(--surface)}
+:root[data-theme="dark"] svg [fill="#F6F4EE"]{fill:var(--paper)}
+:root[data-theme="dark"] svg [fill="#EDEAE0"]{fill:var(--line-soft)}
+:root[data-theme="dark"] svg [fill="#E8EFF8"]{fill:var(--blue-soft)}
+:root[data-theme="dark"] svg [fill="#EEECF7"]{fill:var(--indigo-soft)}
+:root[data-theme="dark"] svg [fill="#E4F3F0"]{fill:var(--teal-soft)}
+:root[data-theme="dark"] svg [fill="#F6E9F0"]{fill:var(--plum-soft)}
+:root[data-theme="dark"] svg [fill="#F7EEDD"]{fill:var(--amber-soft)}
+:root[data-theme="dark"] svg [stroke="#1D4E89"]{stroke:var(--blue)}
+:root[data-theme="dark"] svg [stroke="#4C3F91"]{stroke:var(--indigo)}
+:root[data-theme="dark"] svg [stroke="#12796F"]{stroke:var(--teal)}
+:root[data-theme="dark"] svg [stroke="#93316B"]{stroke:var(--plum)}
+:root[data-theme="dark"] svg [stroke="#A66A0D"]{stroke:var(--amber)}
 :root[data-theme="dark"] svg [fill="#1D4E89"]{fill:#3F78C2}
 :root[data-theme="dark"] svg [fill="#4C3F91"]{fill:#6E62C9}
 :root[data-theme="dark"] svg [fill="#12796F"]{fill:#1F8F82}
 :root[data-theme="dark"] svg [fill="#93316B"]{fill:#B14C8A}
 :root[data-theme="dark"] svg [fill="#A66A0D"]{fill:#B97C1B}
-:root[data-theme="dark"] svg [stroke="#fff"]{stroke:#1D2026}
+:root[data-theme="dark"] svg [stroke="#fff"]{stroke:var(--surface)}
 :root[data-theme="dark"] svg text[fill="#fff"]{fill:#fff}
 /* Syllabus revision: optional material stays at its original location. */
 .source-note{font-size:12.5px;color:var(--ink-soft)!important;margin:18px 0!important}

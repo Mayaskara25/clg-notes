@@ -58,14 +58,15 @@
     {
       "date": "2026-12-23",
       "units": [],
-      "text": "Added solved papers: CIE-I (November 2025), Test-II (December 2025) and Test-III (January 2026). Each page shows the question paper, then every question with a full answer. All C programs were compiled and run."
+      "text": "Solved question papers added",
+      "detail": "Added solved papers: CIE-I (November 2025), Test-II (December 2025) and Test-III (January 2026). Each page shows the question paper, then every question with a full answer. All C programs were compiled and run."
     },
     {
       "date": "2026-11-21",
       "units": [
         5
       ],
-      "text": "Unit 5 cover title now uses the standard size, and figure greys use the shared palette."
+      "detail": "Unit 5 cover title now uses the standard size, and figure greys use the shared palette."
     },
     {
       "date": "2026-11-21",
@@ -76,14 +77,15 @@
         4,
         5
       ],
-      "text": "Shared look across all guides: the sidebar has a ← All units back link and a Hide button, and phones get a ☰ Contents drawer. Unit 3 code blocks now use the same 14px font as the other units."
+      "detail": "Shared look across all guides: the sidebar has a ← All units back link and a Hide button, and phones get a ☰ Contents drawer. Unit 3 code blocks now use the same 14px font as the other units."
     },
     {
       "date": "2026-11-13",
       "units": [
         2
       ],
-      "text": "Beyond-syllabus sections now start hidden with OS-style View/Hide controls; links open them automatically. Redrew the Tower of Hanoi figure as four correct successive states."
+      "text": "Tower of Hanoi diagram redrawn",
+      "detail": "Beyond-syllabus sections now start hidden with OS-style View/Hide controls; links open them automatically. Redrew the Tower of Hanoi figure as four correct successive states."
     },
     {
       "date": "2026-11-11",
@@ -94,14 +96,15 @@
         4,
         5
       ],
-      "text": "More questions split into clear givens and parts; given data now shows above the hidden answer."
+      "detail": "More questions split into clear givens and parts; given data now shows above the hidden answer."
     },
     {
       "date": "2026-11-11",
       "units": [
         2
       ],
-      "text": "Marked the recursion sections the new syllabus doesn't need (2.4 recursive binary search, 2.6 more examples, 2.7 old-syllabus question) as \"Beyond syllabus\"; the syllabus map now says which parts of Part 2 are needed for Tower of Hanoi."
+      "text": "Extra recursion topics marked as beyond syllabus",
+      "detail": "Marked the recursion sections the new syllabus doesn't need (2.4 recursive binary search, 2.6 more examples, 2.7 old-syllabus question) as \"Beyond syllabus\"; the syllabus map now says which parts of Part 2 are needed for Tower of Hanoi."
     },
     {
       "date": "2026-11-11",
@@ -112,7 +115,8 @@
         4,
         5
       ],
-      "text": "Questions are easier to read, and answers are now hidden until you press Show answer (or use the Answers switch)."
+      "text": "Answers are now hidden until you open them",
+      "detail": "Questions are easier to read, and answers are now hidden until you press Show answer (or use the Answers switch)."
     },
     {
       "date": "2026-11-10",
@@ -120,7 +124,7 @@
         3,
         4
       ],
-      "text": "Removed citation text that duplicated the source chips."
+      "detail": "Removed citation text that duplicated the source chips."
     },
     {
       "date": "2026-11-10",
@@ -131,7 +135,7 @@
         4,
         5
       ],
-      "text": "Added source chips to topic sections and sourced worked questions; derived examples remain labelled in the audit."
+      "detail": "Added source chips to topic sections and sourced worked questions; derived examples remain labelled in the audit."
     },
     {
       "date": "2026-11-10",
@@ -142,7 +146,7 @@
         4,
         5
       ],
-      "text": "Existing source citations now link to the original PDFs and textbook entries on the Sources page."
+      "detail": "Existing source citations now link to the original PDFs and textbook entries on the Sources page."
     },
     {
       "date": "2026-11-09",
@@ -153,7 +157,7 @@
         4,
         5
       ],
-      "text": "Added consistent syntax highlighting to C, Java and pseudocode snippets, with readable colors in light/dark themes and offline downloads."
+      "detail": "Added consistent syntax highlighting to C, Java and pseudocode snippets, with readable colors in light/dark themes and offline downloads."
     },
     {
       "date": "2026-11-07",
@@ -162,7 +166,8 @@
         4,
         5
       ],
-      "text": "Units 3–5 rebuilt for the new syllabus: Queues is now Unit 3, Trees is Unit 4 (threaded trees moved in), Heaps merged into Unit 5 with B-trees, BFS/DFS and graph applications added."
+      "text": "Updated for the new syllabus",
+      "detail": "Units 3–5 rebuilt for the new syllabus: Queues is now Unit 3, Trees is Unit 4 (threaded trees moved in), Heaps merged into Unit 5 with B-trees, BFS/DFS and graph applications added."
     },
     {
       "date": "2026-11-07",
@@ -170,7 +175,8 @@
         1,
         2
       ],
-      "text": "Lab programs added: Josephus, loop detection, polynomial subtraction, sparse matrix multiplication (Unit 1); prefix evaluation and iterative Tower of Hanoi (Unit 2)."
+      "text": "Lab programs added",
+      "detail": "Lab programs added: Josephus, loop detection, polynomial subtraction, sparse matrix multiplication (Unit 1); prefix evaluation and iterative Tower of Hanoi (Unit 2)."
     },
     {
       "date": "2026-11-07",
@@ -178,7 +184,8 @@
         4,
         5
       ],
-      "text": "Corrected: threaded-tree thread lists, a max-heap insertion figure, the standard vs compressed trie figure, and the B+ tree construction trace."
+      "text": "Small corrections",
+      "detail": "Corrected: threaded-tree thread lists, a max-heap insertion figure, the standard vs compressed trie figure, and the B+ tree construction trace."
     },
     {
       "date": "2026-10-10",
@@ -186,7 +193,8 @@
         1,
         2
       ],
-      "text": "Units 1–2 re-aligned to the new syllabus (linked lists moved to Unit 1, stacks to Unit 2)."
+      "text": "Updated for the new syllabus",
+      "detail": "Units 1–2 re-aligned to the new syllabus (linked lists moved to Unit 1, stacks to Unit 2)."
     }
   ],
   "sources": [
