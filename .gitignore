@@ -14,5 +14,6 @@
 !/subjects/*/sources/
 !/subjects/*/source-text/
 !/subjects/*/packs/
+!/subjects/*/papers/
 /public/
 __pycache__/

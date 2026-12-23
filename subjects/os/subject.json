@@ -47,6 +47,11 @@
   ],
   "changelog": [
     {
+      "date": "2026-12-23",
+      "units": [],
+      "text": "Added solved papers: CIE-I (November 2025) and CIE-III (January 2026). Each page shows the question paper, then every question with a full answer."
+    },
+    {
       "date": "2026-12-15",
       "units": [
         3,

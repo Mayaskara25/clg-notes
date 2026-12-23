@@ -1,0 +1,369 @@
+{
+ "title": "Test-II",
+ "year": "2025-26",
+ "date": "2025-12-15",
+ "date_text": "15 December 2025",
+ "marks": 60,
+ "time": "120 minutes",
+ "updated": "2026-12-23",
+ "images": [
+  {
+   "file": "2025-26-cie-2-p1.webp",
+   "w": 1235,
+   "h": 1580,
+   "screened": "2026-12-23"
+  },
+  {
+   "file": "2025-26-cie-2-p2.webp",
+   "w": 1125,
+   "h": 1590,
+   "screened": "2026-12-23"
+  }
+ ]
+}
+@@q 1.1|2|calloc for 100 zeros
+You are developing an application that requires creating an integer array of 100 elements, with all elements initialized to zero. Which dynamic memory allocation function is most appropriate for this task? Write the C code statement used to allocate this memory.
+@@a
+<p><strong>calloc()</strong>, because it sets all the allocated memory to zero.</p>
+@@a
+<div class="formula-block code">int *a = (int *)calloc(100, sizeof(int));</div>
+@@end
+
+@@q 1.2|2|Find the error in insertBegin
+Consider the following code snippet used to insert a node at the beginning of a Singly Linked List:<div class="formula-block code">void insertBegin(struct node *head, int value){
+    struct node*newnode=(structnode*)malloc(sizeof(struct node));
+    newnode-&gt;data = value;
+    head = newnode;
+    newnode-&gt;next = head;
+}</div>Identify the error in the above code and state the correction needed.
+@@a
+<p><strong>Error:</strong> head is changed <strong>before</strong> the link is made. So newnode-&gt;next points to newnode itself, and the old list is lost.</p>
+@@a
+<p><strong>Correction:</strong> exchange the two lines. Also, head is only a copy inside the function, so return the new head. The cast must be written <code>(struct node *)</code>.</p>
+@@a
+<div class="formula-block code">struct node *insertBegin(struct node *head, int value) {
+    struct node *newnode = (struct node *)malloc(sizeof(struct node));
+    newnode-&gt;data = value;
+    newnode-&gt;next = head;      /* first link to the old list */
+    head = newnode;            /* then move head */
+    return head;               /* give the new head to the caller */
+}</div>
+@@end
+
+@@q 1.3|2|Output of a recursive function
+What is the output of the following function in which the start is pointing to the first node of the following linked list: 1-&gt;2-&gt;3-&gt;4-&gt;5-&gt;6?<div class="formula-block code">void fun(struct node* start){
+    if(start == NULL)
+        return;
+    printf("%d ", start-&gt;data);
+    if(start-&gt;next != NULL)
+        fun(start-&gt;next-&gt;next);
+    printf("%d ", start-&gt;data);
+}</div>
+@@a
+<div class="formula-block">1 3 5 5 3 1</div>
+@@a
+<p>Each call jumps two nodes: 1, 3, 5. The call after 5 gets NULL and returns. Then the second printf of each call runs in reverse order: 5, 3, 1.</p>
+@@end
+
+@@q 1.4|2|Deletion needs traversal
+Explain why deletion in the middle of a linked list requires traversal?
+@@a
+<p>To delete a node, the <strong>node before it</strong> must be linked to the node after it. The nodes are not in continuous memory, so there is no index to reach that node directly. We must start at head and follow the links one by one. This takes O(n) time. The change of the link itself takes O(1).</p>
+@@end
+
+@@q 1.5|2|Types of binary tree
+Analyse the following structures and identify the type of binary tree they represent.<div class="svg-wrap"><p class="diagram-hint">Swipe or scroll sideways to read the full diagram.</p><div class="diagram-scroll wide" tabindex="0" role="region" aria-label="Scrollable diagram"><svg viewBox="0 0 845 292" width="845" role="img" aria-label="The four trees of the question." font-family="Inter, sans-serif"><g transform="translate(0 26)"><line x1="59" y1="100" x2="32" y2="166" stroke="#1C1E21" stroke-width="1.6"/><line x1="59" y1="100" x2="86" y2="166" stroke="#1C1E21" stroke-width="1.6"/><line x1="99.5" y1="34" x2="59" y2="100" stroke="#1C1E21" stroke-width="1.6"/><line x1="99.5" y1="34" x2="140" y2="100" stroke="#1C1E21" stroke-width="1.6"/><rect x="14.0" y="148" width="36" height="36" rx="18" fill="#E4F3F0" stroke="#12796F" stroke-width="1.8"/><text x="32" y="171" font-size="14" font-weight="600" fill="#1C1E21" text-anchor="middle">4</text><rect x="68.0" y="148" width="36" height="36" rx="18" fill="#E4F3F0" stroke="#12796F" stroke-width="1.8"/><text x="86" y="171" font-size="14" font-weight="600" fill="#1C1E21" text-anchor="middle">5</text><rect x="41.0" y="82" width="36" height="36" rx="18" fill="#E4F3F0" stroke="#12796F" stroke-width="1.8"/><text x="59" y="105" font-size="14" font-weight="600" fill="#1C1E21" text-anchor="middle">2</text><rect x="122.0" y="82" width="36" height="36" rx="18" fill="#E4F3F0" stroke="#12796F" stroke-width="1.8"/><text x="140" y="105" font-size="14" font-weight="600" fill="#1C1E21" text-anchor="middle">3</text><rect x="81.5" y="16" width="36" height="36" rx="18" fill="#E4F3F0" stroke="#12796F" stroke-width="1.8"/><text x="99.5" y="39" font-size="14" font-weight="600" fill="#1C1E21" text-anchor="middle">1</text></g><text x="86" y="18" font-size="13" font-weight="600" fill="#5B6169" text-anchor="middle">(a)</text><g transform="translate(202 26)"><line x1="59" y1="100" x2="32" y2="166" stroke="#1C1E21" stroke-width="1.6"/><line x1="59" y1="100" x2="86" y2="166" stroke="#1C1E21" stroke-width="1.6"/><line x1="167" y1="100" x2="140" y2="166" stroke="#1C1E21" stroke-width="1.6"/><line x1="113" y1="34" x2="59" y2="100" stroke="#1C1E21" stroke-width="1.6"/><line x1="113" y1="34" x2="167" y2="100" stroke="#1C1E21" stroke-width="1.6"/><rect x="14.0" y="148" width="36" height="36" rx="18" fill="#E4F3F0" stroke="#12796F" stroke-width="1.8"/><text x="32" y="171" font-size="14" font-weight="600" fill="#1C1E21" text-anchor="middle">4</text><rect x="68.0" y="148" width="36" height="36" rx="18" fill="#E4F3F0" stroke="#12796F" stroke-width="1.8"/><text x="86" y="171" font-size="14" font-weight="600" fill="#1C1E21" text-anchor="middle">5</text><rect x="41.0" y="82" width="36" height="36" rx="18" fill="#E4F3F0" stroke="#12796F" stroke-width="1.8"/><text x="59" y="105" font-size="14" font-weight="600" fill="#1C1E21" text-anchor="middle">2</text><rect x="122.0" y="148" width="36" height="36" rx="18" fill="#E4F3F0" stroke="#12796F" stroke-width="1.8"/><text x="140" y="171" font-size="14" font-weight="600" fill="#1C1E21" text-anchor="middle">6</text><rect x="149.0" y="82" width="36" height="36" rx="18" fill="#E4F3F0" stroke="#12796F" stroke-width="1.8"/><text x="167" y="105" font-size="14" font-weight="600" fill="#1C1E21" text-anchor="middle">3</text><rect x="95.0" y="16" width="36" height="36" rx="18" fill="#E4F3F0" stroke="#12796F" stroke-width="1.8"/><text x="113" y="39" font-size="14" font-weight="600" fill="#1C1E21" text-anchor="middle">1</text></g><text x="301.5" y="18" font-size="13" font-weight="600" fill="#5B6169" text-anchor="middle">(b)</text><g transform="translate(431 26)"><line x1="59" y1="166" x2="32" y2="232" stroke="#1C1E21" stroke-width="1.6"/><line x1="91.4" y1="100" x2="59" y2="166" stroke="#1C1E21" stroke-width="1.6"/><line x1="126.5" y1="34" x2="91.4" y2="100" stroke="#1C1E21" stroke-width="1.6"/><rect x="14.0" y="214" width="36" height="36" rx="18" fill="#E4F3F0" stroke="#12796F" stroke-width="1.8"/><text x="32" y="237" font-size="14" font-weight="600" fill="#1C1E21" text-anchor="middle">H</text><rect x="41.0" y="148" width="36" height="36" rx="18" fill="#E4F3F0" stroke="#12796F" stroke-width="1.8"/><text x="59" y="171" font-size="14" font-weight="600" fill="#1C1E21" text-anchor="middle">E</text><rect x="73.4" y="82" width="36" height="36" rx="18" fill="#E4F3F0" stroke="#12796F" stroke-width="1.8"/><text x="91.4" y="105" font-size="14" font-weight="600" fill="#1C1E21" text-anchor="middle">B</text><rect x="108.5" y="16" width="36" height="36" rx="18" fill="#E4F3F0" stroke="#12796F" stroke-width="1.8"/><text x="126.5" y="39" font-size="14" font-weight="600" fill="#1C1E21" text-anchor="middle">B</text></g><text x="510" y="18" font-size="13" font-weight="600" fill="#5B6169" text-anchor="middle">(c)</text><g transform="translate(619 26)"><line x1="59" y1="100" x2="32" y2="166" stroke="#1C1E21" stroke-width="1.6"/><line x1="59" y1="100" x2="86" y2="166" stroke="#1C1E21" stroke-width="1.6"/><line x1="167" y1="100" x2="140" y2="166" stroke="#1C1E21" stroke-width="1.6"/><line x1="167" y1="100" x2="194" y2="166" stroke="#1C1E21" stroke-width="1.6"/><line x1="113" y1="34" x2="59" y2="100" stroke="#1C1E21" stroke-width="1.6"/><line x1="113" y1="34" x2="167" y2="100" stroke="#1C1E21" stroke-width="1.6"/><rect x="14.0" y="148" width="36" height="36" rx="18" fill="#E4F3F0" stroke="#12796F" stroke-width="1.8"/><text x="32" y="171" font-size="14" font-weight="600" fill="#1C1E21" text-anchor="middle">4</text><rect x="68.0" y="148" width="36" height="36" rx="18" fill="#E4F3F0" stroke="#12796F" stroke-width="1.8"/><text x="86" y="171" font-size="14" font-weight="600" fill="#1C1E21" text-anchor="middle">5</text><rect x="41.0" y="82" width="36" height="36" rx="18" fill="#E4F3F0" stroke="#12796F" stroke-width="1.8"/><text x="59" y="105" font-size="14" font-weight="600" fill="#1C1E21" text-anchor="middle">2</text><rect x="122.0" y="148" width="36" height="36" rx="18" fill="#E4F3F0" stroke="#12796F" stroke-width="1.8"/><text x="140" y="171" font-size="14" font-weight="600" fill="#1C1E21" text-anchor="middle">6</text><rect x="176.0" y="148" width="36" height="36" rx="18" fill="#E4F3F0" stroke="#12796F" stroke-width="1.8"/><text x="194" y="171" font-size="14" font-weight="600" fill="#1C1E21" text-anchor="middle">7</text><rect x="149.0" y="82" width="36" height="36" rx="18" fill="#E4F3F0" stroke="#12796F" stroke-width="1.8"/><text x="167" y="105" font-size="14" font-weight="600" fill="#1C1E21" text-anchor="middle">3</text><rect x="95.0" y="16" width="36" height="36" rx="18" fill="#E4F3F0" stroke="#12796F" stroke-width="1.8"/><text x="113" y="39" font-size="14" font-weight="600" fill="#1C1E21" text-anchor="middle">1</text></g><text x="732" y="18" font-size="13" font-weight="600" fill="#5B6169" text-anchor="middle">(d)</text></svg></div><div class="cap">Fig #. The four trees of the question.</div></div>
+@@a
+<ul><li>(a) <strong>Strictly (full) binary tree</strong>: every node has 0 or 2 children. (Its last level is also filled from the left, so it is complete too.)</li><li>(b) <strong>Complete binary tree</strong>: all levels are full except the last, which is filled from the left. It is not strict, because 3 has one child.</li><li>(c) <strong>Left-skewed tree</strong>: every node has only a left child.</li><li>(d) <strong>Perfect binary tree</strong>: every level is full.</li></ul>
+@@end
+
+@@q 1a|4|malloc and calloc
+Discuss any 2 key distinctions between memory allocation using malloc() and calloc() with example code.
+@@a
+<table><thead><tr><th></th><th>malloc()</th><th>calloc()</th></tr></thead><tbody><tr><td>1. Starting value</td><td>Not set: the memory has garbage values</td><td>All bytes are 0</td></tr><tr><td>2. Arguments</td><td>One: the total number of bytes</td><td>Two: number of elements and size of each</td></tr></tbody></table>
+@@a
+<div class="formula-block code">#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+
+int main() {
+    int n = 5;
+    int *a = (int *)malloc(n * sizeof(int));     /* one argument: bytes */
+    int *b = (int *)calloc(n, sizeof(int));      /* two arguments: count, size */
+    if (a == NULL || b == NULL) {
+        printf("Memory not available\n");
+        return 1;
+    }
+    for (int i = 0; i &lt; n; i++)
+        a[i] = 0;                                /* malloc: we must set the values */
+    for (int i = 0; i &lt; n; i++)
+        printf("%d %d\n", a[i], b[i]);           /* calloc: already 0 */
+    free(a);
+    free(b);
+    return 0;
+}</div>
+@@a
+<p>Both return the address of the first byte, or NULL if there is no memory. calloc() can be a little slower because it clears the memory.</p>
+@@end
+
+@@q 1b|6|Second last node
+Given the following Singly Linked List, write a C code snippet to locate and return the second last node.<div class="svg-wrap"><p class="diagram-hint">Swipe or scroll sideways to read the full diagram.</p><div class="diagram-scroll wide" tabindex="0" role="region" aria-label="Scrollable diagram"><svg viewBox="0 0 606 90" width="606" role="img" aria-label="The given list." font-family="Inter, sans-serif"><rect x="14" y="40" width="34" height="34" rx="6" fill="#E4F3F0" stroke="#12796F" stroke-width="1.6"/><text x="31" y="62" font-size="14" font-weight="600" fill="#1C1E21" text-anchor="middle">7</text><rect x="48" y="40" width="26" height="34" rx="6" fill="#FFFFFF" stroke="#1C1E21" stroke-width="1.6"/><line x1="61" y1="57" x2="101" y2="57" stroke="#1C1E21" stroke-width="1.6"/><polygon points="106,57 97.0,53.0 97.0,61.0" fill="#1C1E21"/><rect x="106" y="40" width="34" height="34" rx="6" fill="#E4F3F0" stroke="#12796F" stroke-width="1.6"/><text x="123" y="62" font-size="14" font-weight="600" fill="#1C1E21" text-anchor="middle">3</text><rect x="140" y="40" width="26" height="34" rx="6" fill="#FFFFFF" stroke="#1C1E21" stroke-width="1.6"/><line x1="153" y1="57" x2="193" y2="57" stroke="#1C1E21" stroke-width="1.6"/><polygon points="198,57 189.0,53.0 189.0,61.0" fill="#1C1E21"/><rect x="198" y="40" width="34" height="34" rx="6" fill="#E4F3F0" stroke="#12796F" stroke-width="1.6"/><text x="215" y="62" font-size="14" font-weight="600" fill="#1C1E21" text-anchor="middle">12</text><rect x="232" y="40" width="26" height="34" rx="6" fill="#FFFFFF" stroke="#1C1E21" stroke-width="1.6"/><line x1="245" y1="57" x2="285" y2="57" stroke="#1C1E21" stroke-width="1.6"/><polygon points="290,57 281.0,53.0 281.0,61.0" fill="#1C1E21"/><rect x="290" y="40" width="34" height="34" rx="6" fill="#E4F3F0" stroke="#12796F" stroke-width="1.6"/><text x="307" y="62" font-size="14" font-weight="600" fill="#1C1E21" text-anchor="middle">8</text><rect x="324" y="40" width="26" height="34" rx="6" fill="#FFFFFF" stroke="#1C1E21" stroke-width="1.6"/><line x1="337" y1="57" x2="377" y2="57" stroke="#1C1E21" stroke-width="1.6"/><polygon points="382,57 373.0,53.0 373.0,61.0" fill="#1C1E21"/><rect x="382" y="40" width="34" height="34" rx="6" fill="#E4F3F0" stroke="#12796F" stroke-width="1.6"/><text x="399" y="62" font-size="14" font-weight="600" fill="#1C1E21" text-anchor="middle">4</text><rect x="416" y="40" width="26" height="34" rx="6" fill="#FFFFFF" stroke="#1C1E21" stroke-width="1.6"/><line x1="429" y1="57" x2="469" y2="57" stroke="#1C1E21" stroke-width="1.6"/><polygon points="474,57 465.0,53.0 465.0,61.0" fill="#1C1E21"/><rect x="474" y="40" width="34" height="34" rx="6" fill="#E4F3F0" stroke="#12796F" stroke-width="1.6"/><text x="491" y="62" font-size="14" font-weight="600" fill="#1C1E21" text-anchor="middle">9</text><rect x="508" y="40" width="26" height="34" rx="6" fill="#FFFFFF" stroke="#1C1E21" stroke-width="1.6"/><line x1="521" y1="57" x2="555" y2="57" stroke="#1C1E21" stroke-width="1.6"/><polygon points="560,57 551.0,53.0 551.0,61.0" fill="#1C1E21"/><text x="580" y="62" font-size="13" font-weight="500" fill="#1C1E21" text-anchor="middle">NULL</text><text x="31" y="28" font-size="13" font-weight="600" fill="#1D4E89" text-anchor="middle">head</text><text x="491" y="28" font-size="13" font-weight="600" fill="#93316B" text-anchor="middle">tail</text></svg></div><div class="cap">Fig #. The given list.</div></div>
+@@a
+<p>Move p forward until the node after p is the last one, that is until p-&gt;next-&gt;next is NULL.</p>
+@@a
+<div class="formula-block code">struct node {
+    int data;
+    struct node *next;
+};
+
+struct node *secondLast(struct node *head) {
+    if (head == NULL || head-&gt;next == NULL)
+        return NULL;                       /* fewer than two nodes */
+    struct node *p = head;
+    while (p-&gt;next-&gt;next != NULL)          /* stop when p-&gt;next is the last node */
+        p = p-&gt;next;
+    return p;
+}</div>
+@@a
+<p><strong>Trace:</strong> p moves 7 → 3 → 12 → 8 → 4. At 4, the next node is 9 and its next is NULL, so the function returns the node <strong>4</strong>. Time O(n).</p>
+@@end
+
+@@q 2a|4|Insert at the beginning, circular list
+Write an algorithm to insert a node at the beginning of the circular singly linked list.
+@@a
+<p>Keep a pointer <em>last</em> to the last node. Then last-&gt;next is the first node, and no traversal is needed.</p>
+@@a
+<ol><li>Create a new node. If there is no memory, stop.</li><li>Store the item in newnode-&gt;data.</li><li>If the list is empty (last = NULL): set newnode-&gt;next = newnode and last = newnode. Stop.</li><li>Set newnode-&gt;next = last-&gt;next (the old first node).</li><li>Set last-&gt;next = newnode. The new node is now the first node.</li></ol>
+@@a
+<div class="formula-block code">struct node *insertBegin(struct node *last, int item) {
+    struct node *newnode = (struct node *)malloc(sizeof(struct node));
+    newnode-&gt;data = item;
+    if (last == NULL) {                /* empty list */
+        newnode-&gt;next = newnode;
+        return newnode;                /* it is also the last node */
+    }
+    newnode-&gt;next = last-&gt;next;        /* point to the old first node */
+    last-&gt;next = newnode;              /* the last node points to the new one */
+    return last;
+}</div>
+@@a
+<p>Time O(1). If only <em>head</em> is kept, first walk to the last node, which takes O(n).</p>
+@@end
+
+@@q 2b|6|Merge two sorted lists
+Complete the following C code snippet that merges two sorted singly linked lists (s1 and s2) into a single sorted linked list and returns the resulting list. Assume the node structure is defined as having integer data and a link pointer to the next node in the list.<div class="formula-block code">struct node *merge(struct node *s1, struct node *s2)
+{ }</div>Input: list1 1-&gt;4-&gt;7-&gt;8 and list2 2-&gt;3-&gt;5-&gt;10<br>Output: resultant list 1-&gt;2-&gt;3-&gt;4-&gt;5-&gt;7-&gt;8-&gt;10
+@@a
+<p>Compare the first nodes of both lists. Join the smaller one to the result and move ahead in that list. When one list ends, join the rest of the other.</p>
+@@a
+<div class="formula-block code">struct node *merge(struct node *s1, struct node *s2) {
+    struct node *head, *tail;
+    if (s1 == NULL) return s2;
+    if (s2 == NULL) return s1;
+
+    if (s1-&gt;data &lt;= s2-&gt;data) { head = s1; s1 = s1-&gt;link; }   /* first node */
+    else                      { head = s2; s2 = s2-&gt;link; }
+    tail = head;
+
+    while (s1 != NULL &amp;&amp; s2 != NULL) {
+        if (s1-&gt;data &lt;= s2-&gt;data) { tail-&gt;link = s1; s1 = s1-&gt;link; }
+        else                      { tail-&gt;link = s2; s2 = s2-&gt;link; }
+        tail = tail-&gt;link;
+    }
+    tail-&gt;link = (s1 != NULL) ? s1 : s2;                      /* the rest */
+    return head;
+}</div>
+@@a
+<div class="formula-block">1 -&gt; 2 -&gt; 3 -&gt; 4 -&gt; 5 -&gt; 7 -&gt; 8 -&gt; 10</div>
+@@a
+<p>No new nodes are made. Time O(m + n), extra space O(1).</p>
+@@end
+
+@@q 3a|4|Advantages of a doubly linked list
+List any four advantages of a doubly linked list compared to a singly linked list.
+@@a
+<ol><li>It can be read <strong>in both directions</strong>, forward and backward.</li><li>A node can be <strong>deleted in O(1)</strong> when its pointer is known, because prev gives the node before it.</li><li>A node can be <strong>inserted before</strong> a given node without walking from the head.</li><li>The <strong>last node can be deleted in O(1)</strong> if a tail pointer is kept, and the list can be printed in reverse without recursion or a stack.</li></ol>
+@@a
+<p>The cost is one more pointer in each node.</p>
+@@end
+
+@@q 3b|6|Add two long integers
+Two long positive integers are stored digit-by-digit using doubly linked lists (five digits per node). Write a C snippet to add them and store the result in a new doubly linked list.
+@@a
+<p>Each node holds five digits, so a node is one “digit” in base 100000. Start at the <strong>last nodes</strong> (lowest digits), add, keep <code>sum % 100000</code> and carry <code>sum / 100000</code>.</p>
+@@a
+<div class="formula-block code">struct node {
+    int data;                        /* up to five digits: 0 to 99999 */
+    struct node *prev, *next;
+};
+
+struct node *insertFront(struct node *head, int value) {
+    struct node *p = (struct node *)malloc(sizeof(struct node));
+    p-&gt;data = value;
+    p-&gt;prev = NULL;
+    p-&gt;next = head;
+    if (head != NULL) head-&gt;prev = p;
+    return p;
+}
+
+struct node *lastNode(struct node *p) {
+    while (p != NULL &amp;&amp; p-&gt;next != NULL) p = p-&gt;next;
+    return p;
+}
+
+struct node *add(struct node *a, struct node *b) {
+    struct node *result = NULL;
+    int carry = 0;
+    a = lastNode(a);                 /* start from the lowest digits */
+    b = lastNode(b);
+    while (a != NULL || b != NULL || carry != 0) {
+        int sum = carry;
+        if (a != NULL) { sum += a-&gt;data; a = a-&gt;prev; }
+        if (b != NULL) { sum += b-&gt;data; b = b-&gt;prev; }
+        result = insertFront(result, sum % 100000);
+        carry = sum / 100000;
+    }
+    return result;
+}
+
+void display(struct node *p) {
+    if (p == NULL) return;
+    printf("%d", p-&gt;data);                                  /* first node */
+    for (p = p-&gt;next; p != NULL; p = p-&gt;next)
+        printf("%05d", p-&gt;data);                            /* keep the zeros */
+    printf("\n");
+}</div>
+@@a
+<p><strong>Example:</strong> 1234567899999 + 5432100001</p>
+@@a
+<table><thead><tr><th></th><th>Node 1</th><th>Node 2</th><th>Node 3</th></tr></thead><tbody><tr><td>First number</td><td>123</td><td>45678</td><td>99999</td></tr><tr><td>Second number</td><td>–</td><td>54321</td><td>00001</td></tr><tr><td>Carry in</td><td>1</td><td>1</td><td>0</td></tr><tr><td><strong>Result</strong></td><td><strong>124</strong></td><td><strong>00000</strong></td><td><strong>00000</strong></td></tr></tbody></table>
+@@a
+<div class="formula-block">1240000000000</div>
+@@end
+
+@@q 4|10|Music playlist
+A mobile Music Player Application needs to manage a playlist of songs. The application should support the following operations:<br>1. Play the next song.<br>2. Play the previous song.<br>3. Insert a new song at any position.<br>4. Delete any song from the playlist.<br>5. Continuously loop the playlist so that after the last song, the first song starts automatically.<br>6. Allow smooth navigation both forward and backward.<br>Question:<br>a) Identify the suitable data structure to implement the above scenario. (1 mark)<br>b) Write a C program to manage a music playlist by adding new songs, deleting existing songs, and playing all songs in the list.
+@@a
+<p><strong>a) Circular doubly linked list.</strong> <em>next</em> and <em>prev</em> allow moving both ways. The circle starts the first song after the last. Songs can be added or removed by changing links only.</p>
+@@a
+<div class="svg-wrap"><div class="diagram-scroll" tabindex="0" role="region" aria-label="Scrollable diagram"><svg viewBox="0 0 530 130" width="530" role="img" aria-label="Playlist as a circular doubly linked list." font-family="Inter, sans-serif"><rect x="20" y="46" width="84" height="36" rx="6" fill="#E4F3F0" stroke="#12796F" stroke-width="1.6"/><text x="62" y="69" font-size="14" font-weight="600" fill="#1C1E21" text-anchor="middle">SongA</text><rect x="150" y="46" width="84" height="36" rx="6" fill="#E4F3F0" stroke="#12796F" stroke-width="1.6"/><text x="192" y="69" font-size="14" font-weight="600" fill="#1C1E21" text-anchor="middle">SongB</text><rect x="280" y="46" width="84" height="36" rx="6" fill="#E4F3F0" stroke="#12796F" stroke-width="1.6"/><text x="322" y="69" font-size="14" font-weight="600" fill="#1C1E21" text-anchor="middle">SongC</text><rect x="410" y="46" width="84" height="36" rx="6" fill="#E4F3F0" stroke="#12796F" stroke-width="1.6"/><text x="452" y="69" font-size="14" font-weight="600" fill="#1C1E21" text-anchor="middle">SongD</text><line x1="104" y1="56" x2="145" y2="56" stroke="#1C1E21" stroke-width="1.6"/><polygon points="150,56 141.0,52.0 141.0,60.0" fill="#1C1E21"/><line x1="150" y1="72" x2="109" y2="72" stroke="#1C1E21" stroke-width="1.6"/><polygon points="104,72 113.0,76.0 113.0,68.0" fill="#1C1E21"/><line x1="234" y1="56" x2="275" y2="56" stroke="#1C1E21" stroke-width="1.6"/><polygon points="280,56 271.0,52.0 271.0,60.0" fill="#1C1E21"/><line x1="280" y1="72" x2="239" y2="72" stroke="#1C1E21" stroke-width="1.6"/><polygon points="234,72 243.0,76.0 243.0,68.0" fill="#1C1E21"/><line x1="364" y1="56" x2="405" y2="56" stroke="#1C1E21" stroke-width="1.6"/><polygon points="410,56 401.0,52.0 401.0,60.0" fill="#1C1E21"/><line x1="410" y1="72" x2="369" y2="72" stroke="#1C1E21" stroke-width="1.6"/><polygon points="364,72 373.0,76.0 373.0,68.0" fill="#1C1E21"/><line x1="494" y1="56" x2="512" y2="56" stroke="#1D4E89" stroke-width="1.6"/><line x1="512" y1="56" x2="512" y2="24" stroke="#1D4E89" stroke-width="1.6"/><line x1="512" y1="24" x2="48" y2="24" stroke="#1D4E89" stroke-width="1.6"/><line x1="48" y1="24" x2="48" y2="41" stroke="#1D4E89" stroke-width="1.6"/><polygon points="48,46 52.0,37.0 44.0,37.0" fill="#1D4E89"/><text x="280" y="17" font-size="12" font-weight="600" fill="#1D4E89" text-anchor="middle">next of the last song = first song</text><line x1="76" y1="82" x2="76" y2="104" stroke="#93316B" stroke-width="1.6"/><line x1="76" y1="104" x2="452" y2="104" stroke="#93316B" stroke-width="1.6"/><line x1="452" y1="104" x2="452" y2="87" stroke="#93316B" stroke-width="1.6"/><polygon points="452,82 448.0,91.0 456.0,91.0" fill="#93316B"/><text x="264" y="121" font-size="12" font-weight="600" fill="#93316B" text-anchor="middle">prev of the first song = last song</text></svg></div><div class="cap">Fig #. Playlist as a circular doubly linked list.</div></div>
+@@a
+<p><strong>b) Program</strong></p>
+@@a
+<div class="formula-block code">#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+#include &lt;string.h&gt;
+
+struct song {
+    char name[40];
+    struct song *prev, *next;
+};
+struct song *first = NULL, *current = NULL;
+int count = 0;
+
+void addSong(char name[], int pos) {            /* pos = 1, 2, ..., count + 1 */
+    if (pos &lt; 1 || pos &gt; count + 1) {
+        printf("Invalid position\n");
+        return;
+    }
+    struct song *s = (struct song *)malloc(sizeof(struct song));
+    strcpy(s-&gt;name, name);
+    if (first == NULL) {                        /* the only song */
+        s-&gt;prev = s-&gt;next = s;
+        first = current = s;
+    } else {
+        struct song *p = first;                 /* s goes before p */
+        for (int i = 1; i &lt; pos; i++) p = p-&gt;next;
+        s-&gt;next = p;
+        s-&gt;prev = p-&gt;prev;
+        p-&gt;prev-&gt;next = s;
+        p-&gt;prev = s;
+        if (pos == 1) first = s;
+    }
+    count++;
+}
+
+void deleteSong(char name[]) {
+    struct song *p = first;
+    for (int i = 0; i &lt; count; i++, p = p-&gt;next) {
+        if (strcmp(p-&gt;name, name) == 0) {
+            if (count == 1) first = current = NULL;
+            else {
+                p-&gt;prev-&gt;next = p-&gt;next;
+                p-&gt;next-&gt;prev = p-&gt;prev;
+                if (p == first) first = p-&gt;next;
+                if (p == current) current = p-&gt;next;
+            }
+            free(p);
+            count--;
+            printf("Deleted %s\n", name);
+            return;
+        }
+    }
+    printf("%s is not in the playlist\n", name);
+}
+
+void playNext() {
+    if (current == NULL) { printf("Playlist is empty\n"); return; }
+    current = current-&gt;next;                    /* after the last comes the first */
+    printf("Playing %s\n", current-&gt;name);
+}
+
+void playPrevious() {
+    if (current == NULL) { printf("Playlist is empty\n"); return; }
+    current = current-&gt;prev;
+    printf("Playing %s\n", current-&gt;name);
+}
+
+void playAll() {
+    if (first == NULL) { printf("Playlist is empty\n"); return; }
+    struct song *p = first;
+    do {
+        printf("%s -&gt; ", p-&gt;name);
+        p = p-&gt;next;
+    } while (p != first);
+    printf("back to %s\n", first-&gt;name);
+}
+
+int main() {
+    addSong("SongA", 1);
+    addSong("SongB", 2);
+    addSong("SongD", 3);
+    addSong("SongC", 3);                        /* insert in the middle */
+    playAll();
+    playNext();
+    playPrevious();
+    playPrevious();                             /* first song back to the last */
+    deleteSong("SongB");
+    playAll();
+    return 0;
+}</div>
+@@a
+<p><strong>Output</strong></p><div class="formula-block">SongA -&gt; SongB -&gt; SongC -&gt; SongD -&gt; back to SongA
+Playing SongB
+Playing SongA
+Playing SongD
+Deleted SongB
+SongA -&gt; SongC -&gt; SongD -&gt; back to SongA</div>
+@@end
+
+@@q 5a|5|Strictly and complete binary tree
+What are the conditions that must be satisfied for a tree to be called a Strictly Binary tree? Distinguish between Strictly binary tree and complete binary tree.
+@@a
+<p><strong>Conditions for a strictly binary tree</strong></p>
+@@a
+<ul><li>It is a binary tree: every node has at most two children.</li><li>Every node that is not a leaf has <strong>exactly two</strong> children. No node has one child.</li></ul>
+@@a
+<p>So with n leaves it always has 2n − 1 nodes.</p>
+@@a
+<div class="svg-wrap"><div class="diagram-scroll" tabindex="0" role="region" aria-label="Scrollable diagram"><svg viewBox="0 0 514 226" width="514" role="img" aria-label="One example of each." font-family="Inter, sans-serif"><g transform="translate(35 26)"><line x1="113" y1="100" x2="86" y2="166" stroke="#1C1E21" stroke-width="1.6"/><line x1="113" y1="100" x2="140" y2="166" stroke="#1C1E21" stroke-width="1.6"/><line x1="72.5" y1="34" x2="32" y2="100" stroke="#1C1E21" stroke-width="1.6"/><line x1="72.5" y1="34" x2="113" y2="100" stroke="#1C1E21" stroke-width="1.6"/><rect x="14.0" y="82" width="36" height="36" rx="18" fill="#E4F3F0" stroke="#12796F" stroke-width="1.8"/><text x="32" y="105" font-size="14" font-weight="600" fill="#1C1E21" text-anchor="middle">B</text><rect x="68.0" y="148" width="36" height="36" rx="18" fill="#E4F3F0" stroke="#12796F" stroke-width="1.8"/><text x="86" y="171" font-size="14" font-weight="600" fill="#1C1E21" text-anchor="middle">D</text><rect x="122.0" y="148" width="36" height="36" rx="18" fill="#E4F3F0" stroke="#12796F" stroke-width="1.8"/><text x="140" y="171" font-size="14" font-weight="600" fill="#1C1E21" text-anchor="middle">E</text><rect x="95.0" y="82" width="36" height="36" rx="18" fill="#E4F3F0" stroke="#12796F" stroke-width="1.8"/><text x="113" y="105" font-size="14" font-weight="600" fill="#1C1E21" text-anchor="middle">C</text><rect x="54.5" y="16" width="36" height="36" rx="18" fill="#E4F3F0" stroke="#12796F" stroke-width="1.8"/><text x="72.5" y="39" font-size="14" font-weight="600" fill="#1C1E21" text-anchor="middle">A</text></g><text x="121" y="18" font-size="13" font-weight="600" fill="#5B6169" text-anchor="middle">Strictly binary, not complete</text><g transform="translate(315 26)"><line x1="59" y1="100" x2="32" y2="166" stroke="#1C1E21" stroke-width="1.6"/><line x1="91.4" y1="34" x2="59" y2="100" stroke="#1C1E21" stroke-width="1.6"/><line x1="91.4" y1="34" x2="123.8" y2="100" stroke="#1C1E21" stroke-width="1.6"/><rect x="14.0" y="148" width="36" height="36" rx="18" fill="#E4F3F0" stroke="#12796F" stroke-width="1.8"/><text x="32" y="171" font-size="14" font-weight="600" fill="#1C1E21" text-anchor="middle">D</text><rect x="41.0" y="82" width="36" height="36" rx="18" fill="#E4F3F0" stroke="#12796F" stroke-width="1.8"/><text x="59" y="105" font-size="14" font-weight="600" fill="#1C1E21" text-anchor="middle">B</text><rect x="105.8" y="82" width="36" height="36" rx="18" fill="#E4F3F0" stroke="#12796F" stroke-width="1.8"/><text x="123.8" y="105" font-size="14" font-weight="600" fill="#1C1E21" text-anchor="middle">C</text><rect x="73.4" y="16" width="36" height="36" rx="18" fill="#E4F3F0" stroke="#12796F" stroke-width="1.8"/><text x="91.4" y="39" font-size="14" font-weight="600" fill="#1C1E21" text-anchor="middle">A</text></g><text x="393" y="18" font-size="13" font-weight="600" fill="#5B6169" text-anchor="middle">Complete, not strictly binary</text></svg></div><div class="cap">Fig #. One example of each.</div></div>
+@@a
+<table><thead><tr><th>Strictly binary tree</th><th>Complete binary tree</th></tr></thead><tbody><tr><td>Rule about <strong>children</strong>: 0 or 2 for each node.</td><td>Rule about <strong>levels</strong>: all levels are full, except perhaps the last.</td></tr><tr><td>Leaves can be on any level.</td><td>Leaves are only on the last two levels, filled from the left.</td></tr><tr><td>A node with one child is not allowed.</td><td>At most one node can have a single (left) child.</td></tr><tr><td>May waste space in an array.</td><td>Fits in an array without gaps, as in a heap.</td></tr></tbody></table>
+@@a
+<p>Some books call a tree complete only if all leaves are on the same level, and call the second type “almost complete”.</p>
+@@end
+
+@@q 5b|5|Internal nodes, successors, degree
+Consider the following tree.<div class="svg-wrap"><div class="diagram-scroll" tabindex="0" role="region" aria-label="Scrollable diagram"><svg viewBox="0 0 358 266" width="358" role="img" aria-label="The given tree." font-family="Inter, sans-serif"><line x1="58" y1="166" x2="32" y2="232" stroke="#1C1E21" stroke-width="1.6"/><line x1="58" y1="166" x2="84" y2="232" stroke="#1C1E21" stroke-width="1.6"/><line x1="162" y1="166" x2="136" y2="232" stroke="#1C1E21" stroke-width="1.6"/><line x1="162" y1="166" x2="188" y2="232" stroke="#1C1E21" stroke-width="1.6"/><line x1="110" y1="100" x2="58" y2="166" stroke="#1C1E21" stroke-width="1.6"/><line x1="110" y1="100" x2="162" y2="166" stroke="#1C1E21" stroke-width="1.6"/><line x1="266" y1="166" x2="240" y2="232" stroke="#1C1E21" stroke-width="1.6"/><line x1="295.8" y1="100" x2="266" y2="166" stroke="#1C1E21" stroke-width="1.6"/><line x1="295.8" y1="100" x2="325.6" y2="166" stroke="#1C1E21" stroke-width="1.6"/><line x1="202.9" y1="34" x2="110" y2="100" stroke="#1C1E21" stroke-width="1.6"/><line x1="202.9" y1="34" x2="295.8" y2="100" stroke="#1C1E21" stroke-width="1.6"/><rect x="14.0" y="214" width="36" height="36" rx="18" fill="#E4F3F0" stroke="#12796F" stroke-width="1.8"/><text x="32" y="237" font-size="14" font-weight="600" fill="#1C1E21" text-anchor="middle">H</text><rect x="66.0" y="214" width="36" height="36" rx="18" fill="#E4F3F0" stroke="#12796F" stroke-width="1.8"/><text x="84" y="237" font-size="14" font-weight="600" fill="#1C1E21" text-anchor="middle">I</text><rect x="40.0" y="148" width="36" height="36" rx="18" fill="#E4F3F0" stroke="#12796F" stroke-width="1.8"/><text x="58" y="171" font-size="14" font-weight="600" fill="#1C1E21" text-anchor="middle">D</text><rect x="118.0" y="214" width="36" height="36" rx="18" fill="#E4F3F0" stroke="#12796F" stroke-width="1.8"/><text x="136" y="237" font-size="14" font-weight="600" fill="#1C1E21" text-anchor="middle">J</text><rect x="170.0" y="214" width="36" height="36" rx="18" fill="#E4F3F0" stroke="#12796F" stroke-width="1.8"/><text x="188" y="237" font-size="14" font-weight="600" fill="#1C1E21" text-anchor="middle">K</text><rect x="144.0" y="148" width="36" height="36" rx="18" fill="#E4F3F0" stroke="#12796F" stroke-width="1.8"/><text x="162" y="171" font-size="14" font-weight="600" fill="#1C1E21" text-anchor="middle">E</text><rect x="92.0" y="82" width="36" height="36" rx="18" fill="#E4F3F0" stroke="#12796F" stroke-width="1.8"/><text x="110" y="105" font-size="14" font-weight="600" fill="#1C1E21" text-anchor="middle">B</text><rect x="222.0" y="214" width="36" height="36" rx="18" fill="#E4F3F0" stroke="#12796F" stroke-width="1.8"/><text x="240" y="237" font-size="14" font-weight="600" fill="#1C1E21" text-anchor="middle">L</text><rect x="248.0" y="148" width="36" height="36" rx="18" fill="#E4F3F0" stroke="#12796F" stroke-width="1.8"/><text x="266" y="171" font-size="14" font-weight="600" fill="#1C1E21" text-anchor="middle">F</text><rect x="307.6" y="148" width="36" height="36" rx="18" fill="#E4F3F0" stroke="#12796F" stroke-width="1.8"/><text x="325.6" y="171" font-size="14" font-weight="600" fill="#1C1E21" text-anchor="middle">G</text><rect x="277.8" y="82" width="36" height="36" rx="18" fill="#E4F3F0" stroke="#12796F" stroke-width="1.8"/><text x="295.8" y="105" font-size="14" font-weight="600" fill="#1C1E21" text-anchor="middle">C</text><rect x="184.9" y="16" width="36" height="36" rx="18" fill="#E4F3F0" stroke="#12796F" stroke-width="1.8"/><text x="202.9" y="39" font-size="14" font-weight="600" fill="#1C1E21" text-anchor="middle">A</text></svg></div><div class="cap">Fig #. The given tree.</div></div>i. List all internal nodes (2m).<br>ii. List all successors of node B (2m).<br>iii. Find the degree of node B (1m).
+@@a
+<ul><li>i. Internal nodes (with at least one child): <strong>A, B, C, D, E, F</strong></li><li>ii. Successors (all descendants) of B: <strong>D, E, H, I, J, K</strong>. The direct ones (children) are D and E.</li><li>iii. Degree of B = number of its children = <strong>2</strong></li></ul>
+@@end

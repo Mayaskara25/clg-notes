@@ -1,0 +1,288 @@
+{
+ "title": "Test-III",
+ "year": "2025-26",
+ "date": "2026-01-13",
+ "date_text": "13 January 2026",
+ "marks": 60,
+ "time": "120 minutes",
+ "updated": "2026-12-23",
+ "images": [
+  {
+   "file": "2025-26-cie-3-p1.webp",
+   "w": 710,
+   "h": 1110,
+   "screened": "2026-12-23"
+  },
+  {
+   "file": "2025-26-cie-3-p2.webp",
+   "w": 738,
+   "h": 970,
+   "screened": "2026-12-23"
+  }
+ ]
+}
+@@q 1.1|2|Trie: nodes and branching
+A Trie is constructed using the following set of words: {go, gone, good, god}.<br>1. Determine the total number of Trie nodes created (excluding the root).<br>2. Identify the level at which the Trie branches into the maximum number of distinct paths.
+@@a
+<div class="svg-wrap"><div class="diagram-scroll" tabindex="0" role="region" aria-label="Scrollable diagram"><svg viewBox="0 0 210 332" width="210" role="img" aria-label="Trie of go, gone, good, god. Each node shows the letters read so far. Yellow nodes end a word." font-family="Inter, sans-serif"><line x1="101.5" y1="232" x2="101.5" y2="298" stroke="#1C1E21" stroke-width="1.6"/><line x1="169.5" y1="232" x2="169.5" y2="298" stroke="#1C1E21" stroke-width="1.6"/><line x1="102.5" y1="166" x2="35.5" y2="232" stroke="#1C1E21" stroke-width="1.6"/><line x1="102.5" y1="166" x2="101.5" y2="232" stroke="#1C1E21" stroke-width="1.6"/><line x1="102.5" y1="166" x2="169.5" y2="232" stroke="#1C1E21" stroke-width="1.6"/><line x1="102.5" y1="100" x2="102.5" y2="166" stroke="#1C1E21" stroke-width="1.6"/><line x1="102.5" y1="34" x2="102.5" y2="100" stroke="#1C1E21" stroke-width="1.6"/><rect x="14.0" y="214" width="43" height="36" rx="18" fill="#F7EEDD" stroke="#A66A0D" stroke-width="1.8"/><text x="35.5" y="237" font-size="14" font-weight="600" fill="#1C1E21" text-anchor="middle">god</text><rect x="75.5" y="280" width="52" height="36" rx="18" fill="#F7EEDD" stroke="#A66A0D" stroke-width="1.8"/><text x="101.5" y="303" font-size="14" font-weight="600" fill="#1C1E21" text-anchor="middle">gone</text><rect x="80.0" y="214" width="43" height="36" rx="18" fill="#E4F3F0" stroke="#12796F" stroke-width="1.8"/><text x="101.5" y="237" font-size="14" font-weight="600" fill="#1C1E21" text-anchor="middle">gon</text><rect x="143.5" y="280" width="52" height="36" rx="18" fill="#F7EEDD" stroke="#A66A0D" stroke-width="1.8"/><text x="169.5" y="303" font-size="14" font-weight="600" fill="#1C1E21" text-anchor="middle">good</text><rect x="148.0" y="214" width="43" height="36" rx="18" fill="#E4F3F0" stroke="#12796F" stroke-width="1.8"/><text x="169.5" y="237" font-size="14" font-weight="600" fill="#1C1E21" text-anchor="middle">goo</text><rect x="84.5" y="148" width="36" height="36" rx="18" fill="#F7EEDD" stroke="#A66A0D" stroke-width="1.8"/><text x="102.5" y="171" font-size="14" font-weight="600" fill="#1C1E21" text-anchor="middle">go</text><rect x="84.5" y="82" width="36" height="36" rx="18" fill="#E4F3F0" stroke="#12796F" stroke-width="1.8"/><text x="102.5" y="105" font-size="14" font-weight="600" fill="#1C1E21" text-anchor="middle">g</text><rect x="76.5" y="16" width="52" height="36" rx="18" fill="#E4F3F0" stroke="#12796F" stroke-width="1.8"/><text x="102.5" y="39" font-size="14" font-weight="600" fill="#1C1E21" text-anchor="middle">root</text></svg></div><div class="cap">Fig #. Trie of go, gone, good, god. Each node shows the letters read so far. Yellow nodes end a word.</div></div>
+@@a
+<ul><li>1. <strong>7 nodes</strong>: g, go, gon, gone, goo, good, god.</li><li>2. It branches the most after “go”: into <strong>three paths</strong> (d, n, o). With the root at level 0, the node “go” is at <strong>level 2</strong>, and its three children are at level 3.</li></ul>
+@@end
+
+@@q 1.2|2|Linear probing, size 7
+A hash table of size 7 uses the hash function and linear probing: h(k) = k mod 7. The following keys are inserted in order: 14, 21, 28, 35.<br>After all insertions:<br>1. Identify the index positions occupied by each key.<br>2. Determine which insertion causes the maximum number of probes.
+@@a
+<p>Every key gives k mod 7 = 0, so each one goes to the next free cell.</p>
+@@a
+<table><thead><tr><th>Key</th><th>Cells tried</th><th>Index</th><th>Probes</th></tr></thead><tbody><tr><td>14</td><td>0</td><td><strong>0</strong></td><td>1</td></tr><tr><td>21</td><td>0, 1</td><td><strong>1</strong></td><td>2</td></tr><tr><td>28</td><td>0, 1, 2</td><td><strong>2</strong></td><td>3</td></tr><tr><td>35</td><td>0, 1, 2, 3</td><td><strong>3</strong></td><td>4</td></tr></tbody></table>
+@@a
+<p>The last insertion, <strong>35</strong>, needs the most probes: <strong>4</strong>.</p>
+@@end
+
+@@q 1.3|2|Balance factor −2
+An AVL tree node has a balance factor of −2. Identify the possible imbalance case(s) and the corresponding rotation(s) needed.
+@@a
+<p>Balance factor = height of left − height of right. So −2 means the <strong>right side is too high</strong>.</p>
+@@a
+<table><thead><tr><th>Case</th><th>Balance factor of the right child</th><th>Rotation</th></tr></thead><tbody><tr><td><strong>RR</strong></td><td>−1 (or 0 after a deletion)</td><td>One <strong>left</strong> rotation</td></tr><tr><td><strong>RL</strong></td><td>+1</td><td><strong>Right</strong> rotation at the right child, then <strong>left</strong> rotation at the node</td></tr></tbody></table>
+@@end
+
+@@q 1.4|2|Adjacency matrix
+An adjacency matrix is used to represent a graph.<br>1. How does this representation distinguish between directed and undirected graphs?<br>2. What does a non-zero diagonal entry indicate?
+@@a
+<ul><li>1. In an <strong>undirected</strong> graph the matrix is always <strong>symmetric</strong>: A[i][j] = A[j][i]. In a <strong>directed</strong> graph A[i][j] shows only the edge i → j, so the matrix is usually not symmetric.</li><li>2. A non-zero A[i][i] is a <strong>self-loop</strong>: an edge from vertex i to itself.</li></ul>
+@@end
+
+@@q 1.5|2|BST and deletion of 30
+The following keys are inserted into a Binary Search Tree in the given order: 50, 30, 70, 20, 40, 60, 80.<br>1. Draw the resulting BST.<br>2. If the key 30 is deleted using Inorder successor replacement, identify the replacing node and justify the choice.
+@@a
+<div class="svg-wrap"><div class="diagram-scroll" tabindex="0" role="region" aria-label="Scrollable diagram"><svg viewBox="0 0 466 226" width="466" role="img" aria-label="The BST before and after the deletion." font-family="Inter, sans-serif"><g transform="translate(0 26)"><line x1="59" y1="100" x2="32" y2="166" stroke="#1C1E21" stroke-width="1.6"/><line x1="59" y1="100" x2="86" y2="166" stroke="#1C1E21" stroke-width="1.6"/><line x1="167" y1="100" x2="140" y2="166" stroke="#1C1E21" stroke-width="1.6"/><line x1="167" y1="100" x2="194" y2="166" stroke="#1C1E21" stroke-width="1.6"/><line x1="113" y1="34" x2="59" y2="100" stroke="#1C1E21" stroke-width="1.6"/><line x1="113" y1="34" x2="167" y2="100" stroke="#1C1E21" stroke-width="1.6"/><rect x="14.0" y="148" width="36" height="36" rx="18" fill="#E4F3F0" stroke="#12796F" stroke-width="1.8"/><text x="32" y="171" font-size="14" font-weight="600" fill="#1C1E21" text-anchor="middle">20</text><rect x="68.0" y="148" width="36" height="36" rx="18" fill="#E4F3F0" stroke="#12796F" stroke-width="1.8"/><text x="86" y="171" font-size="14" font-weight="600" fill="#1C1E21" text-anchor="middle">40</text><rect x="41.0" y="82" width="36" height="36" rx="18" fill="#F7EEDD" stroke="#A66A0D" stroke-width="1.8"/><text x="59" y="105" font-size="14" font-weight="600" fill="#1C1E21" text-anchor="middle">30</text><rect x="122.0" y="148" width="36" height="36" rx="18" fill="#E4F3F0" stroke="#12796F" stroke-width="1.8"/><text x="140" y="171" font-size="14" font-weight="600" fill="#1C1E21" text-anchor="middle">60</text><rect x="176.0" y="148" width="36" height="36" rx="18" fill="#E4F3F0" stroke="#12796F" stroke-width="1.8"/><text x="194" y="171" font-size="14" font-weight="600" fill="#1C1E21" text-anchor="middle">80</text><rect x="149.0" y="82" width="36" height="36" rx="18" fill="#E4F3F0" stroke="#12796F" stroke-width="1.8"/><text x="167" y="105" font-size="14" font-weight="600" fill="#1C1E21" text-anchor="middle">70</text><rect x="95.0" y="16" width="36" height="36" rx="18" fill="#E4F3F0" stroke="#12796F" stroke-width="1.8"/><text x="113" y="39" font-size="14" font-weight="600" fill="#1C1E21" text-anchor="middle">50</text></g><text x="113" y="18" font-size="13" font-weight="600" fill="#5B6169" text-anchor="middle">Before</text><g transform="translate(256 26)"><line x1="59" y1="100" x2="32" y2="166" stroke="#1C1E21" stroke-width="1.6"/><line x1="150.8" y1="100" x2="123.8" y2="166" stroke="#1C1E21" stroke-width="1.6"/><line x1="150.8" y1="100" x2="177.8" y2="166" stroke="#1C1E21" stroke-width="1.6"/><line x1="104.9" y1="34" x2="59" y2="100" stroke="#1C1E21" stroke-width="1.6"/><line x1="104.9" y1="34" x2="150.8" y2="100" stroke="#1C1E21" stroke-width="1.6"/><rect x="14.0" y="148" width="36" height="36" rx="18" fill="#E4F3F0" stroke="#12796F" stroke-width="1.8"/><text x="32" y="171" font-size="14" font-weight="600" fill="#1C1E21" text-anchor="middle">20</text><rect x="41.0" y="82" width="36" height="36" rx="18" fill="#F7EEDD" stroke="#A66A0D" stroke-width="1.8"/><text x="59" y="105" font-size="14" font-weight="600" fill="#1C1E21" text-anchor="middle">40</text><rect x="105.8" y="148" width="36" height="36" rx="18" fill="#E4F3F0" stroke="#12796F" stroke-width="1.8"/><text x="123.8" y="171" font-size="14" font-weight="600" fill="#1C1E21" text-anchor="middle">60</text><rect x="159.8" y="148" width="36" height="36" rx="18" fill="#E4F3F0" stroke="#12796F" stroke-width="1.8"/><text x="177.8" y="171" font-size="14" font-weight="600" fill="#1C1E21" text-anchor="middle">80</text><rect x="132.8" y="82" width="36" height="36" rx="18" fill="#E4F3F0" stroke="#12796F" stroke-width="1.8"/><text x="150.8" y="105" font-size="14" font-weight="600" fill="#1C1E21" text-anchor="middle">70</text><rect x="86.9" y="16" width="36" height="36" rx="18" fill="#E4F3F0" stroke="#12796F" stroke-width="1.8"/><text x="104.9" y="39" font-size="14" font-weight="600" fill="#1C1E21" text-anchor="middle">50</text></g><text x="361" y="18" font-size="13" font-weight="600" fill="#5B6169" text-anchor="middle">After deleting 30</text></svg></div><div class="cap">Fig #. The BST before and after the deletion.</div></div>
+@@a
+<p>The inorder is 20, 30, <strong>40</strong>, 50, 60, 70, 80. The next key after 30 is <strong>40</strong>, the smallest key in its right subtree. It is greater than 20 and smaller than 50, so the BST order stays correct.</p>
+@@end
+
+@@q 1a|5|Numbering of the nodes
+Prove that the nodes of an almost complete strictly binary tree with ‘n’ leaves can be numbered from 1 to (2n − 1) in such a way that the number assigned to the left child of the node ‘i’ is (2i) and the number assigned to the right child of the node ‘i’ is (2i + 1).
+@@a
+<p><strong>Part 1: there are 2n − 1 nodes.</strong> Let there be k internal nodes. The tree is strictly binary, so each has exactly 2 children. Every node except the root is a child, so:</p>
+@@a
+<div class="formula-block">total nodes = 2k + 1
+total nodes = k + n        (internal nodes + leaves)
+so  2k + 1 = k + n   →   k = n − 1
+total = 2(n − 1) + 1 = 2n − 1</div>
+@@a
+<p><strong>Part 2: the numbering.</strong> Number the root 1. Then go level by level, from left to right. This uses exactly the numbers 1 to 2n − 1. In an almost complete strictly binary tree, all internal nodes come before all leaves in this order. We prove by induction that the children of internal node i are 2i and 2i + 1.</p>
+@@a
+<ul><li><strong>Base, i = 1:</strong> the two nodes after the root are its children, so they get 2 and 3. That is 2(1) and 2(1) + 1.</li><li><strong>Step:</strong> suppose the children of node i are 2i and 2i + 1. Let node i + 1 also be internal. Children are numbered in the same order as their parents, and no node comes between the children of i and those of i + 1. So its children get the next two numbers: 2i + 2 = <strong>2(i + 1)</strong> and 2i + 3 = <strong>2(i + 1) + 1</strong>.</li></ul>
+@@a
+<p>So the rule is true for every internal node. Hence proved.</p>
+@@a
+<div class="svg-wrap"><div class="diagram-scroll" tabindex="0" role="region" aria-label="Scrollable diagram"><svg viewBox="0 0 172 200" width="172" role="img" aria-label="Example with n = 3 leaves: 2n − 1 = 5 nodes. The children of 2 are 4 and 5." font-family="Inter, sans-serif"><line x1="59" y1="100" x2="32" y2="166" stroke="#1C1E21" stroke-width="1.6"/><line x1="59" y1="100" x2="86" y2="166" stroke="#1C1E21" stroke-width="1.6"/><line x1="99.5" y1="34" x2="59" y2="100" stroke="#1C1E21" stroke-width="1.6"/><line x1="99.5" y1="34" x2="140" y2="100" stroke="#1C1E21" stroke-width="1.6"/><rect x="14.0" y="148" width="36" height="36" rx="18" fill="#E4F3F0" stroke="#12796F" stroke-width="1.8"/><text x="32" y="171" font-size="14" font-weight="600" fill="#1C1E21" text-anchor="middle">4</text><rect x="68.0" y="148" width="36" height="36" rx="18" fill="#E4F3F0" stroke="#12796F" stroke-width="1.8"/><text x="86" y="171" font-size="14" font-weight="600" fill="#1C1E21" text-anchor="middle">5</text><rect x="41.0" y="82" width="36" height="36" rx="18" fill="#E4F3F0" stroke="#12796F" stroke-width="1.8"/><text x="59" y="105" font-size="14" font-weight="600" fill="#1C1E21" text-anchor="middle">2</text><rect x="122.0" y="82" width="36" height="36" rx="18" fill="#E4F3F0" stroke="#12796F" stroke-width="1.8"/><text x="140" y="105" font-size="14" font-weight="600" fill="#1C1E21" text-anchor="middle">3</text><rect x="81.5" y="16" width="36" height="36" rx="18" fill="#E4F3F0" stroke="#12796F" stroke-width="1.8"/><text x="99.5" y="39" font-size="14" font-weight="600" fill="#1C1E21" text-anchor="middle">1</text></svg></div><div class="cap">Fig #. Example with n = 3 leaves: 2n − 1 = 5 nodes. The children of 2 are 4 and 5.</div></div>
+@@end
+
+@@q 1b|5|Tree from inorder and postorder
+Construct a binary tree from the following traversal sequences:<br>Inorder Traversal: 4, 8, 2, 5, 1, 6, 3, 7<br>Postorder Traversal: 8, 4, 5, 2, 6, 7, 3, 1<br>Show the step-by-step construction process and draw the final binary tree.
+@@a
+<p>The <strong>last</strong> key in postorder is the root. In inorder, keys to its left are the left subtree and keys to its right are the right subtree. Repeat for each part.</p>
+@@a
+<table><thead><tr><th>Step</th><th>Inorder part</th><th>Postorder part</th><th>Root</th><th>Left</th><th>Right</th></tr></thead><tbody><tr><td>1</td><td>4 8 2 5 1 6 3 7</td><td>8 4 5 2 6 7 3 1</td><td><strong>1</strong></td><td>4 8 2 5</td><td>6 3 7</td></tr><tr><td>2</td><td>4 8 2 5</td><td>8 4 5 2</td><td><strong>2</strong></td><td>4 8</td><td>5</td></tr><tr><td>3</td><td>4 8</td><td>8 4</td><td><strong>4</strong></td><td>–</td><td>8</td></tr><tr><td>4</td><td>6 3 7</td><td>6 7 3</td><td><strong>3</strong></td><td>6</td><td>7</td></tr></tbody></table>
+@@a
+<div class="svg-wrap"><div class="diagram-scroll" tabindex="0" role="region" aria-label="Scrollable diagram"><svg viewBox="0 0 245 266" width="245" role="img" aria-label="The final tree. 8 is the right child of 4." font-family="Inter, sans-serif"><line x1="32" y1="166" x2="50.9" y2="232" stroke="#1C1E21" stroke-width="1.6"/><line x1="68.45" y1="100" x2="32" y2="166" stroke="#1C1E21" stroke-width="1.6"/><line x1="68.45" y1="100" x2="104.9" y2="166" stroke="#1C1E21" stroke-width="1.6"/><line x1="185.9" y1="100" x2="158.9" y2="166" stroke="#1C1E21" stroke-width="1.6"/><line x1="185.9" y1="100" x2="212.9" y2="166" stroke="#1C1E21" stroke-width="1.6"/><line x1="127.175" y1="34" x2="68.45" y2="100" stroke="#1C1E21" stroke-width="1.6"/><line x1="127.175" y1="34" x2="185.9" y2="100" stroke="#1C1E21" stroke-width="1.6"/><rect x="32.9" y="214" width="36" height="36" rx="18" fill="#E4F3F0" stroke="#12796F" stroke-width="1.8"/><text x="50.9" y="237" font-size="14" font-weight="600" fill="#1C1E21" text-anchor="middle">8</text><rect x="14.0" y="148" width="36" height="36" rx="18" fill="#E4F3F0" stroke="#12796F" stroke-width="1.8"/><text x="32" y="171" font-size="14" font-weight="600" fill="#1C1E21" text-anchor="middle">4</text><rect x="86.9" y="148" width="36" height="36" rx="18" fill="#E4F3F0" stroke="#12796F" stroke-width="1.8"/><text x="104.9" y="171" font-size="14" font-weight="600" fill="#1C1E21" text-anchor="middle">5</text><rect x="50.4" y="82" width="36" height="36" rx="18" fill="#E4F3F0" stroke="#12796F" stroke-width="1.8"/><text x="68.4" y="105" font-size="14" font-weight="600" fill="#1C1E21" text-anchor="middle">2</text><rect x="140.9" y="148" width="36" height="36" rx="18" fill="#E4F3F0" stroke="#12796F" stroke-width="1.8"/><text x="158.9" y="171" font-size="14" font-weight="600" fill="#1C1E21" text-anchor="middle">6</text><rect x="194.9" y="148" width="36" height="36" rx="18" fill="#E4F3F0" stroke="#12796F" stroke-width="1.8"/><text x="212.9" y="171" font-size="14" font-weight="600" fill="#1C1E21" text-anchor="middle">7</text><rect x="167.9" y="82" width="36" height="36" rx="18" fill="#E4F3F0" stroke="#12796F" stroke-width="1.8"/><text x="185.9" y="105" font-size="14" font-weight="600" fill="#1C1E21" text-anchor="middle">3</text><rect x="109.2" y="16" width="36" height="36" rx="18" fill="#E4F3F0" stroke="#12796F" stroke-width="1.8"/><text x="127.2" y="39" font-size="14" font-weight="600" fill="#1C1E21" text-anchor="middle">1</text></svg></div><div class="cap">Fig #. The final tree. 8 is the right child of 4.</div></div>
+@@a
+<p><strong>Check:</strong> the postorder of this tree is 8, 4, 5, 2, 6, 7, 3, 1, as given.</p>
+@@end
+
+@@q 2|10|Dictionary using a BST
+Write a C program to implement a Dictionary of Words using a Binary Search Tree (BST), where each node stores a word and its meaning, and the BST is ordered lexicographically by word, to perform the following:<br>• Insert the words {COMPUTER, DATA, MACHINE, NETWORK, PROGRAM} with appropriate meanings.<br>• Search for the word MACHINE.<br>• Display all words in alphabetical order using Inorder traversal.
+@@a
+<p><strong>strcmp()</strong> decides the side: a smaller word goes left, a larger word goes right.</p>
+@@a
+<div class="formula-block code">#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+#include &lt;string.h&gt;
+
+struct node {
+    char word[20], meaning[60];
+    struct node *left, *right;
+};
+
+struct node *insert(struct node *root, char word[], char meaning[]) {
+    if (root == NULL) {
+        struct node *p = (struct node *)malloc(sizeof(struct node));
+        strcpy(p-&gt;word, word);
+        strcpy(p-&gt;meaning, meaning);
+        p-&gt;left = p-&gt;right = NULL;
+        return p;
+    }
+    int c = strcmp(word, root-&gt;word);
+    if (c &lt; 0)      root-&gt;left = insert(root-&gt;left, word, meaning);
+    else if (c &gt; 0) root-&gt;right = insert(root-&gt;right, word, meaning);
+    else            strcpy(root-&gt;meaning, meaning);     /* same word: new meaning */
+    return root;
+}
+
+struct node *search(struct node *root, char word[]) {
+    while (root != NULL) {
+        int c = strcmp(word, root-&gt;word);
+        if (c == 0) return root;
+        root = (c &lt; 0) ? root-&gt;left : root-&gt;right;
+    }
+    return NULL;
+}
+
+void inorder(struct node *root) {
+    if (root == NULL) return;
+    inorder(root-&gt;left);
+    printf("%s: %s\n", root-&gt;word, root-&gt;meaning);
+    inorder(root-&gt;right);
+}
+
+int main() {
+    struct node *root = NULL, *p;
+    root = insert(root, "COMPUTER", "a machine that processes data");
+    root = insert(root, "DATA", "raw facts and figures");
+    root = insert(root, "MACHINE", "a device that does work");
+    root = insert(root, "NETWORK", "a group of connected computers");
+    root = insert(root, "PROGRAM", "a set of instructions");
+
+    p = search(root, "MACHINE");
+    if (p != NULL) printf("Found %s: %s\n", p-&gt;word, p-&gt;meaning);
+    else printf("Word not found\n");
+
+    printf("\nDictionary in alphabetical order:\n");
+    inorder(root);
+    return 0;
+}</div>
+@@a
+<p><strong>Output</strong></p><div class="formula-block">Found MACHINE: a device that does work
+
+Dictionary in alphabetical order:
+COMPUTER: a machine that processes data
+DATA: raw facts and figures
+MACHINE: a device that does work
+NETWORK: a group of connected computers
+PROGRAM: a set of instructions</div>
+@@a
+<div class="svg-wrap"><div class="diagram-scroll" tabindex="0" role="region" aria-label="Scrollable diagram"><svg viewBox="0 0 240 332" width="240" role="img" aria-label="The tree. The words come in alphabetical order, so every word goes to the right." font-family="Inter, sans-serif"><line x1="165.625" y1="232" x2="186.625" y2="298" stroke="#1C1E21" stroke-width="1.6"/><line x1="134.125" y1="166" x2="165.625" y2="232" stroke="#1C1E21" stroke-width="1.6"/><line x1="97.375" y1="100" x2="134.125" y2="166" stroke="#1C1E21" stroke-width="1.6"/><line x1="58" y1="34" x2="97.375" y2="100" stroke="#1C1E21" stroke-width="1.6"/><rect x="147.1" y="280" width="79" height="36" rx="18" fill="#E4F3F0" stroke="#12796F" stroke-width="1.8"/><text x="186.6" y="303" font-size="14" font-weight="600" fill="#1C1E21" text-anchor="middle">PROGRAM</text><rect x="126.1" y="214" width="79" height="36" rx="18" fill="#E4F3F0" stroke="#12796F" stroke-width="1.8"/><text x="165.6" y="237" font-size="14" font-weight="600" fill="#1C1E21" text-anchor="middle">NETWORK</text><rect x="94.6" y="148" width="79" height="36" rx="18" fill="#F7EEDD" stroke="#A66A0D" stroke-width="1.8"/><text x="134.1" y="171" font-size="14" font-weight="600" fill="#1C1E21" text-anchor="middle">MACHINE</text><rect x="71.4" y="82" width="52" height="36" rx="18" fill="#E4F3F0" stroke="#12796F" stroke-width="1.8"/><text x="97.4" y="105" font-size="14" font-weight="600" fill="#1C1E21" text-anchor="middle">DATA</text><rect x="14.0" y="16" width="88" height="36" rx="18" fill="#E4F3F0" stroke="#12796F" stroke-width="1.8"/><text x="58" y="39" font-size="14" font-weight="600" fill="#1C1E21" text-anchor="middle">COMPUTER</text></svg></div><div class="cap">Fig #. The tree. The words come in alphabetical order, so every word goes to the right.</div></div>
+@@a
+<p>The search visits COMPUTER, DATA and MACHINE: <strong>3 comparisons</strong>. This tree is skewed, so search is O(n). If MACHINE were inserted first, the tree would be more balanced, and a balanced tree gives O(log n).</p>
+@@end
+
+@@q 3a|6|Expression tree from prefix
+Write a C function to construct an expression tree from a given prefix expression using a stack, and also write a C function to display the constructed expression tree using Inorder traversal to verify its correctness.
+@@a
+<p>Read the prefix expression from <strong>right to left</strong>. Push a node for each operand. For an operator, the first pop is its <strong>left</strong> child and the second pop is its <strong>right</strong> child. Then push the operator node.</p>
+@@a
+<div class="formula-block code">#include &lt;ctype.h&gt;
+#include &lt;stdlib.h&gt;
+#include &lt;string.h&gt;
+#define MAX 50
+
+struct node {
+    char data;
+    struct node *left, *right;
+};
+
+struct node *construct(char prefix[]) {
+    struct node *stack[MAX];
+    int top = -1;
+    for (int i = (int)strlen(prefix) - 1; i &gt;= 0; i--) {   /* right to left */
+        struct node *p = (struct node *)malloc(sizeof(struct node));
+        p-&gt;data = prefix[i];
+        p-&gt;left = p-&gt;right = NULL;
+        if (!isalnum((unsigned char)prefix[i])) {          /* operator */
+            p-&gt;left = stack[top--];                        /* first pop: left */
+            p-&gt;right = stack[top--];                       /* second pop: right */
+        }
+        stack[++top] = p;
+    }
+    return stack[top];                                     /* the root */
+}
+
+void inorder(struct node *root) {
+    if (root == NULL) return;
+    if (root-&gt;left != NULL) printf("(");                   /* operator node */
+    inorder(root-&gt;left);
+    printf("%c", root-&gt;data);
+    inorder(root-&gt;right);
+    if (root-&gt;left != NULL) printf(")");
+}</div>
+@@a
+<p><strong>Check:</strong> for the prefix expression <code>-+a*bcd</code> the inorder output is</p>
+@@a
+<div class="formula-block">((a+(b*c))-d)</div>
+@@a
+<div class="svg-wrap"><div class="diagram-scroll" tabindex="0" role="region" aria-label="Scrollable diagram"><svg viewBox="0 0 226 266" width="226" role="img" aria-label="The expression tree of − + a * b c d." font-family="Inter, sans-serif"><line x1="113" y1="166" x2="86" y2="232" stroke="#1C1E21" stroke-width="1.6"/><line x1="113" y1="166" x2="140" y2="232" stroke="#1C1E21" stroke-width="1.6"/><line x1="72.5" y1="100" x2="32" y2="166" stroke="#1C1E21" stroke-width="1.6"/><line x1="72.5" y1="100" x2="113" y2="166" stroke="#1C1E21" stroke-width="1.6"/><line x1="133.25" y1="34" x2="72.5" y2="100" stroke="#1C1E21" stroke-width="1.6"/><line x1="133.25" y1="34" x2="194" y2="100" stroke="#1C1E21" stroke-width="1.6"/><rect x="14.0" y="148" width="36" height="36" rx="18" fill="#E4F3F0" stroke="#12796F" stroke-width="1.8"/><text x="32" y="171" font-size="14" font-weight="600" fill="#1C1E21" text-anchor="middle">a</text><rect x="68.0" y="214" width="36" height="36" rx="18" fill="#E4F3F0" stroke="#12796F" stroke-width="1.8"/><text x="86" y="237" font-size="14" font-weight="600" fill="#1C1E21" text-anchor="middle">b</text><rect x="122.0" y="214" width="36" height="36" rx="18" fill="#E4F3F0" stroke="#12796F" stroke-width="1.8"/><text x="140" y="237" font-size="14" font-weight="600" fill="#1C1E21" text-anchor="middle">c</text><rect x="95.0" y="148" width="36" height="36" rx="18" fill="#E4F3F0" stroke="#12796F" stroke-width="1.8"/><text x="113" y="171" font-size="14" font-weight="600" fill="#1C1E21" text-anchor="middle">*</text><rect x="54.5" y="82" width="36" height="36" rx="18" fill="#E4F3F0" stroke="#12796F" stroke-width="1.8"/><text x="72.5" y="105" font-size="14" font-weight="600" fill="#1C1E21" text-anchor="middle">+</text><rect x="176.0" y="82" width="36" height="36" rx="18" fill="#E4F3F0" stroke="#12796F" stroke-width="1.8"/><text x="194" y="105" font-size="14" font-weight="600" fill="#1C1E21" text-anchor="middle">d</text><rect x="115.2" y="16" width="36" height="36" rx="18" fill="#E4F3F0" stroke="#12796F" stroke-width="1.8"/><text x="133.2" y="39" font-size="14" font-weight="600" fill="#1C1E21" text-anchor="middle">−</text></svg></div><div class="cap">Fig #. The expression tree of − + a * b c d.</div></div>
+@@a
+<p>This is the infix form a + b * c − d, so the tree is correct.</p>
+@@end
+
+@@q 3b|4|Deletion in AVL trees
+Explain why deletion is more complex than insertion in AVL trees and identify the situations in which multiple rotations may be required after deletion, with appropriate justification.
+@@a
+<table><thead><tr><th>Insertion</th><th>Deletion</th></tr></thead><tbody><tr><td>The new node is always a leaf.</td><td>The node may have 0, 1 or 2 children. With 2, its inorder successor must replace it first.</td></tr><tr><td>One rotation (single or double) gives the subtree its <strong>old height</strong> again, so nothing above changes.</td><td>A rotation can make the subtree <strong>one level shorter</strong>. Then the parent may lose its balance too.</td></tr><tr><td>At most one place is rotated.</td><td>Every node up to the root must be checked: up to O(log n) rotations.</td></tr></tbody></table>
+@@a
+<p><strong>When more than one rotation is needed:</strong> the node is deleted from the shorter side, the rotation makes that subtree shorter, and the parent's other side was already one level higher.</p>
+@@a
+<p><strong>Example:</strong> delete 1.</p>
+@@a
+<div class="svg-wrap"><div class="diagram-scroll" tabindex="0" role="region" aria-label="Scrollable diagram"><svg viewBox="0 0 356 332" width="356" role="img" aria-label="Before: a valid AVL tree. Node 1 will be deleted." font-family="Inter, sans-serif"><line x1="98" y1="166" x2="112" y2="232" stroke="#1C1E21" stroke-width="1.6"/><line x1="65" y1="100" x2="32" y2="166" stroke="#1C1E21" stroke-width="1.6"/><line x1="65" y1="100" x2="98" y2="166" stroke="#1C1E21" stroke-width="1.6"/><line x1="178" y1="166" x2="192" y2="232" stroke="#1C1E21" stroke-width="1.6"/><line x1="310" y1="232" x2="324" y2="298" stroke="#1C1E21" stroke-width="1.6"/><line x1="277" y1="166" x2="244" y2="232" stroke="#1C1E21" stroke-width="1.6"/><line x1="277" y1="166" x2="310" y2="232" stroke="#1C1E21" stroke-width="1.6"/><line x1="227.5" y1="100" x2="178" y2="166" stroke="#1C1E21" stroke-width="1.6"/><line x1="227.5" y1="100" x2="277" y2="166" stroke="#1C1E21" stroke-width="1.6"/><line x1="146.25" y1="34" x2="65" y2="100" stroke="#1C1E21" stroke-width="1.6"/><line x1="146.25" y1="34" x2="227.5" y2="100" stroke="#1C1E21" stroke-width="1.6"/><rect x="14.0" y="148" width="36" height="36" rx="18" fill="#F7EEDD" stroke="#A66A0D" stroke-width="1.8"/><text x="32" y="171" font-size="14" font-weight="600" fill="#1C1E21" text-anchor="middle">1</text><rect x="94.0" y="214" width="36" height="36" rx="18" fill="#E4F3F0" stroke="#12796F" stroke-width="1.8"/><text x="112" y="237" font-size="14" font-weight="600" fill="#1C1E21" text-anchor="middle">4</text><rect x="80.0" y="148" width="36" height="36" rx="18" fill="#E4F3F0" stroke="#12796F" stroke-width="1.8"/><text x="98" y="171" font-size="14" font-weight="600" fill="#1C1E21" text-anchor="middle">3</text><rect x="47.0" y="82" width="36" height="36" rx="18" fill="#E4F3F0" stroke="#12796F" stroke-width="1.8"/><text x="65" y="105" font-size="14" font-weight="600" fill="#1C1E21" text-anchor="middle">2</text><rect x="174.0" y="214" width="36" height="36" rx="18" fill="#E4F3F0" stroke="#12796F" stroke-width="1.8"/><text x="192" y="237" font-size="14" font-weight="600" fill="#1C1E21" text-anchor="middle">7</text><rect x="160.0" y="148" width="36" height="36" rx="18" fill="#E4F3F0" stroke="#12796F" stroke-width="1.8"/><text x="178" y="171" font-size="14" font-weight="600" fill="#1C1E21" text-anchor="middle">6</text><rect x="226.0" y="214" width="36" height="36" rx="18" fill="#E4F3F0" stroke="#12796F" stroke-width="1.8"/><text x="244" y="237" font-size="14" font-weight="600" fill="#1C1E21" text-anchor="middle">9</text><rect x="306.0" y="280" width="36" height="36" rx="18" fill="#E4F3F0" stroke="#12796F" stroke-width="1.8"/><text x="324" y="303" font-size="14" font-weight="600" fill="#1C1E21" text-anchor="middle">12</text><rect x="292.0" y="214" width="36" height="36" rx="18" fill="#E4F3F0" stroke="#12796F" stroke-width="1.8"/><text x="310" y="237" font-size="14" font-weight="600" fill="#1C1E21" text-anchor="middle">11</text><rect x="259.0" y="148" width="36" height="36" rx="18" fill="#E4F3F0" stroke="#12796F" stroke-width="1.8"/><text x="277" y="171" font-size="14" font-weight="600" fill="#1C1E21" text-anchor="middle">10</text><rect x="209.5" y="82" width="36" height="36" rx="18" fill="#E4F3F0" stroke="#12796F" stroke-width="1.8"/><text x="227.5" y="105" font-size="14" font-weight="600" fill="#1C1E21" text-anchor="middle">8</text><rect x="128.2" y="16" width="36" height="36" rx="18" fill="#E4F3F0" stroke="#12796F" stroke-width="1.8"/><text x="146.2" y="39" font-size="14" font-weight="600" fill="#1C1E21" text-anchor="middle">5</text></svg></div><div class="cap">Fig #. Before: a valid AVL tree. Node 1 will be deleted.</div></div>
+@@a
+<ol><li>Node 2 now has balance factor −2, so rotate left at 2. The subtree is now 3 with children 2 and 4, and its height fell by one.</li><li>So node 5 also gets balance factor −2. Rotate left at 5. The new root is 8.</li></ol>
+@@a
+<div class="svg-wrap"><div class="diagram-scroll" tabindex="0" role="region" aria-label="Scrollable diagram"><svg viewBox="0 0 328 266" width="328" role="img" aria-label="After two rotations, at 2 and at 5." font-family="Inter, sans-serif"><line x1="58" y1="166" x2="32" y2="232" stroke="#1C1E21" stroke-width="1.6"/><line x1="58" y1="166" x2="84" y2="232" stroke="#1C1E21" stroke-width="1.6"/><line x1="150" y1="166" x2="164" y2="232" stroke="#1C1E21" stroke-width="1.6"/><line x1="104" y1="100" x2="58" y2="166" stroke="#1C1E21" stroke-width="1.6"/><line x1="104" y1="100" x2="150" y2="166" stroke="#1C1E21" stroke-width="1.6"/><line x1="282" y1="166" x2="296" y2="232" stroke="#1C1E21" stroke-width="1.6"/><line x1="249" y1="100" x2="216" y2="166" stroke="#1C1E21" stroke-width="1.6"/><line x1="249" y1="100" x2="282" y2="166" stroke="#1C1E21" stroke-width="1.6"/><line x1="176.5" y1="34" x2="104" y2="100" stroke="#1C1E21" stroke-width="1.6"/><line x1="176.5" y1="34" x2="249" y2="100" stroke="#1C1E21" stroke-width="1.6"/><rect x="14.0" y="214" width="36" height="36" rx="18" fill="#F7EEDD" stroke="#A66A0D" stroke-width="1.8"/><text x="32" y="237" font-size="14" font-weight="600" fill="#1C1E21" text-anchor="middle">2</text><rect x="66.0" y="214" width="36" height="36" rx="18" fill="#E4F3F0" stroke="#12796F" stroke-width="1.8"/><text x="84" y="237" font-size="14" font-weight="600" fill="#1C1E21" text-anchor="middle">4</text><rect x="40.0" y="148" width="36" height="36" rx="18" fill="#E4F3F0" stroke="#12796F" stroke-width="1.8"/><text x="58" y="171" font-size="14" font-weight="600" fill="#1C1E21" text-anchor="middle">3</text><rect x="146.0" y="214" width="36" height="36" rx="18" fill="#E4F3F0" stroke="#12796F" stroke-width="1.8"/><text x="164" y="237" font-size="14" font-weight="600" fill="#1C1E21" text-anchor="middle">7</text><rect x="132.0" y="148" width="36" height="36" rx="18" fill="#E4F3F0" stroke="#12796F" stroke-width="1.8"/><text x="150" y="171" font-size="14" font-weight="600" fill="#1C1E21" text-anchor="middle">6</text><rect x="86.0" y="82" width="36" height="36" rx="18" fill="#F7EEDD" stroke="#A66A0D" stroke-width="1.8"/><text x="104" y="105" font-size="14" font-weight="600" fill="#1C1E21" text-anchor="middle">5</text><rect x="198.0" y="148" width="36" height="36" rx="18" fill="#E4F3F0" stroke="#12796F" stroke-width="1.8"/><text x="216" y="171" font-size="14" font-weight="600" fill="#1C1E21" text-anchor="middle">9</text><rect x="278.0" y="214" width="36" height="36" rx="18" fill="#E4F3F0" stroke="#12796F" stroke-width="1.8"/><text x="296" y="237" font-size="14" font-weight="600" fill="#1C1E21" text-anchor="middle">12</text><rect x="264.0" y="148" width="36" height="36" rx="18" fill="#E4F3F0" stroke="#12796F" stroke-width="1.8"/><text x="282" y="171" font-size="14" font-weight="600" fill="#1C1E21" text-anchor="middle">11</text><rect x="231.0" y="82" width="36" height="36" rx="18" fill="#E4F3F0" stroke="#12796F" stroke-width="1.8"/><text x="249" y="105" font-size="14" font-weight="600" fill="#1C1E21" text-anchor="middle">10</text><rect x="158.5" y="16" width="36" height="36" rx="18" fill="#E4F3F0" stroke="#12796F" stroke-width="1.8"/><text x="176.5" y="39" font-size="14" font-weight="600" fill="#1C1E21" text-anchor="middle">8</text></svg></div><div class="cap">Fig #. After two rotations, at 2 and at 5.</div></div>
+@@a
+<p>If the higher child has balance factor 0, the rotation keeps the height and the work stops there.</p>
+@@end
+
+@@q 4a|6|Delete the root of a min-heap
+A min-heap is represented using the following array: [2, 5, 8, 10, 12, 15, 20, 18].<br>1. Delete the root element from the heap.<br>2. Show the array after each step of heap restoration.<br>3. Draw the final heap after deletion.
+@@a
+<p>Remove 2 and put the last element, 18, at the root. Then swap it with its <strong>smaller child</strong> until both children are larger.</p>
+@@a
+<table><thead><tr><th>Step</th><th>Work</th><th>Array</th></tr></thead><tbody><tr><td>1</td><td>Remove 2, move 18 to the root</td><td>[18, 5, 8, 10, 12, 15, 20]</td></tr><tr><td>2</td><td>Children of 18 are 5 and 8. Swap with 5</td><td>[5, 18, 8, 10, 12, 15, 20]</td></tr><tr><td>3</td><td>Children of 18 are 10 and 12. Swap with 10</td><td>[5, 10, 8, 18, 12, 15, 20]</td></tr><tr><td>4</td><td>18 has no children now. Stop</td><td><strong>[5, 10, 8, 18, 12, 15, 20]</strong></td></tr></tbody></table>
+@@a
+<div class="svg-wrap"><div class="diagram-scroll" tabindex="0" role="region" aria-label="Scrollable diagram"><svg viewBox="0 0 226 200" width="226" role="img" aria-label="The final min-heap." font-family="Inter, sans-serif"><line x1="59" y1="100" x2="32" y2="166" stroke="#1C1E21" stroke-width="1.6"/><line x1="59" y1="100" x2="86" y2="166" stroke="#1C1E21" stroke-width="1.6"/><line x1="167" y1="100" x2="140" y2="166" stroke="#1C1E21" stroke-width="1.6"/><line x1="167" y1="100" x2="194" y2="166" stroke="#1C1E21" stroke-width="1.6"/><line x1="113" y1="34" x2="59" y2="100" stroke="#1C1E21" stroke-width="1.6"/><line x1="113" y1="34" x2="167" y2="100" stroke="#1C1E21" stroke-width="1.6"/><rect x="14.0" y="148" width="36" height="36" rx="18" fill="#F7EEDD" stroke="#A66A0D" stroke-width="1.8"/><text x="32" y="171" font-size="14" font-weight="600" fill="#1C1E21" text-anchor="middle">18</text><rect x="68.0" y="148" width="36" height="36" rx="18" fill="#E4F3F0" stroke="#12796F" stroke-width="1.8"/><text x="86" y="171" font-size="14" font-weight="600" fill="#1C1E21" text-anchor="middle">12</text><rect x="41.0" y="82" width="36" height="36" rx="18" fill="#E4F3F0" stroke="#12796F" stroke-width="1.8"/><text x="59" y="105" font-size="14" font-weight="600" fill="#1C1E21" text-anchor="middle">10</text><rect x="122.0" y="148" width="36" height="36" rx="18" fill="#E4F3F0" stroke="#12796F" stroke-width="1.8"/><text x="140" y="171" font-size="14" font-weight="600" fill="#1C1E21" text-anchor="middle">15</text><rect x="176.0" y="148" width="36" height="36" rx="18" fill="#E4F3F0" stroke="#12796F" stroke-width="1.8"/><text x="194" y="171" font-size="14" font-weight="600" fill="#1C1E21" text-anchor="middle">20</text><rect x="149.0" y="82" width="36" height="36" rx="18" fill="#E4F3F0" stroke="#12796F" stroke-width="1.8"/><text x="167" y="105" font-size="14" font-weight="600" fill="#1C1E21" text-anchor="middle">8</text><rect x="95.0" y="16" width="36" height="36" rx="18" fill="#E4F3F0" stroke="#12796F" stroke-width="1.8"/><text x="113" y="39" font-size="14" font-weight="600" fill="#1C1E21" text-anchor="middle">5</text></svg></div><div class="cap">Fig #. The final min-heap.</div></div>
+@@a
+<p>Time O(log n), because 18 moves down at most one path.</p>
+@@end
+
+@@q 4b|4|AVL and splay trees
+Compare AVL Trees and Splay Trees with respect to: Structural constraints, Behaviour under repeated access of the same key, and Practical situations where one outperforms the other.
+@@a
+<table><thead><tr><th>Point</th><th>AVL tree</th><th>Splay tree</th></tr></thead><tbody><tr><td>Structural constraints</td><td>The heights of the two subtrees of every node differ by at most 1. Each node stores a height or balance factor.</td><td>No balance rule and nothing extra to store. The tree can even become a chain.</td></tr><tr><td>Repeated access of the same key</td><td>Same cost each time, O(log n). A search does not change the tree.</td><td>The key moves to the root, so the next access takes O(1).</td></tr><tr><td>Cost</td><td>O(log n) for every operation</td><td>O(log n) on average over many operations; one operation can take O(n)</td></tr><tr><td>Better for</td><td>Many searches of all keys equally, or when every search must be fast: database index in memory, real-time systems</td><td>A few keys used again and again: cache, recently used files, network routing</td></tr></tbody></table>
+@@end
+
+@@q 5a|5|Quadratic probing, size 11
+A hash table of size 11 uses open addressing with quadratic probing. The hash function is: h(k) = k mod 11. Insert the keys in the given order: 21, 32, 43, 54, 65.<br>1. Show the hash table after each insertion.<br>2. Clearly indicate how collisions are resolved using quadratic probing.
+@@a
+<p>If a cell is full, try the next one with i = 1, 2, 3, …</p>
+@@a
+<div class="formula-block">index = (h(k) + i<sup>2</sup>) mod 11</div>
+@@a
+<p>All five keys give h(k) = 10.</p>
+@@a
+<table><thead><tr><th>Key</th><th>Cells tried</th><th>Placed at</th></tr></thead><tbody><tr><td>21</td><td>10</td><td><strong>10</strong></td></tr><tr><td>32</td><td>10 (full), 10 + 1 → 0</td><td><strong>0</strong></td></tr><tr><td>43</td><td>10 (full), 10 + 1 → 0 (full), 10 + 4 → 3</td><td><strong>3</strong></td></tr><tr><td>54</td><td>10 (full), 10 + 1 → 0 (full), 10 + 4 → 3 (full), 10 + 9 → 8</td><td><strong>8</strong></td></tr><tr><td>65</td><td>10 (full), 10 + 1 → 0 (full), 10 + 4 → 3 (full), 10 + 9 → 8 (full), 10 + 16 → 4</td><td><strong>4</strong></td></tr></tbody></table>
+@@a
+<p><strong>Table after each insertion</strong></p>
+@@a
+<table><thead><tr><th>After</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th></tr></thead><tbody><tr><td>21</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td><strong>21</strong></td></tr><tr><td>32</td><td><strong>32</strong></td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>21</td></tr><tr><td>43</td><td>32</td><td>–</td><td>–</td><td><strong>43</strong></td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>21</td></tr><tr><td>54</td><td>32</td><td>–</td><td>–</td><td>43</td><td>–</td><td>–</td><td>–</td><td>–</td><td><strong>54</strong></td><td>–</td><td>21</td></tr><tr><td>65</td><td>32</td><td>–</td><td>–</td><td>43</td><td><strong>65</strong></td><td>–</td><td>–</td><td>–</td><td>54</td><td>–</td><td>21</td></tr></tbody></table>
+@@a
+<p>Probes needed: 1, 2, 3, 4, 5. All keys start at the same cell, so they follow the same path. This is called <strong>secondary clustering</strong>.</p>
+@@end
+
+@@q 5b|5|Trie for word suggestions
+A mobile phone keyboard provides word suggestions as the user types characters. To support this feature, a Trie is used to store a dictionary of words. Given the words: {car, cat, cart, call, dog}<br>1. Construct a Trie for the given set of words. Using the Trie, list all possible suggestions when the user types the prefix “ca”.<br>2. Explain how the Trie structure enables efficient prefix-based retrieval in this application.
+@@a
+<p><strong>1. Trie</strong></p>
+@@a
+<div class="svg-wrap"><div class="diagram-scroll" tabindex="0" role="region" aria-label="Scrollable diagram"><svg viewBox="0 0 278 332" width="278" role="img" aria-label="Trie of car, cat, cart, call, dog. Each node shows the letters read so far. Yellow nodes end a word." font-family="Inter, sans-serif"><line x1="40" y1="232" x2="40" y2="298" stroke="#1C1E21" stroke-width="1.6"/><line x1="108" y1="232" x2="108" y2="298" stroke="#1C1E21" stroke-width="1.6"/><line x1="108" y1="166" x2="40" y2="232" stroke="#1C1E21" stroke-width="1.6"/><line x1="108" y1="166" x2="108" y2="232" stroke="#1C1E21" stroke-width="1.6"/><line x1="108" y1="166" x2="176" y2="232" stroke="#1C1E21" stroke-width="1.6"/><line x1="108" y1="100" x2="108" y2="166" stroke="#1C1E21" stroke-width="1.6"/><line x1="242" y1="166" x2="242" y2="232" stroke="#1C1E21" stroke-width="1.6"/><line x1="242" y1="100" x2="242" y2="166" stroke="#1C1E21" stroke-width="1.6"/><line x1="175" y1="34" x2="108" y2="100" stroke="#1C1E21" stroke-width="1.6"/><line x1="175" y1="34" x2="242" y2="100" stroke="#1C1E21" stroke-width="1.6"/><rect x="14.0" y="280" width="52" height="36" rx="18" fill="#F7EEDD" stroke="#A66A0D" stroke-width="1.8"/><text x="40" y="303" font-size="14" font-weight="600" fill="#1C1E21" text-anchor="middle">call</text><rect x="18.5" y="214" width="43" height="36" rx="18" fill="#E4F3F0" stroke="#12796F" stroke-width="1.8"/><text x="40" y="237" font-size="14" font-weight="600" fill="#1C1E21" text-anchor="middle">cal</text><rect x="82.0" y="280" width="52" height="36" rx="18" fill="#F7EEDD" stroke="#A66A0D" stroke-width="1.8"/><text x="108" y="303" font-size="14" font-weight="600" fill="#1C1E21" text-anchor="middle">cart</text><rect x="86.5" y="214" width="43" height="36" rx="18" fill="#F7EEDD" stroke="#A66A0D" stroke-width="1.8"/><text x="108" y="237" font-size="14" font-weight="600" fill="#1C1E21" text-anchor="middle">car</text><rect x="154.5" y="214" width="43" height="36" rx="18" fill="#F7EEDD" stroke="#A66A0D" stroke-width="1.8"/><text x="176" y="237" font-size="14" font-weight="600" fill="#1C1E21" text-anchor="middle">cat</text><rect x="90.0" y="148" width="36" height="36" rx="18" fill="#E4F3F0" stroke="#12796F" stroke-width="1.8"/><text x="108" y="171" font-size="14" font-weight="600" fill="#1C1E21" text-anchor="middle">ca</text><rect x="90.0" y="82" width="36" height="36" rx="18" fill="#E4F3F0" stroke="#12796F" stroke-width="1.8"/><text x="108" y="105" font-size="14" font-weight="600" fill="#1C1E21" text-anchor="middle">c</text><rect x="220.5" y="214" width="43" height="36" rx="18" fill="#F7EEDD" stroke="#A66A0D" stroke-width="1.8"/><text x="242" y="237" font-size="14" font-weight="600" fill="#1C1E21" text-anchor="middle">dog</text><rect x="224.0" y="148" width="36" height="36" rx="18" fill="#E4F3F0" stroke="#12796F" stroke-width="1.8"/><text x="242" y="171" font-size="14" font-weight="600" fill="#1C1E21" text-anchor="middle">do</text><rect x="224.0" y="82" width="36" height="36" rx="18" fill="#E4F3F0" stroke="#12796F" stroke-width="1.8"/><text x="242" y="105" font-size="14" font-weight="600" fill="#1C1E21" text-anchor="middle">d</text><rect x="149.0" y="16" width="52" height="36" rx="18" fill="#E4F3F0" stroke="#12796F" stroke-width="1.8"/><text x="175" y="39" font-size="14" font-weight="600" fill="#1C1E21" text-anchor="middle">root</text></svg></div><div class="cap">Fig #. Trie of car, cat, cart, call, dog. Each node shows the letters read so far. Yellow nodes end a word.</div></div>
+@@a
+<p>For “ca”: go from the root to c, then to a. Collect every word below this node: <strong>call, car, cart, cat</strong>.</p>
+@@a
+<p><strong>2. Why it is efficient</strong></p>
+@@a
+<ul><li>Words with the same prefix <strong>share the same path</strong>. So one walk down finds all of them together.</li><li>Reaching the prefix takes only as many steps as its letters (2 for “ca”), however large the dictionary is.</li><li>Other words, such as dog, are never looked at.</li><li>When the user types one more letter, the search continues from the same node by one step.</li><li>Visiting the children from a to z gives the suggestions in alphabetical order.</li></ul>
+@@a
+<p>Time: O(length of the prefix + letters in the suggestions). A sorted list or hash table would need more work: a hash table cannot search by prefix at all.</p>
+@@end

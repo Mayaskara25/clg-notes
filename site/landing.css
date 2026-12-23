@@ -79,3 +79,11 @@ footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--line);font-si
 .source-row:target{outline:2px solid var(--blue);outline-offset:2px}
 @media(max-width:620px){.source-row{grid-template-columns:42px minmax(0,1fr);padding:14px;gap:10px}.source-actions{grid-column:2}}
 @media(max-width:520px){.wrap{padding-left:16px;padding-right:16px}}
+
+/* solved question papers */
+.papers{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.paper{display:flex;flex-direction:column;gap:2px;padding:14px 16px;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:var(--radius);box-shadow:var(--shadow);color:var(--body)}
+.paper:hover{border-color:var(--blue);text-decoration:none}
+.paper b{font:600 18px/1.3 'Newsreader',Georgia,serif;color:var(--ink)}
+.paper span{font-size:14px} .paper small{font-size:12.5px;color:var(--ink-soft)}
+.year{font:600 13px 'Inter',system-ui,sans-serif;color:var(--ink-soft);margin:18px 0 8px}

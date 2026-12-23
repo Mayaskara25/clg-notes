@@ -9,13 +9,16 @@ Layout it reads:
   subjects/<slug>/subject.json       one per subject: units, changelog
   subjects/<slug>/<guide>.html       the published guides (only files listed in subject.json)
   subjects/<slug>/sources/*.pdf      registered faculty sources (served by GitHub only)
+  subjects/<slug>/papers/<id>.html   solved question papers (format: site/papers.py), photos in papers/img/
   site/sources.html                  source-register page template
+  site/paper.html                    page template of one solved paper
 
 Layout it writes:
   public/index.html                  all subjects
   public/<slug>/index.html           one subject's units
   public/<slug>/sources/index.html   source register with GitHub Open / Download links
   public/<slug>/unit-<n>/index.html  one guide, with the site toolbar injected
+  public/<slug>/papers/[<id>/]       list of solved papers, and one page per paper
   public/search.json                 search index for every section of every guide
 
 Usage (from the repo root):  python3 site/build.py
@@ -26,6 +29,8 @@ from html.parser import HTMLParser
 from urllib.parse import quote
 from code_highlight import highlight_code_blocks
 from packs import build_packs
+from fold_notes import fold_notes
+import papers
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = os.path.join(ROOT, "site")
@@ -570,6 +575,7 @@ def main():
     home_t = read(os.path.join(SITE, "home.html"))
     subject_t = read(os.path.join(SITE, "subject.html"))
     sources_t = read(os.path.join(SITE, "sources.html"))
+    paper_t = read(os.path.join(SITE, "paper.html"))
     theme_js = read(os.path.join(SITE, "theme-links.js"))
     search_js = read(os.path.join(SITE, "search.js"))
     style = read(os.path.join(SITE, "landing.css"))
@@ -595,11 +601,34 @@ def main():
         shutil.rmtree(OUT)
     os.makedirs(OUT)
 
-    search, subject_cards, all_log, built = [], [], [], {}
-    answer_count, answer_skipped = 0, 0
+    def finish_page(name, c, unit, chrome, side_values, out_path):
+        """Answer toggles, folded notes, code colours, shared styles, sidebar top and toolbar; then write the page."""
+        wrapped = skipped = 0
+        try:
+            page, wrapped, skipped = wrap_answers(mark_labelled_parts(c), unit)
+        except ValueError as ex:
+            err(f"{name}: answer transform: {ex}")
+            page = c
+        page, folded = fold_notes(page, QuestionScanner)
+        validate_unit(name + " with answer controls", page)
+        page = highlight_code_blocks(page)
+        if "syntax-" in page:
+            page = page.replace("</head>", "<style>\n" + code_style + "</style>\n</head>", 1)
+        page = page.replace("</head>", '<meta name="robots" content="noindex, nofollow">\n' + theme_head + "</head>", 1)
+        # shared guide styles go where the guide links them, so the guide's own <style> still overrides
+        page = GUIDE_BASE_LINK.sub(lambda _: "<style>/* shared: site/guide-base.css */\n" + guide_base + "</style>", page, count=1)
+        side_top = fill(sidebar_top_t, side_values, name + " sidebar top")
+        page = SIDEBAR_OPEN.sub(lambda m: m.group(0) + side_top, page, count=1)
+        i = page.rfind("</body>")
+        page = page[:i] + chrome + "\n<script>" + theme_js + "</script>\n" + page[i:]
+        write(out_path, page)
+        return page, wrapped, skipped, folded
+
+    search, subject_cards, all_log, built, unsolved = [], [], [], {}, []
+    answer_count, answer_skipped, fold_count, paper_answers = 0, 0, 0, 0
     for s in subjects:
         code, slug = s["code"], s["slug"]
-        cards, labs = [], []
+        cards, labs, guides = [], [], {}
         for u in s["units"]:
             n, src = u["n"], os.path.join(s["dir"], u["source"])
             name = f"{code} Unit {n}"
@@ -607,6 +636,7 @@ def main():
                 err(f"{name}: source file missing: subjects/{slug}/{u['source']}")
                 continue
             c = read(src)
+            guides[u["slug"]] = papers.Guide(u["slug"], c, QuestionScanner)
             if len(GUIDE_BASE_LINK.findall(c)) != 1:
                 err(f"{name}: needs exactly one <link rel=\"stylesheet\" href=\"…/guide-base.css\" data-guide-base> in <head>")
             check_guide_css(name, c, base_rules)
@@ -643,31 +673,17 @@ def main():
                 "UNIT_TITLE_JS": js_str(u["title"]), "DOWNLOAD_NAME": e(u["source"], quote=True),
                 "COURSE_JS": js_str(s["course"]), "COURSE_CODE_JS": js_str(s.get("course_code", "")),
                 "SITE_URL": cfg["url"], "PAGE_URL_JS": js_str(f'{cfg["url"]}/{slug}/{u["slug"]}/'),
-                "SUBJECT_SLUG": slug, "PACKS_JSON": json.dumps(packed),
+                "SUBJECT_SLUG": slug, "PACKS_JSON": json.dumps(packed), "UP": "../", "WHAT": "unit", "ASKAI_ON": "true",
+                "LABEL_JS": js_str(f"Unit {n}"), "LABEL_Q": f"Unit+{n}".replace(" ", "+"),
             }, name + " toolbar")
-            # Sections/search above are extracted before answer controls are introduced.
-            try:
-                page, wrapped, skipped = wrap_answers(mark_labelled_parts(c), n)
-                answer_count += wrapped
-                answer_skipped += skipped
-            except ValueError as ex:
-                err(f"{name}: answer transform: {ex}")
-                page = c
-            validate_unit(name + " with answer controls", page)
-            page = highlight_code_blocks(page)
-            if "syntax-" in page:
-                page = page.replace("</head>", "<style>\n" + code_style + "</style>\n</head>", 1)
-            page = page.replace("</head>", '<meta name="robots" content="noindex, nofollow">\n' + theme_head + "</head>", 1)
-            # shared guide styles go where the guide links them, so the guide's own <style> still overrides
-            page = GUIDE_BASE_LINK.sub(lambda _: "<style>/* shared: site/guide-base.css */\n" + guide_base + "</style>", page, count=1)
-            side_top = fill(sidebar_top_t, {
-                "CODE": e(code), "COURSE": e(s["course"]), "SUBJECT_SLUG": slug, "SITE_URL": cfg["url"],
-                "UNIT_N": e(str(n)), "ACCENT": e(u.get("accent") or s.get("accent") or "var(--blue)", quote=True),
-            }, name + " sidebar top")
-            page = SIDEBAR_OPEN.sub(lambda m: m.group(0) + side_top, page, count=1)
-            i = page.rfind("</body>")
-            page = page[:i] + chrome + "\n<script>" + theme_js + "</script>\n" + page[i:]
-            write(os.path.join(OUT, slug, u["slug"], "index.html"), page)
+            side_values = {
+                "CODE": e(code), "COURSE": e(s["course"]), "SUBJECT_SLUG": slug, "SITE_URL": cfg["url"], "UP": "../",
+                "LABEL": f"Unit {e(str(n))}", "WHAT": "unit", "WHAT_CAP": "Unit",
+                "ACCENT": e(u.get("accent") or s.get("accent") or "var(--blue)", quote=True)}
+            page, wrapped, skipped, folded = finish_page(name, c, n, chrome, side_values, os.path.join(OUT, slug, u["slug"], "index.html"))
+            answer_count += wrapped
+            answer_skipped += skipped
+            fold_count += folded
             built[path] = set(re.findall(r'id="([\w-]+)"', page))
 
             stats = [f"{len(topics)} topics", f"{nfig} diagrams", f"{nq} worked examples", f"updated {human(u['updated'])}"]
@@ -683,6 +699,54 @@ def main():
         if not s["units"]:
             cards.append('<div class="empty">The notes for this subject are still being written. '
                          'Units appear here as soon as they are finished.</div>')
+        # solved question papers
+        paper_dir = os.path.join(s["dir"], "papers")
+        plist, solved = papers.load(paper_dir, err, code), {}
+        for pid, meta, qs in plist:
+            name, label, path = f"{code} paper {pid}", f'{meta["title"]} {meta["year"]}', f"{slug}/papers/{pid}/"
+            (title, css, nav, body), missing = papers.render(pid, meta, qs, guides, paper_dir, code, s["course"], plist, err)
+            solved[pid] = len(qs) - len(missing)
+            if missing:
+                unsolved.append(f"{name}: {', '.join(missing)}")
+            c = fill(paper_t, {"PAPER_TITLE": title, "PAPER_CSS": css, "PAPER_NAV": nav, "PAPER_BODY": body}, name)
+            check_svg_colours(name, c, base_rules)
+            c = render_citations(name, c, s, cfg)
+            validate_unit(name, c)
+            for t in re.findall(r'href="\.\./\.\./(unit-[\w-]+)/#([\w-]+)"', c):
+                if t[1] not in built.get(f"{slug}/{t[0]}/", set()):
+                    err(f"{name}: link to a missing place ../../{t[0]}/#{t[1]}")
+            for x in sections(c):
+                search.append({"s": slug, "c": code, "n": "", "g": f'{label} Q{x["tag"]}', "t": x["title"], "u": f"{path}#{x['id']}", "x": x["text"][:1200]})
+            chrome = fill(chrome_t, {
+                "VIDEOS_JSON": "null", "UPDATED_HUMAN": human(meta["updated"]), "UPDATED": meta["updated"], "VERSION": ver, "ANALYTICS": analytics,
+                "REPO": cfg["repo"], "CODE": e(code), "CODE_JS": js_str(code), "CODE_Q": code.replace(" ", "+"), "UNIT_N_JS": js_str(label),
+                "UNIT_TITLE_JS": "solved paper", "DOWNLOAD_NAME": e(f"{code} {label} solved.html", quote=True), "COURSE_JS": js_str(s["course"]),
+                "COURSE_CODE_JS": js_str(s.get("course_code", "")), "SITE_URL": cfg["url"], "PAGE_URL_JS": js_str(f'{cfg["url"]}/{path}'),
+                "SUBJECT_SLUG": slug, "PACKS_JSON": "[]", "UP": "../../", "WHAT": "paper", "ASKAI_ON": "false",
+                "LABEL_JS": js_str(label), "LABEL_Q": quote(label).replace("%20", "+")}, name + " toolbar")
+            page, wrapped, skipped, folded = finish_page(name, c, pid, chrome, {
+                "CODE": e(code), "COURSE": e(s["course"]), "SUBJECT_SLUG": slug, "SITE_URL": cfg["url"], "UP": "../../", "LABEL": e(meta["title"]),
+                "WHAT": "paper", "WHAT_CAP": "Paper", "ACCENT": e(s.get("accent") or "var(--blue)", quote=True)}, os.path.join(OUT, slug, "papers", pid, "index.html"))
+            fold_count += folded
+            paper_answers += wrapped
+            built[path] = set(re.findall(r'id="([\w-]+)"', page))
+            for im in meta["images"]:
+                os.makedirs(os.path.join(OUT, slug, "papers", "img"), exist_ok=True)
+                if os.path.isfile(os.path.join(paper_dir, "img", im["file"])):
+                    shutil.copy(os.path.join(paper_dir, "img", im["file"]), os.path.join(OUT, slug, "papers", "img", im["file"]))
+        papers_box = ""
+        if plist:
+            papers_box = '<h2 class="h">Solved papers</h2>\n<div class="papers">\n' + papers.cards(plist, "papers/", solved) + "\n</div>\n"
+            by_year = {}
+            for x in plist:
+                by_year.setdefault(x[1]["year"], []).append(x)
+            groups = "\n".join(f'<h2 class="h">{e(y)}</h2><div class="papers">{papers.cards(v, "", solved)}</div>' for y, v in by_year.items())
+            write(os.path.join(OUT, slug, "papers", "index.html"), fill(sources_t, {
+                "STYLE": style, "TITLE": e(s["title"]), "CODE": e(code), "SITE_TITLE": e(cfg["title"]), "PAGE_KIND": "Question papers", "PAGE_NAME": "Solved papers",
+                "PAGE_SUB": "Each page starts with the question paper. Below it, every question is solved in the same way as in the notes.",
+                "PAGE_FOOT": "Answers are taken from the unit notes where the same question is solved there.",
+                "SOURCES": groups, "THEME_LINKS": theme_js, "ANALYTICS": analytics}, f"{code} papers"))
+
         log = changelog_items(s["changelog"])
         if not log:
             log = ['<li class="none">Nothing yet.</li>']
@@ -698,7 +762,7 @@ def main():
             "SUBTITLE": e(s.get("subtitle", "")), "SITE_TITLE": e(cfg["title"]),
             "UPDATED": f"Last updated <b>{human(latest)}</b>" if latest else "<b>In progress</b>",
             "ANALYTICS": analytics, "VERSION": ver, "REPO": cfg["repo"], "ISSUE_Q": code.replace(" ", "+"),
-            "UNITS": "\n".join(cards), "CHANGELOG": "\n".join(log), "LABS_BOX": labs_box,
+            "UNITS": "\n".join(cards), "CHANGELOG": "\n".join(log), "LABS_BOX": labs_box, "PAPERS_BOX": papers_box, "PAPERS_LINK": '<p><a href="papers/">📝 Solved papers — each question paper with every answer below it</a></p>\n' if plist else "",
             "THEME_LINKS": theme_js, "SEARCH_JS": search_js, "SEARCH_BASE": "../", "SEARCH_SCOPE": js_str(slug),
             "SEARCH_HINT": e(s.get("search_hint", "e.g. a topic, algorithm or definition")),
             "HIDE_IF_EMPTY": "" if s["units"] else " hidden",
@@ -707,6 +771,8 @@ def main():
 
         source_page = fill(sources_t, {
             "STYLE": style, "TITLE": e(s["title"]), "CODE": e(code), "SITE_TITLE": e(cfg["title"]),
+            "PAGE_KIND": "Source register", "PAGE_NAME": "Sources", "PAGE_SUB": "These are the materials the notes were built from.",
+            "PAGE_FOOT": "Faculty PDFs open and download from GitHub. Textbooks are cited only; use your own copy.",
             "SOURCES": source_groups(cfg, s), "THEME_LINKS": theme_js, "ANALYTICS": analytics,
         }, f"{code} sources")
         write(os.path.join(OUT, slug, "sources", "index.html"), source_page)
@@ -769,9 +835,11 @@ def main():
     if errors:
         print("BUILD FAILED — nothing was deployed:\n  - " + "\n  - ".join(errors), file=sys.stderr)
         sys.exit(1)
+    if unsolved:
+        print("Questions without an answer yet:\n  - " + "\n  - ".join(unsolved))
     summary = ", ".join(f"{s['code']} {len(s['units'])}" for s in subjects)
     print(f"OK: {len(subjects)} subjects ({summary} units), {len(search)} searchable sections, "
-          f"{answer_count} answer toggles, {answer_skipped} empty qboxes skipped, "
+          f"{answer_count} answer toggles, {answer_skipped} empty qboxes skipped, {fold_count} source notes folded, {paper_answers} paper answers, "
           f"{size/1024:.0f} KB total, version {ver}, latest update {latest}")
 
 

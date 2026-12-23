@@ -426,7 +426,7 @@
       },
       {
         "section": "floating-point",
-        "sub": "Double precision (64-bit): taught in the faculty notes",
+        "sub": "Double precision (64 bits)",
         "videos": [
           {
             "id": "WME1IkIHewU",
@@ -870,7 +870,7 @@
       },
       {
         "section": "encoders",
-        "sub": "Limitations of the simple encoder → priority encoder",
+        "sub": "Priority encoder",
         "videos": [
           {
             "id": "kEj-m3YuGa4",
@@ -1085,7 +1085,7 @@
       },
       {
         "section": "demux",
-        "sub": "Decoder ↔ demultiplexer (qb1 Q24)",
+        "sub": "Using a decoder as a demultiplexer (qb1 Q24)",
         "videos": [
           {
             "id": "vMvvggyriCc",
@@ -1149,568 +1149,6 @@
         ]
       },
       {
-        "section": "bistable",
-        "sub": "From bistable element to flip-flop",
-        "videos": [
-          {
-            "id": "LTtuYeSmJ2g",
-            "title": "Latch and Flip-Flop Explained | Difference between the Latch and Flip-Flop",
-            "channel": "ALL ABOUT ELECTRONICS",
-            "duration": "9:50",
-            "kind": "topic",
-            "differs": "Calls flip-flops edge-sensitive; Givone also classifies pulse-triggered master-slave devices as flip-flops.",
-            "note": "Calls flip-flops edge-sensitive; your notes also include master-slave types."
-          },
-          {
-            "id": "7bEWlzeiPA0",
-            "title": "Difference Between Latch and Flip-Flop: Key Comparisons in Digital Electronics",
-            "channel": "Engineering Funda",
-            "duration": "9:14",
-            "kind": "topic",
-            "differs": "",
-            "note": "",
-            "checked": "2026-11-14"
-          }
-        ]
-      },
-      {
-        "section": "latches",
-        "sub": "5.2.1 The SR (set–reset) latch — two cross-coupled NOR gates",
-        "videos": [
-          {
-            "id": "Jxod1NNXbUg",
-            "title": "Lec -29: SR Latch using NOR Gate | NOR SR Latch | Digital Electronics",
-            "channel": "Gate Smashers",
-            "duration": "8:15",
-            "kind": "topic",
-            "differs": "",
-            "note": ""
-          },
-          {
-            "id": "u_J9ZVWXAjM",
-            "title": "SR Latch by NOR Gates: Basics, Circuit, Working, and Truth Table",
-            "channel": "Engineering Funda",
-            "duration": "13:19",
-            "kind": "topic",
-            "differs": "",
-            "note": "",
-            "checked": "2026-11-14"
-          }
-        ]
-      },
-      {
-        "section": "latches",
-        "sub": "5.2.3 The SR latch — two cross-coupled NAND gates",
-        "videos": [
-          {
-            "id": "zVjxEIy33Fs",
-            "title": "Lec -27: SR Latch using NAND Gate | NAND SR Latch | Digital Electronics",
-            "channel": "Gate Smashers",
-            "duration": "12:12",
-            "kind": "topic",
-            "differs": "",
-            "note": ""
-          },
-          {
-            "id": "775SwW6Ug3k",
-            "title": "SR Latch using NAND Gates: Basics, Circuit, Working, and Truth Table",
-            "channel": "Engineering Funda",
-            "duration": "12:10",
-            "kind": "topic",
-            "differs": "",
-            "note": "",
-            "checked": "2026-11-14"
-          }
-        ]
-      },
-      {
-        "section": "latches",
-        "sub": "5.2.4 The gated SR latch (SR latch with enable)",
-        "videos": [
-          {
-            "id": "xONsaRVYQmA",
-            "title": "SR Latch and Gated SR Latch Explained | SR Latch using NOR gates and NAND gates",
-            "channel": "ALL ABOUT ELECTRONICS",
-            "duration": "28:30",
-            "kind": "topic",
-            "differs": "",
-            "note": "",
-            "start": 1154
-          }
-        ]
-      },
-      {
-        "section": "latches",
-        "sub": "5.2.5 The gated D (data) latch",
-        "videos": [
-          {
-            "id": "EILb-DrYr8A",
-            "title": "D Flip-Flop Explained | Truth Table and Excitation Table of D Flip-Flop",
-            "channel": "ALL ABOUT ELECTRONICS",
-            "duration": "11:53",
-            "kind": "topic",
-            "differs": "Use the gated D latch circuit in the circuit discussion starting at 9:17. The video also covers edge-triggered D flip-flops; this subsection requires level-sensitive enable operation.",
-            "note": "Also covers edge-triggered D flip-flops; this section uses a level-sensitive D latch.",
-            "start": 557
-          },
-          {
-            "id": "vsZQLw6C4-w",
-            "title": "D Latch Explained: Basics, Working, Circuit, Case Study & Truth Table",
-            "channel": "Engineering Funda",
-            "duration": "7:39",
-            "kind": "topic",
-            "differs": "",
-            "note": "",
-            "checked": "2026-11-14"
-          }
-        ]
-      },
-      {
-        "section": "timing",
-        "sub": "5.3.3 Setup time and hold time",
-        "videos": [
-          {
-            "id": "3t8ndX2hqHA",
-            "title": "Setup Time and Hold Time of Flip Flop Explained | Digital Electronics",
-            "channel": "ALL ABOUT ELECTRONICS",
-            "duration": "17:37",
-            "kind": "topic",
-            "differs": "Uses flip-flop clock edges. For the notes’ gated D latch measure setup/hold around the falling enable edge.",
-            "note": "Uses flip-flop clock edges; for a gated D latch, use the falling enable edge."
-          }
-        ]
-      },
-      {
-        "section": "master-slave",
-        "sub": "6.1.2 The master-slave JK flip-flop",
-        "videos": [
-          {
-            "id": "t2LZtaNck_g",
-            "title": "Master Slave JK Flip Flop",
-            "channel": "Neso Academy",
-            "duration": "9:08",
-            "kind": "topic",
-            "differs": "Description does not specify the active master/slave clock phases. The notes enable the master at C=1 and transfer to the slave when C falls.",
-            "note": ""
-          },
-          {
-            "id": "ZeqYZsuG9W8",
-            "title": "Master Slave JK Flip Flop: Circuit, Working, and Waveforms",
-            "channel": "Engineering Funda",
-            "duration": "10:05",
-            "kind": "topic",
-            "differs": "Topic and scope checked against the published description; clock-edge or reset-polarity details are not established by that description.",
-            "note": "",
-            "checked": "2026-11-14"
-          }
-        ]
-      },
-      {
-        "section": "master-slave",
-        "sub": "6.1.3 Master-slave D and T flip-flops",
-        "videos": [
-          {
-            "id": "5ykewHgHYBI",
-            "title": "Behaviour of Master Slave D Flip Flop",
-            "channel": "Neso Academy",
-            "duration": "11:48",
-            "kind": "topic",
-            "differs": "Covers the D version only; the notes also derive T. Description does not specify the clock phases, so use the notes’ falling-edge transfer convention.",
-            "note": "Covers master-slave D only; your notes also cover T."
-          }
-        ]
-      },
-      {
-        "section": "master-slave",
-        "sub": "6.1.4 Race-around condition",
-        "videos": [
-          {
-            "id": "trPGhO7MPnw",
-            "title": "Race Around Condition or Racing in JK Flip Flop",
-            "channel": "Neso Academy",
-            "duration": "8:58",
-            "kind": "topic",
-            "differs": "",
-            "note": ""
-          },
-          {
-            "id": "ncXt9BBjXlI",
-            "title": "Race Around Condition in JK Flip-Flop: Understanding and Solutions in Digital Electronics",
-            "channel": "Engineering Funda",
-            "duration": "10:29",
-            "kind": "topic",
-            "differs": "",
-            "note": "",
-            "checked": "2026-11-14"
-          }
-        ]
-      },
-      {
-        "section": "edge-triggered",
-        "sub": "6.3.3 Asynchronous (preset and clear) inputs",
-        "videos": [
-          {
-            "id": "mXoQ4WAQ0qk",
-            "title": "Preset and Clear Inputs in Flip Flop",
-            "channel": "Neso Academy",
-            "duration": "5:32",
-            "kind": "topic",
-            "differs": "Description does not state input polarity. The notes use active-low PR/CLR; never assume an unmarked input is active-low.",
-            "note": ""
-          },
-          {
-            "id": "307U8olfGEI",
-            "title": "Preset and Clear Inputs in Flip-Flops: Basics, Functions, Truth Table and Applications",
-            "channel": "Engineering Funda",
-            "duration": "7:19",
-            "kind": "topic",
-            "differs": "",
-            "note": "",
-            "checked": "2026-11-14"
-          }
-        ]
-      },
-      {
-        "section": "edge-triggered",
-        "sub": "6.3.5 Level-triggered, pulse-triggered and edge-triggered compared",
-        "videos": [
-          {
-            "id": "Pi_MHyMoenA",
-            "title": "Triggering Methods in Flip Flops",
-            "channel": "Neso Academy",
-            "duration": "4:39",
-            "kind": "topic",
-            "differs": "Description does not confirm Givone’s separate pulse-triggered/data-lockout class. Use the notes’ three-way comparison for that distinction.",
-            "note": ""
-          }
-        ]
-      },
-      {
-        "section": "char-eq",
-        "sub": "6.4.1 Function tables and next-state tables",
-        "videos": [
-          {
-            "id": "lnQD2_M9uDI",
-            "title": "Truth Table, Characteristic Table and Excitation Table for JK flip flop",
-            "channel": "Neso Academy",
-            "duration": "9:56",
-            "kind": "topic",
-            "differs": "",
-            "note": ""
-          },
-          {
-            "id": "setjWv81KY8",
-            "title": "Flip Flop Tables: Truth Table, Characteristic Table, and Excitation Table",
-            "channel": "Engineering Funda",
-            "duration": "6:26",
-            "kind": "topic",
-            "differs": "",
-            "note": "",
-            "checked": "2026-11-14"
-          }
-        ]
-      },
-      {
-        "section": "char-eq",
-        "sub": "6.4.2 Characteristic equations",
-        "videos": [
-          {
-            "id": "hw2rWOlg9x4",
-            "title": "T Flip-Flop Explained | Circuit Diagram, Excitation Table and Characteristic Equation",
-            "channel": "ALL ABOUT ELECTRONICS",
-            "duration": "12:22",
-            "kind": "topic",
-            "differs": "",
-            "note": ""
-          },
-          {
-            "id": "LOPHyHOMcLI",
-            "title": "JK Flip-Flop Explained | Excitation Table and Characteristic Equation of JK Flip Flop",
-            "channel": "ALL ABOUT ELECTRONICS",
-            "duration": "22:58",
-            "kind": "topic",
-            "differs": "",
-            "note": "",
-            "start": 531
-          },
-          {
-            "id": "aaHphwMfJ-E",
-            "title": "D Flip Flop: Circuit, Working, Truth Table, Characteristics Table & Excitation Table",
-            "channel": "Engineering Funda",
-            "duration": "8:33",
-            "kind": "topic",
-            "differs": "D flip-flop example; your notes give equations for SR, D, JK and T flip-flops.",
-            "note": "D flip-flop example; your notes give equations for SR, D, JK and T flip-flops.",
-            "checked": "2026-11-14"
-          }
-        ]
-      },
-      {
-        "section": "char-eq",
-        "sub": "6.4.3 Excitation (application) tables and state diagrams",
-        "videos": [
-          {
-            "id": "uiKKRPZbuXA",
-            "title": "Truth Table, Characteristic Table and Excitation Table for SR Flip Flop",
-            "channel": "Neso Academy",
-            "duration": "8:56",
-            "kind": "topic",
-            "differs": "The Q→Q⁺ input-lookup table is called an excitation table here; Givone calls it an application table.",
-            "note": "Calls it an excitation table; your notes call it an application table."
-          },
-          {
-            "id": "4c6z9RKrC8Q",
-            "title": "Truth Table, Characteristic Table and Excitation Table for D Flip Flop",
-            "channel": "Neso Academy",
-            "duration": "4:10",
-            "kind": "topic",
-            "differs": "The Q→Q⁺ input-lookup table is called an excitation table here; Givone calls it an application table.",
-            "note": "Calls it an excitation table; your notes call it an application table."
-          },
-          {
-            "id": "9mh-2QwxmF4",
-            "title": "Truth Table, Characteristic Table and Excitation Table for T flip flop",
-            "channel": "Neso Academy",
-            "duration": "5:25",
-            "kind": "topic",
-            "differs": "The Q→Q⁺ input-lookup table is called an excitation table here; Givone calls it an application table.",
-            "note": "Calls it an excitation table; your notes call it an application table."
-          }
-        ]
-      },
-      {
-        "section": "char-eq",
-        "sub": "6.4.4 Conversion of one flip-flop type into another",
-        "videos": [
-          {
-            "id": "ApJ972OYyXQ",
-            "title": "5 Steps for Flip Flop Conversions | JK to D Flip Flop Conversion",
-            "channel": "Neso Academy",
-            "duration": "6:58",
-            "kind": "numerical",
-            "differs": "",
-            "note": ""
-          },
-          {
-            "id": "NytpDrESCV8",
-            "title": "SR Flip Flop to JK Flip Flop Conversion",
-            "channel": "Neso Academy",
-            "duration": "7:53",
-            "kind": "numerical",
-            "differs": "",
-            "note": ""
-          },
-          {
-            "id": "JGl7dV1UgMI",
-            "title": "T Flip Flop to D Flip Flop Conversion",
-            "channel": "Neso Academy",
-            "duration": "4:00",
-            "kind": "numerical",
-            "differs": "",
-            "note": ""
-          }
-        ]
-      },
-      {
-        "section": "registers",
-        "sub": "7.1.1 Registers and shift registers",
-        "videos": [
-          {
-            "id": "b43_I4r1R2c",
-            "title": "Data Formats and Classification of Registers",
-            "channel": "Neso Academy",
-            "duration": "7:27",
-            "kind": "topic",
-            "differs": "",
-            "note": ""
-          },
-          {
-            "id": "HDk1Swndn_M",
-            "title": "Registers Explained: Basics, Data Formats, Working and Classification",
-            "channel": "Engineering Funda",
-            "duration": "12:36",
-            "kind": "topic",
-            "differs": "",
-            "note": "",
-            "checked": "2026-11-14"
-          }
-        ]
-      },
-      {
-        "section": "registers",
-        "sub": "7.1.2 Applications of registers and shift registers",
-        "videos": [
-          {
-            "id": "xwafUfsqHGA",
-            "title": "Applications of Shift Register | Ring Counter and Johnson Counter, PRBS Generator",
-            "channel": "ALL ABOUT ELECTRONICS",
-            "duration": "23:21",
-            "kind": "topic",
-            "differs": "Shift-register applications only (delay, S↔P conversion, sequence generation, ring/Johnson counters, PRBS, multiply/divide); the register applications (IR, MAR, accumulator…) are only in the notes. 23 min, longer than usual.",
-            "note": ""
-          }
-        ]
-      },
-      {
-        "section": "registers",
-        "sub": "7.1.3 The four basic modes",
-        "videos": [
-          {
-            "id": "NjMX4hohyRI",
-            "title": "Lec - 48: Shift Registers | SISO, SIPO, PISO, PIPO",
-            "channel": "Gate Smashers",
-            "duration": "8:32",
-            "kind": "topic",
-            "differs": "Short overview of SISO, SIPO, PISO and PIPO. Check the flip-flop numbering on screen; write answers in the faculty notation (Q3 left/MSB … Q0 right/LSB).",
-            "note": ""
-          }
-        ]
-      },
-      {
-        "section": "registers",
-        "sub": "7.1.4 Serial-in, serial-out (SISO) shift register",
-        "videos": [
-          {
-            "id": "unorn9n-UpE",
-            "title": "Shift Register (SISO Mode)",
-            "channel": "Neso Academy",
-            "duration": "11:30",
-            "kind": "topic",
-            "differs": "Neso explains only shift right in detail and leaves shift left as an exercise; for shift left (Fig 57b) use the ALL ABOUT ELECTRONICS video from 12:09. Write answers in the faculty notation (Q3 … Q0).",
-            "note": ""
-          },
-          {
-            "id": "r4bfEqZNSyo",
-            "title": "Shift Register : Serial In Serial Out (SISO) Register Explained | Bidirectional Shift Register",
-            "channel": "ALL ABOUT ELECTRONICS",
-            "duration": "15:21",
-            "kind": "topic",
-            "differs": "Covers shift right, then shift left (12:09) and the bidirectional register (13:05) — matches both SISO directions in the faculty notes.",
-            "note": ""
-          },
-          {
-            "id": "3WdILptK7QQ",
-            "title": "SISO Shift Register: Basics, Circuit, Designing, Working, Waveforms and Applications",
-            "channel": "Engineering Funda",
-            "duration": "13:29",
-            "kind": "topic",
-            "differs": "",
-            "note": "",
-            "checked": "2026-11-14"
-          }
-        ]
-      },
-      {
-        "section": "registers",
-        "sub": "7.1.5 Serial-in, parallel-out (SIPO) shift register",
-        "videos": [
-          {
-            "id": "HGFGQ3D3iJ8",
-            "title": "Shift Register (SIPO & PIPO Mode)",
-            "channel": "Neso Academy",
-            "duration": "11:53",
-            "kind": "topic",
-            "differs": "Covers SIPO and PIPO together. Description does not specify stage order; the notes use Q3 at the serial-input end and Q0 at the far end.",
-            "note": ""
-          },
-          {
-            "id": "BcEhle8ev_4",
-            "title": "SIPO Shift Register: Basics, Circuit, Designing, Working, Waveforms and Applications",
-            "channel": "Engineering Funda",
-            "duration": "10:02",
-            "kind": "topic",
-            "differs": "",
-            "note": "",
-            "checked": "2026-11-14"
-          }
-        ]
-      },
-      {
-        "section": "registers",
-        "sub": "7.1.6 Parallel-in registers: PISO and PIPO",
-        "videos": [
-          {
-            "id": "JbtqyvLu67c",
-            "title": "Shift Register: SIPO, PISO and PIPO Shift Registers | What is Universal Shift Register?",
-            "channel": "ALL ABOUT ELECTRONICS",
-            "duration": "17:41",
-            "kind": "topic",
-            "differs": "Matches the faculty notes: a 2:1 MUX before each flip-flop, control = 1 loads and 0 shifts. PISO starts at 5:44 and PIPO at 10:58; the universal shift register at 11:50 uses the same S1S0 table as §7.1.9.",
-            "note": "",
-            "start": 344
-          },
-          {
-            "id": "7LmBcGiiYwk",
-            "title": "Shift Register (PISO Mode)",
-            "channel": "Neso Academy",
-            "duration": "7:26",
-            "kind": "topic",
-            "differs": "OPPOSITE convention: Neso uses an active-low Shift/L̄oad (load when 0, shift when 1), numbers FF0 at the input end and takes the serial output from Q3. The faculty notes use Load/Shift 0 = shift, 1 = load, with Q3 left and serial output Q0. Follow the notes in exams.",
-            "note": ""
-          },
-          {
-            "id": "af_lr338vc4",
-            "title": "PISO Shift Register: Basics, Circuit, Designing, Block Diagram, Working, and Waveforms",
-            "channel": "Engineering Funda",
-            "duration": "12:47",
-            "kind": "topic",
-            "differs": "PISO example. The description does not establish its load/shift polarity; the guide uses 1 = load and 0 = shift.",
-            "note": "",
-            "checked": "2026-11-14"
-          }
-        ]
-      },
-      {
-        "section": "registers",
-        "sub": "7.1.9 Universal shift register",
-        "videos": [
-          {
-            "id": "AEGzpMlOsvc",
-            "title": "Universal Shift Register",
-            "channel": "Neso Academy",
-            "duration": "15:38",
-            "kind": "topic",
-            "differs": "Description does not give the mode coding. The notes use 00=hold, 01=right, 10=left, 11=parallel load; check MUX inputs before copying.",
-            "note": ""
-          },
-          {
-            "id": "UMQP_Hh5vKA",
-            "title": "Universal Shift Register: Basics, Circuit, Designing, Block Diagram, Modes, and Working",
-            "channel": "Engineering Funda",
-            "duration": "10:28",
-            "kind": "topic",
-            "differs": "",
-            "note": "",
-            "checked": "2026-11-14"
-          }
-        ]
-      },
-      {
-        "section": "seq-solved",
-        "sub": "7.2.2 Shift-register traces",
-        "videos": [
-          {
-            "id": "7Sfy1v8gp8Q",
-            "title": "Lec - 49: Practice question on Shift Register | Digital Electronics",
-            "channel": "Gate Smashers",
-            "duration": "4:54",
-            "kind": "numerical",
-            "differs": "Description does not specify the problem’s initial state, feedback taps or stage order; it cannot be confirmed as a Givone trace. Use the notes’ diagrams for their exact sequences.",
-            "note": ""
-          },
-          {
-            "id": "xIMj2EQhWhQ",
-            "title": "Shift Register Examples: Circuit Designs and Working Principles in Digital Electronics",
-            "channel": "Engineering Funda",
-            "duration": "8:01",
-            "kind": "numerical",
-            "differs": "",
-            "note": "",
-            "checked": "2026-11-14"
-          }
-        ]
-      },
-      {
         "section": "decoders",
         "sub": "Definition and idea",
         "videos": [
@@ -1744,7 +1182,7 @@
       },
       {
         "section": "encoders",
-        "sub": "From the 2026 faculty notes: encoders and a binary-to-Gray converter",
+        "sub": "Application: binary-to-Gray converter with a decoder and an encoder",
         "videos": [
           {
             "id": "Pk9YouWUwHI",
@@ -1754,6 +1192,718 @@
             "kind": "topic",
             "differs": "Use the decoder–encoder circuit in your notes when that implementation is requested.",
             "note": "Use the decoder–encoder circuit in your notes when that implementation is requested.",
+            "checked": "2026-11-14"
+          }
+        ]
+      },
+      {
+        "section": "seq-basics",
+        "sub": "Combinational and sequential circuits",
+        "videos": [
+          {
+            "id": "S0mKCNLmCh4",
+            "title": "Sequential Circuit (Basics, Block Diagram, Classification and Examples) in Digital Electronics",
+            "channel": "Engineering Funda",
+            "duration": "6:46",
+            "kind": "topic",
+            "differs": "",
+            "note": "",
+            "checked": "2026-12-23"
+          },
+          {
+            "id": "A_paczwVnXc",
+            "title": "Combinational vs Sequential Circuits: A Comparative Study",
+            "channel": "Engineering Funda",
+            "duration": "8:05",
+            "kind": "topic",
+            "differs": "",
+            "note": "",
+            "checked": "2026-12-23"
+          }
+        ]
+      },
+      {
+        "section": "seq-basics",
+        "sub": "Clock and triggering",
+        "videos": [
+          {
+            "id": "YKXGA0QIwCQ",
+            "title": "Clock in Sequential Circuit: Basics, Parameters, Triggering, Types, Representation",
+            "channel": "Engineering Funda",
+            "duration": "8:59",
+            "kind": "topic",
+            "differs": "",
+            "note": "",
+            "checked": "2026-12-23"
+          },
+          {
+            "id": "Pi_MHyMoenA",
+            "title": "Triggering Methods in Flip Flops",
+            "channel": "Neso Academy",
+            "duration": "4:39",
+            "kind": "topic",
+            "differs": "Description does not confirm Givone’s separate pulse-triggered/data-lockout class. Use the notes’ three-way comparison for that distinction.",
+            "note": ""
+          }
+        ]
+      },
+      {
+        "section": "seq-basics",
+        "sub": "Latch or flip-flop?",
+        "videos": [
+          {
+            "id": "7bEWlzeiPA0",
+            "title": "Difference Between Latch and Flip-Flop: Key Comparisons in Digital Electronics",
+            "channel": "Engineering Funda",
+            "duration": "9:14",
+            "kind": "topic",
+            "differs": "",
+            "note": "",
+            "checked": "2026-11-14"
+          },
+          {
+            "id": "LTtuYeSmJ2g",
+            "title": "Latch and Flip-Flop Explained | Difference between the Latch and Flip-Flop",
+            "channel": "ALL ABOUT ELECTRONICS",
+            "duration": "9:50",
+            "kind": "topic",
+            "differs": "Calls flip-flops edge-sensitive; Givone also classifies pulse-triggered master-slave devices as flip-flops.",
+            "note": "Calls flip-flops edge-sensitive; your notes also include master-slave types."
+          }
+        ]
+      },
+      {
+        "section": "latches",
+        "sub": "SR latch with NOR gates",
+        "videos": [
+          {
+            "id": "u_J9ZVWXAjM",
+            "title": "SR Latch by NOR Gates: Basics, Circuit, Working, and Truth Table",
+            "channel": "Engineering Funda",
+            "duration": "13:19",
+            "kind": "topic",
+            "differs": "",
+            "note": "",
+            "checked": "2026-11-14"
+          },
+          {
+            "id": "Jxod1NNXbUg",
+            "title": "Lec -29: SR Latch using NOR Gate | NOR SR Latch | Digital Electronics",
+            "channel": "Gate Smashers",
+            "duration": "8:15",
+            "kind": "topic",
+            "differs": "",
+            "note": ""
+          }
+        ]
+      },
+      {
+        "section": "latches",
+        "sub": "SR latch with NAND gates",
+        "videos": [
+          {
+            "id": "775SwW6Ug3k",
+            "title": "SR Latch using NAND Gates: Basics, Circuit, Working, and Truth Table",
+            "channel": "Engineering Funda",
+            "duration": "12:10",
+            "kind": "topic",
+            "differs": "",
+            "note": "",
+            "checked": "2026-11-14"
+          },
+          {
+            "id": "zVjxEIy33Fs",
+            "title": "Lec -27: SR Latch using NAND Gate | NAND SR Latch | Digital Electronics",
+            "channel": "Gate Smashers",
+            "duration": "12:12",
+            "kind": "topic",
+            "differs": "",
+            "note": ""
+          }
+        ]
+      },
+      {
+        "section": "latches",
+        "sub": "Gated SR latch (with an enable)",
+        "videos": [
+          {
+            "id": "xONsaRVYQmA",
+            "title": "SR Latch and Gated SR Latch Explained | SR Latch using NOR gates and NAND gates",
+            "channel": "ALL ABOUT ELECTRONICS",
+            "duration": "28:30",
+            "kind": "topic",
+            "differs": "",
+            "note": "",
+            "start": 1154
+          }
+        ]
+      },
+      {
+        "section": "latches",
+        "sub": "Gated D latch",
+        "videos": [
+          {
+            "id": "vsZQLw6C4-w",
+            "title": "D Latch Explained: Basics, Working, Circuit, Case Study & Truth Table",
+            "channel": "Engineering Funda",
+            "duration": "7:39",
+            "kind": "topic",
+            "differs": "",
+            "note": "",
+            "checked": "2026-11-14"
+          },
+          {
+            "id": "EILb-DrYr8A",
+            "title": "D Flip-Flop Explained | Truth Table and Excitation Table of D Flip-Flop",
+            "channel": "ALL ABOUT ELECTRONICS",
+            "duration": "11:53",
+            "kind": "topic",
+            "differs": "Use the gated D latch circuit in the circuit discussion starting at 9:17. The video also covers edge-triggered D flip-flops; this subsection requires level-sensitive enable operation.",
+            "note": "Also covers edge-triggered D flip-flops; this section uses a level-sensitive D latch.",
+            "start": 557
+          }
+        ]
+      },
+      {
+        "section": "timing",
+        "sub": "Setup time and hold time",
+        "videos": [
+          {
+            "id": "3t8ndX2hqHA",
+            "title": "Setup Time and Hold Time of Flip Flop Explained | Digital Electronics",
+            "channel": "ALL ABOUT ELECTRONICS",
+            "duration": "17:37",
+            "kind": "topic",
+            "differs": "Uses flip-flop clock edges. For the notes’ gated D latch measure setup/hold around the falling enable edge.",
+            "note": "Uses flip-flop clock edges; for a gated D latch, use the falling enable edge."
+          }
+        ]
+      },
+      {
+        "section": "ff-tables",
+        "sub": null,
+        "videos": [
+          {
+            "id": "setjWv81KY8",
+            "title": "Flip Flop Tables: Truth Table, Characteristic Table, and Excitation Table",
+            "channel": "Engineering Funda",
+            "duration": "6:26",
+            "kind": "topic",
+            "differs": "",
+            "note": "",
+            "checked": "2026-11-14"
+          },
+          {
+            "id": "lnQD2_M9uDI",
+            "title": "Truth Table, Characteristic Table and Excitation Table for JK flip flop",
+            "channel": "Neso Academy",
+            "duration": "9:56",
+            "kind": "topic",
+            "differs": "",
+            "note": ""
+          }
+        ]
+      },
+      {
+        "section": "sr-ff",
+        "sub": null,
+        "videos": [
+          {
+            "id": "ernrGU3jn6s",
+            "title": "SR Flip Flop: Circuit, Working, Truth Table, Characteristics Table & Excitation Table",
+            "channel": "Engineering Funda",
+            "duration": "15:37",
+            "kind": "topic",
+            "differs": "",
+            "note": "",
+            "checked": "2026-12-23"
+          }
+        ]
+      },
+      {
+        "section": "d-ff",
+        "sub": null,
+        "videos": [
+          {
+            "id": "aaHphwMfJ-E",
+            "title": "D Flip Flop: Circuit, Working, Truth Table, Characteristics Table & Excitation Table",
+            "channel": "Engineering Funda",
+            "duration": "8:33",
+            "kind": "topic",
+            "differs": "D flip-flop example; your notes give equations for SR, D, JK and T flip-flops.",
+            "note": "D flip-flop example; your notes give equations for SR, D, JK and T flip-flops.",
+            "checked": "2026-11-14"
+          }
+        ]
+      },
+      {
+        "section": "jk-ff",
+        "sub": null,
+        "videos": [
+          {
+            "id": "8trVtmPMSbY",
+            "title": "JK Flip Flop: Circuit, Working, Truth Table, Characteristics Table & Excitation Table",
+            "channel": "Engineering Funda",
+            "duration": "13:56",
+            "kind": "topic",
+            "differs": "",
+            "note": "",
+            "checked": "2026-12-23"
+          },
+          {
+            "id": "LOPHyHOMcLI",
+            "title": "JK Flip-Flop Explained | Excitation Table and Characteristic Equation of JK Flip Flop",
+            "channel": "ALL ABOUT ELECTRONICS",
+            "duration": "22:58",
+            "kind": "topic",
+            "differs": "",
+            "note": "",
+            "start": 531
+          }
+        ]
+      },
+      {
+        "section": "t-ff",
+        "sub": null,
+        "videos": [
+          {
+            "id": "F4FFLC3xhdg",
+            "title": "T Flip Flop: Circuit, Working, Truth Table, Characteristics Table & Excitation Table",
+            "channel": "Engineering Funda",
+            "duration": "7:22",
+            "kind": "topic",
+            "differs": "",
+            "note": "",
+            "checked": "2026-12-23"
+          },
+          {
+            "id": "hw2rWOlg9x4",
+            "title": "T Flip-Flop Explained | Circuit Diagram, Excitation Table and Characteristic Equation",
+            "channel": "ALL ABOUT ELECTRONICS",
+            "duration": "12:22",
+            "kind": "topic",
+            "differs": "",
+            "note": ""
+          }
+        ]
+      },
+      {
+        "section": "race-around",
+        "sub": null,
+        "videos": [
+          {
+            "id": "ncXt9BBjXlI",
+            "title": "Race Around Condition in JK Flip-Flop: Understanding and Solutions in Digital Electronics",
+            "channel": "Engineering Funda",
+            "duration": "10:29",
+            "kind": "topic",
+            "differs": "",
+            "note": "",
+            "checked": "2026-11-14"
+          },
+          {
+            "id": "trPGhO7MPnw",
+            "title": "Race Around Condition or Racing in JK Flip Flop",
+            "channel": "Neso Academy",
+            "duration": "8:58",
+            "kind": "topic",
+            "differs": "",
+            "note": ""
+          }
+        ]
+      },
+      {
+        "section": "master-slave",
+        "sub": "Master-slave JK flip-flop",
+        "videos": [
+          {
+            "id": "ZeqYZsuG9W8",
+            "title": "Master Slave JK Flip Flop: Circuit, Working, and Waveforms",
+            "channel": "Engineering Funda",
+            "duration": "10:05",
+            "kind": "topic",
+            "differs": "Topic and scope checked against the published description; clock-edge or reset-polarity details are not established by that description.",
+            "note": "",
+            "checked": "2026-11-14"
+          },
+          {
+            "id": "t2LZtaNck_g",
+            "title": "Master Slave JK Flip Flop",
+            "channel": "Neso Academy",
+            "duration": "9:08",
+            "kind": "topic",
+            "differs": "Description does not specify the active master/slave clock phases. The notes enable the master at C=1 and transfer to the slave when C falls.",
+            "note": ""
+          }
+        ]
+      },
+      {
+        "section": "master-slave",
+        "sub": "Master-slave D and T flip-flops",
+        "videos": [
+          {
+            "id": "5ykewHgHYBI",
+            "title": "Behaviour of Master Slave D Flip Flop",
+            "channel": "Neso Academy",
+            "duration": "11:48",
+            "kind": "topic",
+            "differs": "Covers the D version only; the notes also derive T. Description does not specify the clock phases, so use the notes’ falling-edge transfer convention.",
+            "note": "Covers master-slave D only; your notes also cover T."
+          }
+        ]
+      },
+      {
+        "section": "edge-triggered",
+        "sub": "Preset and clear (asynchronous inputs)",
+        "videos": [
+          {
+            "id": "307U8olfGEI",
+            "title": "Preset and Clear Inputs in Flip-Flops: Basics, Functions, Truth Table and Applications",
+            "channel": "Engineering Funda",
+            "duration": "7:19",
+            "kind": "topic",
+            "differs": "",
+            "note": "",
+            "checked": "2026-11-14"
+          },
+          {
+            "id": "mXoQ4WAQ0qk",
+            "title": "Preset and Clear Inputs in Flip Flop",
+            "channel": "Neso Academy",
+            "duration": "5:32",
+            "kind": "topic",
+            "differs": "Description does not state input polarity. The notes use active-low PR/CLR; never assume an unmarked input is active-low.",
+            "note": ""
+          }
+        ]
+      },
+      {
+        "section": "char-eq",
+        "sub": null,
+        "videos": [
+          {
+            "id": "uiKKRPZbuXA",
+            "title": "Truth Table, Characteristic Table and Excitation Table for SR Flip Flop",
+            "channel": "Neso Academy",
+            "duration": "8:56",
+            "kind": "topic",
+            "differs": "The Q→Q⁺ input-lookup table is called an excitation table here; Givone calls it an application table.",
+            "note": "Calls it an excitation table; your notes call it an application table."
+          },
+          {
+            "id": "4c6z9RKrC8Q",
+            "title": "Truth Table, Characteristic Table and Excitation Table for D Flip Flop",
+            "channel": "Neso Academy",
+            "duration": "4:10",
+            "kind": "topic",
+            "differs": "The Q→Q⁺ input-lookup table is called an excitation table here; Givone calls it an application table.",
+            "note": "Calls it an excitation table; your notes call it an application table."
+          },
+          {
+            "id": "9mh-2QwxmF4",
+            "title": "Truth Table, Characteristic Table and Excitation Table for T flip flop",
+            "channel": "Neso Academy",
+            "duration": "5:25",
+            "kind": "topic",
+            "differs": "The Q→Q⁺ input-lookup table is called an excitation table here; Givone calls it an application table.",
+            "note": "Calls it an excitation table; your notes call it an application table."
+          }
+        ]
+      },
+      {
+        "section": "ff-conversion",
+        "sub": null,
+        "videos": [
+          {
+            "id": "ApJ972OYyXQ",
+            "title": "5 Steps for Flip Flop Conversions | JK to D Flip Flop Conversion",
+            "channel": "Neso Academy",
+            "duration": "6:58",
+            "kind": "numerical",
+            "differs": "",
+            "note": ""
+          }
+        ]
+      },
+      {
+        "section": "ff-conversion",
+        "sub": "Worked example: SR to JK",
+        "videos": [
+          {
+            "id": "NytpDrESCV8",
+            "title": "SR Flip Flop to JK Flip Flop Conversion",
+            "channel": "Neso Academy",
+            "duration": "7:53",
+            "kind": "numerical",
+            "differs": "",
+            "note": ""
+          },
+          {
+            "id": "-XhDWyyugU0",
+            "title": "SR Flip Flop to JK Flip Flop Conversion: Designing, Steps, and Circuit",
+            "channel": "Engineering Funda",
+            "duration": "10:07",
+            "kind": "numerical",
+            "differs": "",
+            "note": "",
+            "checked": "2026-12-23"
+          }
+        ]
+      },
+      {
+        "section": "ff-conversion",
+        "sub": "All conversions",
+        "videos": [
+          {
+            "id": "JGl7dV1UgMI",
+            "title": "T Flip Flop to D Flip Flop Conversion",
+            "channel": "Neso Academy",
+            "duration": "4:00",
+            "kind": "numerical",
+            "differs": "",
+            "note": ""
+          },
+          {
+            "id": "eIeU0MJiYhQ",
+            "title": "JK Flip Flop to D Flip Flop Conversion: Designing, Steps, and Circuit",
+            "channel": "Engineering Funda",
+            "duration": "7:22",
+            "kind": "numerical",
+            "differs": "",
+            "note": "",
+            "checked": "2026-12-23"
+          },
+          {
+            "id": "JNV7p4xZ9TY",
+            "title": "JK Flip Flop to T Flip Flop Conversion: Designing, Steps, and Circuit",
+            "channel": "Engineering Funda",
+            "duration": "6:16",
+            "kind": "numerical",
+            "differs": "",
+            "note": "",
+            "checked": "2026-12-23"
+          },
+          {
+            "id": "vHnqabIzFU8",
+            "title": "D Flip Flop to T Flip Flop Conversion: Designing, Steps, and Circuit",
+            "channel": "Engineering Funda",
+            "duration": "5:54",
+            "kind": "numerical",
+            "differs": "",
+            "note": "",
+            "checked": "2026-12-23"
+          },
+          {
+            "id": "nk29TkCM3TI",
+            "title": "D Flip Flop to JK Flip Flop Conversion: Designing, Steps, and Circuit",
+            "channel": "Engineering Funda",
+            "duration": "9:07",
+            "kind": "numerical",
+            "differs": "",
+            "note": "",
+            "checked": "2026-12-23"
+          }
+        ]
+      },
+      {
+        "section": "registers",
+        "sub": "The four types",
+        "videos": [
+          {
+            "id": "HDk1Swndn_M",
+            "title": "Registers Explained: Basics, Data Formats, Working and Classification",
+            "channel": "Engineering Funda",
+            "duration": "12:36",
+            "kind": "topic",
+            "differs": "",
+            "note": "",
+            "checked": "2026-11-14"
+          },
+          {
+            "id": "b43_I4r1R2c",
+            "title": "Data Formats and Classification of Registers",
+            "channel": "Neso Academy",
+            "duration": "7:27",
+            "kind": "topic",
+            "differs": "",
+            "note": ""
+          },
+          {
+            "id": "NjMX4hohyRI",
+            "title": "Lec - 48: Shift Registers | SISO, SIPO, PISO, PIPO",
+            "channel": "Gate Smashers",
+            "duration": "8:32",
+            "kind": "topic",
+            "differs": "Short overview of SISO, SIPO, PISO and PIPO. Check the flip-flop numbering on screen; write answers in the faculty notation (Q3 left/MSB … Q0 right/LSB).",
+            "note": ""
+          }
+        ]
+      },
+      {
+        "section": "registers",
+        "sub": "Applications",
+        "videos": [
+          {
+            "id": "xwafUfsqHGA",
+            "title": "Applications of Shift Register | Ring Counter and Johnson Counter, PRBS Generator",
+            "channel": "ALL ABOUT ELECTRONICS",
+            "duration": "23:21",
+            "kind": "topic",
+            "differs": "Shift-register applications only (delay, S↔P conversion, sequence generation, ring/Johnson counters, PRBS, multiply/divide); the register applications (IR, MAR, accumulator…) are only in the notes. 23 min, longer than usual.",
+            "note": ""
+          }
+        ]
+      },
+      {
+        "section": "siso",
+        "sub": null,
+        "videos": [
+          {
+            "id": "3WdILptK7QQ",
+            "title": "SISO Shift Register: Basics, Circuit, Designing, Working, Waveforms and Applications",
+            "channel": "Engineering Funda",
+            "duration": "13:29",
+            "kind": "topic",
+            "differs": "",
+            "note": "",
+            "checked": "2026-11-14"
+          },
+          {
+            "id": "unorn9n-UpE",
+            "title": "Shift Register (SISO Mode)",
+            "channel": "Neso Academy",
+            "duration": "11:30",
+            "kind": "topic",
+            "differs": "Neso explains only shift right in detail and leaves shift left as an exercise; for shift left (Fig 57b) use the ALL ABOUT ELECTRONICS video from 12:09. Write answers in the faculty notation (Q3 … Q0).",
+            "note": ""
+          },
+          {
+            "id": "r4bfEqZNSyo",
+            "title": "Shift Register : Serial In Serial Out (SISO) Register Explained | Bidirectional Shift Register",
+            "channel": "ALL ABOUT ELECTRONICS",
+            "duration": "15:21",
+            "kind": "topic",
+            "differs": "Covers shift right, then shift left (12:09) and the bidirectional register (13:05) — matches both SISO directions in the faculty notes.",
+            "note": ""
+          }
+        ]
+      },
+      {
+        "section": "sipo",
+        "sub": null,
+        "videos": [
+          {
+            "id": "BcEhle8ev_4",
+            "title": "SIPO Shift Register: Basics, Circuit, Designing, Working, Waveforms and Applications",
+            "channel": "Engineering Funda",
+            "duration": "10:02",
+            "kind": "topic",
+            "differs": "",
+            "note": "",
+            "checked": "2026-11-14"
+          },
+          {
+            "id": "HGFGQ3D3iJ8",
+            "title": "Shift Register (SIPO & PIPO Mode)",
+            "channel": "Neso Academy",
+            "duration": "11:53",
+            "kind": "topic",
+            "differs": "Covers SIPO and PIPO together. Description does not specify stage order; the notes use Q3 at the serial-input end and Q0 at the far end.",
+            "note": ""
+          }
+        ]
+      },
+      {
+        "section": "piso-pipo",
+        "sub": null,
+        "videos": [
+          {
+            "id": "af_lr338vc4",
+            "title": "PISO Shift Register: Basics, Circuit, Designing, Block Diagram, Working, and Waveforms",
+            "channel": "Engineering Funda",
+            "duration": "12:47",
+            "kind": "topic",
+            "differs": "PISO example. The description does not establish its load/shift polarity; the guide uses 1 = load and 0 = shift.",
+            "note": "",
+            "checked": "2026-11-14"
+          },
+          {
+            "id": "BZhDGqAnKi0",
+            "title": "PIPO Register: Basics, Circuit, Designing, Block Diagram, Working, and Waveforms",
+            "channel": "Engineering Funda",
+            "duration": "6:27",
+            "kind": "topic",
+            "differs": "",
+            "note": "",
+            "checked": "2026-12-23"
+          },
+          {
+            "id": "7LmBcGiiYwk",
+            "title": "Shift Register (PISO Mode)",
+            "channel": "Neso Academy",
+            "duration": "7:26",
+            "kind": "topic",
+            "differs": "OPPOSITE convention: Neso uses an active-low Shift/L̄oad (load when 0, shift when 1), numbers FF0 at the input end and takes the serial output from Q3. The faculty notes use Load/Shift 0 = shift, 1 = load, with Q3 left and serial output Q0. Follow the notes in exams.",
+            "note": ""
+          },
+          {
+            "id": "JbtqyvLu67c",
+            "title": "Shift Register: SIPO, PISO and PIPO Shift Registers | What is Universal Shift Register?",
+            "channel": "ALL ABOUT ELECTRONICS",
+            "duration": "17:41",
+            "kind": "topic",
+            "differs": "Matches the faculty notes: a 2:1 MUX before each flip-flop, control = 1 loads and 0 shifts. PISO starts at 5:44 and PIPO at 10:58; the universal shift register at 11:50 uses the same S1S0 table as §7.1.9.",
+            "note": "",
+            "start": 344
+          }
+        ]
+      },
+      {
+        "section": "usr",
+        "sub": null,
+        "videos": [
+          {
+            "id": "UMQP_Hh5vKA",
+            "title": "Universal Shift Register: Basics, Circuit, Designing, Block Diagram, Modes, and Working",
+            "channel": "Engineering Funda",
+            "duration": "10:28",
+            "kind": "topic",
+            "differs": "",
+            "note": "",
+            "checked": "2026-11-14"
+          },
+          {
+            "id": "AEGzpMlOsvc",
+            "title": "Universal Shift Register",
+            "channel": "Neso Academy",
+            "duration": "15:38",
+            "kind": "topic",
+            "differs": "Description does not give the mode coding. The notes use 00=hold, 01=right, 10=left, 11=parallel load; check MUX inputs before copying.",
+            "note": ""
+          }
+        ]
+      },
+      {
+        "section": "seq-solved",
+        "sub": "Shift-register traces",
+        "videos": [
+          {
+            "id": "7Sfy1v8gp8Q",
+            "title": "Lec - 49: Practice question on Shift Register | Digital Electronics",
+            "channel": "Gate Smashers",
+            "duration": "4:54",
+            "kind": "numerical",
+            "differs": "Description does not specify the problem’s initial state, feedback taps or stage order; it cannot be confirmed as a Givone trace. Use the notes’ diagrams for their exact sequences.",
+            "note": ""
+          },
+          {
+            "id": "xIMj2EQhWhQ",
+            "title": "Shift Register Examples: Circuit Designs and Working Principles in Digital Electronics",
+            "channel": "Engineering Funda",
+            "duration": "8:01",
+            "kind": "numerical",
+            "differs": "",
+            "note": "",
             "checked": "2026-11-14"
           }
         ]
@@ -3166,5 +3316,5 @@
       }
     ]
   },
-  "updated": "2026-11-22"
+  "updated": "2026-12-23"
 }

@@ -1,0 +1,153 @@
+{
+ "title": "Improvement Test",
+ "year": "2025-26",
+ "date": "2026-01-13",
+ "date_text": "13 January 2026",
+ "marks": 60,
+ "time": "120 minutes",
+ "updated": "2026-12-23",
+ "images": [
+  {
+   "file": "2025-26-improvement-p1.webp",
+   "w": 895,
+   "h": 1385,
+   "screened": "2026-12-23"
+  },
+  {
+   "file": "2025-26-improvement-p2.webp",
+   "w": 1034,
+   "h": 1560,
+   "screened": "2026-12-23"
+  }
+ ]
+}
+@@q 1.1|1|Instruction set architecture
+What is Instruction Set Architecture? Name one example of an ISA.
+@@use unit-4~What is Instruction Set Architecture?
+@@end
+
+@@q 1.2|1|Four condition code flags
+Name the four condition code flags used in the processors.
+@@use unit-4~Name the four condition code flags
+@@end
+
+@@q 1.3|1|Execute three instructions, find R1
+Assume R0 = 100, Memory[100] = 40. Execute all the instructions and find R1:<br>MOV #20, R1<br>ADD R1, [R0]<br>MOVE [R0], R1<br>Note: Operation Src, Dst is the format of the instruction.
+@@use unit-4~Assume R0 = 100, Memory[100] = 40
+@@end
+
+@@q 1.4|1|Execution time on a 1 MHz machine
+A program contains 200 instructions. Out of that, 20% of the instructions require 1 clock cycle, 40% require 2 clock cycles and the remaining require 4 clock cycles for execution. Find the total time required to execute the program running on a 1 MHz machine.
+@@use unit-4~A program contains 200 instructions
+@@end
+
+@@q 1.5|2|Role of PC, IR, SP and LR
+What is the role of PC, IR, SP and LR in the processor?
+@@a
+<table><thead><tr><th>Register</th><th>Role</th></tr></thead><tbody><tr><td>PC, program counter</td><td>Holds the address of the next instruction to be fetched.</td></tr><tr><td>IR, instruction register</td><td>Holds the instruction being executed now. The control unit decodes it.</td></tr><tr><td>SP, stack pointer</td><td>Holds the address of the top of the processor stack. PUSH and POP change it.</td></tr><tr><td>LR, link register</td><td>Holds the return address when a subroutine is called. Return copies it back into the PC.</td></tr></tbody></table>
+@@end
+
+@@q 1.6|2|Little-endian and big-endian storage
+Indicate the contents of memory locations (both memory address and contents) after the execution of the following instructions, for little-endian and big-endian storage formats (assume byte-addressable memory and word length 32 bits).<br>MOVE #20304489h, R0 ; number represented in hex is moved to R0<br>STORE R0, 2000 ; register contents stored in memory from 2000
+@@use unit-4~Indicate the contents of memory locations
+@@end
+
+@@q 1.7|2|Machine code of ADD R0, R5, R15
+Give the machine coding of the instruction ADD R0, R5, R15 as per the 16-bit template given in the paper (fields OP, Ra, Rb, Rd). Operation Ra, Rb, Rd; Ra + Rb → Rd. Total registers = 16. Number of operations = 20.<br>Note: assume any code for ADD, allocate the bits optimally as per the layout.
+@@use unit-4~Give the machine coding of ADD R0, R5, R15
+@@end
+
+@@q 2a|4|Performance equation
+Derive and explain the basic performance equation used to evaluate processor performance with an example.
+@@a
+<p>The <strong>execution time</strong> T of a program depends on three things:</p>
+<ul><li><strong>N</strong> = number of machine instructions executed</li><li><strong>S</strong> = average number of clock cycles per instruction (CPI)</li><li><strong>R</strong> = clock rate in cycles per second. One cycle takes 1/R seconds.</li></ul>
+<p>N instructions need N × S cycles, and each cycle takes 1/R seconds. So:</p>
+<div class="formula-block">T = (N × S) / R</div>
+<p>To make T smaller: reduce N (better compiler or instruction set), reduce S (pipelining, superscalar execution) or increase R (faster circuits). They affect each other. For example, simpler instructions lower S but may raise N.</p><p><strong>Example.</strong> A program executes 500 million instructions, with an average of 1.6 cycles each, on a 2 GHz processor:</p><div class="formula-block">T = (5 × 10<sup>8</sup> × 1.6) / (2 × 10<sup>9</sup>) = 0.4 s</div><p>If pipelining brings S down to 1, T = (5 × 10<sup>8</sup> × 1) / (2 × 10<sup>9</sup>) = 0.25 s.</p>
+@@end
+
+@@q 2b|6|Hardwired control unit
+Using a suitable block diagram, explain (briefly) the design and operation of a hardwired control unit in a CPU.
+@@a
+<p>In a hardwired control unit, the control signals are made by a fixed combinational logic circuit (gates and decoders). Each instruction is a sequence of steps, one per clock cycle.</p>
+@@fig unit-5~Block diagram of hardwired control|Block diagram of a hardwired control unit.
+@@a
+<ul><li><strong>Control step counter:</strong> counts the clock pulses. Its value tells which step of the instruction is running.</li><li><strong>Step decoder:</strong> turns this count into one active line, T<sub>1</sub> to T<sub>n</sub>.</li><li><strong>Instruction decoder:</strong> reads the opcode in IR and makes one line active, INS<sub>1</sub> to INS<sub>m</sub>.</li><li><strong>Encoder:</strong> combines the step, the instruction, the condition codes and external inputs such as MFC. It produces all the control signals.</li></ul><p><strong>Design.</strong> Look at every instruction and note the steps in which a signal is needed. Each signal is then a sum of products. For example, Z<sub>in</sub> is needed in step 1 of every instruction, in step 6 of ADD and in step 4 of a branch:</p><div class="formula-block">Z<sub>in</sub> = T<sub>1</sub> + T<sub>6</sub>·ADD + T<sub>4</sub>·BR + …</div><p><strong>Operation.</strong> The counter starts at T<sub>1</sub> and moves one step per clock. If memory is slow, WMFC stops it until MFC arrives. The signal <em>End</em> in the last step sets the counter back to T<sub>1</sub>, and the next instruction is fetched.</p><p>It is <strong>fast</strong>, but hard to change: a new instruction needs new wiring.</p>
+@@end
+
+@@q 3a|4|Processor–memory connection and buses
+Draw the processor–memory interconnection diagram and describe the use of all the buses.
+@@fig unit-4~Connection between the processor and the main memory|Connection between the processor and the main memory.
+@@a
+<p>The processor talks to memory through two registers. <strong>MAR</strong> holds the address and <strong>MDR</strong> holds the data. Three buses join them to memory:</p><table><thead><tr><th>Bus</th><th>Direction</th><th>Use</th></tr></thead><tbody><tr><td>Address bus</td><td>Processor → memory (one way)</td><td>Carries the address from MAR. k lines can address 2<sup>k</sup> locations.</td></tr><tr><td>Data bus</td><td>Both ways</td><td>Carries the instruction or data: memory → MDR for a read, MDR → memory for a write.</td></tr><tr><td>Control bus</td><td>Both ways</td><td>Carries Read and Write commands to memory, and the MFC (memory function completed) signal back.</td></tr></tbody></table><p><strong>Read:</strong> the address goes from MAR to the address bus, Read is sent, memory puts the word on the data bus, and MDR takes it.</p><p><strong>Write:</strong> the address is in MAR and the data is in MDR; Write is sent and memory stores the word.</p>
+@@end
+
+@@q 3b|6|Stack frame layout
+Give the stack frame layout for the following code snippet. Indicate all the memory addresses and contents of the stack frame, calculate properly the return address, contents of SP and FP after the program execution.<div class="formula-block asm">ORIGIN 100
+      MOV  #1000, FP
+      PUSH ITEM1
+      PUSH ITEM2
+      PUSH ITEM3
+      CALL SUB_1
+
+ORIGIN 200
+SUB_1: PUSH FP
+      MOV  SP, FP
+      PUSH R0
+      PUSH R1
+      PUSH R2
+      MOV  8[FP], R0
+
+ITEM1 DATAWORD 10
+ITEM2 DATAWORD 20
+ITEM3 DATAWORD 30</div>Assumptions: the stack grows downward; the stack is word-addressable, word size = 4 bytes; PUSH/POP change SP automatically; all instructions take one word in memory (32 bits / 4 bytes); PUSH Reg/Mem ⇒ MOVE Reg/Mem, −(SP).
+@@use unit-4~Give the stack frame layout for the code below
+@@end
+
+@@q 4a|4|y = x³ + 15x + 10 in two formats
+Design and implement ALP codes using two-address and three-address instruction formats to compute y = x<sup>3</sup> + 15x + 10, and comment on the efficiency of each approach.
+@@use unit-4~Design and implement ALP codes using two-address and three-address
+@@end
+
+@@q 4b|6|Program to add n numbers
+Construct an assembly language program to add 'n' 32-bit data elements stored in byte-addressable memory of a 32-bit processor. Explain the memory layout and program flow using suitable code fragments.
+@@a
+<p><strong>Memory layout.</strong> The memory is byte-addressable and each number is 32 bits, so each number takes <strong>4 addresses</strong>. The program starts at 100 and the data at 200.</p>
+@@fig unit-4~Memory layout of the add-n program|Memory layout: code from 100, data from 200.
+@@a
+<p><strong>Program</strong> (source first, destination last):</p><div class="formula-block asm">          ORIGIN    100          ; directive: place the program at 100
+START:    MOVE      N, R1        ; R1 = n, the counter
+          MOVE      #NUM1, R2    ; R2 = address of the first number
+          CLEAR     R0           ; R0 = 0, the sum
+LOOP:     ADD       (R2), R0     ; add the number R2 points to
+          ADD       #4, R2       ; go to the next number, 4 bytes ahead
+          DECREMENT R1           ; one number less to add
+          BRANCH&gt;0  LOOP         ; repeat while R1 &gt; 0
+          MOVE      R0, SUM      ; store the result
+          ORIGIN    200          ; directive: place the data at 200
+SUM:      RESERVE   4            ; 4 bytes for the result
+N:        DATAWORD  150          ; n = 150
+NUM1:     RESERVE   600          ; 150 numbers of 4 bytes each
+          END       START        ; end of the program</div><p><strong>Program flow.</strong></p><ol><li>Set up: R1 counts the numbers left, R2 points to the next number, R0 holds the sum.</li><li>Loop: add one number, move R2 by 4 and decrease R1.</li><li>BRANCH&gt;0 goes back to LOOP until R1 becomes 0. Then the sum is stored in SUM.</li></ol><p><strong>Trace</strong> with n = 3 and the numbers 10, 20, 30:</p><table><thead><tr><th>Pass</th><th>R2</th><th>Number</th><th>R0 after ADD</th><th>R1 after DECREMENT</th></tr></thead><tbody><tr><td>1</td><td>208</td><td>10</td><td>10</td><td>2</td></tr><tr><td>2</td><td>212</td><td>20</td><td>30</td><td>1</td></tr><tr><td>3</td><td>216</td><td>30</td><td>60</td><td>0</td></tr></tbody></table>
+@@end
+
+@@q 5|10|Addressing modes
+Explain the different addressing modes supported by a processor. Give example instructions and derive the corresponding effective addresses for each addressing mode.
+@@a
+<p>The <strong>addressing mode</strong> is the way an instruction says where its operand is. The <strong>effective address (EA)</strong> is the memory address of the operand.</p><p>The examples use R1 = 1000, R2 = 200, Memory[1500] = 1800 and 4-byte words. The source is written first.</p><table><thead><tr><th>Mode</th><th>Meaning</th><th>Example</th><th>Effective address</th></tr></thead><tbody><tr><td>Immediate</td><td>The operand is in the instruction</td><td><code>Move #25, R0</code></td><td>None; operand = 25</td></tr><tr><td>Register</td><td>The operand is in a register</td><td><code>Move R1, R0</code></td><td>None; operand = [R1] = 1000</td></tr><tr><td>Absolute (direct)</td><td>The address is in the instruction</td><td><code>Move 1500, R0</code></td><td>EA = 1500</td></tr><tr><td>Register indirect</td><td>A register holds the address</td><td><code>Move (R1), R0</code></td><td>EA = [R1] = 1000</td></tr><tr><td>Memory indirect</td><td>A memory location holds the address</td><td><code>Move (1500), R0</code></td><td>EA = Memory[1500] = 1800</td></tr><tr><td>Index</td><td>Constant + register</td><td><code>Move 20(R1), R0</code></td><td>EA = 20 + 1000 = 1020</td></tr><tr><td>Base with index</td><td>Sum of two registers</td><td><code>Move (R1, R2), R0</code></td><td>EA = 1000 + 200 = 1200</td></tr><tr><td>Base with index and offset</td><td>Two registers + constant</td><td><code>Move 8(R1, R2), R0</code></td><td>EA = 8 + 1000 + 200 = 1208</td></tr><tr><td>Relative</td><td>PC + offset</td><td><code>Branch&gt;0 LOOP</code> at address 124, offset −16</td><td>EA = 128 − 16 = 112, because the PC already points to the next instruction</td></tr><tr><td>Autoincrement</td><td>Use the register as the address, then add 4</td><td><code>Move (R1)+, R0</code></td><td>EA = 1000; afterwards R1 = 1004</td></tr><tr><td>Autodecrement</td><td>Subtract 4 first, then use the register as the address</td><td><code>Move −(R1), R0</code></td><td>R1 = 996, so EA = 996</td></tr></tbody></table><p>[R1] means the contents of R1. Each example starts from R1 = 1000.</p><p><strong>Where they are used</strong></p><ul><li>Immediate: constants.</li><li>Register: values used often; no memory access is needed.</li><li>Register indirect, autoincrement, autodecrement: stepping through lists, and PUSH and POP on a stack.</li><li>Index and base with index: arrays and records.</li><li>Relative: branches and loops.</li></ul>
+@@end
+
+@@q 6|10|One-bus and three-bus datapaths
+Design the datapath for (i) a single-bus CPU and (ii) a three-bus CPU (with neat diagrams). Analyse their operation by writing the control signals and micro-operations (control sequence) needed to execute the instruction<br>ADD R1, R2, R3 ; R1 + R2 → R3<br>Highlight the performance difference between the two organisations.
+@@a
+<p><strong>i) One-bus CPU.</strong> All registers and the ALU share one internal bus, so only one value can move in each step. Register Y holds the first operand and Z holds the ALU result.</p>
+@@fig unit-5~Single-bus organisation of the datapath|One-bus datapath.
+@@a
+<p>Control sequence (steps 1 to 3 fetch the instruction):</p><table><thead><tr><th>Step</th><th>Control signals</th><th>What happens</th></tr></thead><tbody><tr><td>1</td><td>PC<sub>out</sub>, MAR<sub>in</sub>, Read, Select4, Add, Z<sub>in</sub></td><td>MAR ← PC; start reading; Z ← PC + 4</td></tr><tr><td>2</td><td>Z<sub>out</sub>, PC<sub>in</sub>, Y<sub>in</sub>, WMFC</td><td>PC ← PC + 4; wait for memory</td></tr><tr><td>3</td><td>MDR<sub>out</sub>, IR<sub>in</sub></td><td>IR ← instruction</td></tr><tr><td>4</td><td>R1<sub>out</sub>, Y<sub>in</sub></td><td>Y ← R1</td></tr><tr><td>5</td><td>R2<sub>out</sub>, SelectY, Add, Z<sub>in</sub></td><td>Z ← R1 + R2</td></tr><tr><td>6</td><td>Z<sub>out</sub>, R3<sub>in</sub>, End</td><td>R3 ← Z</td></tr></tbody></table><p><strong>ii) Three-bus CPU.</strong> Buses A and B bring two operands to the ALU at the same time. Bus C takes the result back to the registers. So Y and Z are not needed. A separate incrementer updates the PC.</p>
+@@fig unit-5~Three-bus organisation|Three-bus datapath.
+@@a
+<p>Control sequence:</p><table><thead><tr><th>Step</th><th>Control signals</th><th>What happens</th></tr></thead><tbody><tr><td>1</td><td>PC<sub>out</sub>, R=B, MAR<sub>in</sub>, Read, IncPC</td><td>MAR ← PC; start reading; PC ← PC + 4</td></tr><tr><td>2</td><td>WMFC</td><td>Wait for memory</td></tr><tr><td>3</td><td>MDR<sub>outB</sub>, R=B, IR<sub>in</sub></td><td>IR ← instruction</td></tr><tr><td>4</td><td>R1<sub>outA</sub>, R2<sub>outB</sub>, SelectA, Add, R3<sub>in</sub>, End</td><td>R3 ← R1 + R2, in one step</td></tr></tbody></table><p><strong>Comparison.</strong></p><table><thead><tr><th></th><th>One bus</th><th>Three buses</th></tr></thead><tbody><tr><td>Steps for this instruction</td><td>6 (3 fetch + 3 execute)</td><td>4 (3 fetch + 1 execute)</td></tr><tr><td>Values moved per step</td><td>1</td><td>Up to 3</td></tr><tr><td>Extra registers</td><td>Y and Z needed</td><td>Not needed</td></tr><tr><td>Hardware</td><td>Simple, cheap</td><td>More buses and a register file with more ports</td></tr></tbody></table>
+@@a
+<p>So the three-bus CPU finishes this instruction in 4 steps instead of 6, which is <strong>1.5 times faster</strong> if the time spent waiting for memory is left out.</p>
+@@end

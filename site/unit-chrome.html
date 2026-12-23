@@ -59,9 +59,10 @@
 <noscript><style>.ans[hidden],.legacy-content[hidden]{display:block!important;content-visibility:visible}.ans-toggle,.extra-toggle,#answersToggle{display:none}</style></noscript>
 <div class="sitebar" role="navigation" aria-label="Site">
   <span class="stamp" title="Version of this page">Updated {{UPDATED_HUMAN}} · {{VERSION}}</span>
-  <a href="../" title="All {{CODE}} units">⌂ <span class="lbl-long">{{CODE}} units</span></a>
-  <a href="index.html" download="{{DOWNLOAD_NAME}}" title="Save this unit for offline use">⬇ <span class="lbl-long">Download</span></a>
+  <a href="{{UP}}" title="All {{CODE}} units">⌂ <span class="lbl-long">{{CODE}} units</span></a>
+  <a href="index.html" download="{{DOWNLOAD_NAME}}" title="Save this {{WHAT}} for offline use">⬇ <span class="lbl-long">Download</span></a>
   <a href="{{SITE_URL}}/{{SUBJECT_SLUG}}/sources/" title="Sources used by these notes" aria-label="Sources">📄 <span class="lbl-long">Sources</span></a>
+  <button type="button" data-unit-search title="Search this {{WHAT}} (press /)" aria-label="Search this {{WHAT}}">&#128269; <span class="lbl-long">Search</span></button>
   <button type="button" id="answersToggle" aria-pressed="false" title="Show all answers">👁 <span class="lbl-long">Answers: </span><span id="answersStatus">hidden</span></button>
   <button type="button" class="primary" id="sdOpen" title="Report an error or suggest a change">✎ <span>Suggest<span class="lbl-long"> / report</span></span></button>
 </div>
@@ -91,7 +92,7 @@
       <textarea id="sdFix" placeholder="e.g. Page 12 of the queues deck shows the correct value."></textarea>
     </label>
     <div class="actions">
-      <a href="https://github.com/{{REPO}}/issues?q=is%3Aissue+in%3Atitle+%22{{CODE_Q}}+%C2%B7+Unit+{{UNIT_N_Q}}%22" target="_blank" rel="noopener">See existing reports for this unit ↗</a>
+      <a href="https://github.com/{{REPO}}/issues?q=is%3Aissue+in%3Atitle+%22{{CODE_Q}}+%C2%B7+{{LABEL_Q}}%22" target="_blank" rel="noopener">See existing reports for this {{WHAT}} ↗</a>
       <div class="btns">
         <button type="button" id="sdCancel">Cancel</button>
         <button type="button" class="go" id="sdGo">Continue on GitHub ↗</button>
@@ -134,6 +135,7 @@
     var parent=target;
     while(parent){
       if(parent.classList&&parent.classList.contains('ans'))setAnswer(parent,true);
+      if(parent.tagName==='DETAILS')parent.open=true;
       parent=parent.parentElement;
     }
     updateAll();
@@ -159,18 +161,19 @@
     }
   });
   document.addEventListener('beforematch',function(event){revealAncestors(event.target)},true);
+  window.revealInGuide=revealAncestors; // used by the in-unit search below
   window.addEventListener('hashchange',revealHash);
   revealHash();
 })();
 </script>
 <script>
 (function(){
-  var REPO="{{REPO}}", CODE="{{CODE_JS}}", UNIT="{{UNIT_N_JS}}", UNIT_TITLE="{{UNIT_TITLE_JS}}", VERSION="{{VERSION}}", UPDATED="{{UPDATED}}";
+  var REPO="{{REPO}}", CODE="{{CODE_JS}}", UNIT="{{LABEL_JS}}", UNIT_TITLE="{{UNIT_TITLE_JS}}", VERSION="{{VERSION}}", UPDATED="{{UPDATED}}";
   var d=document.getElementById('sd'), sel=document.getElementById('sdSection');
   var secs=[].slice.call(document.querySelectorAll('section.section[id]'));
   function label(s){var t=s.querySelector('.section-head .tag'),h=s.querySelector('.section-head h1');
     return ((t?t.textContent.trim()+' ':'')+(h?h.textContent.trim():s.id)).replace(/\s+/g,' ');}
-  var o=document.createElement('option');o.value='';o.textContent='Whole unit / general';sel.appendChild(o);
+  var o=document.createElement('option');o.value='';o.textContent='Whole {{WHAT}} / general';sel.appendChild(o);
   secs.forEach(function(s){var o=document.createElement('option');o.value=s.id;o.textContent=label(s);sel.appendChild(o);});
   function current(){var y=window.scrollY+140,cur='';secs.forEach(function(s){if(s.offsetTop<=y)cur=s.id});return cur;}
   function open(){sel.value=current();document.getElementById('sdErr').style.display='none';
@@ -182,16 +185,156 @@
   document.getElementById('sdGo').addEventListener('click',function(){
     var desc=document.getElementById('sdDesc').value.trim(), fix=document.getElementById('sdFix').value.trim();
     if(!desc){document.getElementById('sdErr').style.display='block';document.getElementById('sdDesc').focus();return;}
-    var type=document.getElementById('sdType').value, sid=sel.value, sname=sid?sel.options[sel.selectedIndex].textContent:'Whole unit';
+    var type=document.getElementById('sdType').value, sid=sel.value, sname=sid?sel.options[sel.selectedIndex].textContent:'Whole {{WHAT}}';
     var link=location.origin+location.pathname+(sid?'#'+sid:'');
     var short=desc.replace(/\s+/g,' '); if(short.length>60) short=short.slice(0,57)+'…';
-    var title='['+CODE+' · Unit '+UNIT+(sid?' · '+sname.split(' ')[0]:'')+'] '+type+': '+short;
-    var body='**Type:** '+type+'\n**Subject:** '+CODE+'\n**Unit:** '+UNIT+' — '+UNIT_TITLE+'\n**Section:** '+sname+'\n**Link:** '+link+
+    var title='['+CODE+' · '+UNIT+(sid?' · '+sname.split(' ')[0]:'')+'] '+type+': '+short;
+    var body='**Type:** '+type+'\n**Subject:** '+CODE+'\n**Page:** '+UNIT+' — '+UNIT_TITLE+'\n**Section:** '+sname+'\n**Link:** '+link+
       '\n**Page version:** '+VERSION+' (updated '+UPDATED+')\n\n### Description\n'+desc+
       (fix?'\n\n### Suggested fix / source\n'+fix:'')+'\n';
     var url='https://github.com/'+REPO+'/issues/new?title='+encodeURIComponent(title)+'&body='+encodeURIComponent(body);
     window.open(url,'_blank','noopener'); close();
   });
+})();
+</script>
+<!-- in-unit fuzzy search: the index is built from the page itself on first use, so it also works offline -->
+<style>
+.us{border:1px solid var(--line);border-radius:14px;padding:0;margin:9vh auto auto;background:var(--surface);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.3);width:min(640px,calc(100vw - 24px));max-height:78vh;overflow:hidden;font-family:'Inter',system-ui,sans-serif}
+.us[open]{display:flex;flex-direction:column}
+.us::backdrop{background:rgba(20,22,26,.45)}
+.us-top{display:flex;gap:8px;align-items:center;padding:12px 14px;border-bottom:1px solid var(--line)}
+.us-top input{flex:1;min-width:0;padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:var(--paper);color:var(--ink);font:16px 'Inter',system-ui,sans-serif}
+.us-top input:focus{outline:2px solid var(--blue);outline-offset:0}
+.us-top button{padding:9px 13px;border:1px solid var(--line);border-radius:9px;background:var(--surface);color:var(--ink);font:600 13px 'Inter',system-ui,sans-serif;cursor:pointer}
+.us-list{overflow-y:auto;overscroll-behavior:contain;margin:0;padding:6px;list-style:none}
+.us-list button{display:block;width:100%;padding:9px 12px;border:0;border-radius:9px;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.us-list button:hover,.us-list button[aria-selected="true"]{background:var(--blue-soft)}
+.us-list .us-h{display:block;font-size:14px;font-weight:600}
+.us-list .us-w{color:var(--ink-soft);font-weight:500;font-size:12px}
+.us-list .us-x{display:block;margin-top:2px;color:var(--ink-soft);font-size:12.5px;line-height:1.5;overflow-wrap:anywhere}
+.us-list mark{padding:0 1px;border-radius:3px;background:var(--amber-soft);color:var(--ink)}
+.us-note{margin:0;padding:12px 16px;color:var(--ink-soft);font-size:13px}
+.us-hit{outline:2px solid var(--blue);outline-offset:6px;border-radius:4px}
+@media print{.us{display:none!important}}
+</style>
+<dialog class="us" id="us" aria-label="Search this unit">
+  <div class="us-top"><input id="usQ" type="search" placeholder="Search this unit" aria-label="Search this unit" aria-controls="usList" autocomplete="off" autocapitalize="off" spellcheck="false"><button type="button" id="usClose">Close</button></div>
+  <p class="us-note" id="usNote" role="status"></p>
+  <ul class="us-list" id="usList"></ul>
+</dialog>
+<script>
+(function(){
+  var d=document.getElementById('us'),q=document.getElementById('usQ'),list=document.getElementById('usList'),note=document.getElementById('usNote');
+  if(!d.showModal)return;
+  var docs=null,vocab=null,sel=0;
+  var BLOCK='h1,h2,h3,p,li,tr,summary,.qtext,.cap,.formula-block,.callout,.card,.section-sub',SKIP='svg,button,script,style,.backtotop,.label,.qsrc,.src-chip';
+  function norm(s){return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()}
+  function toks(s){return norm(s).match(/[a-z0-9]+/g)||[]}
+  function build(){
+    docs=[];vocab=new Map();
+    [].forEach.call(document.querySelectorAll('section.section[id]'),function(s){
+      if(s.id==='index')return;
+      var h1=s.querySelector('h1'),tag=s.querySelector('.tag'),top=clean(h1),num=tag?tag.textContent.trim():'';
+      var byKey=new Map(),head=null,w=document.createTreeWalker(s,NodeFilter.SHOW_TEXT),n;
+      var weight=/^\d/.test(num)?1:/MAP|Q-?B|BANK/i.test(num)||/syllabus|bank/i.test(top)?0.35:0.6;
+      function doc(key,title,q){var x=byKey.get(key);if(!x){x={el:key,where:(/^\d/.test(num)?num+' ':'')+top,title:title,q:q,w:weight,blocks:new Map()};byKey.set(key,x);docs.push(x)}return x}
+      while(n=w.nextNode()){
+        var p=n.parentElement;if(!n.nodeValue.trim()||p.closest(SKIP))continue;
+        var b=p.closest(BLOCK),box=p.closest('.qbox'),h=p.closest('h2');
+        if(h&&!box)head=h;
+        var x=box?doc(box,clean(box.querySelector('.qtext')),true):head?doc(head,clean(head)):doc(s,top);
+        if(!b||!s.contains(b))b=p;
+        x.blocks.set(b,(x.blocks.get(b)||'')+n.nodeValue);
+      }
+    });
+    docs.forEach(function(x,i){
+      function add(t,heading){var o=vocab.get(t);if(!o)vocab.set(t,o=new Map());var e=o.get(i)||[0,0];e[heading?0:1]++;o.set(i,e)}
+      function words(s,heading){var t=toks(s);t.forEach(function(k,j){add(k,heading);if(heading&&t[j+1])add(k+t[j+1],true)}); // "flipflop" finds flip-flop
+        if(heading)for(var a=0;a<t.length;a++)for(var l=3;l<=4&&a+l<=t.length;l++)add(t.slice(a,a+l).map(function(k){return k[0]}).join(''),true)} // "usr", "piso"
+      words(x.title,!x.q);if(!x.q&&x.title!==x.where)words(x.where,false);
+      x.text=[];x.blocks.forEach(function(s,b){s=s.replace(/\s+/g,' ').trim();if(s){x.text.push([b,s]);if(!/^H[12]$/.test(b.tagName))words(s,false)}});
+    });
+  }
+  function clean(el){if(!el)return '';var c=el.cloneNode(true);[].forEach.call(c.querySelectorAll('button,svg,.src-chip'),function(b){b.remove()});return c.textContent.replace(/\s+/g,' ').trim()}
+  function dist(a,b,max){ // edits, counting a swap of neighbours as one
+    if(Math.abs(a.length-b.length)>max)return 9;
+    var p2,p=[],c,i,j;for(j=0;j<=b.length;j++)p[j]=j;
+    for(i=1;i<=a.length;i++){c=[i];var lo=i;for(j=1;j<=b.length;j++){
+      c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));
+      if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])c[j]=Math.min(c[j],p2[j-2]+1);
+      if(c[j]<lo)lo=c[j]}
+      if(lo>max)return 9;p2=p;p=c}
+    return p[b.length]}
+  function near(w,v){
+    if(v===w)return 1;
+    if(v.indexOf(w)===0)return w.length<2?0:0.85;
+    if(w.length>=4&&(w===v+'s'||w===v+'es'))return 0.7; // plural typed, singular in the notes
+    if(w.length>=3&&v.indexOf(w)>0)return 0.5;
+    return 0}
+  function typo(w,v){ // only used when nothing in the unit is spelt like the typed word
+    if(w.length<4||/\d/.test(w)||v[0]!==w[0])return 0;
+    var m=w.length>=8?2:1,k=dist(w,v,m);if(k<=m)return k===1?0.5:0.35;
+    if(v.length>w.length&&dist(w,v.slice(0,w.length),1)<=1)return 0.3; // typo in a half-typed word
+    return 0}
+  function find(text){
+    var ws=toks(text).filter(function(w,i,a){return a.indexOf(w)===i}).slice(0,8);if(!ws.length)return null;
+    var got=new Map(),hits=ws.map(function(){return new Map()});
+    var loose=false;
+    ws.forEach(function(w,k){var best=new Map();
+      vocab.forEach(function(where,v){var s=near(w,v);if(s)hits[k].set(v,s)});
+      if(!hits[k].size){vocab.forEach(function(where,v){var s=typo(w,v);if(s)hits[k].set(v,s)});if(hits[k].size)loose=true}
+      hits[k].forEach(function(s,v){vocab.get(v).forEach(function(e,i){var val=s*((e[0]?9+4/Math.max(1,toks(docs[i].title).length):0)+(e[1]?1+Math.min(2,Math.log(e[1])):0));if(val>(best.get(i)||0))best.set(i,val)})});
+      best.forEach(function(val,i){var g=got.get(i)||[0,0];g[0]++;g[1]+=val;got.set(i,g)})});
+    var most=0;got.forEach(function(g){if(g[0]>most)most=g[0]});
+    var res=[];got.forEach(function(g,i){if(g[0]===most)res.push([g[1]*docs[i].w,i])});
+    res.sort(function(a,b){return b[0]-a[0]||a[1]-b[1]});
+    return {all:most===ws.length,loose:loose,items:res.slice(0,20).map(function(r){return pick(docs[r[1]],hits)})}}
+  function pick(x,hits){ // the block of this part that matches best
+    var best=null,bs=0;x.text.forEach(function(t){var tk=toks(t[1]),s=0;
+      hits.forEach(function(h){var m=0;tk.forEach(function(k){var v=h.get(k)||0;if(v>m)m=v});s+=m});
+      s-=Math.min(0.2,t[1].length/4000);if(s>bs){bs=s;best=t}});
+    return {x:x,el:best?best[0]:x.el,text:best?best[1]:'',hits:hits}}
+  function esc(s){return s.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function mark(s,hits,cut){
+    var out='',last=0,re=/[\p{L}\p{M}\d]+/gu,m,spans=[];
+    while(m=re.exec(s)){var k=norm(m[0]);if(hits.some(function(h){return h.has(k)}))spans.push([m.index,m.index+m[0].length])}
+    var from=0;if(cut&&s.length>170){from=spans.length?Math.max(0,spans[0][0]-50):0;if(from)from=s.indexOf(' ',from)+1;}
+    var to=cut?Math.min(s.length,from+170):s.length;last=from;
+    spans.forEach(function(p){if(p[0]<from||p[1]>to)return;out+=esc(s.slice(last,p[0]))+'<mark>'+esc(s.slice(p[0],p[1]))+'</mark>';last=p[1]});
+    return (from?'…':'')+out+esc(s.slice(last,to))+(to<s.length?'…':'')}
+  var items=[];
+  function run(){
+    list.innerHTML='';items=[];sel=0;
+    var r=find(q.value);
+    if(!r){note.hidden=false;note.textContent='Type a topic, a word or a question. Small spelling mistakes are fine.';return}
+    items=r.items;
+    note.hidden=items.length>0&&r.all&&!r.loose;
+    note.textContent=items.length?(r.all?'No exact spelling match. Closest matches:':'No part has every word. Closest matches:'):'Nothing in this unit matches “'+q.value.trim()+'”.';
+    items.forEach(function(it,i){var li=document.createElement('li'),b=document.createElement('button'),x=it.x;b.type='button';b.tabIndex=-1;
+      var title=x.q&&x.title.length>110?x.title.slice(0,107)+'…':x.title;
+      b.innerHTML='<span class="us-h">'+(x.q?'Question: ':'')+mark(title,it.hits)+'</span>'+(x.title!==x.where?'<span class="us-w">'+esc(x.where.indexOf(x.title)>=0&&!x.q?x.where.replace(x.title,'').trim()||x.where:x.where)+'</span>':'')+
+        (it.text&&it.text!==x.title?'<span class="us-x">'+mark(it.text,it.hits,true)+'</span>':'');
+      b.addEventListener('click',function(){go(i)});li.appendChild(b);list.appendChild(li)});
+    choose(0);list.scrollTop=0}
+  function choose(i){var b=list.querySelectorAll('button');if(!b.length)return;if(b[sel])b[sel].removeAttribute('aria-selected');
+    sel=(i+b.length)%b.length;b[sel].setAttribute('aria-selected','true');b[sel].scrollIntoView({block:'nearest'})}
+  function go(i){var it=items[i];if(!it)return;d.close();var el=it.el;
+    if(window.revealInGuide)window.revealInGuide(el);
+    [].forEach.call(document.querySelectorAll('.legacy-content[hidden]'),function(c){if(c.contains(el)){var t=document.querySelector('[aria-controls="'+c.id+'"]');if(t)t.click()}});
+    requestAnimationFrame(function(){el.scrollIntoView({block:/^H[12]$/.test(el.tagName)?'start':'center',behavior:'instant'});
+      [].forEach.call(document.querySelectorAll('.us-hit'),function(o){o.classList.remove('us-hit')});el.classList.add('us-hit');setTimeout(function(){el.classList.remove('us-hit')},2200)})}
+  function open(){if(d.open)return;if(!docs)build();d.showModal();q.select();q.focus();run()}
+  q.addEventListener('input',run);
+  q.addEventListener('keydown',function(e){
+    if(e.key==='ArrowDown'){choose(sel+1);e.preventDefault()}
+    else if(e.key==='ArrowUp'){choose(sel-1);e.preventDefault()}
+    else if(e.key==='Enter'){go(sel);e.preventDefault()}});
+  document.getElementById('usClose').addEventListener('click',function(){d.close()});
+  d.addEventListener('click',function(e){if(e.target===d)d.close()});
+  document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('[data-unit-search]'))open()});
+  document.addEventListener('keydown',function(e){
+    var typing=/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName||'');
+    if((e.key==='/'&&!typing&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!document.querySelector('dialog[open]'))||((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k')){e.preventDefault();open()}});
 })();
 </script>
 <!-- Ask AI: only the buttons are added on page load; the menu (ask-ai.js) downloads on the first click -->
@@ -223,7 +366,7 @@ window.ASKAI_CTX={code:"{{CODE_JS}}",course:"{{COURSE_JS}}",courseCode:"{{COURSE
     if(!x.h)at=s.querySelector('.section-head')||s.querySelector('.meta');
     else [].forEach.call(s.querySelectorAll('h2'),function(h){if(!at&&h.textContent.replace(/\s+/g,' ').trim()===x.h)at=h;});
     if(at)at.appendChild(vb(i,x.v.length,s.id==='index'));});
-  [].forEach.call(document.querySelectorAll('section.section[id]'),function(s){
+  if({{ASKAI_ON}})[].forEach.call(document.querySelectorAll('section.section[id]'),function(s){
     var tag=s.querySelector('.section-head .tag'),t=tag?tag.textContent.trim():'';
     if(/MAP/i.test(t)||s.id==='index')return;
     var head=s.querySelector('.section-head');if(head)head.appendChild(mk());

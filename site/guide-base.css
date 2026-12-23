@@ -146,3 +146,15 @@ body,.sidebar,.card,table,.qbox,.callout,.index-card,.svg-wrap,.legacy-topic{tra
 @media(max-width:640px){.legacy-content{padding:4px 13px 15px}}
 @media(max-width:640px){.legacy-heading h1,.legacy-heading h2,.legacy-heading h3{font-size:14px}}
 @media(max-width:640px){.extra-toggle{padding:6px 12px}}
+
+/* folded source notes and syllabus maps (site/fold_notes.py) */
+.src-note{margin:14px 0;border:0;border-radius:0;padding:0;background:none}
+.src-note>summary{display:inline-flex;align-items:center;gap:7px;max-width:100%;padding:3px 11px;border:1px solid var(--line);border-radius:999px;color:var(--ink-soft);font:500 12px/1.6 'Inter',system-ui,sans-serif;cursor:pointer;list-style:none}
+.src-note>summary::-webkit-details-marker{display:none}
+.src-note>summary::before{content:'+';font-weight:700}
+.src-note[open]>summary::before{content:'\2212'}
+.src-note>summary:hover{border-color:var(--blue);color:var(--blue)}
+.src-note>summary:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.src-note>.callout{margin-top:10px}
+.map-note>summary{font-size:13.5px;padding:6px 16px;margin-top:8px}
+@media print{.src-note:not([open]){display:none}}

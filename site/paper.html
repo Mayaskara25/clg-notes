@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+{{PAPER_TITLE}}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>document.documentElement.setAttribute('data-theme',window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');</script>
+<link rel="stylesheet" href="guide-base.css" data-guide-base>
+<style>
+/* solved papers: questions follow each other closely, unlike the topics of a guide */
+.paper-main>.page{padding-top:26px;padding-bottom:10px}
+.paper-main>.page:last-child{padding-bottom:110px}
+.paper-top .kicker{font:700 12px 'Inter',system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--blue)}
+.paper-top h1{font-size:38px;line-height:1.15;margin:8px 0 6px}
+.paper-top .facts{color:var(--ink-soft);margin:0 0 18px}
+.paper-top h2{font-size:22px;margin:26px 0 10px}
+.paper-pics{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.paper-pics figure{margin:0}
+.paper-pics img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
+.diagram-hint{display:none;font-size:12px;color:var(--ink-soft);text-align:left;margin:0 0 10px}
+.unsolved{color:var(--ink-soft);font-style:italic}
+.qtext .svg-wrap,.qtext table{font-weight:400}
+@media(max-width:640px){.diagram-hint{display:block}.diagram-scroll.wide svg{min-width:620px}.paper-top h1{font-size:29px}.paper-pics{grid-template-columns:1fr}}
+@media print{.paper-pics img{max-height:92vh;width:auto;max-width:100%}}
+{{PAPER_CSS}}
+</style>
+</head>
+<body>
+<div class="shell">
+{{PAPER_NAV}}
+<div class="main paper-main">
+{{PAPER_BODY}}
+</div>
+</div>
+<button class="theme-toggle" type="button" id="themeToggle" aria-label="Switch theme"><span class="ico" aria-hidden="true">🌙</span><span class="lbl">Dark</span></button>
+<script>
+(function(){var r=document.documentElement,b=document.getElementById('themeToggle');
+function paint(){var d=r.getAttribute('data-theme')==='dark';b.querySelector('.ico').textContent=d?'☀️':'🌙';b.querySelector('.lbl').textContent=d?'Light':'Dark'}
+b.addEventListener('click',function(){r.setAttribute('data-theme',r.getAttribute('data-theme')==='dark'?'light':'dark');paint()});paint()})();
+</script>
+</body>
+</html>

@@ -1,0 +1,168 @@
+{
+ "title": "CIE-III",
+ "year": "2025-26",
+ "date": "2026-01-15",
+ "date_text": "January 2026",
+ "marks": 60,
+ "time": "120 minutes",
+ "updated": "2026-12-23",
+ "images": [
+  {
+   "file": "2025-26-cie-3-p1.webp",
+   "w": 738,
+   "h": 1050,
+   "screened": "2026-12-23"
+  },
+  {
+   "file": "2025-26-cie-3-p2.webp",
+   "w": 738,
+   "h": 900,
+   "screened": "2026-12-23"
+  }
+ ]
+}
+@@q 1.1|1|Time of a paged memory reference
+Formulate how long a paged memory reference takes if a memory reference takes 200 nanoseconds. Assume a paging system with the page table stored in memory.
+@@a
+<p>Two memory accesses are needed: one for the page table and one for the data.</p>
+@@a
+<div class="formula-block">time = 200 + 200 = 400 ns</div>
+@@end
+
+@@q 1.2|2|Bits in the addresses
+Consider a logical address space of 64 pages of 1024 words each, mapped onto a physical memory of 32 frames.<br>a. How many bits are there in the logical address?<br>b. How many bits are there in the physical address?
+@@a
+<div class="formula-block">64 pages = 2<sup>6</sup>       page number: 6 bits
+1024 words = 2<sup>10</sup>   offset: 10 bits
+32 frames = 2<sup>5</sup>      frame number: 5 bits</div>
+@@a
+<ul><li>a. Logical address = 6 + 10 = <strong>16 bits</strong></li><li>b. Physical address = 5 + 10 = <strong>15 bits</strong></li></ul>
+@@end
+
+@@q 1.3|2|Compaction
+What is compaction? Explain with an example.
+@@a
+<p><strong>Compaction</strong> moves all processes to one end of memory, so that the small free holes join into <strong>one large hole</strong>. It removes external fragmentation.</p>
+@@a
+<p><strong>Example.</strong> The free holes are 100, 200 and 300 KB. A process of 500 KB cannot be loaded, although 600 KB is free in total. After compaction there is one hole of 600 KB, and the process fits.</p>
+@@fig unit-3~Compaction changes physical placement|Compaction joins the free holes into one.
+@@a
+<p>It works only if addresses are bound at run time (relocation register), and the copying takes time.</p>
+@@end
+
+@@q 1.4|2|Working set
+In the working set model, for: 2 6 1 5 7 7 7 7 5 1 6 2 3 4 1 2 3 4 4 4 3 4 3 4 4 4 1 3 2 3, if Delta = 10, then the working set at time t1 (...751) is what?
+@@use unit-4#working-set-10
+@@end
+
+@@q 1.5|2|File blocks and maximum size
+A file of size 80 KB is stored on a disk with block size 1 KB. How many blocks are required? An index block can store 256 pointers. Block size is 4 KB. What is the maximum file size?
+@@use unit-5~A file of size 80 KB is stored
+@@end
+
+@@q 1.6|1|Swapping
+How does the OS utilize the swapping technique?
+@@a
+<p>When memory is short, the OS moves a process that is not running from memory to the <strong>backing store</strong> on disk (swap out) and gives its memory to another process. Later it brings the process back (swap in) and continues it. So more processes can be active than memory can hold.</p>
+@@end
+
+@@q 2a|6|Paging or segmentation
+Given a system that runs large database applications and modular software systems, analyse whether paging or segmentation is more suitable. Justify your choice by discussing fragmentation, protection mechanisms, and logical program structure.
+@@a
+<table><thead><tr><th>Point</th><th>Paging</th><th>Segmentation</th></tr></thead><tbody><tr><td>Fragmentation</td><td>No external fragmentation. A little internal fragmentation, only in the last page.</td><td>No internal fragmentation, but external fragmentation, because segments have different sizes.</td></tr><tr><td>Protection</td><td>Bits for each page (read, write, valid). One page may hold parts of two modules, so the bits do not match the program.</td><td>Each segment is one logical unit, so code can be execute-only and data read-write. Sharing is easy.</td></tr><tr><td>Program structure</td><td>Not visible. The program is cut into equal pages.</td><td>Follows the program: one segment for each module, stack or table.</td></tr><tr><td>Growth</td><td>Easy: any free frame can be used.</td><td>Hard: a growing segment may have to be moved.</td></tr></tbody></table>
+@@a
+<ul><li><strong>Large database:</strong> paging is better. The data is very large and keeps growing, and any free frame can be used.</li><li><strong>Modular software:</strong> segmentation is better. Each module gets its own protection and can be shared.</li></ul>
+@@a
+<p><strong>Choice: segmentation with paging.</strong> The system runs both kinds of work. Give each module or database area its own segment, and divide every segment into pages. The segments give protection and logical structure. The pages remove external fragmentation. The cost is one more table and a slightly slower address translation, which the TLB mostly hides.</p>
+@@a
+<p>If only one of the two may be chosen, choose <strong>paging</strong>: wasted memory hurts a large, growing database most, and pages still have protection bits.</p>
+@@end
+
+@@q 2b|4|Internal and external fragmentation
+A company is designing a memory management system for its new OS that will run:<br>1. A database server storing large, fixed-size records.<br>2. A modular software development environment with dynamically loaded/unloaded modules.<br>The system designer is considering paging vs. segmentation:<br>a) Identify which type of fragmentation (internal or external) is likely for each workload and explain why.<br>b) Discuss how each fragmentation type would impact memory utilization and system performance, given that the database grows continuously and modules are loaded/unloaded frequently.
+@@a
+<p><strong>a) Type of fragmentation</strong></p>
+@@a
+<ul><li><strong>Database server, with paging: internal.</strong> Memory is given in fixed-size pages. If the records do not fill a page exactly, the end of the page is wasted.</li><li><strong>Modules, with segmentation: external.</strong> Modules have different sizes. Loading and unloading them leaves small holes between the segments.</li></ul>
+@@a
+<p><strong>b) Effect</strong></p>
+@@a
+<table><thead><tr><th></th><th>Internal (database)</th><th>External (modules)</th></tr></thead><tbody><tr><td>Memory use</td><td>The waste inside pages adds up as the database grows, but it stays a small part. Any free frame can still be used.</td><td>The holes increase with every load and unload. Memory may be free in total, but in no single piece large enough.</td></tr><tr><td>Performance</td><td>Little effect. Larger pages waste more, but need fewer page-table entries.</td><td>A module may fail to load, or the OS must do compaction, which copies memory and stops work for some time.</td></tr><tr><td>Remedy</td><td>Choose the page size to fit the record size.</td><td>Compaction, or divide the segments into pages.</td></tr></tbody></table>
+@@end
+
+@@q 3|10|First-fit, best-fit, worst-fit
+A system has memory partitions of sizes: 100 KB, 500 KB, 200 KB, 300 KB, 600 KB. Four processes with sizes 212 KB, 417 KB, 112 KB, 426 KB need to be allocated memory.<br>a) Allocate the processes to memory partitions using the following allocation strategies: First-Fit, Best-Fit, Worst-Fit.<br>b) Show the allocation step-by-step and indicate any processes that cannot be allocated.<br>c) Analyze which allocation strategy is most efficient in terms of memory utilization and briefly justify your answer.
+@@a
+<p>The part of a partition that is left over stays free and can be used by the next process.</p>
+@@a
+<p><strong>First-fit:</strong> take the first hole that is large enough.</p>
+@@a
+<table><thead><tr><th>Process</th><th>Needs (KB)</th><th>Holes large enough (KB)</th><th>Hole used</th><th>Left over</th></tr></thead><tbody><tr><td>P1</td><td>212</td><td>500, 300, 600</td><td><strong>500</strong></td><td>288</td></tr><tr><td>P2</td><td>417</td><td>600</td><td><strong>600</strong></td><td>183</td></tr><tr><td>P3</td><td>112</td><td>288, 200, 300, 183</td><td><strong>288</strong></td><td>176</td></tr><tr><td>P4</td><td>426</td><td>none is large enough</td><td><strong>must wait</strong></td><td>–</td></tr></tbody></table>
+@@a
+<p>Holes left: 100, 176, 200, 300, 183 KB. <strong>P4 (426 KB) must wait.</strong></p>
+@@a
+<p><strong>Best-fit:</strong> take the smallest hole that is large enough.</p>
+@@a
+<table><thead><tr><th>Process</th><th>Needs (KB)</th><th>Holes large enough (KB)</th><th>Hole used</th><th>Left over</th></tr></thead><tbody><tr><td>P1</td><td>212</td><td>500, 300, 600</td><td><strong>300</strong></td><td>88</td></tr><tr><td>P2</td><td>417</td><td>500, 600</td><td><strong>500</strong></td><td>83</td></tr><tr><td>P3</td><td>112</td><td>200, 600</td><td><strong>200</strong></td><td>88</td></tr><tr><td>P4</td><td>426</td><td>600</td><td><strong>600</strong></td><td>174</td></tr></tbody></table>
+@@a
+<p>Holes left: 100, 83, 88, 88, 174 KB. <strong>All four processes are allocated.</strong></p>
+@@a
+<p><strong>Worst-fit:</strong> take the largest hole.</p>
+@@a
+<table><thead><tr><th>Process</th><th>Needs (KB)</th><th>Holes large enough (KB)</th><th>Hole used</th><th>Left over</th></tr></thead><tbody><tr><td>P1</td><td>212</td><td>500, 300, 600</td><td><strong>600</strong></td><td>388</td></tr><tr><td>P2</td><td>417</td><td>500</td><td><strong>500</strong></td><td>83</td></tr><tr><td>P3</td><td>112</td><td>200, 300, 388</td><td><strong>388</strong></td><td>276</td></tr><tr><td>P4</td><td>426</td><td>none is large enough</td><td><strong>must wait</strong></td><td>–</td></tr></tbody></table>
+@@a
+<p>Holes left: 100, 83, 200, 300, 276 KB. <strong>P4 (426 KB) must wait.</strong></p>
+@@a
+<p><strong>c) Comparison</strong> (total memory 1700 KB)</p>
+@@a
+<table><thead><tr><th>Strategy</th><th>Processes allocated</th><th>Memory used</th><th>Use</th></tr></thead><tbody><tr><td>First-fit</td><td>3 of 4</td><td>741 KB</td><td>43.6%</td></tr><tr><td><strong>Best-fit</strong></td><td><strong>4 of 4</strong></td><td>1167 KB</td><td><strong>68.6%</strong></td></tr><tr><td>Worst-fit</td><td>3 of 4</td><td>741 KB</td><td>43.6%</td></tr></tbody></table>
+@@a
+<p><strong>Best-fit is the most efficient here.</strong> It keeps the 600 KB hole free for P4. First-fit and worst-fit break up the large holes early. This is not always so: in general first-fit is about as good and faster, because best-fit must search all holes.</p>
+@@a
+<p>If the partitions are <strong>fixed</strong> (one process in each), P3 goes to 200 KB in first-fit and to 300 KB in worst-fit. P4 still has to wait in both, so the conclusion is the same.</p>
+@@end
+
+@@q 4a|6|MFU and LFU page replacement
+Discuss situation under which the most frequently used page replacement algorithm generates fewer page faults than the least frequently used page replacement algorithm. Also discuss under which circumstances the opposite holds.
+@@use unit-4#counting-lfu-mfu
+@@end
+
+@@q 4b|4|Copy-on-write
+A system uses copy-on-write for virtual memory. Analyze a scenario where multiple processes share a large read-only dataset. How does COW improve memory utilization in this case?
+@@use unit-4#cow-dataset
+@@end
+
+@@q 5a|4|File attributes
+Discuss the role of various file attributes in operating systems, explaining how they contribute to security, system auditing, recovery, and efficient file operations. In your answer, include ownership, permissions, timestamps, file size, location, and extended attributes.
+@@use unit-5~Discuss the role of various file attributes
+@@end
+
+@@q 5b|6|File access methods
+Compare sequential, direct, and indexed sequential file access methods in terms of efficiency and use cases. Clarify why sequential access remains widely used, why indexed sequential is preferred in databases, and the efficiency differences between linked and indexed allocation for random access.
+@@use unit-5~Compare sequential, direct, and indexed sequential
+@@end
+
+@@q 6|8 + 2|Demand paging
+How does demand paging enable efficient memory usage in real-world systems such as multitasking operating systems, and what hardware support is required to make demand paging possible? A program has 10 pages but only 4 page frames are available. Explain how demand paging decides which pages to load into memory when a page fault occurs.
+@@a
+<p><strong>Demand paging</strong> loads a page only when the program uses it, not before.</p>
+@@a
+<p><strong>How it saves memory</strong></p>
+@@a
+<ul><li>Pages that are never used, such as error routines, are never loaded.</li><li>Each process keeps only its active pages in memory, so <strong>more processes</strong> fit. The CPU stays busy while some of them wait for I/O.</li><li>A program can be larger than physical memory.</li><li>Less I/O is needed to start a program, so it starts faster.</li><li>Processes can share pages of the same library.</li></ul>
+@@a
+<p><strong>Hardware support needed</strong></p>
+@@a
+<table><thead><tr><th>Hardware</th><th>Use</th></tr></thead><tbody><tr><td>Page table with a <strong>valid–invalid bit</strong></td><td>Tells if the page is in memory. If it is invalid, the hardware causes a page-fault trap.</td></tr><tr><td><strong>Secondary memory</strong> (swap space)</td><td>Holds the pages that are not in memory.</td></tr><tr><td><strong>Instruction restart</strong></td><td>The instruction that failed must run again after the page is loaded.</td></tr><tr><td>Reference bit and dirty bit</td><td>Help to choose a victim, and tell if it must be written back to disk.</td></tr></tbody></table>
+@@fig unit-4~A legal demand fault can be serviced|Steps to handle a page fault.
+@@a
+<p><strong>10 pages, 4 frames</strong></p>
+@@a
+<ol><li>At the start no page is in memory, so all 10 entries are invalid.</li><li>Demand paging does not guess. It loads <strong>only the page that caused the page fault</strong>.</li><li>While a frame is free, the page goes into it.</li><li>When all 4 frames are full, a <strong>page replacement algorithm</strong> such as LRU or FIFO chooses a victim. If the victim was changed (dirty), it is written to disk first.</li><li>The page table is updated and the instruction runs again.</li></ol>
+@@a
+<p><strong>Example</strong> with LRU (replace the page not used for the longest time) and the references 0, 1, 2, 0, 3, 4, 0, 1, 5, 0:</p>
+@@a
+<table><thead><tr><th>Step</th><th>Page</th><th>Pages in the 4 frames</th><th>Result</th><th>Victim</th></tr></thead><tbody><tr><td>1</td><td>0</td><td>0</td><td>Page fault, free frame used</td><td>–</td></tr><tr><td>2</td><td>1</td><td>0, 1</td><td>Page fault, free frame used</td><td>–</td></tr><tr><td>3</td><td>2</td><td>0, 1, 2</td><td>Page fault, free frame used</td><td>–</td></tr><tr><td>4</td><td>0</td><td>0, 1, 2</td><td>Hit</td><td>–</td></tr><tr><td>5</td><td>3</td><td>0, 1, 2, 3</td><td>Page fault, free frame used</td><td>–</td></tr><tr><td>6</td><td>4</td><td>0, 4, 2, 3</td><td>Page fault, page replaced</td><td>1</td></tr><tr><td>7</td><td>0</td><td>0, 4, 2, 3</td><td>Hit</td><td>–</td></tr><tr><td>8</td><td>1</td><td>0, 4, 1, 3</td><td>Page fault, page replaced</td><td>2</td></tr><tr><td>9</td><td>5</td><td>0, 4, 1, 5</td><td>Page fault, page replaced</td><td>3</td></tr><tr><td>10</td><td>0</td><td>0, 4, 1, 5</td><td>Hit</td><td>–</td></tr></tbody></table>
+@@a
+<p>There are 7 page faults and 3 hits. Pages 6 to 9 are never used, so they are never loaded.</p>
+@@end

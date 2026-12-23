@@ -1,0 +1,281 @@
+{
+ "title": "CIE-I",
+ "year": "2025-26",
+ "date": "2025-11-07",
+ "date_text": "7 November 2025",
+ "marks": 60,
+ "time": "120 minutes",
+ "updated": "2026-12-23",
+ "images": [
+  {
+   "file": "2025-26-cie-1-p1.webp",
+   "w": 1100,
+   "h": 1380,
+   "screened": "2026-12-23"
+  }
+ ]
+}
+@@q 1.1|2|Two stacks in one array
+An array of size N is shared by two stacks growing in opposite directions.<br>stack 1 grows from index 0 → up (initial value of top1 = -1)<br>stack 2 grows from index N−1 → down (initial value of top2 = N)<br>Write the push function to insert into stack 2.
+@@a
+<div class="formula-block code">void push2(int item) {
+    if (top2 - 1 == top1) {          /* the two stacks have met */
+        printf("Stack overflow\n");
+        return;
+    }
+    top2--;                          /* stack 2 grows downwards */
+    a[top2] = item;
+}</div>
+@@end
+
+@@q 1.2|2|isQueueEmpty()
+A linear queue with initialization front = 0, rear = -0 of size Q_SIZE. Write the function isQueueEmpty(), that checks whether the queue is empty or not.
+@@a
+<p>The paper prints “rear = -0”. The usual start is front = 0 and <strong>rear = -1</strong>, so this answer uses it. The queue is empty when front is greater than rear.</p>
+@@a
+<div class="formula-block code">int isQueueEmpty() {
+    if (front &gt; rear)
+        return 1;        /* empty */
+    return 0;            /* not empty */
+}</div>
+@@a
+<p>At the start 0 &gt; −1, so it is empty. After every item is deleted, front has passed rear, so it is empty again. If rear really starts at 0 (the next free cell), test <code>front == rear</code>.</p>
+@@end
+
+@@q 1.3|2|Prefix and postfix form
+Convert the following expressions to prefix and postfix form.<br>A*(B+C)*((D/E)^F^G*H^K)+I
+@@a
+<p>^ is done first and from right to left, so (D/E)^F^G means (D/E)^(F^G).</p>
+@@a
+<div class="formula-block">Prefix:   +**A+BC*^/DE^FG^HKI
+Postfix:  ABC+*DE/FG^^HK^**I+</div>
+@@end
+
+@@q 1.4|2|Linear and non-linear
+Differentiate between linear and non-linear data structures.
+@@a
+<table><thead><tr><th>Linear</th><th>Non-linear</th></tr></thead><tbody><tr><td>Elements are in a sequence, one after another.</td><td>Elements are in levels or a network.</td></tr><tr><td>Each element has at most one previous and one next element.</td><td>An element can be joined to many others.</td></tr><tr><td>One pass visits all elements.</td><td>Needs special traversals, such as inorder or BFS.</td></tr><tr><td>Array, stack, queue, linked list</td><td>Tree, graph</td></tr></tbody></table>
+@@end
+
+@@q 1.5|2|Largest element by recursion
+Write a recursive function to find the largest in an array.
+@@a
+<div class="formula-block code">int largest(int a[], int n) {
+    if (n == 1)                      /* base case: one element */
+        return a[0];
+    int m = largest(a, n - 1);       /* largest of the first n-1 */
+    return (a[n - 1] &gt; m) ? a[n - 1] : m;
+}</div>
+@@end
+
+@@q 1a|5|Infix to postfix algorithm
+Write the algorithm to convert infix expression to postfix form.
+@@a
+<p>Use a stack for operators and read the expression from left to right.</p>
+@@a
+<ol><li><strong>Operand:</strong> add it to the output.</li><li><strong>( :</strong> push it.</li><li><strong>) :</strong> pop to the output until ( is found. Remove ( and do not write it.</li><li><strong>Operator x:</strong> while the top of the stack is an operator of higher precedence, or of equal precedence and x is not ^, pop it to the output. Then push x.</li><li>At the end, pop all remaining operators to the output.</li></ol>
+@@a
+<p>Precedence: ^ is the highest, then * and /, then + and −. The operator ^ goes from right to left, the others from left to right.</p>
+@@a
+<p><strong>Example:</strong> A + B * C gives <code>ABC*+</code>. When * comes, + stays in the stack, because * has higher precedence.</p>
+@@end
+
+@@q 1b|5|Infix to prefix with stack
+Convert the following infix expression to prefix form. Give the steps showing the content of stack and input array and output array.<br>(a*b/(c-d*e)-f^g^h)+i
+@@a
+<p>Read from <strong>right to left</strong>. Push ), and at ( pop until ). An operator first pops operators of higher precedence; ^ also pops another ^. At the end, reverse the output.</p>
+@@a
+<table><thead><tr><th>Input left</th><th>Symbol</th><th>Stack (top at right)</th><th>Output</th></tr></thead><tbody><tr><td><code>(a*b/(c-d*e)-f^g^h)+</code></td><td><code>i</code></td><td>empty</td><td><code>i</code></td></tr><tr><td><code>(a*b/(c-d*e)-f^g^h)</code></td><td><code>+</code></td><td><code>+</code></td><td><code>i</code></td></tr><tr><td><code>(a*b/(c-d*e)-f^g^h</code></td><td><code>)</code></td><td><code>+ )</code></td><td><code>i</code></td></tr><tr><td><code>(a*b/(c-d*e)-f^g^</code></td><td><code>h</code></td><td><code>+ )</code></td><td><code>ih</code></td></tr><tr><td><code>(a*b/(c-d*e)-f^g</code></td><td><code>^</code></td><td><code>+ ) ^</code></td><td><code>ih</code></td></tr><tr><td><code>(a*b/(c-d*e)-f^</code></td><td><code>g</code></td><td><code>+ ) ^</code></td><td><code>ihg</code></td></tr><tr><td><code>(a*b/(c-d*e)-f</code></td><td><code>^</code></td><td><code>+ ) ^</code></td><td><code>ihg^</code></td></tr><tr><td><code>(a*b/(c-d*e)-</code></td><td><code>f</code></td><td><code>+ ) ^</code></td><td><code>ihg^f</code></td></tr><tr><td><code>(a*b/(c-d*e)</code></td><td><code>-</code></td><td><code>+ ) -</code></td><td><code>ihg^f^</code></td></tr><tr><td><code>(a*b/(c-d*e</code></td><td><code>)</code></td><td><code>+ ) - )</code></td><td><code>ihg^f^</code></td></tr><tr><td><code>(a*b/(c-d*</code></td><td><code>e</code></td><td><code>+ ) - )</code></td><td><code>ihg^f^e</code></td></tr><tr><td><code>(a*b/(c-d</code></td><td><code>*</code></td><td><code>+ ) - ) *</code></td><td><code>ihg^f^e</code></td></tr><tr><td><code>(a*b/(c-</code></td><td><code>d</code></td><td><code>+ ) - ) *</code></td><td><code>ihg^f^ed</code></td></tr><tr><td><code>(a*b/(c</code></td><td><code>-</code></td><td><code>+ ) - ) -</code></td><td><code>ihg^f^ed*</code></td></tr><tr><td><code>(a*b/(</code></td><td><code>c</code></td><td><code>+ ) - ) -</code></td><td><code>ihg^f^ed*c</code></td></tr><tr><td><code>(a*b/</code></td><td><code>(</code></td><td><code>+ ) -</code></td><td><code>ihg^f^ed*c-</code></td></tr><tr><td><code>(a*b</code></td><td><code>/</code></td><td><code>+ ) - /</code></td><td><code>ihg^f^ed*c-</code></td></tr><tr><td><code>(a*</code></td><td><code>b</code></td><td><code>+ ) - /</code></td><td><code>ihg^f^ed*c-b</code></td></tr><tr><td><code>(a</code></td><td><code>*</code></td><td><code>+ ) - / *</code></td><td><code>ihg^f^ed*c-b</code></td></tr><tr><td><code>(</code></td><td><code>a</code></td><td><code>+ ) - / *</code></td><td><code>ihg^f^ed*c-ba</code></td></tr><tr><td>–</td><td><code>(</code></td><td><code>+</code></td><td><code>ihg^f^ed*c-ba*/-</code></td></tr><tr><td>–</td><td>end</td><td>empty</td><td><code>ihg^f^ed*c-ba*/-+</code></td></tr></tbody></table>
+@@a
+<p>Reverse the output:</p>
+@@a
+<div class="formula-block">Prefix = +-/*ab-c*de^f^ghi</div>
+@@end
+
+@@q 2a|5|Recursion; binary search
+What are the properties of a recursive function? Write the recursive C function to search an element in the given array using binary search.
+@@a
+<p><strong>Properties</strong></p>
+@@a
+<ul><li>It has a <strong>base case</strong> that ends without another call.</li><li>It has a <strong>recursive case</strong> that calls the same function.</li><li>Each call works on a <strong>smaller problem</strong>, so the base case is always reached.</li><li>Each call has its own parameters and local variables, kept in a stack frame.</li></ul>
+@@a
+<p><strong>Binary search</strong> (the array must be sorted):</p>
+@@a
+<div class="formula-block code">int binarySearch(int a[], int low, int high, int key) {
+    if (low &gt; high)                  /* base case: not found */
+        return -1;
+    int mid = low + (high - low) / 2;
+    if (a[mid] == key)               /* base case: found */
+        return mid;
+    if (key &lt; a[mid])
+        return binarySearch(a, low, mid - 1, key);
+    return binarySearch(a, mid + 1, high, key);
+}</div>
+@@a
+<p>Call it with <code>binarySearch(a, 0, n - 1, key)</code>. Each call halves the range, so the time is O(log n).</p>
+@@end
+
+@@q 2b|5|Towers of Hanoi, n = 3
+Give the call tree / recursive tree to solve the towers of Hanoi problem and also list the moves/transfers made by the function for n = 3.
+@@a
+<p>T(n, from, to, via) moves n disks. It first moves n − 1 disks to the <em>via</em> peg, then disk n, then the n − 1 disks to the <em>to</em> peg.</p>
+@@a
+<div class="formula-block code">void hanoi(int n, char from, char to, char via) {
+    if (n == 0) return;
+    hanoi(n - 1, from, via, to);
+    printf("Move disk %d from %c to %c\n", n, from, to);
+    hanoi(n - 1, via, to, from);
+}</div>
+@@a
+<div class="svg-wrap"><div class="diagram-scroll" tabindex="0" role="region" aria-label="Scrollable diagram"><svg viewBox="0 0 500 200" width="500" role="img" aria-label="Call tree for 3 disks from A to C. Calls with n = 0 do nothing and are not drawn." font-family="Inter, sans-serif"><line x1="128" y1="100" x2="67" y2="166" stroke="#1C1E21" stroke-width="1.6"/><line x1="128" y1="100" x2="189" y2="166" stroke="#1C1E21" stroke-width="1.6"/><line x1="372" y1="100" x2="311" y2="166" stroke="#1C1E21" stroke-width="1.6"/><line x1="372" y1="100" x2="433" y2="166" stroke="#1C1E21" stroke-width="1.6"/><line x1="250" y1="34" x2="128" y2="100" stroke="#1C1E21" stroke-width="1.6"/><line x1="250" y1="34" x2="372" y2="100" stroke="#1C1E21" stroke-width="1.6"/><rect x="14.0" y="148" width="106" height="36" rx="18" fill="#E4F3F0" stroke="#12796F" stroke-width="1.8"/><text x="67" y="171" font-size="14" font-weight="600" fill="#1C1E21" text-anchor="middle">T(1,A,C,B)</text><rect x="136.0" y="148" width="106" height="36" rx="18" fill="#E4F3F0" stroke="#12796F" stroke-width="1.8"/><text x="189" y="171" font-size="14" font-weight="600" fill="#1C1E21" text-anchor="middle">T(1,C,B,A)</text><rect x="75.0" y="82" width="106" height="36" rx="18" fill="#E4F3F0" stroke="#12796F" stroke-width="1.8"/><text x="128" y="105" font-size="14" font-weight="600" fill="#1C1E21" text-anchor="middle">T(2,A,B,C)</text><rect x="258.0" y="148" width="106" height="36" rx="18" fill="#E4F3F0" stroke="#12796F" stroke-width="1.8"/><text x="311" y="171" font-size="14" font-weight="600" fill="#1C1E21" text-anchor="middle">T(1,B,A,C)</text><rect x="380.0" y="148" width="106" height="36" rx="18" fill="#E4F3F0" stroke="#12796F" stroke-width="1.8"/><text x="433" y="171" font-size="14" font-weight="600" fill="#1C1E21" text-anchor="middle">T(1,A,C,B)</text><rect x="319.0" y="82" width="106" height="36" rx="18" fill="#E4F3F0" stroke="#12796F" stroke-width="1.8"/><text x="372" y="105" font-size="14" font-weight="600" fill="#1C1E21" text-anchor="middle">T(2,B,C,A)</text><rect x="197.0" y="16" width="106" height="36" rx="18" fill="#E4F3F0" stroke="#12796F" stroke-width="1.8"/><text x="250" y="39" font-size="14" font-weight="600" fill="#1C1E21" text-anchor="middle">T(3,A,C,B)</text></svg></div><div class="cap">Fig #. Call tree for 3 disks from A to C. Calls with n = 0 do nothing and are not drawn.</div></div>
+@@a
+<p>The moves come from an inorder walk of this tree:</p>
+@@a
+<ol><li>Move disk 1 from A to C</li><li>Move disk 2 from A to B</li><li>Move disk 1 from C to B</li><li>Move disk 3 from A to C</li><li>Move disk 1 from B to A</li><li>Move disk 2 from B to C</li><li>Move disk 1 from A to C</li></ol>
+@@a
+<p>Number of moves = 2<sup>3</sup> − 1 = <strong>7</strong>.</p>
+@@end
+
+@@q 3|10|Linear queue drawback; circular queue
+What is the drawback of the linear queue? Give an illustrative example. Write the C functions to perform insertion, deletion and display operations on circular queue. Note: Handle all exceptions while performing the operations.
+@@a
+<p><strong>Drawback:</strong> cells freed at the front are never used again. The queue says “full” although there is free space.</p>
+@@a
+<p><strong>Example</strong> with 5 cells: insert 10, 20, 30, 40, 50 and delete two items.</p>
+@@a
+<div class="svg-wrap"><div class="diagram-scroll" tabindex="0" role="region" aria-label="Scrollable diagram"><svg viewBox="0 0 370 128" width="370" role="img" aria-label="Cells 0 and 1 are free, but rear is at the end, so 60 cannot be inserted." font-family="Inter, sans-serif"><text x="52" y="22" font-size="12" font-weight="500" fill="#5B6169" text-anchor="middle">0</text><text x="116" y="22" font-size="12" font-weight="500" fill="#5B6169" text-anchor="middle">1</text><text x="180" y="22" font-size="12" font-weight="500" fill="#5B6169" text-anchor="middle">2</text><text x="244" y="22" font-size="12" font-weight="500" fill="#5B6169" text-anchor="middle">3</text><text x="308" y="22" font-size="12" font-weight="500" fill="#5B6169" text-anchor="middle">4</text><rect x="20" y="30" width="64" height="36" rx="6" fill="#FFFFFF" stroke="#1C1E21" stroke-width="1.6"/><rect x="84" y="30" width="64" height="36" rx="6" fill="#FFFFFF" stroke="#1C1E21" stroke-width="1.6"/><rect x="148" y="30" width="64" height="36" rx="6" fill="#E4F3F0" stroke="#12796F" stroke-width="1.6"/><text x="180" y="53" font-size="14" font-weight="600" fill="#1C1E21" text-anchor="middle">30</text><rect x="212" y="30" width="64" height="36" rx="6" fill="#E4F3F0" stroke="#12796F" stroke-width="1.6"/><text x="244" y="53" font-size="14" font-weight="600" fill="#1C1E21" text-anchor="middle">40</text><rect x="276" y="30" width="64" height="36" rx="6" fill="#E4F3F0" stroke="#12796F" stroke-width="1.6"/><text x="308" y="53" font-size="14" font-weight="600" fill="#1C1E21" text-anchor="middle">50</text><line x1="180" y1="100" x2="180" y2="75" stroke="#1D4E89" stroke-width="1.6"/><polygon points="180,70 176.0,79.0 184.0,79.0" fill="#1D4E89"/><text x="180" y="116" font-size="13" font-weight="600" fill="#1D4E89" text-anchor="middle">front = 2</text><line x1="308" y1="100" x2="308" y2="75" stroke="#93316B" stroke-width="1.6"/><polygon points="308,70 304.0,79.0 312.0,79.0" fill="#93316B"/><text x="308" y="116" font-size="13" font-weight="600" fill="#93316B" text-anchor="middle">rear = 4</text></svg></div><div class="cap">Fig #. Cells 0 and 1 are free, but rear is at the end, so 60 cannot be inserted.</div></div>
+@@a
+<p>A <strong>circular queue</strong> solves this. After the last cell, rear goes back to cell 0 with <code>(rear + 1) % MAX</code>. A counter tells full from empty.</p>
+@@a
+<div class="formula-block code">#include &lt;stdio.h&gt;
+#define MAX 5
+
+int q[MAX], front = 0, rear = -1, count = 0;
+
+void insert(int item) {
+    if (count == MAX) {                     /* exception: full */
+        printf("Queue is full, cannot insert %d\n", item);
+        return;
+    }
+    rear = (rear + 1) % MAX;                /* after the last cell go to cell 0 */
+    q[rear] = item;
+    count++;
+}
+
+int delete() {
+    if (count == 0) {                       /* exception: empty */
+        printf("Queue is empty\n");
+        return -1;
+    }
+    int item = q[front];
+    front = (front + 1) % MAX;
+    count--;
+    return item;
+}
+
+void display() {
+    if (count == 0) {
+        printf("Queue is empty\n");
+        return;
+    }
+    printf("Queue: ");
+    for (int i = 0, k = front; i &lt; count; i++, k = (k + 1) % MAX)
+        printf("%d ", q[k]);
+    printf("\n");
+}
+
+int main() {
+    display();
+    for (int i = 10; i &lt;= 50; i += 10) insert(i);
+    insert(60);
+    printf("Deleted %d\n", delete());
+    insert(60);                             /* uses cell 0 again */
+    display();
+    return 0;
+}</div>
+@@a
+<p><strong>Output</strong></p><div class="formula-block">Queue is empty
+Queue is full, cannot insert 60
+Deleted 10
+Queue: 20 30 40 50 60 </div>
+@@a
+<p><strong>Exceptions handled:</strong> insert into a full queue, delete from an empty queue and display of an empty queue.</p>
+@@end
+
+@@q 4a|6|Why prefix/postfix; evaluate prefix
+Prefix or postfix notations are preferred in computer systems than infix notation. Give reason. Write an algorithm to evaluate the prefix expression.
+@@a
+<p><strong>Reasons</strong></p>
+@@a
+<ul><li>No brackets are needed. The order of the operators already fixes the order of work.</li><li>No precedence or associativity rules are needed while evaluating.</li><li>One scan with one stack is enough, so it is simple and fast. Infix would need repeated scans or two stacks.</li></ul>
+@@a
+<p><strong>Algorithm to evaluate a prefix expression</strong></p>
+@@a
+<ol><li>Read the expression from <strong>right to left</strong>.</li><li>If the symbol is an operand, push it.</li><li>If it is an operator, pop <strong>op1</strong>, then pop <strong>op2</strong>. Push the result of <strong>op1 operator op2</strong>.</li><li>At the end, the only value in the stack is the answer. If there is more than one value, or a pop finds an empty stack, the expression is not valid.</li></ol>
+@@a
+<p><strong>Example:</strong> − 9 * 2 3. Push 3 and 2. At *, 2 × 3 = 6. Push 9. At −, 9 − 6 = <strong>3</strong>.</p>
+@@end
+
+@@q 4b|4|Evaluate a prefix expression
+Write the steps to evaluate the following expression showing the content of stack and input array and output array.<br>+-+7 *1 -3/84 ^23 *35
+@@a
+<p>It starts with operators, so it is a <strong>prefix</strong> expression. Every operand is one digit: <code>+ - + 7 * 1 - 3 / 8 4 ^ 2 3 * 3 5</code>. Read from right to left. The first value popped is the left operand.</p>
+@@a
+<table><thead><tr><th>Input left</th><th>Symbol</th><th>Work</th><th>Stack (top at right)</th></tr></thead><tbody><tr><td><code>+ - + 7 * 1 - 3 / 8 4 ^ 2 3 * 3</code></td><td><code>5</code></td><td>push</td><td>5</td></tr><tr><td><code>+ - + 7 * 1 - 3 / 8 4 ^ 2 3 *</code></td><td><code>3</code></td><td>push</td><td>5, 3</td></tr><tr><td><code>+ - + 7 * 1 - 3 / 8 4 ^ 2 3</code></td><td><code>*</code></td><td>3 * 5 = <strong>15</strong></td><td>15</td></tr><tr><td><code>+ - + 7 * 1 - 3 / 8 4 ^ 2</code></td><td><code>3</code></td><td>push</td><td>15, 3</td></tr><tr><td><code>+ - + 7 * 1 - 3 / 8 4 ^</code></td><td><code>2</code></td><td>push</td><td>15, 3, 2</td></tr><tr><td><code>+ - + 7 * 1 - 3 / 8 4</code></td><td><code>^</code></td><td>2 ^ 3 = <strong>8</strong></td><td>15, 8</td></tr><tr><td><code>+ - + 7 * 1 - 3 / 8</code></td><td><code>4</code></td><td>push</td><td>15, 8, 4</td></tr><tr><td><code>+ - + 7 * 1 - 3 /</code></td><td><code>8</code></td><td>push</td><td>15, 8, 4, 8</td></tr><tr><td><code>+ - + 7 * 1 - 3</code></td><td><code>/</code></td><td>8 / 4 = <strong>2</strong></td><td>15, 8, 2</td></tr><tr><td><code>+ - + 7 * 1 -</code></td><td><code>3</code></td><td>push</td><td>15, 8, 2, 3</td></tr><tr><td><code>+ - + 7 * 1</code></td><td><code>-</code></td><td>3 - 2 = <strong>1</strong></td><td>15, 8, 1</td></tr><tr><td><code>+ - + 7 *</code></td><td><code>1</code></td><td>push</td><td>15, 8, 1, 1</td></tr><tr><td><code>+ - + 7</code></td><td><code>*</code></td><td>1 * 1 = <strong>1</strong></td><td>15, 8, 1</td></tr><tr><td><code>+ - +</code></td><td><code>7</code></td><td>push</td><td>15, 8, 1, 7</td></tr><tr><td><code>+ -</code></td><td><code>+</code></td><td>7 + 1 = <strong>8</strong></td><td>15, 8, 8</td></tr><tr><td><code>+</code></td><td><code>-</code></td><td>8 - 8 = <strong>0</strong></td><td>15, 0</td></tr><tr><td>–</td><td><code>+</code></td><td>0 + 15 = <strong>15</strong></td><td>15</td></tr></tbody></table>
+@@a
+<div class="formula-block">Result = 15</div>
+@@end
+
+@@q 5|10|Valid brackets using a stack
+Given a string s consisting of different types of brackets, write a C program using stack to examine whether the pairs and the orders of "{", "}", "(", ")", "[", "]" are valid in the given string. Input string is valid if:<br>1. Open bracket must be closed by the same type of bracket.<br>2. Open brackets must be closed in correct order.<br>Example:<br>1. Input: s = "[()]{}{[()()]()}" Output: Valid<br>2. Input: s = "[(])" Output: Invalid
+@@a
+<p><strong>Idea:</strong> push every open bracket. For every closing bracket, pop and check that the types match. At the end the stack must be empty.</p>
+@@a
+<div class="formula-block code">#include &lt;stdio.h&gt;
+#define MAX 100
+
+char stack[MAX];
+int top = -1;
+
+int match(char open, char close) {
+    return (open == '(' &amp;&amp; close == ')') ||
+           (open == '[' &amp;&amp; close == ']') ||
+           (open == '{' &amp;&amp; close == '}');
+}
+
+int isValid(char s[]) {
+    top = -1;
+    for (int i = 0; s[i] != '\0'; i++) {
+        char c = s[i];
+        if (c == '(' || c == '[' || c == '{') {
+            if (top == MAX - 1) return 0;             /* stack full */
+            stack[++top] = c;                         /* push */
+        } else if (c == ')' || c == ']' || c == '}') {
+            if (top == -1) return 0;                  /* nothing to close */
+            if (!match(stack[top--], c)) return 0;    /* pop, wrong type */
+        }
+    }
+    return top == -1;                                 /* all must be closed */
+}
+
+int main() {
+    char s[MAX];
+    printf("Enter the string: ");
+    if (scanf("%99s", s) != 1) return 1;
+    if (isValid(s)) printf("Valid\n");
+    else printf("Invalid\n");
+    return 0;
+}</div>
+@@a
+<div class="formula-block">Enter the string: [()]{}{[()()]()}
+Valid
+
+Enter the string: [(])
+Invalid</div>
+@@a
+<p><strong>Why [(]) is invalid</strong></p>
+@@a
+<table><thead><tr><th>Symbol</th><th>Action</th><th>Stack</th></tr></thead><tbody><tr><td>[</td><td>push</td><td>[</td></tr><tr><td>(</td><td>push</td><td>[ (</td></tr><tr><td>]</td><td>pop (, which does not match ]</td><td>Invalid, stop</td></tr></tbody></table>
+@@a
+<p>The string is also invalid if a closing bracket finds an empty stack, or if open brackets are left at the end. Time O(n), space O(n).</p>
+@@end

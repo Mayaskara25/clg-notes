@@ -1,0 +1,294 @@
+{
+ "title": "CIE-I",
+ "year": "2025-26",
+ "date": "2025-11-10",
+ "date_text": "10 November 2025",
+ "marks": 65,
+ "time": "120 minutes",
+ "updated": "2026-12-23",
+ "images": [
+  {
+   "file": "2025-26-cie-1-p1.webp",
+   "w": 1110,
+   "h": 1560,
+   "screened": "2026-12-23"
+  },
+  {
+   "file": "2025-26-cie-1-p2.webp",
+   "w": 1148,
+   "h": 1475,
+   "screened": "2026-12-23"
+  }
+ ]
+}
+@@q Quiz-1|2|Multithreading models
+Identify the multithreading model where<br>i. The entire process blocks when a thread makes a blocking system call.<br>ii. The entire process does NOT block when a thread makes a blocking system call.
+@@a
+<ul><li>i. <strong>Many-to-one</strong>. All user threads share one kernel thread. If that kernel thread blocks, no other thread can run.</li><li>ii. <strong>One-to-one</strong>. Each user thread has its own kernel thread, so the others keep running.</li></ul>
+@@a
+<p>Many-to-many is also correct for (ii), because the kernel can run another kernel thread of the process.</p>
+@@end
+
+@@q Quiz-2|2|Output of a fork program
+Analyze the following code segment and predict the output.<div class="formula-block code">#include &lt;stdio.h&gt;
+#include &lt;unistd.h&gt;
+#include &lt;sys/wait.h&gt;
+int main() {
+    printf("A");
+    pid_t p1 = fork();
+    if (p1 == 0) {
+        printf("B");
+        fork();
+        printf("C");
+        exit(0);
+    } else {
+        wait(NULL);
+        printf("D");
+    }
+    printf("E");
+    return 0;
+}</div>
+@@a
+<ol><li>The parent prints A and creates a child.</li><li>The child prints B and calls fork(). Now the child and the grandchild both print C and exit.</li><li>The parent waits for its child, then prints D and E.</li></ol>
+@@a
+<div class="formula-block">A B C C D E</div>
+@@a
+<p>The parent waits only for its own child, not for the grandchild. So the second C can also come later, for example A B C D C E.</p>
+@@a
+<p><strong>On a real computer</strong> the output is usually <code>ABCABCADE</code>. The text has no newline, so printf keeps it in a buffer, and fork() copies the buffer too. Each process then prints its own full buffer: ABC, ABC and ADE. Write the first answer and mention this for full marks. (exit() also needs stdlib.h.)</p>
+@@end
+
+@@q Quiz-3|2|Process state transitions
+For each of the following scenarios, identify the current process state and the state transition that will occur next:<br>i. A process is executing on the CPU when a higher-priority process becomes ready.<br>ii. A process is waiting for an I/O operation, and the I/O request completes.
+@@a
+<table><thead><tr><th>Case</th><th>Current state</th><th>Next transition</th><th>Reason</th></tr></thead><tbody><tr><td>i</td><td>Running</td><td><strong>Running → Ready</strong></td><td>It is preempted. The higher-priority process gets the CPU.</td></tr><tr><td>ii</td><td>Waiting</td><td><strong>Waiting → Ready</strong></td><td>The I/O is done. It must still wait for the CPU, so it does not go straight to Running.</td></tr></tbody></table>
+@@end
+
+@@q Quiz-4|2|Privileged or unprivileged
+Categorize the following operations as Privileged or Unprivileged:<br>i. Changing the address space of a running process.<br>ii. Spawning a child process using fork().<br>iii. Reading the thread ID of the current thread.<br>iv. Executing a context switch between two different processes.
+@@a
+<table><thead><tr><th>Operation</th><th>Type</th><th>Reason</th></tr></thead><tbody><tr><td>i. Changing the address space</td><td><strong>Privileged</strong></td><td>It changes the memory-management registers.</td></tr><tr><td>ii. fork()</td><td><strong>Unprivileged</strong></td><td>Any user program may call it. The kernel does the privileged part inside the system call.</td></tr><tr><td>iii. Reading the thread ID</td><td><strong>Unprivileged</strong></td><td>It only reads information and changes nothing.</td></tr><tr><td>iv. Context switch</td><td><strong>Privileged</strong></td><td>Only the kernel may save and load the state of processes.</td></tr></tbody></table>
+@@end
+
+@@q Quiz-5|2|Memory segments
+Identify the memory segment where each variable and string literal is stored during program execution.<div class="formula-block code">char msg[] = "OS Quiz";
+char *ptr = "Memory";
+int main() {
+    register int r = 10;
+    int *arr = malloc(sizeof(int) * 3);
+}</div>
+@@a
+<table><thead><tr><th>Item</th><th>Where it is stored</th></tr></thead><tbody><tr><td><code>msg</code> with the text "OS Quiz"</td><td><strong>Data segment</strong> (initialised global array, so the text itself is in the array)</td></tr><tr><td><code>ptr</code></td><td><strong>Data segment</strong> (initialised global pointer)</td></tr><tr><td>the literal "Memory"</td><td><strong>Read-only data</strong>, kept with the text (code) segment</td></tr><tr><td><code>r</code></td><td><strong>CPU register</strong>; on the stack if no register is free</td></tr><tr><td><code>arr</code></td><td><strong>Stack</strong> (local pointer)</td></tr><tr><td>the 12 bytes from malloc</td><td><strong>Heap</strong> (3 integers of 4 bytes)</td></tr></tbody></table>
+@@end
+
+@@q 1a|10|Two threads on one array
+Write a multithreaded program in C to perform concurrent operations on an array using two threads. Thread-1: counting even and odd numbers, while Thread-2: calculating the average of array elements. Execute both tasks simultaneously and display the results.
+@@a
+<p>Both threads read the same global array. Each one writes only its own result, so no lock is needed. main() waits for both with pthread_join() and then prints.</p>
+@@a
+<div class="formula-block code">#include &lt;stdio.h&gt;
+#include &lt;pthread.h&gt;
+#define N 10
+
+int a[N] = {12, 7, 9, 20, 33, 48, 5, 16, 21, 30};
+int even = 0, odd = 0;                 /* written by thread 1 only */
+float average = 0;                     /* written by thread 2 only */
+
+void *countEvenOdd(void *arg) {        /* thread 1 */
+    (void)arg;
+    for (int i = 0; i &lt; N; i++) {
+        if (a[i] % 2 == 0) even++;
+        else odd++;
+    }
+    pthread_exit(NULL);
+}
+
+void *findAverage(void *arg) {         /* thread 2 */
+    (void)arg;
+    int sum = 0;
+    for (int i = 0; i &lt; N; i++)
+        sum += a[i];
+    average = (float)sum / N;
+    pthread_exit(NULL);
+}
+
+int main() {
+    pthread_t t1, t2;
+    if (pthread_create(&amp;t1, NULL, countEvenOdd, NULL) != 0 ||
+        pthread_create(&amp;t2, NULL, findAverage, NULL) != 0) {
+        printf("Thread not created\n");
+        return 1;
+    }
+    pthread_join(t1, NULL);            /* wait for both threads */
+    pthread_join(t2, NULL);
+    printf("Even = %d, Odd = %d\n", even, odd);
+    printf("Average = %.2f\n", average);
+    return 0;
+}</div>
+@@a
+<p><strong>Output</strong></p><div class="formula-block">Even = 5, Odd = 5
+Average = 20.10</div>
+@@a
+<p>Compile and run with <code>gcc prog.c -o prog -pthread</code> and <code>./prog</code>.</p>
+@@a
+<p><strong>Points to explain</strong></p>
+@@a
+<ul><li>pthread_create() starts a thread and gives it the function to run.</li><li>The threads run at the same time on two cores, or take turns on one core.</li><li>pthread_join() makes main() wait. Without it, main() could print before the results are ready.</li></ul>
+@@end
+
+@@q 2a|6|Dual mode and system calls
+A user application needs to access a printer and allocate memory while running. If applications could directly interact with hardware or use privileged instructions, they might corrupt memory, crash the system, or compromise security.<br>From this scenario, identify and explain the operating system mechanism that prevents such direct access to critical resources. How does it work, and what could happen if this protection were absent? Include a neat diagram showing the transitions involved.
+@@a
+<p><strong>Mechanism: dual-mode operation with system calls.</strong> The CPU has a mode bit. In <strong>user mode</strong> (1) it refuses privileged instructions such as I/O and changing memory registers. In <strong>kernel mode</strong> (0) everything is allowed, and only the operating system runs in this mode.</p>
+@@a
+<div class="svg-wrap"><p class="diagram-hint">Swipe or scroll sideways to read the full diagram.</p><div class="diagram-scroll wide" tabindex="0" role="region" aria-label="Scrollable diagram"><svg viewBox="0 0 600 250" width="600" role="img" aria-label="Dual-mode operation. A system call is the only way from user mode into the kernel, and the CPU goes back to user mode afterwards." font-family="Inter, sans-serif"><rect x="20" y="20" width="560" height="84" rx="6" fill="#E4F3F0" stroke="#12796F" stroke-width="1.6"/><text x="36" y="42" font-size="13" font-weight="600" fill="#12796F" text-anchor="start">User mode (mode bit = 1)</text><rect x="20" y="150" width="560" height="84" rx="6" fill="#F6E9F0" stroke="#93316B" stroke-width="1.6"/><text x="36" y="222" font-size="13" font-weight="600" fill="#93316B" text-anchor="start">Kernel mode (mode bit = 0)</text><rect x="50" y="54" width="130" height="38" rx="6" fill="#FFFFFF" stroke="#1C1E21" stroke-width="1.6"/><text x="115" y="78" font-size="13" font-weight="600" fill="#1C1E21" text-anchor="middle">User program runs</text><rect x="232" y="54" width="120" height="38" rx="6" fill="#FFFFFF" stroke="#1C1E21" stroke-width="1.6"/><text x="292" y="78" font-size="13" font-weight="600" fill="#1C1E21" text-anchor="middle">System call</text><rect x="410" y="54" width="140" height="38" rx="6" fill="#FFFFFF" stroke="#1C1E21" stroke-width="1.6"/><text x="480" y="78" font-size="13" font-weight="600" fill="#1C1E21" text-anchor="middle">Program continues</text><line x1="180" y1="73" x2="227" y2="73" stroke="#1C1E21" stroke-width="1.6"/><polygon points="232,73 223.0,69.0 223.0,77.0" fill="#1C1E21"/><rect x="200" y="162" width="184" height="38" rx="6" fill="#FFFFFF" stroke="#1C1E21" stroke-width="1.6"/><text x="292" y="186" font-size="13" font-weight="600" fill="#1C1E21" text-anchor="middle">OS checks and does it</text><line x1="292" y1="92" x2="292" y2="157" stroke="#93316B" stroke-width="1.6"/><polygon points="292,162 296.0,153.0 288.0,153.0" fill="#93316B"/><text x="284" y="131" font-size="13" font-weight="600" fill="#93316B" text-anchor="end">trap: mode bit = 0</text><line x1="384" y1="181" x2="480" y2="181" stroke="#12796F" stroke-width="1.6"/><line x1="480" y1="181" x2="480" y2="97" stroke="#12796F" stroke-width="1.6"/><polygon points="480,92 476.0,101.0 484.0,101.0" fill="#12796F"/><text x="488" y="131" font-size="13" font-weight="600" fill="#12796F" text-anchor="start">return: 1</text></svg></div><div class="cap">Fig #. Dual-mode operation. A system call is the only way from user mode into the kernel, and the CPU goes back to user mode afterwards.</div></div>
+@@a
+<p><strong>How it works</strong>, for the printer and for memory:</p>
+@@a
+<ol><li>The program calls a library function, such as write() for the printer or malloc() for memory.</li><li>The library puts the system call number and the arguments in registers and executes a <strong>trap</strong>.</li><li>The hardware sets the mode bit to 0 and jumps to a fixed place in the kernel.</li><li>The kernel checks the number, the arguments and the permissions. Then it does the work: it queues the data for the printer driver, or gives the process more memory (brk or mmap).</li><li>The kernel sets the mode bit back to 1 and returns the result.</li></ol>
+@@a
+<p>If a program tries a privileged instruction by itself in user mode, the hardware traps to the kernel, which normally ends the program.</p>
+@@a
+<p><strong>Without this protection</strong></p>
+@@a
+<ul><li>A program could write over the kernel or another program.</li><li>It could print in the middle of another job, or damage the disk.</li><li>It could switch off the timer interrupt and keep the CPU for ever.</li><li>It could read passwords and private files of other users.</li></ul>
+@@end
+
+@@q 2b|4|Context switch
+With neat diagram discuss the mechanism of context switch between processes in operating system.
+@@a
+<p>A <strong>context switch</strong> saves the state of the running process and loads the state of another one. The state (context) is kept in the <strong>process control block (PCB)</strong>: program counter, registers, process state and memory information.</p>
+@@a
+<div class="svg-wrap"><p class="diagram-hint">Swipe or scroll sideways to read the full diagram.</p><div class="diagram-scroll wide" tabindex="0" role="region" aria-label="Scrollable diagram"><svg viewBox="0 0 640 430" width="640" role="img" aria-label="Context switch from P0 to P1 and back. While the operating system saves and reloads, no user work is done." font-family="Inter, sans-serif"><text x="110" y="20" font-size="14" font-weight="600" fill="#1C1E21" text-anchor="middle">Process P0</text><text x="330" y="20" font-size="14" font-weight="600" fill="#1C1E21" text-anchor="middle">Operating system</text><text x="550" y="20" font-size="14" font-weight="600" fill="#1C1E21" text-anchor="middle">Process P1</text><line x1="110" y1="34" x2="110" y2="76" stroke="#12796F" stroke-width="5"/><line x1="110" y1="76" x2="110" y2="384" stroke="#5B6169" stroke-width="1.6" stroke-dasharray="5 5"/><line x1="110" y1="384" x2="110" y2="420" stroke="#12796F" stroke-width="5"/><line x1="550" y1="34" x2="550" y2="190" stroke="#5B6169" stroke-width="1.6" stroke-dasharray="5 5"/><line x1="550" y1="190" x2="550" y2="250" stroke="#12796F" stroke-width="5"/><line x1="550" y1="250" x2="550" y2="420" stroke="#5B6169" stroke-width="1.6" stroke-dasharray="5 5"/><line x1="114" y1="76" x2="231.042" y2="91.3498" stroke="#93316B" stroke-width="1.6"/><polygon points="236,92 227.6,86.9 226.6,94.8" fill="#93316B"/><text x="170" y="72" font-size="11.5" font-weight="500" fill="#93316B" text-anchor="start">interrupt or system call</text><line x1="424" y1="172" x2="540.054" y2="189.264" stroke="#93316B" stroke-width="1.6"/><polygon points="545,190 536.7,184.7 535.5,192.6" fill="#93316B"/><line x1="546" y1="250" x2="428.958" y2="265.35" stroke="#93316B" stroke-width="1.6"/><polygon points="424,266 433.4,268.8 432.4,260.9" fill="#93316B"/><line x1="236" y1="366" x2="118.946" y2="383.27" stroke="#93316B" stroke-width="1.6"/><polygon points="114,384 123.5,386.6 122.3,378.7" fill="#93316B"/><rect x="236" y="82" width="188" height="34" rx="6" fill="#E8EFF8" stroke="#1D4E89" stroke-width="1.6"/><text x="330" y="104" font-size="13" font-weight="600" fill="#1C1E21" text-anchor="middle">save state into PCB0</text><rect x="236" y="150" width="188" height="34" rx="6" fill="#E8EFF8" stroke="#1D4E89" stroke-width="1.6"/><text x="330" y="172" font-size="13" font-weight="600" fill="#1C1E21" text-anchor="middle">reload state from PCB1</text><line x1="330" y1="116" x2="330" y2="145" stroke="#1C1E21" stroke-width="1.6"/><polygon points="330,150 334.0,141.0 326.0,141.0" fill="#1C1E21"/><rect x="236" y="256" width="188" height="34" rx="6" fill="#E8EFF8" stroke="#1D4E89" stroke-width="1.6"/><text x="330" y="278" font-size="13" font-weight="600" fill="#1C1E21" text-anchor="middle">save state into PCB1</text><rect x="236" y="336" width="188" height="34" rx="6" fill="#E8EFF8" stroke="#1D4E89" stroke-width="1.6"/><text x="330" y="358" font-size="13" font-weight="600" fill="#1C1E21" text-anchor="middle">reload state from PCB0</text><line x1="330" y1="290" x2="330" y2="331" stroke="#1C1E21" stroke-width="1.6"/><polygon points="330,336 334.0,327.0 326.0,327.0" fill="#1C1E21"/><text x="96" y="58" font-size="12" font-weight="500" fill="#5B6169" text-anchor="end">running</text><text x="96" y="230" font-size="12" font-weight="500" fill="#5B6169" text-anchor="end">idle</text><text x="566" y="222" font-size="12" font-weight="500" fill="#5B6169" text-anchor="start">running</text><text x="566" y="110" font-size="12" font-weight="500" fill="#5B6169" text-anchor="start">idle</text><text x="566" y="340" font-size="12" font-weight="500" fill="#5B6169" text-anchor="start">idle</text></svg></div><div class="cap">Fig #. Context switch from P0 to P1 and back. While the operating system saves and reloads, no user work is done.</div></div>
+@@a
+<ol><li>An interrupt or a system call gives control to the kernel.</li><li>The kernel saves the context of P0 in PCB0, and changes P0 to ready or waiting.</li><li>The scheduler chooses P1.</li><li>The kernel loads the context of P1 from PCB1, changes P1 to running and continues it at its saved program counter.</li></ol>
+@@a
+<p>The time taken is pure <strong>overhead</strong>, because no user work is done. It depends on the memory speed, the number of registers and hardware support.</p>
+@@end
+
+@@q 3a|10|Parent with two children
+A data analytics system uses process creation to speed up computation. Write a C program where the parent process collects system data and then creates two child processes using fork(). Child Process 1 should analyze the dataset (an array) to determine and display the highest CPU usage recorded, while Child Process 2 should calculate and display the average CPU usage. Each child must print its PID, perform its computation, display the results, and then exit. The parent process should wait for both children to finish, print a confirmation message indicating their termination, and finally display “Parent Process Exiting...”.
+@@a
+<p>fork() gives each child its own copy of the array, so both children can read it.</p>
+@@a
+<div class="formula-block code">#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+#include &lt;unistd.h&gt;
+#include &lt;sys/wait.h&gt;
+#define N 6
+
+int main() {
+    float usage[N];
+    pid_t p1, p2;
+
+    printf("Enter %d CPU usage values: ", N);      /* parent collects the data */
+    for (int i = 0; i &lt; N; i++)
+        if (scanf("%f", &amp;usage[i]) != 1) return 1;
+    fflush(stdout);                                /* empty the buffer first */
+
+    p1 = fork();
+    if (p1 &lt; 0) { perror("fork"); exit(1); }
+    if (p1 == 0) {                                 /* child 1: highest */
+        float max = usage[0];
+        for (int i = 1; i &lt; N; i++)
+            if (usage[i] &gt; max) max = usage[i];
+        printf("\nChild 1, PID %d: highest CPU usage = %.2f\n", getpid(), max);
+        exit(0);
+    }
+
+    p2 = fork();
+    if (p2 &lt; 0) { perror("fork"); exit(1); }
+    if (p2 == 0) {                                 /* child 2: average */
+        float sum = 0;
+        for (int i = 0; i &lt; N; i++)
+            sum += usage[i];
+        printf("\nChild 2, PID %d: average CPU usage = %.2f\n", getpid(), sum / N);
+        exit(0);
+    }
+
+    waitpid(p1, NULL, 0);                          /* wait for both children */
+    waitpid(p2, NULL, 0);
+    printf("\nBoth children have terminated.\n");
+    printf("Parent Process Exiting...\n");
+    return 0;
+}</div>
+@@a
+<p><strong>Output</strong></p><div class="formula-block">Enter 6 CPU usage values: 42.5 71 63.5 88 55 40
+Child 1, PID 4121: highest CPU usage = 88.00
+Child 2, PID 4122: average CPU usage = 60.00
+Both children have terminated.
+Parent Process Exiting...</div>
+@@a
+<ul><li>The two children run at the same time, so their lines can come in either order. The PIDs change at every run.</li><li>Child 1 calls exit(0) before the second fork(), so only the parent creates child 2.</li><li>waitpid() waits for each child and removes it, so no zombie is left.</li></ul>
+@@end
+
+@@q 4a|6|Amdahl's law
+Brief Amdahl's Law in the context of multi threaded programming. Given that 60% of a program's code can be parallelized and 40% must be executed sequentially, calculate the theoretical speedup when utilizing 4 threads/cores for parallel execution. Is Amdahl’s Law practical for real-world computing? Justify your answer.
+@@a
+<p><strong>Amdahl's law</strong> gives the largest speedup possible when only part of a program can run in parallel. S is the serial part and N is the number of cores:</p>
+@@a
+<div class="formula-block">speedup ≤ 1 / (S + (1 − S) / N)</div>
+@@a
+<p>Here S = 0.4 and N = 4:</p>
+@@a
+<div class="formula-block">speedup = 1 / (0.4 + 0.6 / 4)
+        = 1 / (0.4 + 0.15)
+        = 1 / 0.55
+        = 1.82</div>
+@@a
+<p>So 4 cores make the program only about <strong>1.82 times</strong> faster. Even with endless cores the limit is 1 / 0.4 = <strong>2.5</strong>.</p>
+@@a
+<p><strong>Is it practical?</strong> Yes, as an <strong>upper limit</strong>:</p>
+@@a
+<ul><li>It shows that the serial part decides the speedup, so programmers should reduce that first.</li><li>It shows when buying more cores no longer helps.</li></ul>
+@@a
+<p>But it is not exact in real systems:</p>
+@@a
+<ul><li>It leaves out the cost of creating threads, locks, communication and shared memory, so the real speedup is lower.</li><li>It assumes a fixed problem size. In practice, bigger machines are used for bigger problems, and the parallel part grows (Gustafson's law).</li></ul>
+@@end
+
+@@q 4b|4|Justify or contradict
+Justify or contradict the following statements:<br>i. The primary objective of multiprogramming is to minimize user response time, while the primary objective of time sharing is to maximize processor utilization.<br>ii. A microkernel-based operating system is more efficient, reliable, secure, and flexible than a monolithic operating system.
+@@a
+<p><strong>i. Contradict.</strong> The two objectives are exchanged.</p>
+@@a
+<ul><li><strong>Multiprogramming</strong> keeps several jobs in memory. When one waits for I/O, the CPU runs another. Its aim is <strong>maximum CPU use</strong>.</li><li><strong>Time sharing</strong> switches between users many times a second. Its aim is <strong>short response time</strong>.</li></ul>
+@@a
+<p><strong>ii. Partly true.</strong></p>
+@@a
+<ul><li><strong>Reliable and secure: yes.</strong> Most services run in user mode. If one fails, the kernel keeps running, and less code has full rights.</li><li><strong>Flexible: yes.</strong> A service can be added or changed without changing the kernel.</li><li><strong>Efficient: no.</strong> Services talk through messages, which need extra mode switches and copying. A monolithic kernel uses direct function calls and is faster.</li></ul>
+@@end
+
+@@q 5a|10|Kernel architectures
+Explain the various kernel architectures used in operating systems and explain how their components are organized and interact with each other.
+@@a
+<p>The kernel architecture tells which parts of the operating system run in kernel mode and how they talk to each other.</p>
+@@a
+<p><strong>1. Monolithic kernel</strong> (traditional UNIX, Linux)</p>
+@@a
+<ul><li>The file system, CPU scheduler, memory manager and drivers are one large program in kernel mode.</li><li>They interact by <strong>direct function calls</strong> and share data.</li><li>Good: very fast. Bad: one faulty driver can crash the whole system, and it is hard to maintain.</li></ul>
+@@a
+<p><strong>2. Microkernel</strong> (Mach, QNX)</p>
+@@a
+<ul><li>Only basic scheduling, basic memory management and message passing stay in the kernel. Other services run as user-mode servers.</li><li>They interact by <strong>messages</strong> sent through the kernel.</li><li>Good: reliable, secure, easy to extend. Bad: messages make it slower.</li></ul>
+@@a
+<div class="svg-wrap"><p class="diagram-hint">Swipe or scroll sideways to read the full diagram.</p><div class="diagram-scroll wide" tabindex="0" role="region" aria-label="Scrollable diagram"><svg viewBox="0 0 610 312" width="610" role="img" aria-label="Monolithic kernel and microkernel. The services move out of the kernel, and messages connect them." font-family="Inter, sans-serif"><text x="145" y="18" font-size="14" font-weight="600" fill="#1C1E21" text-anchor="middle">Monolithic kernel</text><text x="10" y="44" font-size="12" font-weight="600" fill="#12796F" text-anchor="start">user mode</text><rect x="12" y="52" width="131" height="40" rx="6" fill="#E4F3F0" stroke="#12796F" stroke-width="1.6"/><text x="77.5" y="77" font-size="12" font-weight="600" fill="#1C1E21" text-anchor="middle">Applications</text><rect x="147" y="52" width="131" height="40" rx="6" fill="#E4F3F0" stroke="#12796F" stroke-width="1.6"/><text x="212.5" y="77" font-size="12" font-weight="600" fill="#1C1E21" text-anchor="middle">Shell</text><line x1="6" y1="112" x2="284" y2="112" stroke="#5B6169" stroke-width="1.4" stroke-dasharray="6 4"/><text x="280" y="130" font-size="12" font-weight="600" fill="#93316B" text-anchor="end">kernel mode</text><rect x="10" y="138" width="131" height="34" rx="6" fill="#E8EFF8" stroke="#1D4E89" stroke-width="1.6"/><text x="75.5" y="160" font-size="12" font-weight="600" fill="#1C1E21" text-anchor="middle">File system</text><rect x="149" y="138" width="131" height="34" rx="6" fill="#E8EFF8" stroke="#1D4E89" stroke-width="1.6"/><text x="214.5" y="160" font-size="12" font-weight="600" fill="#1C1E21" text-anchor="middle">CPU scheduler</text><rect x="10" y="180" width="131" height="34" rx="6" fill="#E8EFF8" stroke="#1D4E89" stroke-width="1.6"/><text x="75.5" y="202" font-size="12" font-weight="600" fill="#1C1E21" text-anchor="middle">Memory manager</text><rect x="149" y="180" width="131" height="34" rx="6" fill="#E8EFF8" stroke="#1D4E89" stroke-width="1.6"/><text x="214.5" y="202" font-size="12" font-weight="600" fill="#1C1E21" text-anchor="middle">Device drivers</text><rect x="10" y="222" width="270" height="34" rx="6" fill="#F6E9F0" stroke="#93316B" stroke-width="1.6"/><text x="145" y="244" font-size="12" font-weight="600" fill="#1C1E21" text-anchor="middle">All parts call each other directly</text><rect x="10" y="270" width="270" height="32" rx="6" fill="#FFFFFF" stroke="#1C1E21" stroke-width="1.6"/><text x="145" y="291" font-size="12" font-weight="600" fill="#1C1E21" text-anchor="middle">Hardware</text><text x="465" y="18" font-size="14" font-weight="600" fill="#1C1E21" text-anchor="middle">Microkernel</text><text x="330" y="44" font-size="12" font-weight="600" fill="#12796F" text-anchor="start">user mode</text><rect x="332" y="52" width="63.5" height="40" rx="6" fill="#E4F3F0" stroke="#12796F" stroke-width="1.6"/><text x="363.75" y="77" font-size="12" font-weight="600" fill="#1C1E21" text-anchor="middle">App</text><rect x="399.5" y="52" width="63.5" height="40" rx="6" fill="#E4F3F0" stroke="#12796F" stroke-width="1.6"/><text x="431.25" y="69" font-size="12" font-weight="600" fill="#1C1E21" text-anchor="middle">File</text><text x="431.25" y="85" font-size="12" font-weight="600" fill="#1C1E21" text-anchor="middle">server</text><rect x="467" y="52" width="63.5" height="40" rx="6" fill="#E4F3F0" stroke="#12796F" stroke-width="1.6"/><text x="498.75" y="69" font-size="12" font-weight="600" fill="#1C1E21" text-anchor="middle">Device</text><text x="498.75" y="85" font-size="12" font-weight="600" fill="#1C1E21" text-anchor="middle">driver</text><rect x="534.5" y="52" width="63.5" height="40" rx="6" fill="#E4F3F0" stroke="#12796F" stroke-width="1.6"/><text x="566.25" y="69" font-size="12" font-weight="600" fill="#1C1E21" text-anchor="middle">Memory</text><text x="566.25" y="85" font-size="12" font-weight="600" fill="#1C1E21" text-anchor="middle">server</text><line x1="326" y1="112" x2="604" y2="112" stroke="#5B6169" stroke-width="1.4" stroke-dasharray="6 4"/><text x="600" y="130" font-size="12" font-weight="600" fill="#93316B" text-anchor="end">kernel mode</text><rect x="330" y="180" width="270" height="76" rx="6" fill="#F6E9F0" stroke="#93316B" stroke-width="1.6"/><text x="465" y="215" font-size="12" font-weight="600" fill="#1C1E21" text-anchor="middle">Message passing (IPC)</text><text x="465" y="231" font-size="12" font-weight="600" fill="#1C1E21" text-anchor="middle">basic scheduling, basic memory</text><rect x="330" y="270" width="270" height="32" rx="6" fill="#FFFFFF" stroke="#1C1E21" stroke-width="1.6"/><text x="465" y="291" font-size="12" font-weight="600" fill="#1C1E21" text-anchor="middle">Hardware</text><line x1="364" y1="92" x2="364" y2="173" stroke="#A66A0D" stroke-width="1.6"/><polygon points="364,178 368.0,169.0 360.0,169.0" fill="#A66A0D"/><line x1="432" y1="178" x2="432" y2="97" stroke="#A66A0D" stroke-width="1.6"/><polygon points="432,92 428.0,101.0 436.0,101.0" fill="#A66A0D"/><text x="440" y="160" font-size="12" font-weight="600" fill="#A66A0D" text-anchor="start">messages</text></svg></div><div class="cap">Fig #. Monolithic kernel and microkernel. The services move out of the kernel, and messages connect them.</div></div>
+@@a
+<p><strong>3. Layered kernel</strong> (THE system)</p>
+@@a
+<ul><li>The system is divided into layers. Layer 0 is the hardware and the top layer is the user interface.</li><li>Each layer calls <strong>only the layers below it</strong>.</li><li>Good: easy to test, one layer at a time. Bad: it is hard to choose the layers, and a request that passes many layers is slow.</li></ul>
+@@a
+<div class="svg-wrap"><div class="diagram-scroll" tabindex="0" role="region" aria-label="Scrollable diagram"><svg viewBox="0 0 340 236" width="340" role="img" aria-label="Layered structure (the THE system). Each layer uses only the layers below it." font-family="Inter, sans-serif"><rect x="20" y="14" width="300" height="32" rx="6" fill="#E4F3F0" stroke="#12796F" stroke-width="1.6"/><text x="170" y="35" font-size="13" font-weight="600" fill="#1C1E21" text-anchor="middle">Layer 5: user programs</text><rect x="20" y="50" width="300" height="32" rx="6" fill="#E8EFF8" stroke="#1D4E89" stroke-width="1.6"/><text x="170" y="71" font-size="13" font-weight="600" fill="#1C1E21" text-anchor="middle">Layer 4: input and output buffering</text><rect x="20" y="86" width="300" height="32" rx="6" fill="#E8EFF8" stroke="#1D4E89" stroke-width="1.6"/><text x="170" y="107" font-size="13" font-weight="600" fill="#1C1E21" text-anchor="middle">Layer 3: operator console driver</text><rect x="20" y="122" width="300" height="32" rx="6" fill="#E8EFF8" stroke="#1D4E89" stroke-width="1.6"/><text x="170" y="143" font-size="13" font-weight="600" fill="#1C1E21" text-anchor="middle">Layer 2: memory management</text><rect x="20" y="158" width="300" height="32" rx="6" fill="#E8EFF8" stroke="#1D4E89" stroke-width="1.6"/><text x="170" y="179" font-size="13" font-weight="600" fill="#1C1E21" text-anchor="middle">Layer 1: CPU scheduling</text><rect x="20" y="194" width="300" height="32" rx="6" fill="#FFFFFF" stroke="#1C1E21" stroke-width="1.6"/><text x="170" y="215" font-size="13" font-weight="600" fill="#1C1E21" text-anchor="middle">Layer 0: hardware</text></svg></div><div class="cap">Fig #. Layered structure (the THE system). Each layer uses only the layers below it.</div></div>
+@@a
+<p><strong>4. Modular kernel</strong> (Solaris, modern Linux)</p>
+@@a
+<ul><li>A small core kernel loads modules when needed, such as a driver or a file system.</li><li>A module can <strong>call any other module directly</strong> through known interfaces, without messages.</li><li>Good: flexible like a microkernel and fast like a monolithic one. Bad: a faulty module still runs in kernel mode.</li></ul>
+@@a
+<div class="svg-wrap"><div class="diagram-scroll" tabindex="0" role="region" aria-label="Scrollable diagram"><svg viewBox="0 0 520 230" width="520" role="img" aria-label="Modular kernel. Modules are loaded into the core kernel when they are needed." font-family="Inter, sans-serif"><rect x="180" y="90" width="160" height="50" rx="6" fill="#F6E9F0" stroke="#93316B" stroke-width="1.6"/><text x="260" y="120" font-size="14" font-weight="600" fill="#1C1E21" text-anchor="middle">Core kernel</text><rect x="10" y="14" width="160" height="36" rx="6" fill="#E8EFF8" stroke="#1D4E89" stroke-width="1.6"/><text x="90" y="37" font-size="13" font-weight="600" fill="#1C1E21" text-anchor="middle">Scheduling classes</text><line x1="260" y1="90" x2="90" y2="50" stroke="#5B6169" stroke-width="1.6"/><rect x="180" y="14" width="160" height="36" rx="6" fill="#E8EFF8" stroke="#1D4E89" stroke-width="1.6"/><text x="260" y="37" font-size="13" font-weight="600" fill="#1C1E21" text-anchor="middle">File systems</text><line x1="260" y1="90" x2="260" y2="50" stroke="#5B6169" stroke-width="1.6"/><rect x="350" y="14" width="160" height="36" rx="6" fill="#E8EFF8" stroke="#1D4E89" stroke-width="1.6"/><text x="430" y="37" font-size="13" font-weight="600" fill="#1C1E21" text-anchor="middle">System call formats</text><line x1="260" y1="90" x2="430" y2="50" stroke="#5B6169" stroke-width="1.6"/><rect x="10" y="180" width="160" height="36" rx="6" fill="#E8EFF8" stroke="#1D4E89" stroke-width="1.6"/><text x="90" y="203" font-size="13" font-weight="600" fill="#1C1E21" text-anchor="middle">Device drivers</text><line x1="260" y1="140" x2="90" y2="180" stroke="#5B6169" stroke-width="1.6"/><rect x="180" y="180" width="160" height="36" rx="6" fill="#E8EFF8" stroke="#1D4E89" stroke-width="1.6"/><text x="260" y="203" font-size="13" font-weight="600" fill="#1C1E21" text-anchor="middle">Executable formats</text><line x1="260" y1="140" x2="260" y2="180" stroke="#5B6169" stroke-width="1.6"/><rect x="350" y="180" width="160" height="36" rx="6" fill="#E8EFF8" stroke="#1D4E89" stroke-width="1.6"/><text x="430" y="203" font-size="13" font-weight="600" fill="#1C1E21" text-anchor="middle">Other modules</text><line x1="260" y1="140" x2="430" y2="180" stroke="#5B6169" stroke-width="1.6"/></svg></div><div class="cap">Fig #. Modular kernel. Modules are loaded into the core kernel when they are needed.</div></div>
+@@a
+<p><strong>5. Hybrid kernel</strong> (Windows, macOS)</p>
+@@a
+<ul><li>It mixes the ideas. macOS joins the Mach microkernel with BSD UNIX parts in one kernel. Windows keeps most services in kernel mode but has separate user-mode subsystems.</li><li>Inside the kernel, parts use direct calls. Outside it they use messages.</li></ul>
+@@a
+<table><thead><tr><th>Kernel</th><th>How the parts interact</th><th>Speed</th><th>If one service fails</th></tr></thead><tbody><tr><td>Monolithic</td><td>Direct calls</td><td>Fast</td><td>The system can crash</td></tr><tr><td>Microkernel</td><td>Messages</td><td>Slower</td><td>Only that server stops</td></tr><tr><td>Layered</td><td>Calls to lower layers</td><td>Slower</td><td>Depends on the layer</td></tr><tr><td>Modular</td><td>Direct calls through interfaces</td><td>Fast</td><td>The system can crash</td></tr><tr><td>Hybrid</td><td>Mostly direct calls</td><td>Fast</td><td>Depends on where it runs</td></tr></tbody></table>
+@@end

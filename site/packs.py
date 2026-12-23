@@ -74,6 +74,8 @@ def to_text(fragment):
         label = re.search(r'aria-label="([^"]*)"', m.group(0))
         return f"\n[Figure: {html.unescape(label.group(1))}]\n" if label else "\n"
     s = re.sub(r"<svg\b.*?</svg>", fig, s, flags=re.S)
+    # an overbar is lost with the tag: write the complement as a combining bar on each letter (Q -> Q̅)
+    s = re.sub(r'<span class="ov">([^<]*)</span>', lambda m: "".join(c + "\u0305" if c.isalnum() else c for c in html.unescape(m.group(1))), s)
     s = re.sub(r'<p class="cap"[^>]*>(.*?)</p>', r"\n[\1]\n", s, flags=re.S)
     s = re.sub(r'<div class="cap"[^>]*>(.*?)</div>', r"\n[\1]\n", s, flags=re.S)
     # code and formula blocks keep their line breaks and spacing

@@ -13,15 +13,15 @@
       "n": 1,
       "source": "Applied Digital Logic Design - Unit 1 - Exam Notes.html",
       "title": "Arithmetic & Simplification of Boolean Expressions",
-      "topics": "signed addition and subtraction, unsigned and signed multiplication, Booth and radix-4 modified Booth (bit-pair recoding), integer division, IEEE 754 single and double precision, Karnaugh maps, Quine-McCluskey",
-      "updated": "2026-11-14"
+      "topics": "signed addition and subtraction, overflow, unsigned multiplication, Booth's algorithm, Booth recoding, radix-4 modified Booth (bit-pair recoding), restoring and non-restoring division, IEEE 754 single and double precision, minterms and maxterms, Karnaugh maps, SOP and POS, don't-care conditions, variable entered map, prime implicants, Quine-McCluskey with don't-cares",
+      "updated": "2026-12-23"
     },
     {
       "n": 2,
       "source": "Applied Digital Logic Design - Unit 2 Complete - Exam Notes.html",
       "title": "Combinational & Sequential Logic Design",
-      "topics": "parallel adder, carry lookahead, magnitude comparator, decoders, encoders, multiplexers, latches, timing, master-slave, pulse-triggered and edge-triggered flip-flops, characteristic equations, shift registers, universal shift register, flip-flop conversion, race-around condition, frequency divider, binary to Gray converter",
-      "updated": "2026-11-25"
+      "topics": "parallel adder, carry lookahead, magnitude comparator, decoders, encoders, multiplexers, clock and triggering symbols, latches, timing, SR D JK T flip-flops with truth, characteristic and excitation tables, race-around condition, master-slave, pulse-triggered and edge-triggered flip-flops, preset and clear, characteristic equations, flip-flop conversion, frequency divider, SISO SIPO PISO PIPO shift registers, universal shift register, binary to Gray converter",
+      "updated": "2026-12-23"
     },
     {
       "n": 3,
@@ -50,11 +50,36 @@
       "title": "Lab Experiments (Exp 1–12)",
       "topics": "IC 7483 Excess-3 & adder/subtractor, IC 74153 full adder/subtractor, 1-bit & 2-bit magnitude comparator, IC 74139 Binary-Gray, IC 7447 7-segment, IC 74147 priority encoder, Master-Slave JK flip-flop (7476/NAND), IC 74192 up/down counter, Universal Shift Register, Ring & Johnson counters, Mod-N synchronous counters, Logisim 4-bit CPU, Verilog 4-bit CLA & comparator on FPGA, PC motherboard memory & I/O standards",
       "lab": "lab-overview",
-      "updated": "2026-11-25"
+      "updated": "2026-12-23"
     }
   ],
   "changelog": [
-    {"date": "2026-12-15", "units": [5], "text": "Unit 5 Fig 4 (three-bus datapath) redrawn: clear MUX inputs and select line, no overlapping lines, added the missing MDR and decoder outputs to bus A and the PC to incrementer path."},
+    {
+      "date": "2026-12-23",
+      "units": [],
+      "text": "Added solved papers: CIE-I, CIE-II and Improvement Test of 2026-27 and of 2025-26. Each page shows the question paper, then every question with a full answer."
+    },
+    {
+      "date": "2026-12-23",
+      "units": [
+        1
+      ],
+      "text": "Unit 1 rewritten in simpler words, with every step of every method shown. Many more solved numericals: signed addition and overflow, add-and-shift, Booth, Radix-4 Booth, restoring and non-restoring division, IEEE 754, and Quine-McCluskey with and without don't-cares. Every past question on the unit now has a full answer. All diagrams and K-maps are redrawn. Corrected: 13 × (−6) had −10 written as the multiplier, the VEM had C and C′ swapped, and one prime implicant list was incomplete."
+    },
+    {
+      "date": "2026-12-23",
+      "units": [
+        2
+      ],
+      "text": "Unit 2 rewritten in reading order and in simpler words. The clock and every symbol come first, then latches, then each flip-flop (SR, D, JK, T) with its circuit, truth, characteristic and excitation tables, and only then race-around, master-slave and edge triggering. The separate “2026 faculty notes” sections are merged into their topics. New diagrams: all master-slave flip-flops in logic gates only, the positive-edge D flip-flop, and the universal shift register with its MUXes at the bottom. Corrected the JK K-map, where one loop covered a 0. The Lab guide links now show the new Unit 2 section numbers."
+    },
+    {
+      "date": "2026-12-15",
+      "units": [
+        5
+      ],
+      "text": "Unit 5 Fig 4 (three-bus datapath) redrawn: clear MUX inputs and select line, no overlapping lines, added the missing MDR and decoder outputs to bus A and the PC to incrementer path."
+    },
     {
       "date": "2026-12-12",
       "units": [

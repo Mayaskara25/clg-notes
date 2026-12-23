@@ -21,14 +21,14 @@ document.documentElement.setAttribute("data-theme",(t==="light"||t==="dark")?t:(
 <div class="wrap">
 <header>
   <div class="crumb"><a href="../">← {{TITLE}} · all units</a></div>
-  <div class="eyebrow">{{CODE}} · Source register</div>
-  <h1>Sources</h1>
-  <p class="sub">These are the materials the notes were built from.</p>
+  <div class="eyebrow">{{CODE}} · {{PAGE_KIND}}</div>
+  <h1>{{PAGE_NAME}}</h1>
+  <p class="sub">{{PAGE_SUB}}</p>
 </header>
 
 {{SOURCES}}
 
-<footer>Faculty PDFs open and download from GitHub. Textbooks are cited only; use your own copy.</footer>
+<footer>{{PAGE_FOOT}}</footer>
 </div>
 <script>
 (function(){var r=document.documentElement,b=document.getElementById("themeToggle"),i=document.getElementById("themeIco"),l=document.getElementById("themeLbl");
