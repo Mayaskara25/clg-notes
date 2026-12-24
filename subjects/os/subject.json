@@ -14,21 +14,21 @@
       "source": "Operating Systems - Unit 1 - Exam Notes.html",
       "title": "OS Foundations, Processes & Threads",
       "topics": "OS services, system calls, OS structures, iOS and Android, processes, IPC, threads, multicore programming, Pthreads",
-      "updated": "2026-11-13"
+      "updated": "2026-12-24"
     },
     {
       "n": 2,
       "source": "Operating Systems - Unit 2 - Exam Notes.html",
       "title": "CPU Scheduling & Synchronization",
       "topics": "FCFS, SJF, SRTF, round robin, priority scheduling, real-time scheduling, Peterson's solution, synchronization hardware, semaphores, classic synchronization problems",
-      "updated": "2026-11-17"
+      "updated": "2026-12-24"
     },
     {
       "n": 3,
       "source": "Operating Systems - Unit 3 - Exam Notes.html",
       "title": "Main Memory Management",
       "topics": "Address binding, base and limit registers, logical and physical addresses, dynamic loading, shared libraries, swapping, contiguous allocation, first/best/worst fit, fragmentation, paging, TLBs, hierarchical, hashed and inverted page tables, segmentation",
-      "updated": "2026-12-15"
+      "updated": "2026-12-24"
     },
     {
       "n": 4,
@@ -46,6 +46,16 @@
     }
   ],
   "changelog": [
+    {
+      "date": "2026-12-24",
+      "units": [
+        1,
+        2,
+        3
+      ],
+      "text": "Rewritten in simpler words, with full exam answers",
+      "detail": "Units 1 to 3 rewritten in the style of Units 4 and 5; Gantt charts drawn; EDF and semaphore questions corrected to the paper; CIE-I and CIE-III 2025-26 questions added."
+    },
     {
       "date": "2026-12-23",
       "units": [

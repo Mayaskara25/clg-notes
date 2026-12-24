@@ -14,46 +14,65 @@
       "source": "Applied Digital Logic Design - Unit 1 - Exam Notes.html",
       "title": "Arithmetic & Simplification of Boolean Expressions",
       "topics": "signed addition and subtraction, overflow, unsigned multiplication, Booth's algorithm, Booth recoding, radix-4 modified Booth (bit-pair recoding), restoring and non-restoring division, IEEE 754 single and double precision, minterms and maxterms, Karnaugh maps, SOP and POS, don't-care conditions, variable entered map, prime implicants, Quine-McCluskey with don't-cares",
-      "updated": "2026-12-23"
+      "updated": "2026-12-24"
     },
     {
       "n": 2,
       "source": "Applied Digital Logic Design - Unit 2 Complete - Exam Notes.html",
       "title": "Combinational & Sequential Logic Design",
       "topics": "parallel adder, carry lookahead, magnitude comparator, decoders, encoders, multiplexers, clock and triggering symbols, latches, timing, SR D JK T flip-flops with truth, characteristic and excitation tables, race-around condition, master-slave, pulse-triggered and edge-triggered flip-flops, preset and clear, characteristic equations, flip-flop conversion, frequency divider, SISO SIPO PISO PIPO shift registers, universal shift register, binary to Gray converter",
-      "updated": "2026-12-23"
+      "updated": "2026-12-24"
     },
     {
       "n": 3,
       "source": "Applied Digital Logic Design - Unit 3 - Exam Notes.html",
       "title": "Counters & Synchronous Sequential Networks",
-      "topics": "ripple counters, synchronous counters, ring and Johnson counters, counter design, self-correcting counters, Mealy and Moore models, analysis, state diagrams, sequence detectors, state table reduction, implication table, frequency division, mod-N by clear, lock-out, Mealy to Moore conversion",
-      "updated": "2026-11-14"
+      "topics": "ripple counters, synchronous counters, up/down counters, ring and Johnson counters, counter design, self-correcting counters, Mealy and Moore models, analysis, state diagrams, sequence detectors, state table reduction, implication table, frequency division, mod-N by clear, lock-out, Mealy to Moore conversion, serial adder",
+      "updated": "2026-12-24"
     },
     {
       "n": 4,
       "source": "Applied Digital Logic Design - Unit 4 - Exam Notes.html",
       "title": "Computer Structure & Instruction Sets",
       "topics": "functional units, processor registers, performance, memory locations and addressing, RTN, instruction formats, addressing modes, assembly language, stacks and subroutines, ARM and x86",
-      "updated": "2026-12-12"
+      "updated": "2026-12-24"
     },
     {
       "n": 5,
       "source": "Applied Digital Logic Design - Unit 5 - Exam Notes.html",
       "title": "Processing Unit, Memory & I/O",
-      "topics": "datapath and control signals, hardwired and microprogrammed control, pipelining, memory hierarchy, RAM chips, cache mapping, virtual memory, interrupts, DMA",
-      "updated": "2026-12-15"
+      "topics": "datapath and control signals, hardwired and microprogrammed control, memory hierarchy, RAM chips, cache mapping, interrupts, DMA",
+      "updated": "2026-12-24"
     },
     {
       "n": "Lab",
       "source": "Applied Digital Logic Design - Lab Experiments - Exam Notes.html",
       "title": "Lab Experiments (Exp 1–12)",
       "topics": "IC 7483 Excess-3 & adder/subtractor, IC 74153 full adder/subtractor, 1-bit & 2-bit magnitude comparator, IC 74139 Binary-Gray, IC 7447 7-segment, IC 74147 priority encoder, Master-Slave JK flip-flop (7476/NAND), IC 74192 up/down counter, Universal Shift Register, Ring & Johnson counters, Mod-N synchronous counters, Logisim 4-bit CPU, Verilog 4-bit CLA & comparator on FPGA, PC motherboard memory & I/O standards",
-      "lab": "lab-overview",
-      "updated": "2026-12-23"
+      "updated": "2026-12-24"
     }
   ],
   "changelog": [
+    {
+      "date": "2026-12-24",
+      "units": [
+        3,
+        4,
+        5
+      ],
+      "text": "Rewritten in simpler words, with full exam answers",
+      "detail": "Units 3, 4 and 5 restructured; solved problems moved into their topics; 2026-27 CIE-II and December 2026 Improvement Test questions added."
+    },
+    {
+      "date": "2026-12-24",
+      "units": [
+        1,
+        2,
+        "Lab"
+      ],
+      "text": "Fixed diagrams and exam labels, added past questions",
+      "detail": "Unit 2 adder/subtractor and 4-to-16 decoder wiring; exam labels; Lab references, circuits, procedures and hex codes."
+    },
     {
       "date": "2026-12-23",
       "units": [

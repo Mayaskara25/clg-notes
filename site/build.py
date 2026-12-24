@@ -665,8 +665,6 @@ def main():
             if not secs:
                 err(f"{name}: no sections found (expected <section class=\"section\" id=...>)")
             ids = set(re.findall(r'id="([\w-]+)"', c))
-            if u.get("lab") and u["lab"] not in ids:
-                err(f"{name}: lab anchor #{u['lab']} not found")
 
             topics = [x for x in secs if re.match(r"\d", x["tag"])]
             nfig = len(set(re.findall(r'class="cap"[^>]*>\s*(?:<[^>]+>\s*)*Fig (\d+[a-z]?)\.', c)))
@@ -700,11 +698,9 @@ def main():
             built[path] = set(re.findall(r'id="([\w-]+)"', page))
 
             tag = f"Unit {n}" if re.fullmatch(r"\d+\w?", str(n)) else str(n)
-            # DSA units have a lab section inside them; the ADLD lab guide is a unit of its own
-            lab = f'<a class="btn" href="{u["slug"]}/#{u["lab"]}">Lab</a>' if u.get("lab") and tag != "Lab" else ""
             cards.append(
                 f'<div class="unit" style="--accent:{u["accent"]}"><span class="no">{e(tag)}</span>'
-                f'<h3><a href="{u["slug"]}/">{e(u["title"])}</a></h3><div class="acts">{lab}'
+                f'<h3><a href="{u["slug"]}/">{e(u["title"])}</a></h3><div class="acts">'
                 f'<a class="btn" href="{u["slug"]}/index.html" download="{e(u["source"], quote=True)}">Download</a></div></div>')
 
         if not s["units"]:

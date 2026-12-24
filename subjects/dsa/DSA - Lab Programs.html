@@ -1,0 +1,2897 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data Structures and Applications — Lab Programs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:wght@500;600;700&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../site/guide-base.css" data-guide-base>
+<style>
+/* override: figures fill the frame width */ .svg-wrap svg{width:100%;display:block}
+/* override: wide diagrams scroll on a phone */ .svg-wrap.wide svg{min-width:640px}
+svg text{font-family:'Inter',system-ui,sans-serif}
+svg .mono{font-family:'JetBrains Mono',monospace}
+/* override: long unit titles wrap */ .section-head{flex-wrap:wrap;gap:8px 12px}
+/* override: keep the tag whole */ .section-head .tag{flex-shrink:0}
+.section-head h1,.cover h1{line-height:1.15}
+/* override: cover sits at the top on jump */ .cover{scroll-margin-top:0}
+.section p.source-note{color:var(--ink-soft);font-size:13px;margin-top:20px}
+/* override: long sources wrap */ .qbox .qmeta{gap:10px;flex-wrap:wrap}
+.qbox .qsrc,.brand .eyebrow,.cover .meta{color:var(--ink-soft)}
+/* override: long question text wraps */ .qbox .qtext{overflow-wrap:anywhere}
+.table-scroll{margin:18px 0;max-width:100%;overflow-x:auto;border-radius:8px;box-shadow:var(--shadow)}
+.table-scroll>table{margin:0;box-shadow:none}
+.table-scroll:focus-visible,summary:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.qbank a{font-weight:600}
+.qbank td:first-child{min-width:8rem}
+.qbank td:last-child{min-width:7rem}
+details.extra{border:1px dashed var(--line);border-radius:8px;background:var(--surface);margin:18px 0;padding:12px 16px}
+details.extra>summary{cursor:pointer;font-weight:600;color:var(--ink)}
+details.extra[open]>summary{margin-bottom:10px}
+.xl{display:inline-block;font-size:11px;font-weight:700;color:var(--amber);background:var(--amber-soft);border-radius:20px;padding:1px 9px;margin-right:9px}
+.grid td,.grid th{padding:6px 0;min-width:29px;text-align:center;font-variant-numeric:tabular-nums}
+.grid td:first-child,.grid th:first-child{padding:6px 10px;text-align:left;white-space:nowrap;color:var(--ink-soft);font-weight:600;font-size:12.5px}
+.grid .in{background:var(--blue-soft);color:var(--blue);font-weight:700}
+.grid .f{color:var(--plum);font-weight:700}.grid .h{color:var(--ink-faint)}
+.matrix th,.matrix td{text-align:center;white-space:nowrap}
+.matrix td:first-child,.matrix th:first-child{text-align:left;font-weight:600;color:var(--ink)}
+.matrix .new{background:var(--accent-soft,var(--teal-soft));font-weight:600;color:var(--ink)}
+@media(max-width:640px){.section-head h1{font-size:26px}.cover h1{font-size:35px}.qbox{padding:16px}.svg-wrap{padding:8px}.qbank,.qbank tbody,.qbank tr,.qbank td{display:block;min-width:0!important}.qbank thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.qbank tr{padding:10px 0;border-bottom:1px solid var(--line)}.qbank td{border:0;padding:4px 12px}.qbank td:first-child{color:var(--ink-soft);font-size:12px;font-weight:600}}
+@media print{.sidebar,.theme-toggle,.backtotop{display:none}.cover{min-height:0}.page{padding:18px}.table-scroll{overflow:visible}}
+</style>
+<meta name="color-scheme" content="light dark">
+<script>(function(){var m=false;try{m=matchMedia('(prefers-color-scheme: dark)').matches}catch(e){}
+document.documentElement.setAttribute('data-theme',m?'dark':'light')})();</script>
+</head>
+<body>
+<button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle light and dark mode"><span class="ico" id="themeIco" aria-hidden="true">🌙</span><span id="themeLbl">Dark</span></button>
+<div class="shell">
+<nav class="sidebar" aria-label="Guide contents">
+<div class="brand"><span class="eyebrow">IS233AI · Lab</span><span class="title">Lab Programs</span></div>
+<div class="navgroup"><a class="navlink" href="#index"><span class="dot"></span>Contents</a></div>
+<div class="navgroup"><div class="part-label">Part A</div><a class="navlink" href="#a1"><span class="dot"></span>A1 Infix to postfix</a>
+<a class="navlink" href="#a2"><span class="dot"></span>A2 Evaluation of prefix</a>
+<a class="navlink" href="#a3"><span class="dot"></span>A3 Message queueing system</a>
+<a class="navlink" href="#a4"><span class="dot"></span>A4 Multiplication of polynomials</a>
+<a class="navlink" href="#a5"><span class="dot"></span>A5 Queue using a circular list</a>
+<a class="navlink" href="#a6"><span class="dot"></span>A6 Hashing</a>
+<a class="navlink" href="#a7"><span class="dot"></span>A7 Priority queue using a heap</a>
+<a class="navlink" href="#a8"><span class="dot"></span>A8 Expression tree</a>
+<a class="navlink" href="#a9"><span class="dot"></span>A9 Binary tree: count and height</a>
+<a class="navlink" href="#a10"><span class="dot"></span>A10 Binary search tree</a></div>
+<div class="navgroup"><div class="part-label">Part B: practice</div><a class="navlink" href="#b1"><span class="dot"></span>B1 Infix to prefix</a>
+<a class="navlink" href="#b2"><span class="dot"></span>B2 Evaluation of postfix</a>
+<a class="navlink" href="#b3"><span class="dot"></span>B3 Circular queue of integers</a>
+<a class="navlink" href="#b4"><span class="dot"></span>B4 Stack using a linked list</a>
+<a class="navlink" href="#b5"><span class="dot"></span>B5 Sparse matrix using a doubly linked list</a>
+<a class="navlink" href="#b6"><span class="dot"></span>B6 Adding two long integers</a></div>
+<div class="navgroup"><div class="part-label">Part C</div><a class="navlink" href="#part-c"><span class="dot"></span>C More programs from the syllabus</a></div>
+</nav>
+<main class="main">
+<section class="cover section" id="index">
+<div class="kicker">Data Structures and Applications · IS233AI · Lab</div>
+<h1>Lab Programs</h1>
+<p class="desc">All lab programs in C, in the order of the college list. Each has the steps, the program and a sample run. Part A also has viva questions. Every program was compiled and run.</p>
+<div class="meta"><span><b>16</b> college programs</span><span><b>12</b> more programs</span></div>
+<div class="part-divider">Part A: lab programs</div><div class="index-grid">
+<a class="index-card" href="#a1" style="--card-color:var(--blue)"><span class="num">A1</span><h3>Infix to postfix</h3><p>Change A+B*C into ABC*+ with a stack of operators.</p></a>
+<a class="index-card" href="#a2" style="--card-color:var(--blue)"><span class="num">A2</span><h3>Evaluation of prefix</h3><p>Find the value of a prefix expression.</p></a>
+<a class="index-card" href="#a3" style="--card-color:var(--blue)"><span class="num">A3</span><h3>Message queueing system</h3><p>Messages wait in a circular queue and are received in the order they were sent.</p></a>
+<a class="index-card" href="#a4" style="--card-color:var(--blue)"><span class="num">A4</span><h3>Multiplication of polynomials</h3><p>Two polynomials as singly linked lists.</p></a>
+<a class="index-card" href="#a5" style="--card-color:var(--blue)"><span class="num">A5</span><h3>Queue using a circular list</h3><p>One pointer, to the last node, is enough.</p></a>
+<a class="index-card" href="#a6" style="--card-color:var(--blue)"><span class="num">A6</span><h3>Hashing</h3><p>Store and find keys with h(k) = k mod SIZE and linear probing.</p></a>
+<a class="index-card" href="#a7" style="--card-color:var(--blue)"><span class="num">A7</span><h3>Priority queue using a heap</h3><p>The largest item always comes out first.</p></a>
+<a class="index-card" href="#a8" style="--card-color:var(--blue)"><span class="num">A8</span><h3>Expression tree</h3><p>Build a tree from an infix expression and print the three traversals.</p></a>
+<a class="index-card" href="#a9" style="--card-color:var(--blue)"><span class="num">A9</span><h3>Binary tree: count and height</h3><p>Total nodes, height, leaf nodes and non-leaf nodes.</p></a>
+<a class="index-card" href="#a10" style="--card-color:var(--blue)"><span class="num">A10</span><h3>Binary search tree</h3><p>Insert, the three traversals, and delete.</p></a>
+</div>
+<div class="part-divider">Part B: practice programs</div><div class="index-grid">
+<a class="index-card" href="#b1" style="--card-color:var(--teal)"><span class="num">B1</span><h3>Infix to prefix</h3><p>Read from the right, then reverse the output.</p></a>
+<a class="index-card" href="#b2" style="--card-color:var(--teal)"><span class="num">B2</span><h3>Evaluation of postfix</h3><p>Find the value of a postfix expression.</p></a>
+<a class="index-card" href="#b3" style="--card-color:var(--teal)"><span class="num">B3</span><h3>Circular queue of integers</h3><p>The same queue as A3, with numbers.</p></a>
+<a class="index-card" href="#b4" style="--card-color:var(--teal)"><span class="num">B4</span><h3>Stack using a linked list</h3><p>Push and pop at the first node.</p></a>
+<a class="index-card" href="#b5" style="--card-color:var(--teal)"><span class="num">B5</span><h3>Sparse matrix using a doubly linked list</h3><p>Store only the non-zero values.</p></a>
+<a class="index-card" href="#b6" style="--card-color:var(--teal)"><span class="num">B6</span><h3>Adding two long integers</h3><p>One digit in each node, with a header node.</p></a>
+</div>
+<div class="part-divider">Part C</div><div class="index-grid">
+<a class="index-card" href="#part-c" style="--card-color:var(--plum)"><span class="num">C</span><h3>More programs from the syllabus</h3><p>The other lab programs of the current syllabus. Open the one you need.</p></a>
+</div>
+</section>
+<section class="page section" id="a1" style="--accent:var(--blue);--accent-soft:var(--blue-soft)">
+<div class="section-head"><span class="tag">A1</span><h1>Infix to postfix</h1></div>
+<p class="section-sub">Change A+B*C into ABC*+ with a stack of operators.</p>
+<ol>
+<li>Read the expression from left to right.</li>
+<li>Operand: write it to the output.</li>
+<li><code>(</code>: push it. <code>)</code>: pop to the output until <code>(</code> is found.</li>
+<li>Operator: pop operators of higher or equal precedence, then push it. For <code>^</code>, do not pop an equal <code>^</code>.</li>
+<li>At the end, pop everything.</li>
+</ol>
+<div class="formula-block code">#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+#include &lt;ctype.h&gt;
+#define SIZE 50
+
+struct stack
+{
+    int top;
+    char data[SIZE];
+};
+typedef struct stack STACK;
+
+void push(STACK *s, char item)
+{
+    s-&gt;data[++(s-&gt;top)] = item;
+}
+
+char pop(STACK *s)
+{
+    return s-&gt;data[(s-&gt;top)--];
+}
+
+int preced(char symbol)
+{
+    switch (symbol)
+    {
+        case '^': return 5;
+        case '*':
+        case '/': return 3;
+        case '+':
+        case '-': return 1;
+    }
+    return 0;
+}
+
+void infixtopostfix(STACK *s, char infix[SIZE])
+{
+    int i, j = 0;
+    char postfix[SIZE], temp, symbol;
+    for (i = 0; infix[i] != '\0'; i++)
+    {
+        symbol = infix[i];
+        if (isalnum(symbol))
+            postfix[j++] = symbol;
+        else
+        {
+            switch (symbol)
+            {
+                case '(':
+                    push(s, symbol);
+                    break;
+                case ')':
+                    temp = pop(s);
+                    while (temp != '(')
+                    {
+                        postfix[j++] = temp;
+                        temp = pop(s);
+                    }
+                    break;
+                case '+':
+                case '-':
+                case '*':
+                case '/':
+                case '^':
+                    while (s-&gt;top != -1 &amp;&amp; s-&gt;data[s-&gt;top] != '(' &amp;&amp;
+                           (preced(s-&gt;data[s-&gt;top]) &gt; preced(symbol) ||
+                            (preced(s-&gt;data[s-&gt;top]) == preced(symbol) &amp;&amp; symbol != '^')))
+                        postfix[j++] = pop(s);
+                    push(s, symbol);
+                    break;
+                default:
+                    printf("Invalid symbol\n");
+                    exit(0);
+            }
+        }
+    }
+    while (s-&gt;top != -1)
+        postfix[j++] = pop(s);
+    postfix[j] = '\0';
+    printf("The postfix expression is %s\n", postfix);
+}
+
+int main()
+{
+    STACK s;
+    char infix[SIZE];
+    s.top = -1;
+    printf("Read infix expression: ");
+    scanf("%49s", infix);
+    infixtopostfix(&amp;s, infix);
+    return 0;
+}</div>
+<p><strong>Sample runs</strong></p>
+<div class="formula-block">Read infix expression: (A+B)*C-D/E
+The postfix expression is AB+C*DE/-</div>
+<div class="formula-block">Read infix expression: A^B^C
+The postfix expression is ABC^^</div>
+<div class="callout clarify"><span class="label">Changed from the college copy</span>The college copy also pops an equal <code>^</code>, so A^B^C becomes AB^C^, which is wrong. It also looks at the stack before checking that it is not empty. Both are corrected.</div>
+<p><strong>Viva</strong></p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table><thead><tr><th scope="col">Question</th><th scope="col">Answer</th></tr></thead><tbody>
+<tr><td>Why is a stack used?</td><td>The last operator read is often the first one to be used</td></tr>
+<tr><td>Why does ^ not pop another ^?</td><td>It goes from right to left: A^B^C means A^(B^C)</td></tr>
+<tr><td>What is the time?</td><td>O(n). Each symbol is pushed and popped at most once</td></tr>
+</tbody></table></div>
+<p>Theory: <a href="../unit-2/#sec-2-3">Unit 2, infix to postfix</a>.</p>
+<a class="backtotop" href="#index">↑ Back to contents</a>
+</section>
+
+<section class="page section" id="a2" style="--accent:var(--blue);--accent-soft:var(--blue-soft)">
+<div class="section-head"><span class="tag">A2</span><h1>Evaluation of prefix</h1></div>
+<p class="section-sub">Find the value of a prefix expression.</p>
+<ol>
+<li>Read the expression from <strong>right to left</strong>.</li>
+<li>Digit: push its value.</li>
+<li>Operator: pop op1, then pop op2. Push op1 operator op2.</li>
+<li>The one value left is the answer.</li>
+</ol>
+<p>Each number must be a single digit. Compile with <code>-lm</code>, because <code>pow</code> is used.</p>
+<div class="formula-block code">#include &lt;stdio.h&gt;
+#include &lt;ctype.h&gt;
+#include &lt;math.h&gt;
+#include &lt;string.h&gt;
+#define SIZE 50
+
+struct stack
+{
+    int top;
+    float data[SIZE];
+};
+typedef struct stack STACK;
+
+void push(STACK *s, float item)
+{
+    s-&gt;data[++(s-&gt;top)] = item;
+}
+
+float pop(STACK *s)
+{
+    return s-&gt;data[(s-&gt;top)--];
+}
+
+float operate(float op1, float op2, char symbol)
+{
+    switch (symbol)
+    {
+        case '+': return op1 + op2;
+        case '-': return op1 - op2;
+        case '*': return op1 * op2;
+        case '/': return op1 / op2;
+        case '^': return pow(op1, op2);
+    }
+    return 0;
+}
+
+float eval(STACK *s, char prefix[SIZE])
+{
+    int i;
+    char symbol;
+    float res, op1, op2;
+    for (i = strlen(prefix) - 1; i &gt;= 0; i--)
+    {
+        symbol = prefix[i];
+        if (isdigit(symbol))
+            push(s, symbol - '0');
+        else
+        {
+            op1 = pop(s);
+            op2 = pop(s);
+            res = operate(op1, op2, symbol);
+            push(s, res);
+        }
+    }
+    return pop(s);
+}
+
+int main()
+{
+    char prefix[SIZE];
+    STACK s;
+    s.top = -1;
+    printf("Read prefix expression: ");
+    scanf("%49s", prefix);
+    printf("The final answer is %f\n", eval(&amp;s, prefix));
+    return 0;
+}</div>
+<p><strong>Sample run</strong> (this is 7 + 4 × 5 − (2 + 0))</p>
+<div class="formula-block">Read prefix expression: -+7*45+20
+The final answer is 25.000000</div>
+<p><strong>Viva</strong></p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table><thead><tr><th scope="col">Question</th><th scope="col">Answer</th></tr></thead><tbody>
+<tr><td>Why from right to left?</td><td>The operands must be in the stack before their operator comes</td></tr>
+<tr><td>Which operand is popped first?</td><td>The left one, op1. In postfix it is the right one</td></tr>
+<tr><td>Why <code>symbol - '0'</code>?</td><td>It changes the character '7' into the number 7</td></tr>
+</tbody></table></div>
+<p>Theory: <a href="../unit-2/#stack-prefix-eval">Unit 2, evaluate a prefix expression</a>.</p>
+<a class="backtotop" href="#index">↑ Back to contents</a>
+</section>
+
+<section class="page section" id="a3" style="--accent:var(--blue);--accent-soft:var(--blue-soft)">
+<div class="section-head"><span class="tag">A3</span><h1>Message queueing system</h1></div>
+<p class="section-sub">Messages wait in a circular queue and are received in the order they were sent.</p>
+<ol>
+<li>The queue is an array of strings. <code>front</code> and <code>rear</code> start at −1.</li>
+<li><strong>Send:</strong> if <code>front == (rear + 1) % SIZE</code>, the queue is full. Otherwise move rear and copy the message.</li>
+<li><strong>Receive:</strong> if <code>front == -1</code>, the queue is empty. Otherwise take the message at front and move front.</li>
+<li>If the last message was taken, set both to −1.</li>
+</ol>
+<div class="formula-block code">#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+#include &lt;string.h&gt;
+#define SIZE 5
+
+struct queue
+{
+    int front, rear;
+    char data[SIZE][20];
+};
+typedef struct queue QUEUE;
+
+void send(QUEUE *q, char item[20])
+{
+    if (q-&gt;front == (q-&gt;rear + 1) % SIZE)
+        printf("Queue full\n");
+    else
+    {
+        q-&gt;rear = (q-&gt;rear + 1) % SIZE;
+        strcpy(q-&gt;data[q-&gt;rear], item);
+        if (q-&gt;front == -1)
+            q-&gt;front = 0;
+    }
+}
+
+char *receive(QUEUE *q)
+{
+    char *del;
+    if (q-&gt;front == -1)
+    {
+        printf("Queue empty\n");
+        return NULL;
+    }
+    del = q-&gt;data[q-&gt;front];
+    if (q-&gt;front == q-&gt;rear)
+    {
+        q-&gt;front = -1;
+        q-&gt;rear = -1;
+    }
+    else
+        q-&gt;front = (q-&gt;front + 1) % SIZE;
+    return del;
+}
+
+void display(QUEUE q)
+{
+    int i;
+    if (q.front == -1)
+        printf("Queue empty\n");
+    else
+    {
+        printf("Queue contents: ");
+        for (i = q.front; i != q.rear; i = (i + 1) % SIZE)
+            printf("%s | ", q.data[i]);
+        printf("%s\n", q.data[i]);
+    }
+}
+
+int main()
+{
+    int ch;
+    char *del, item[20];
+    QUEUE q;
+    q.front = -1;
+    q.rear = -1;
+    printf("1. Send  2. Receive  3. Display  4. Exit\n");
+    for (;;)
+    {
+        printf("Read choice: ");
+        scanf("%d", &amp;ch);
+        switch (ch)
+        {
+            case 1:
+                printf("Read message: ");
+                scanf(" %19[^\n]", item);
+                send(&amp;q, item);
+                break;
+            case 2:
+                del = receive(&amp;q);
+                if (del != NULL)
+                    printf("Message received: %s\n", del);
+                break;
+            case 3:
+                display(q);
+                break;
+            default:
+                exit(0);
+        }
+    }
+}</div>
+<p><strong>Sample run</strong></p>
+<div class="formula-block">1. Send  2. Receive  3. Display  4. Exit
+Read choice: 1
+Read message: Hello all
+Read choice: 1
+Read message: Exam at 10
+Read choice: 3
+Queue contents: Hello all | Exam at 10
+Read choice: 2
+Message received: Hello all
+Read choice: 3
+Queue contents: Exam at 10
+Read choice: 4</div>
+<div class="callout clarify"><span class="label">Changed from the college copy</span>The college copy returns −1 as a string when the queue is empty, and then prints it, so the program crashes. Here it returns NULL. <code>gets</code> is removed from modern C, so <code>scanf(" %19[^\\n]", item)</code> reads the line.</div>
+<p><strong>Viva</strong></p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table><thead><tr><th scope="col">Question</th><th scope="col">Answer</th></tr></thead><tbody>
+<tr><td>Why a circular queue?</td><td>The cells of received messages are used again</td></tr>
+<tr><td>Why <code>strcpy</code> and not <code>=</code>?</td><td>Arrays cannot be copied with <code>=</code> in C</td></tr>
+<tr><td>Where are message queues used?</td><td>Between programs, in print queues and in chat servers</td></tr>
+</tbody></table></div>
+<p>Theory: <a href="../unit-3/#sec-1-3">Unit 3, circular queue</a>.</p>
+<a class="backtotop" href="#index">↑ Back to contents</a>
+</section>
+
+<section class="page section" id="a4" style="--accent:var(--blue);--accent-soft:var(--blue-soft)">
+<div class="section-head"><span class="tag">A4</span><h1>Multiplication of polynomials</h1></div>
+<p class="section-sub">Two polynomials as singly linked lists.</p>
+<ol>
+<li>Each node holds a coefficient and a power.</li>
+<li>Multiply every term of the first with every term of the second: multiply the coefficients and add the powers.</li>
+<li>If the result already has a term with that power, add to it. Otherwise insert a new term at the end.</li>
+</ol>
+<div class="formula-block code">#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+
+struct node
+{
+    int co, po;
+    struct node *addr;
+};
+typedef struct node *NODE;
+
+NODE insertend(NODE start, int co, int po)
+{
+    NODE temp, cur;
+    temp = (NODE)malloc(sizeof(struct node));
+    temp-&gt;co = co;
+    temp-&gt;po = po;
+    temp-&gt;addr = NULL;
+    if (start == NULL)
+        return temp;
+    cur = start;
+    while (cur-&gt;addr != NULL)
+        cur = cur-&gt;addr;
+    cur-&gt;addr = temp;
+    return start;
+}
+
+void display(NODE start)
+{
+    NODE temp;
+    if (start == NULL)
+    {
+        printf("Polynomial empty\n");
+        return;
+    }
+    for (temp = start; temp-&gt;addr != NULL; temp = temp-&gt;addr)
+        printf("%dx^%d + ", temp-&gt;co, temp-&gt;po);
+    printf("%dx^%d\n", temp-&gt;co, temp-&gt;po);
+}
+
+NODE addterm(NODE res, int co, int po)
+{
+    NODE cur;
+    for (cur = res; cur != NULL; cur = cur-&gt;addr)
+    {
+        if (cur-&gt;po == po)
+        {
+            cur-&gt;co = cur-&gt;co + co;
+            return res;
+        }
+    }
+    return insertend(res, co, po);
+}
+
+NODE multiply(NODE poly1, NODE poly2)
+{
+    NODE p1, p2, res = NULL;
+    for (p1 = poly1; p1 != NULL; p1 = p1-&gt;addr)
+        for (p2 = poly2; p2 != NULL; p2 = p2-&gt;addr)
+            res = addterm(res, p1-&gt;co * p2-&gt;co, p1-&gt;po + p2-&gt;po);
+    return res;
+}
+
+NODE readpoly(void)
+{
+    NODE poly = NULL;
+    int i, n, co, po;
+    printf("Read number of terms: ");
+    scanf("%d", &amp;n);
+    for (i = 1; i &lt;= n; i++)
+    {
+        printf("Read coefficient and power of term %d: ", i);
+        scanf("%d%d", &amp;co, &amp;po);
+        poly = insertend(poly, co, po);
+    }
+    return poly;
+}
+
+int main()
+{
+    NODE poly1, poly2;
+    printf("First polynomial\n");
+    poly1 = readpoly();
+    printf("Second polynomial\n");
+    poly2 = readpoly();
+    printf("First:   ");
+    display(poly1);
+    printf("Second:  ");
+    display(poly2);
+    printf("Product: ");
+    display(multiply(poly1, poly2));
+    return 0;
+}</div>
+<p><strong>Sample run</strong></p>
+<div class="formula-block">First polynomial
+Read number of terms: 2
+Read coefficient and power of term 1: 3 2
+Read coefficient and power of term 2: 2 1
+Second polynomial
+Read number of terms: 2
+Read coefficient and power of term 1: 4 1
+Read coefficient and power of term 2: 5 0
+First:   3x^2 + 2x^1
+Second:  4x^1 + 5x^0
+Product: 12x^3 + 23x^2 + 10x^1</div>
+<p><strong>Viva</strong></p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table><thead><tr><th scope="col">Question</th><th scope="col">Answer</th></tr></thead><tbody>
+<tr><td>Why a linked list?</td><td>The number of terms is not known, and only non-zero terms are stored</td></tr>
+<tr><td>What does <code>addterm</code> do?</td><td>It joins terms with the same power</td></tr>
+<tr><td>How many products are made?</td><td>m × n, for m and n terms</td></tr>
+</tbody></table></div>
+<p>Addition of polynomials is in <a href="../unit-1/#polynomial">Unit 1</a>.</p>
+<a class="backtotop" href="#index">↑ Back to contents</a>
+</section>
+
+<section class="page section" id="a5" style="--accent:var(--blue);--accent-soft:var(--blue-soft)">
+<div class="section-head"><span class="tag">A5</span><h1>Queue using a circular list</h1></div>
+<p class="section-sub">One pointer, to the last node, is enough.</p>
+<ol>
+<li><code>last</code> points to the last node. <code>last-&gt;addr</code> is the first node.</li>
+<li><strong>Insert:</strong> put the new node after last. It becomes the new last.</li>
+<li><strong>Delete:</strong> remove the node after last. If it is the only node, the list becomes empty.</li>
+<li><code>count</code> limits the queue to SIZE items.</li>
+</ol>
+<div class="formula-block code">#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+#define SIZE 5
+
+int count = 0;
+
+struct node
+{
+    int data;
+    struct node *addr;
+};
+typedef struct node *NODE;
+
+NODE insertend(NODE last, int item)
+{
+    NODE temp;
+    if (count &gt;= SIZE)
+    {
+        printf("Queue full\n");
+        return last;
+    }
+    count = count + 1;
+    temp = (NODE)malloc(sizeof(struct node));
+    temp-&gt;data = item;
+    if (last == NULL)
+        temp-&gt;addr = temp;
+    else
+    {
+        temp-&gt;addr = last-&gt;addr;
+        last-&gt;addr = temp;
+    }
+    return temp;
+}
+
+NODE deletebegin(NODE last)
+{
+    NODE temp;
+    if (last == NULL)
+    {
+        printf("Queue empty\n");
+        return NULL;
+    }
+    temp = last-&gt;addr;
+    printf("Element deleted: %d\n", temp-&gt;data);
+    count = count - 1;
+    if (temp == last)
+        last = NULL;
+    else
+        last-&gt;addr = temp-&gt;addr;
+    free(temp);
+    return last;
+}
+
+void display(NODE last)
+{
+    NODE temp;
+    if (last == NULL)
+    {
+        printf("Queue empty\n");
+        return;
+    }
+    printf("Queue contents: ");
+    for (temp = last-&gt;addr; temp != last; temp = temp-&gt;addr)
+        printf("%d ", temp-&gt;data);
+    printf("%d\n", last-&gt;data);
+}
+
+int main()
+{
+    NODE last = NULL;
+    int item, ch;
+    printf("1. Insert  2. Delete  3. Display  4. Exit\n");
+    for (;;)
+    {
+        printf("Read choice: ");
+        scanf("%d", &amp;ch);
+        switch (ch)
+        {
+            case 1:
+                printf("Read element: ");
+                scanf("%d", &amp;item);
+                last = insertend(last, item);
+                break;
+            case 2:
+                last = deletebegin(last);
+                break;
+            case 3:
+                display(last);
+                break;
+            default:
+                exit(0);
+        }
+    }
+}</div>
+<p><strong>Sample run</strong></p>
+<div class="formula-block">1. Insert  2. Delete  3. Display  4. Exit
+Read choice: 1
+Read element: 10
+Read choice: 1
+Read element: 20
+Read choice: 1
+Read element: 30
+Read choice: 3
+Queue contents: 10 20 30
+Read choice: 2
+Element deleted: 10
+Read choice: 3
+Queue contents: 20 30
+Read choice: 4</div>
+<div class="callout clarify"><span class="label">Changed from the college copy</span>The college copy never reduces <code>count</code> when an item is deleted. After 5 insertions it always says "Queue full". Here <code>count</code> goes down in <code>deletebegin</code>.</div>
+<p><strong>Viva</strong></p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table><thead><tr><th scope="col">Question</th><th scope="col">Answer</th></tr></thead><tbody>
+<tr><td>Why keep <code>last</code> and not <code>first</code>?</td><td>From last, both ends are one step away. So insert and delete are both O(1)</td></tr>
+<tr><td>How do you know there is one node?</td><td><code>last-&gt;addr == last</code></td></tr>
+<tr><td>How does a traversal stop?</td><td>When it comes back to <code>last</code>. There is no NULL</td></tr>
+</tbody></table></div>
+<p>Theory: <a href="../unit-1/#sec-cll">Unit 1, circular list</a>.</p>
+<a class="backtotop" href="#index">↑ Back to contents</a>
+</section>
+
+<section class="page section" id="a6" style="--accent:var(--blue);--accent-soft:var(--blue-soft)">
+<div class="section-head"><span class="tag">A6</span><h1>Hashing</h1></div>
+<p class="section-sub">Store and find keys with h(k) = k mod SIZE and linear probing.</p>
+<div class="callout clarify"><span class="label">No program in the college copy</span>The college PDF has only the heading "Hashing" for this one. This program uses <strong>linear probing</strong>, the simplest method. Ask your teacher if another method is expected.</div>
+<ol>
+<li>Find h(k) = k mod SIZE.</li>
+<li>If the cell is taken, try the next cell. After the last cell comes cell 0.</li>
+<li><strong>Search</strong> the same way. Stop at an empty cell: the key is not there.</li>
+</ol>
+<div class="formula-block code">#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+#define SIZE 7
+
+int table[SIZE];  /* 0 means the cell is empty */
+
+void insert(int key)
+{
+    int i, index;
+    for (i = 0; i &lt; SIZE; i++)
+    {
+        index = (key % SIZE + i) % SIZE;
+        if (table[index] == 0)
+        {
+            table[index] = key;
+            printf("%d is stored at index %d\n", key, index);
+            return;
+        }
+    }
+    printf("Table full\n");
+}
+
+void search(int key)
+{
+    int i, index;
+    for (i = 0; i &lt; SIZE; i++)
+    {
+        index = (key % SIZE + i) % SIZE;
+        if (table[index] == 0)
+            break;
+        if (table[index] == key)
+        {
+            printf("%d found at index %d\n", key, index);
+            return;
+        }
+    }
+    printf("%d not found\n", key);
+}
+
+void display(void)
+{
+    int i;
+    for (i = 0; i &lt; SIZE; i++)
+        if (table[i] == 0)
+            printf("%d: empty\n", i);
+        else
+            printf("%d: %d\n", i, table[i]);
+}
+
+int main()
+{
+    int ch, key;
+    printf("1. Insert  2. Search  3. Display  4. Exit\n");
+    for (;;)
+    {
+        printf("Read choice: ");
+        scanf("%d", &amp;ch);
+        switch (ch)
+        {
+            case 1:
+                printf("Read key (above 0): ");
+                scanf("%d", &amp;key);
+                insert(key);
+                break;
+            case 2:
+                printf("Read key: ");
+                scanf("%d", &amp;key);
+                search(key);
+                break;
+            case 3:
+                display();
+                break;
+            default:
+                exit(0);
+        }
+    }
+}</div>
+<p><strong>Sample run</strong></p>
+<div class="formula-block">1. Insert  2. Search  3. Display  4. Exit
+Read choice: 1
+Read key (above 0): 50
+50 is stored at index 1
+Read choice: 1
+Read key (above 0): 85
+85 is stored at index 2
+Read choice: 1
+Read key (above 0): 92
+92 is stored at index 3
+Read choice: 3
+0: empty
+1: 50
+2: 85
+3: 92
+4: empty
+5: empty
+6: empty
+Read choice: 2
+Read key: 92
+92 found at index 3
+Read choice: 2
+Read key: 99
+99 not found
+Read choice: 4</div>
+<p>85 and 92 both have h(k) = 1. Cell 1 is taken, so 85 goes to cell 2 and 92 to cell 3.</p>
+<p><strong>Viva</strong></p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table><thead><tr><th scope="col">Question</th><th scope="col">Answer</th></tr></thead><tbody>
+<tr><td>What is a collision?</td><td>Two keys get the same index</td></tr>
+<tr><td>What is primary clustering?</td><td>Full cells form long groups, so later keys need more steps</td></tr>
+<tr><td>Name other methods</td><td>Quadratic probing, double hashing, separate chaining</td></tr>
+</tbody></table></div>
+<p>Theory: <a href="../unit-5/#closed-hashing">Unit 5, closed hashing</a>. <a href="#c-double">Double hashing</a> is in Part C.</p>
+<a class="backtotop" href="#index">↑ Back to contents</a>
+</section>
+
+<section class="page section" id="a7" style="--accent:var(--blue);--accent-soft:var(--blue-soft)">
+<div class="section-head"><span class="tag">A7</span><h1>Priority queue using a heap</h1></div>
+<p class="section-sub">The largest item always comes out first.</p>
+<ol>
+<li>The heap is an array from index 1. The children of k are 2k and 2k + 1.</li>
+<li><strong>Create:</strong> start at n/2 and go back to 1. Move each value down while a child is larger.</li>
+<li><strong>Extract max:</strong> take a[1], put the last item in its place, and make a heap again.</li>
+</ol>
+<div class="formula-block code">#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+#define MAX 20
+
+void heapify(int a[], int n)
+{
+    int i, j, k, v, flag;
+    for (i = n / 2; i &gt;= 1; i--)
+    {
+        k = i;
+        v = a[k];
+        flag = 0;
+        while (!flag &amp;&amp; 2 * k &lt;= n)
+        {
+            j = 2 * k;
+            if (j &lt; n &amp;&amp; a[j] &lt; a[j + 1])
+                j = j + 1;  /* the larger child */
+            if (v &gt;= a[j])
+                flag = 1;
+            else
+            {
+                a[k] = a[j];
+                k = j;
+            }
+        }
+        a[k] = v;
+    }
+}
+
+void display(int a[], int n)
+{
+    int i;
+    printf("Heap: ");
+    for (i = 1; i &lt;= n; i++)
+        printf("%d ", a[i]);
+    printf("\n");
+}
+
+int main()
+{
+    int n = 0, i, a[MAX + 1], ch;  /* a[0] is not used */
+    printf("1. Create heap  2. Extract max  3. Exit\n");
+    for (;;)
+    {
+        printf("Read choice: ");
+        scanf("%d", &amp;ch);
+        switch (ch)
+        {
+            case 1:
+                printf("Read number of elements (at most %d): ", MAX);
+                scanf("%d", &amp;n);
+                if (n &gt; MAX)
+                    n = MAX;
+                printf("Read elements: ");
+                for (i = 1; i &lt;= n; i++)
+                    scanf("%d", &amp;a[i]);
+                heapify(a, n);
+                display(a, n);
+                break;
+            case 2:
+                if (n &gt;= 1)
+                {
+                    printf("Element deleted: %d\n", a[1]);
+                    a[1] = a[n];
+                    n = n - 1;
+                    heapify(a, n);
+                    display(a, n);
+                }
+                else
+                    printf("No element to delete\n");
+                break;
+            default:
+                exit(0);
+        }
+    }
+}</div>
+<p><strong>Sample run</strong></p>
+<div class="formula-block">1. Create heap  2. Extract max  3. Exit
+Read choice: 1
+Read number of elements (at most 20): 6
+Read elements: 12 35 87 45 9 60
+Heap: 87 45 60 35 9 12
+Read choice: 2
+Element deleted: 87
+Heap: 60 45 12 35 9
+Read choice: 2
+Element deleted: 60
+Heap: 45 35 12 9
+Read choice: 3</div>
+<div class="callout clarify"><span class="label">Changed from the college copy</span><code>n</code> had no value before the first "Create heap", so "Extractmax" could read garbage. It starts at 0 here.</div>
+<p><strong>Viva</strong></p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table><thead><tr><th scope="col">Question</th><th scope="col">Answer</th></tr></thead><tbody>
+<tr><td>Why start at n/2?</td><td>The nodes after it are leaves, and a leaf is already a heap</td></tr>
+<tr><td>Time to create, and to extract?</td><td>Create O(n). Extract is O(n) here, because the whole heap is built again. Moving only the root down gives O(log n)</td></tr>
+<tr><td>How do you make a min-heap?</td><td>Turn the comparisons round</td></tr>
+</tbody></table></div>
+<p>Theory: <a href="../unit-5/#heap-construct">Unit 5, building a heap</a>. A version with insertion is in <a href="#c-pq">Part C</a>.</p>
+<a class="backtotop" href="#index">↑ Back to contents</a>
+</section>
+
+<section class="page section" id="a8" style="--accent:var(--blue);--accent-soft:var(--blue-soft)">
+<div class="section-head"><span class="tag">A8</span><h1>Expression tree</h1></div>
+<p class="section-sub">Build a tree from an infix expression and print the three traversals.</p>
+<ol>
+<li>Keep two stacks: one for trees, one for operators.</li>
+<li>Operand: make a node and push it on the tree stack.</li>
+<li>Operator: while the operator on top has higher or equal precedence, join it with the two top trees. Then push the new operator.</li>
+<li>At the end, join everything that is left.</li>
+</ol>
+<div class="formula-block code">#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+#include &lt;ctype.h&gt;
+#define SIZE 50
+
+struct node
+{
+    char data;
+    struct node *left;
+    struct node *right;
+};
+typedef struct node *NODE;
+
+struct stack
+{
+    int top;
+    NODE data[SIZE];
+};
+typedef struct stack STACK;
+
+void push(STACK *s, NODE item)
+{
+    s-&gt;data[++(s-&gt;top)] = item;
+}
+
+NODE pop(STACK *s)
+{
+    return s-&gt;data[(s-&gt;top)--];
+}
+
+int preced(char symbol)
+{
+    switch (symbol)
+    {
+        case '^': return 5;
+        case '*':
+        case '/': return 3;
+        case '+':
+        case '-': return 1;
+    }
+    return 0;
+}
+
+NODE createnode(char item)
+{
+    NODE temp;
+    temp = (NODE)malloc(sizeof(struct node));
+    temp-&gt;data = item;
+    temp-&gt;left = NULL;
+    temp-&gt;right = NULL;
+    return temp;
+}
+
+void preorder(NODE root)
+{
+    if (root != NULL)
+    {
+        printf("%c", root-&gt;data);
+        preorder(root-&gt;left);
+        preorder(root-&gt;right);
+    }
+}
+
+void inorder(NODE root)
+{
+    if (root != NULL)
+    {
+        inorder(root-&gt;left);
+        printf("%c", root-&gt;data);
+        inorder(root-&gt;right);
+    }
+}
+
+void postorder(NODE root)
+{
+    if (root != NULL)
+    {
+        postorder(root-&gt;left);
+        postorder(root-&gt;right);
+        printf("%c", root-&gt;data);
+    }
+}
+
+/* take one operator and two trees, and join them */
+void join(STACK *TS, STACK *OS)
+{
+    NODE t = pop(OS);
+    t-&gt;right = pop(TS);
+    t-&gt;left = pop(TS);
+    push(TS, t);
+}
+
+NODE create_expr_tree(char infix[SIZE])
+{
+    STACK TS, OS;  /* trees and operators */
+    int i;
+    char symbol;
+    TS.top = -1;
+    OS.top = -1;
+    for (i = 0; infix[i] != '\0'; i++)
+    {
+        symbol = infix[i];
+        if (isalnum(symbol))
+            push(&amp;TS, createnode(symbol));
+        else
+        {
+            while (OS.top != -1 &amp;&amp;
+                   (preced(OS.data[OS.top]-&gt;data) &gt; preced(symbol) ||
+                    (preced(OS.data[OS.top]-&gt;data) == preced(symbol) &amp;&amp; symbol != '^')))
+                join(&amp;TS, &amp;OS);
+            push(&amp;OS, createnode(symbol));
+        }
+    }
+    while (OS.top != -1)
+        join(&amp;TS, &amp;OS);
+    return pop(&amp;TS);
+}
+
+int main()
+{
+    char infix[SIZE];
+    NODE root;
+    printf("Read the infix expression: ");
+    scanf("%49s", infix);
+    root = create_expr_tree(infix);
+    printf("Preorder:  ");
+    preorder(root);
+    printf("\nInorder:   ");
+    inorder(root);
+    printf("\nPostorder: ");
+    postorder(root);
+    printf("\n");
+    return 0;
+}</div>
+<p><strong>Sample run</strong></p>
+<div class="formula-block">Read the infix expression: a+b*c-d
+Preorder:  -+a*bcd
+Inorder:   a+b*c-d
+Postorder: abc*+d-</div>
+<p>Use single letters or digits, without brackets.</p>
+<div class="callout clarify"><span class="label">Changed from the college copy</span>Power is written <code>^</code> here, and it goes from right to left. The college copy writes it as <code>$</code> and works from left to right.</div>
+<p><strong>Viva</strong></p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table><thead><tr><th scope="col">Question</th><th scope="col">Answer</th></tr></thead><tbody>
+<tr><td>Which nodes are leaves?</td><td>The operands. All other nodes are operators</td></tr>
+<tr><td>What do the traversals give?</td><td>Preorder: prefix. Inorder: infix. Postorder: postfix</td></tr>
+<tr><td>Why is the right tree popped first?</td><td>It was pushed last</td></tr>
+</tbody></table></div>
+<p>Theory: <a href="../unit-4/#expr-basics">Unit 4, expression trees</a>.</p>
+<a class="backtotop" href="#index">↑ Back to contents</a>
+</section>
+
+<section class="page section" id="a9" style="--accent:var(--blue);--accent-soft:var(--blue-soft)">
+<div class="section-head"><span class="tag">A9</span><h1>Binary tree: count and height</h1></div>
+<p class="section-sub">Total nodes, height, leaf nodes and non-leaf nodes.</p>
+<p>The program builds this tree:</p>
+<div class="svg-wrap"><svg viewBox="40 5 330 215" style="max-width:360px" role="img" aria-label="Binary tree with root 45"><line x1="150" y1="30" x2="80" y2="85" stroke="#5B6169" stroke-width="1.5"/><line x1="150" y1="30" x2="230" y2="85" stroke="#5B6169" stroke-width="1.5"/><line x1="230" y1="85" x2="180" y2="140" stroke="#5B6169" stroke-width="1.5"/><line x1="230" y1="85" x2="285" y2="140" stroke="#5B6169" stroke-width="1.5"/><line x1="180" y1="140" x2="215" y2="195" stroke="#5B6169" stroke-width="1.5"/><line x1="285" y1="140" x2="325" y2="195" stroke="#5B6169" stroke-width="1.5"/><circle cx="150" cy="30" r="17" fill="#E8EFF8" stroke="#1D4E89" stroke-width="1.5"/><text x="150" y="35" text-anchor="middle" font-size="14" font-weight="600" fill="#1C1E21">45</text><circle cx="80" cy="85" r="17" fill="#E4F3F0" stroke="#12796F" stroke-width="1.5"/><text x="80" y="90" text-anchor="middle" font-size="14" font-weight="600" fill="#1C1E21">39</text><circle cx="230" cy="85" r="17" fill="#E8EFF8" stroke="#1D4E89" stroke-width="1.5"/><text x="230" y="90" text-anchor="middle" font-size="14" font-weight="600" fill="#1C1E21">78</text><circle cx="180" cy="140" r="17" fill="#E8EFF8" stroke="#1D4E89" stroke-width="1.5"/><text x="180" y="145" text-anchor="middle" font-size="14" font-weight="600" fill="#1C1E21">54</text><circle cx="285" cy="140" r="17" fill="#E8EFF8" stroke="#1D4E89" stroke-width="1.5"/><text x="285" y="145" text-anchor="middle" font-size="14" font-weight="600" fill="#1C1E21">79</text><circle cx="215" cy="195" r="17" fill="#E4F3F0" stroke="#12796F" stroke-width="1.5"/><text x="215" y="200" text-anchor="middle" font-size="14" font-weight="600" fill="#1C1E21">55</text><circle cx="325" cy="195" r="17" fill="#E4F3F0" stroke="#12796F" stroke-width="1.5"/><text x="325" y="200" text-anchor="middle" font-size="14" font-weight="600" fill="#1C1E21">80</text></svg><div class="cap">Fig 1. The tree of program A9. Green nodes are leaves.</div></div>
+<p>Every function asks the left side and the right side, then joins the two answers.</p>
+<div class="formula-block code">#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+
+struct node
+{
+    int data;
+    struct node *left;
+    struct node *right;
+};
+typedef struct node *NODE;
+
+NODE create_node(int item)
+{
+    NODE temp;
+    temp = (NODE)malloc(sizeof(struct node));
+    temp-&gt;data = item;
+    temp-&gt;left = NULL;
+    temp-&gt;right = NULL;
+    return temp;
+}
+
+NODE insertleft(NODE root, int item)
+{
+    root-&gt;left = create_node(item);
+    return root-&gt;left;
+}
+
+NODE insertright(NODE root, int item)
+{
+    root-&gt;right = create_node(item);
+    return root-&gt;right;
+}
+
+void display(NODE root)
+{
+    if (root != NULL)
+    {
+        display(root-&gt;left);
+        printf("%d ", root-&gt;data);
+        display(root-&gt;right);
+    }
+}
+
+int count_nodes(NODE root)
+{
+    if (root == NULL)
+        return 0;
+    return count_nodes(root-&gt;left) + count_nodes(root-&gt;right) + 1;
+}
+
+int height(NODE root)
+{
+    int leftht, rightht;
+    if (root == NULL)
+        return -1;
+    leftht = height(root-&gt;left);
+    rightht = height(root-&gt;right);
+    if (leftht &gt; rightht)
+        return leftht + 1;
+    return rightht + 1;
+}
+
+int leaf_nodes(NODE root)
+{
+    if (root == NULL)
+        return 0;
+    if (root-&gt;left == NULL &amp;&amp; root-&gt;right == NULL)
+        return 1;
+    return leaf_nodes(root-&gt;left) + leaf_nodes(root-&gt;right);
+}
+
+int nonleaf_nodes(NODE root)
+{
+    if (root == NULL || (root-&gt;left == NULL &amp;&amp; root-&gt;right == NULL))
+        return 0;
+    return nonleaf_nodes(root-&gt;left) + nonleaf_nodes(root-&gt;right) + 1;
+}
+
+int main()
+{
+    NODE root = create_node(45);
+    insertleft(root, 39);
+    insertright(root, 78);
+    insertleft(root-&gt;right, 54);
+    insertright(root-&gt;right, 79);
+    insertright(root-&gt;right-&gt;left, 55);
+    insertright(root-&gt;right-&gt;right, 80);
+    printf("Inorder: ");
+    display(root);
+    printf("\nTotal nodes: %d\n", count_nodes(root));
+    printf("Height: %d\n", height(root));
+    printf("Leaf nodes: %d\n", leaf_nodes(root));
+    printf("Non-leaf nodes: %d\n", nonleaf_nodes(root));
+    return 0;
+}</div>
+<p><strong>Output</strong></p>
+<div class="formula-block">Inorder: 39 45 54 55 78 79 80
+Total nodes: 7
+Height: 3
+Leaf nodes: 3
+Non-leaf nodes: 4</div>
+<p><strong>Viva</strong></p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table><thead><tr><th scope="col">Question</th><th scope="col">Answer</th></tr></thead><tbody>
+<tr><td>Why does <code>height</code> return −1 for NULL?</td><td>Then a leaf gets height 0</td></tr>
+<tr><td>What is a leaf?</td><td>A node with no children</td></tr>
+<tr><td>What is the time?</td><td>O(n). Every node is visited once</td></tr>
+</tbody></table></div>
+<p>Theory: <a href="../unit-4/#metrics">Unit 4, count and measure</a>.</p>
+<a class="backtotop" href="#index">↑ Back to contents</a>
+</section>
+
+<section class="page section" id="a10" style="--accent:var(--blue);--accent-soft:var(--blue-soft)">
+<div class="section-head"><span class="tag">A10</span><h1>Binary search tree</h1></div>
+<p class="section-sub">Insert, the three traversals, and delete.</p>
+<ol>
+<li><strong>Insert:</strong> go left for a smaller key and right for a larger one, until an empty place is found.</li>
+<li><strong>Delete:</strong> with no child or one child, the child takes its place. With two children, copy the inorder successor and delete that one.</li>
+<li><strong>Inorder</strong> prints the keys in sorted order.</li>
+</ol>
+<div class="formula-block code">#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+
+struct node
+{
+    int data;
+    struct node *left;
+    struct node *right;
+};
+typedef struct node *NODE;
+
+NODE create_node(int item)
+{
+    NODE temp;
+    temp = (NODE)malloc(sizeof(struct node));
+    temp-&gt;data = item;
+    temp-&gt;left = NULL;
+    temp-&gt;right = NULL;
+    return temp;
+}
+
+NODE insertbst(NODE root, int item)
+{
+    if (root == NULL)
+        return create_node(item);
+    if (item &lt; root-&gt;data)
+        root-&gt;left = insertbst(root-&gt;left, item);
+    else
+        root-&gt;right = insertbst(root-&gt;right, item);
+    return root;
+}
+
+void preorder(NODE root)
+{
+    if (root != NULL)
+    {
+        printf("%d ", root-&gt;data);
+        preorder(root-&gt;left);
+        preorder(root-&gt;right);
+    }
+}
+
+void inorder(NODE root)
+{
+    if (root != NULL)
+    {
+        inorder(root-&gt;left);
+        printf("%d ", root-&gt;data);
+        inorder(root-&gt;right);
+    }
+}
+
+void postorder(NODE root)
+{
+    if (root != NULL)
+    {
+        postorder(root-&gt;left);
+        postorder(root-&gt;right);
+        printf("%d ", root-&gt;data);
+    }
+}
+
+NODE inordersuccessor(NODE root)
+{
+    NODE cur = root;
+    while (cur-&gt;left != NULL)
+        cur = cur-&gt;left;
+    return cur;
+}
+
+NODE deletenode(NODE root, int key)
+{
+    NODE temp;
+    if (root == NULL)
+        return NULL;
+    if (key &lt; root-&gt;data)
+        root-&gt;left = deletenode(root-&gt;left, key);
+    else if (key &gt; root-&gt;data)
+        root-&gt;right = deletenode(root-&gt;right, key);
+    else
+    {
+        if (root-&gt;left == NULL)  /* no child, or only a right child */
+        {
+            temp = root-&gt;right;
+            free(root);
+            return temp;
+        }
+        if (root-&gt;right == NULL)  /* only a left child */
+        {
+            temp = root-&gt;left;
+            free(root);
+            return temp;
+        }
+        temp = inordersuccessor(root-&gt;right);
+        root-&gt;data = temp-&gt;data;
+        root-&gt;right = deletenode(root-&gt;right, temp-&gt;data);
+    }
+    return root;
+}
+
+int main()
+{
+    NODE root = NULL;
+    int ch, item;
+    printf("1. Insert  2. Preorder  3. Inorder  4. Postorder  5. Delete  6. Exit\n");
+    for (;;)
+    {
+        printf("Read choice: ");
+        scanf("%d", &amp;ch);
+        switch (ch)
+        {
+            case 1:
+                printf("Read element: ");
+                scanf("%d", &amp;item);
+                root = insertbst(root, item);
+                break;
+            case 2:
+                preorder(root);
+                printf("\n");
+                break;
+            case 3:
+                inorder(root);
+                printf("\n");
+                break;
+            case 4:
+                postorder(root);
+                printf("\n");
+                break;
+            case 5:
+                printf("Read node to delete: ");
+                scanf("%d", &amp;item);
+                root = deletenode(root, item);
+                break;
+            default:
+                exit(0);
+        }
+    }
+}</div>
+<p><strong>Sample run</strong></p>
+<div class="formula-block">1. Insert  2. Preorder  3. Inorder  4. Postorder  5. Delete  6. Exit
+Read choice: 1
+Read element: 50
+Read choice: 1
+Read element: 30
+Read choice: 1
+Read element: 70
+Read choice: 1
+Read element: 60
+Read choice: 1
+Read element: 80
+Read choice: 2
+50 30 70 60 80
+Read choice: 3
+30 50 60 70 80
+Read choice: 4
+30 60 80 70 50
+Read choice: 5
+Read node to delete: 50
+Read choice: 3
+30 60 70 80
+Read choice: 6</div>
+<p>50 has two children. Its inorder successor is 60, so 60 takes its place.</p>
+<p><strong>Viva</strong></p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table><thead><tr><th scope="col">Question</th><th scope="col">Answer</th></tr></thead><tbody>
+<tr><td>What is the inorder successor?</td><td>The smallest key in the right side</td></tr>
+<tr><td>Time to search, insert, delete?</td><td>O(h): O(log n) if balanced, O(n) if skewed</td></tr>
+<tr><td>Where do equal keys go?</td><td>To the right, in this program</td></tr>
+</tbody></table></div>
+<p>Theory: <a href="../unit-4/#bst">Unit 4, binary search tree</a>.</p>
+<a class="backtotop" href="#index">↑ Back to contents</a>
+</section>
+
+<section class="page section" id="b1" style="--accent:var(--teal);--accent-soft:var(--teal-soft)">
+<div class="section-head"><span class="tag">B1</span><h1>Infix to prefix</h1></div>
+<p class="section-sub">Read from the right, then reverse the output.</p>
+<ol>
+<li>Read the expression from <strong>right to left</strong>.</li>
+<li>Operand: write it to the output.</li>
+<li><code>)</code>: push it. <code>(</code>: pop to the output until <code>)</code> is found.</li>
+<li>Operator: pop operators of <strong>higher</strong> precedence, then push it. For <code>^</code>, also pop an equal <code>^</code>.</li>
+<li>Pop everything. Then reverse the output.</li>
+</ol>
+<div class="formula-block code">#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+#include &lt;ctype.h&gt;
+#include &lt;string.h&gt;
+#define SIZE 50
+
+struct stack
+{
+    int top;
+    char data[SIZE];
+};
+typedef struct stack STACK;
+
+void push(STACK *s, char item)
+{
+    s-&gt;data[++(s-&gt;top)] = item;
+}
+
+char pop(STACK *s)
+{
+    return s-&gt;data[(s-&gt;top)--];
+}
+
+int preced(char symbol)
+{
+    switch (symbol)
+    {
+        case '^': return 5;
+        case '*':
+        case '/': return 3;
+        case '+':
+        case '-': return 1;
+    }
+    return 0;
+}
+
+void infixtoprefix(STACK *s, char infix[SIZE])
+{
+    int i, j = 0;
+    char prefix[SIZE], temp, symbol;
+    for (i = strlen(infix) - 1; i &gt;= 0; i--)
+    {
+        symbol = infix[i];
+        if (isalnum(symbol))
+            prefix[j++] = symbol;
+        else
+        {
+            switch (symbol)
+            {
+                case ')':
+                    push(s, symbol);
+                    break;
+                case '(':
+                    temp = pop(s);
+                    while (temp != ')')
+                    {
+                        prefix[j++] = temp;
+                        temp = pop(s);
+                    }
+                    break;
+                case '+':
+                case '-':
+                case '*':
+                case '/':
+                case '^':
+                    while (s-&gt;top != -1 &amp;&amp; s-&gt;data[s-&gt;top] != ')' &amp;&amp;
+                           (preced(s-&gt;data[s-&gt;top]) &gt; preced(symbol) ||
+                            (preced(s-&gt;data[s-&gt;top]) == preced(symbol) &amp;&amp; symbol == '^')))
+                        prefix[j++] = pop(s);
+                    push(s, symbol);
+                    break;
+                default:
+                    printf("Invalid symbol\n");
+                    exit(0);
+            }
+        }
+    }
+    while (s-&gt;top != -1)
+        prefix[j++] = pop(s);
+    printf("The prefix expression is ");
+    while (j &gt; 0)  /* print it in reverse */
+        printf("%c", prefix[--j]);
+    printf("\n");
+}
+
+int main()
+{
+    STACK s;
+    char infix[SIZE];
+    s.top = -1;
+    printf("Read infix expression: ");
+    scanf("%49s", infix);
+    infixtoprefix(&amp;s, infix);
+    return 0;
+}</div>
+<p><strong>Sample runs</strong></p>
+<div class="formula-block">Read infix expression: A+B*C-D
+The prefix expression is -+A*BCD</div>
+<div class="formula-block">Read infix expression: (a*b/(c-d*e)-f^g^h)+i
+The prefix expression is +-/*ab-c*de^f^ghi</div>
+<div class="callout clarify"><span class="label">Changed from the college copy</span>The college copy does not pop an equal <code>^</code>, so A^B^C comes out as ^^ABC, which is wrong. It also uses <code>strrev</code>, which GCC does not have. Here a loop prints the result in reverse.</div>
+<p>Theory: <a href="../unit-2/#sec-2-4">Unit 2, infix to prefix</a>.</p>
+<a class="backtotop" href="#index">↑ Back to contents</a>
+</section>
+
+<section class="page section" id="b2" style="--accent:var(--teal);--accent-soft:var(--teal-soft)">
+<div class="section-head"><span class="tag">B2</span><h1>Evaluation of postfix</h1></div>
+<p class="section-sub">Find the value of a postfix expression.</p>
+<ol>
+<li>Read the expression from <strong>left to right</strong>.</li>
+<li>Digit: push its value.</li>
+<li>Operator: pop op2, then pop op1. Push op1 operator op2.</li>
+<li>The one value left is the answer.</li>
+</ol>
+<div class="formula-block code">#include &lt;stdio.h&gt;
+#include &lt;ctype.h&gt;
+#include &lt;math.h&gt;
+#define SIZE 50
+
+struct stack
+{
+    int top;
+    float data[SIZE];
+};
+typedef struct stack STACK;
+
+void push(STACK *s, float item)
+{
+    s-&gt;data[++(s-&gt;top)] = item;
+}
+
+float pop(STACK *s)
+{
+    return s-&gt;data[(s-&gt;top)--];
+}
+
+float operate(float op1, float op2, char symbol)
+{
+    switch (symbol)
+    {
+        case '+': return op1 + op2;
+        case '-': return op1 - op2;
+        case '*': return op1 * op2;
+        case '/': return op1 / op2;
+        case '^': return pow(op1, op2);
+    }
+    return 0;
+}
+
+float eval(STACK *s, char postfix[SIZE])
+{
+    int i;
+    char symbol;
+    float res, op1, op2;
+    for (i = 0; postfix[i] != '\0'; i++)
+    {
+        symbol = postfix[i];
+        if (isdigit(symbol))
+            push(s, symbol - '0');
+        else
+        {
+            op2 = pop(s);
+            op1 = pop(s);
+            res = operate(op1, op2, symbol);
+            push(s, res);
+        }
+    }
+    return pop(s);
+}
+
+int main()
+{
+    char postfix[SIZE];
+    STACK s;
+    s.top = -1;
+    printf("Read postfix expression: ");
+    scanf("%49s", postfix);
+    printf("The final answer is %f\n", eval(&amp;s, postfix));
+    return 0;
+}</div>
+<p><strong>Sample run</strong></p>
+<div class="formula-block">Read postfix expression: 745*+20+-
+The final answer is 25.000000</div>
+<p>Theory: <a href="../unit-2/#sec-2-5">Unit 2, evaluate a postfix expression</a>.</p>
+<a class="backtotop" href="#index">↑ Back to contents</a>
+</section>
+
+<section class="page section" id="b3" style="--accent:var(--teal);--accent-soft:var(--teal-soft)">
+<div class="section-head"><span class="tag">B3</span><h1>Circular queue of integers</h1></div>
+<p class="section-sub">The same queue as A3, with numbers.</p>
+<p><strong>Full:</strong> <code>front == (rear + 1) % SIZE</code>. <strong>Empty:</strong> <code>front == -1</code>.</p>
+<div class="formula-block code">#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+#define SIZE 5
+
+struct queue
+{
+    int front, rear;
+    int data[SIZE];
+};
+typedef struct queue QUEUE;
+
+void enqueue(QUEUE *q, int item)
+{
+    if (q-&gt;front == (q-&gt;rear + 1) % SIZE)
+        printf("Queue full\n");
+    else
+    {
+        q-&gt;rear = (q-&gt;rear + 1) % SIZE;
+        q-&gt;data[q-&gt;rear] = item;
+        if (q-&gt;front == -1)
+            q-&gt;front = 0;
+    }
+}
+
+int dequeue(QUEUE *q)
+{
+    int del;
+    if (q-&gt;front == -1)
+    {
+        printf("Queue empty\n");
+        return -1;
+    }
+    del = q-&gt;data[q-&gt;front];
+    if (q-&gt;front == q-&gt;rear)
+    {
+        q-&gt;front = -1;
+        q-&gt;rear = -1;
+    }
+    else
+        q-&gt;front = (q-&gt;front + 1) % SIZE;
+    return del;
+}
+
+void display(QUEUE q)
+{
+    int i;
+    if (q.front == -1)
+        printf("Queue empty\n");
+    else
+    {
+        printf("Queue contents: ");
+        for (i = q.front; i != q.rear; i = (i + 1) % SIZE)
+            printf("%d ", q.data[i]);
+        printf("%d\n", q.data[i]);
+    }
+}
+
+int main()
+{
+    int ch, item, del;
+    QUEUE q;
+    q.front = -1;
+    q.rear = -1;
+    printf("1. Enqueue  2. Dequeue  3. Display  4. Exit\n");
+    for (;;)
+    {
+        printf("Read choice: ");
+        scanf("%d", &amp;ch);
+        switch (ch)
+        {
+            case 1:
+                printf("Read element: ");
+                scanf("%d", &amp;item);
+                enqueue(&amp;q, item);
+                break;
+            case 2:
+                del = dequeue(&amp;q);
+                if (del != -1)
+                    printf("Element deleted: %d\n", del);
+                break;
+            case 3:
+                display(q);
+                break;
+            default:
+                exit(0);
+        }
+    }
+}</div>
+<p><strong>Sample run</strong></p>
+<div class="formula-block">1. Enqueue  2. Dequeue  3. Display  4. Exit
+Read choice: 1
+Read element: 10
+Read choice: 1
+Read element: 20
+Read choice: 1
+Read element: 30
+Read choice: 1
+Read element: 40
+Read choice: 1
+Read element: 50
+Read choice: 1
+Read element: 60
+Queue full
+Read choice: 2
+Element deleted: 10
+Read choice: 1
+Read element: 60
+Read choice: 3
+Queue contents: 20 30 40 50 60
+Read choice: 4</div>
+<p>After 10 is deleted, 60 goes into its cell. A simple queue could not do this.</p>
+<p>Theory: <a href="../unit-3/#sec-1-3">Unit 3, circular queue</a>.</p>
+<a class="backtotop" href="#index">↑ Back to contents</a>
+</section>
+
+<section class="page section" id="b4" style="--accent:var(--teal);--accent-soft:var(--teal-soft)">
+<div class="section-head"><span class="tag">B4</span><h1>Stack using a linked list</h1></div>
+<p class="section-sub">Push and pop at the first node.</p>
+<p><strong>Push:</strong> the new node points to the old first node. <strong>Pop:</strong> the second node becomes the first. Both are O(1).</p>
+<div class="formula-block code">#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+#define SIZE 5
+
+int count = 0;
+
+struct node
+{
+    int data;
+    struct node *addr;
+};
+typedef struct node *NODE;
+
+NODE push(NODE start, int item)
+{
+    NODE temp;
+    if (count &gt;= SIZE)
+    {
+        printf("Stack overflow\n");
+        return start;
+    }
+    temp = (NODE)malloc(sizeof(struct node));
+    count = count + 1;
+    temp-&gt;data = item;
+    temp-&gt;addr = start;
+    return temp;
+}
+
+NODE pop(NODE start)
+{
+    NODE temp;
+    if (start == NULL)
+    {
+        printf("Stack underflow\n");
+        return start;
+    }
+    temp = start;
+    start = start-&gt;addr;
+    printf("Element popped: %d\n", temp-&gt;data);
+    free(temp);
+    count = count - 1;
+    return start;
+}
+
+void display(NODE start)
+{
+    NODE temp;
+    if (start == NULL)
+        printf("Stack is empty\n");
+    for (temp = start; temp != NULL; temp = temp-&gt;addr)
+        printf("%d\n", temp-&gt;data);
+}
+
+int main()
+{
+    NODE start = NULL;
+    int item, ch;
+    printf("1. Push  2. Pop  3. Display  4. Exit\n");
+    for (;;)
+    {
+        printf("Read choice: ");
+        scanf("%d", &amp;ch);
+        switch (ch)
+        {
+            case 1:
+                printf("Read element: ");
+                scanf("%d", &amp;item);
+                start = push(start, item);
+                break;
+            case 2:
+                start = pop(start);
+                break;
+            case 3:
+                display(start);
+                break;
+            default:
+                exit(0);
+        }
+    }
+}</div>
+<p><strong>Sample run</strong></p>
+<div class="formula-block">1. Push  2. Pop  3. Display  4. Exit
+Read choice: 1
+Read element: 10
+Read choice: 1
+Read element: 20
+Read choice: 1
+Read element: 30
+Read choice: 3
+30
+20
+10
+Read choice: 2
+Element popped: 30
+Read choice: 3
+20
+10
+Read choice: 4</div>
+<p>Theory: <a href="../unit-2/#stack-linked">Unit 2, stack using a linked list</a>.</p>
+<a class="backtotop" href="#index">↑ Back to contents</a>
+</section>
+
+<section class="page section" id="b5" style="--accent:var(--teal);--accent-soft:var(--teal-soft)">
+<div class="section-head"><span class="tag">B5</span><h1>Sparse matrix using a doubly linked list</h1></div>
+<p class="section-sub">Store only the non-zero values.</p>
+<p>Each node holds a row, a column and a value. To print the matrix, go through all cells. Print the value if the next node belongs to this cell, otherwise print 0.</p>
+<div class="formula-block code">#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+
+struct node
+{
+    int row, col, data;
+    struct node *next;
+    struct node *prev;
+};
+typedef struct node *NODE;
+
+NODE insertend(NODE start, int row, int col, int item)
+{
+    NODE temp, cur;
+    temp = (NODE)malloc(sizeof(struct node));
+    temp-&gt;row = row;
+    temp-&gt;col = col;
+    temp-&gt;data = item;
+    temp-&gt;next = NULL;
+    temp-&gt;prev = NULL;
+    if (start == NULL)
+        return temp;
+    cur = start;
+    while (cur-&gt;next != NULL)
+        cur = cur-&gt;next;
+    cur-&gt;next = temp;
+    temp-&gt;prev = cur;
+    return start;
+}
+
+void display(NODE start)
+{
+    NODE temp;
+    if (start == NULL)
+    {
+        printf("List is empty\n");
+        return;
+    }
+    printf("ROW COL DATA\n");
+    for (temp = start; temp != NULL; temp = temp-&gt;next)
+        printf("%3d %3d %4d\n", temp-&gt;row, temp-&gt;col, temp-&gt;data);
+}
+
+void displaymatrix(NODE start, int m, int n)
+{
+    NODE temp = start;
+    int i, j;
+    printf("The sparse matrix is\n");
+    for (i = 1; i &lt;= m; i++)
+    {
+        for (j = 1; j &lt;= n; j++)
+        {
+            if (temp != NULL &amp;&amp; temp-&gt;row == i &amp;&amp; temp-&gt;col == j)
+            {
+                printf("%d ", temp-&gt;data);
+                temp = temp-&gt;next;
+            }
+            else
+                printf("0 ");
+        }
+        printf("\n");
+    }
+}
+
+int main()
+{
+    NODE start = NULL;
+    int i, j, m, n, item;
+    printf("Read the order of the matrix: ");
+    scanf("%d%d", &amp;m, &amp;n);
+    printf("Read the matrix\n");
+    for (i = 1; i &lt;= m; i++)
+        for (j = 1; j &lt;= n; j++)
+        {
+            scanf("%d", &amp;item);
+            if (item != 0)
+                start = insertend(start, i, j, item);
+        }
+    display(start);
+    displaymatrix(start, m, n);
+    return 0;
+}</div>
+<p><strong>Sample run</strong></p>
+<div class="formula-block">Read the order of the matrix: 3 3
+Read the matrix
+0 0 5
+0 8 0
+0 0 0
+ROW COL DATA
+  1   3    5
+  2   2    8
+The sparse matrix is
+0 0 5
+0 8 0
+0 0 0</div>
+<p>Theory: <a href="../unit-1/#sl-sparse">Unit 1, sparse matrix</a>. Multiplication is in <a href="#c-sparse">Part C</a>.</p>
+<a class="backtotop" href="#index">↑ Back to contents</a>
+</section>
+
+<section class="page section" id="b6" style="--accent:var(--teal);--accent-soft:var(--teal-soft)">
+<div class="section-head"><span class="tag">B6</span><h1>Adding two long integers</h1></div>
+<p class="section-sub">One digit in each node, with a header node.</p>
+<ol>
+<li>Put each digit of the number in its own node.</li>
+<li>Put zeros before the shorter number, so both have the same length.</li>
+<li>Reverse both lists. Add from the last digit and keep the carry.</li>
+<li>Insert each digit of the sum at the beginning. If a carry is left, insert it too.</li>
+</ol>
+<div class="formula-block code">#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+
+struct node
+{
+    int data;
+    struct node *addr;
+};
+typedef struct node *NODE;
+
+/* the header node holds no digit; head-&gt;addr is the first digit */
+NODE createhead(void)
+{
+    NODE head = (NODE)malloc(sizeof(struct node));
+    head-&gt;data = 0;
+    head-&gt;addr = NULL;
+    return head;
+}
+
+void insertbegin(NODE head, int item)
+{
+    NODE temp = (NODE)malloc(sizeof(struct node));
+    temp-&gt;data = item;
+    temp-&gt;addr = head-&gt;addr;
+    head-&gt;addr = temp;
+}
+
+void insertend(NODE head, int item)
+{
+    NODE cur = head;
+    while (cur-&gt;addr != NULL)
+        cur = cur-&gt;addr;
+    insertbegin(cur, item);  /* add after the last node */
+}
+
+void display(NODE head)
+{
+    NODE temp;
+    for (temp = head-&gt;addr; temp != NULL; temp = temp-&gt;addr)
+        printf("%d", temp-&gt;data);
+    printf("\n");
+}
+
+int length(NODE head)
+{
+    int ct = 0;
+    NODE cur;
+    for (cur = head-&gt;addr; cur != NULL; cur = cur-&gt;addr)
+        ct++;
+    return ct;
+}
+
+/* put zeros before the shorter number */
+void appendzero(NODE head1, NODE head2)
+{
+    int ct1 = length(head1), ct2 = length(head2);
+    for (; ct2 &lt; ct1; ct2++)
+        insertbegin(head2, 0);
+    for (; ct1 &lt; ct2; ct1++)
+        insertbegin(head1, 0);
+}
+
+void reverse(NODE head)
+{
+    NODE next, prev = NULL, cur = head-&gt;addr;
+    while (cur != NULL)
+    {
+        next = cur-&gt;addr;
+        cur-&gt;addr = prev;
+        prev = cur;
+        cur = next;
+    }
+    head-&gt;addr = prev;
+}
+
+NODE add(NODE head1, NODE head2)
+{
+    NODE t1, t2, head = createhead();
+    int sum, carry = 0;
+    reverse(head1);
+    reverse(head2);
+    t1 = head1-&gt;addr;
+    t2 = head2-&gt;addr;
+    while (t1 != NULL)
+    {
+        sum = t1-&gt;data + t2-&gt;data + carry;
+        carry = sum / 10;
+        insertbegin(head, sum % 10);
+        t1 = t1-&gt;addr;
+        t2 = t2-&gt;addr;
+    }
+    if (carry != 0)
+        insertbegin(head, carry);
+    return head;
+}
+
+NODE readnumber(void)
+{
+    char digits[50];
+    int i;
+    NODE head = createhead();
+    printf("Read number: ");
+    scanf("%49s", digits);
+    for (i = 0; digits[i] != '\0'; i++)
+        insertend(head, digits[i] - '0');
+    return head;
+}
+
+int main()
+{
+    NODE head1 = readnumber();
+    NODE head2 = readnumber();
+    appendzero(head1, head2);
+    printf("First:  ");
+    display(head1);
+    printf("Second: ");
+    display(head2);
+    printf("Sum:    ");
+    display(add(head1, head2));
+    return 0;
+}</div>
+<p><strong>Sample run</strong></p>
+<div class="formula-block">Read number: 99987
+Read number: 2345
+First:  99987
+Second: 02345
+Sum:    102332</div>
+<p><strong>Why a header node?</strong> The first digit is then inserted like any other. No special case is needed for an empty list.</p>
+<a class="backtotop" href="#index">↑ Back to contents</a>
+</section>
+
+<section class="page section" id="part-c" style="--accent:var(--plum);--accent-soft:var(--plum-soft)">
+<div class="section-head"><span class="tag">C</span><h1>More programs from the syllabus</h1></div>
+<p class="section-sub">The other lab programs of the current syllabus. Open the one you need.</p>
+<details class="extra" id="c-loop"><summary><span class="xl">Program</span>Find and remove a loop in a linked list</summary>
+<div class="formula-block code">#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+
+struct node {
+    int data;
+    struct node *link;
+};
+
+struct node *findLoop(struct node *first) {  /* returns the start of the loop */
+    struct node *slow = first, *fast = first;
+    while (fast != NULL &amp;&amp; fast-&gt;link != NULL) {
+        slow = slow-&gt;link;  /* one step */
+        fast = fast-&gt;link-&gt;link;  /* two steps */
+        if (slow == fast) {  /* they met: there is a loop */
+            slow = first;  /* start again from the first node */
+            while (slow != fast) {  /* one step each */
+                slow = slow-&gt;link;
+                fast = fast-&gt;link;
+            }
+            return slow;
+        }
+    }
+    return NULL;  /* no loop */
+}
+
+void removeLoop(struct node *start) {
+    struct node *p = start;
+    while (p-&gt;link != start)  /* last node of the loop */
+        p = p-&gt;link;
+    p-&gt;link = NULL;  /* cut the loop */
+}
+
+int main() {
+    struct node n[7];
+    for (int i = 0; i &lt; 7; i++) {  /* 1 -&gt; 2 -&gt; ... -&gt; 7 */
+        n[i].data = i + 1;
+        n[i].link = (i &lt; 6) ? &amp;n[i + 1] : NULL;
+    }
+    n[6].link = &amp;n[3];  /* 7 points back to 4 */
+    struct node *start = findLoop(&amp;n[0]);
+    if (start == NULL)
+        printf("No loop\n");
+    else {
+        printf("The loop starts at %d\n", start-&gt;data);
+        removeLoop(start);
+    }
+    for (struct node *p = &amp;n[0]; p != NULL; p = p-&gt;link)
+        printf("%d ", p-&gt;data);
+    return 0;
+}</div>
+<p><strong>Output</strong></p><div class="formula-block">The loop starts at 4
+1 2 3 4 5 6 7 1 1 1</div>
+<p>How it works: <a href="../unit-1/#sl-loop">Unit 1</a>.</p>
+</details>
+<details class="extra" id="c-leader"><summary><span class="xl">Program</span>Josephus problem with a circular list</summary>
+<div class="formula-block code">#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+
+struct node {
+    int data;
+    struct node *link;
+};
+
+int main() {
+    int n, k;
+    printf("n and k: ");
+    scanf("%d %d", &amp;n, &amp;k);
+    struct node *last = NULL;
+    for (int i = 1; i &lt;= n; i++) {  /* circle of 1 to n */
+        struct node *p = (struct node *)malloc(sizeof(struct node));
+        p-&gt;data = i;
+        if (last == NULL) p-&gt;link = p;
+        else { p-&gt;link = last-&gt;link; last-&gt;link = p; }
+        last = p;
+    }
+    struct node *prev = last;  /* node before the first count */
+    while (prev-&gt;link != prev) {  /* more than one person */
+        for (int i = 1; i &lt; k; i++)
+            prev = prev-&gt;link;  /* k - 1 steps */
+        struct node *out = prev-&gt;link;  /* the k-th person */
+        printf("Out: %d\n", out-&gt;data);
+        prev-&gt;link = out-&gt;link;
+        free(out);
+    }
+    printf("Leader: %d\n", prev-&gt;data);
+    return 0;
+}</div>
+<p><strong>Output</strong></p><div class="formula-block">n and k: Out: 3
+Out: 6
+Out: 2
+Out: 7
+Out: 5
+Out: 1
+Leader: 4</div>
+<p>How it works: <a href="../unit-1/#sl-josephus">Unit 1</a>.</p>
+</details>
+<details class="extra" id="c-sparse"><summary><span class="xl">Program</span>Multiply two sparse matrices</summary>
+<div class="formula-block code">#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+
+struct element {
+    int row, col, value;
+    struct element *link;
+};
+
+/* add v at (r, c). The list is ordered by row, then by column */
+struct element *addTo(struct element *first, int r, int c, int v) {
+    struct element *prev = NULL, *cur = first;
+    while (cur != NULL &amp;&amp; (cur-&gt;row &lt; r || (cur-&gt;row == r &amp;&amp; cur-&gt;col &lt; c))) {
+        prev = cur;
+        cur = cur-&gt;link;
+    }
+    if (cur != NULL &amp;&amp; cur-&gt;row == r &amp;&amp; cur-&gt;col == c) {
+        cur-&gt;value += v;  /* this place exists already */
+        return first;
+    }
+    struct element *p = (struct element *)malloc(sizeof(struct element));
+    p-&gt;row = r; p-&gt;col = c; p-&gt;value = v;
+    p-&gt;link = cur;
+    if (prev == NULL) return p;
+    prev-&gt;link = p;
+    return first;
+}
+
+struct element *multiply(struct element *A, struct element *B) {
+    struct element *C = NULL;
+    for (struct element *a = A; a != NULL; a = a-&gt;link)
+        for (struct element *b = B; b != NULL; b = b-&gt;link)
+            if (a-&gt;col == b-&gt;row)  /* only these pairs multiply */
+                C = addTo(C, a-&gt;row, b-&gt;col, a-&gt;value * b-&gt;value);
+    return C;
+}
+
+void display(struct element *p) {
+    for (; p != NULL; p = p-&gt;link)
+        printf("(%d,%d,%d) ", p-&gt;row, p-&gt;col, p-&gt;value);
+    printf("\n");
+}
+
+int main() {
+    struct element *A = NULL, *B = NULL;
+    A = addTo(A, 0, 2, 3);  A = addTo(A, 1, 0, 22);
+    A = addTo(A, 2, 4, -4); A = addTo(A, 3, 1, 9);
+    B = addTo(B, 0, 1, 2);  B = addTo(B, 1, 0, 5);
+    B = addTo(B, 2, 0, 1);  B = addTo(B, 2, 2, 6);
+    B = addTo(B, 4, 1, 7);
+    display(multiply(A, B));
+    return 0;
+}</div>
+<p><strong>Output</strong></p><div class="formula-block">(0,0,3) (0,2,18) (1,1,44) (2,1,-28) (3,0,45)</div>
+<p>How it works: <a href="../unit-1/#sparse-mul">Unit 1</a>.</p>
+</details>
+<details class="extra" id="c-level"><summary><span class="xl">Program</span>Binary tree, level by level, with a queue</summary>
+<p>This program puts each new value in the first free place, so the tree is always complete. It counts the nodes in the queue at the start of a level, so it can print every level on its own line.</p>
+<div class="formula-block code">#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+#define MAX 100
+
+struct node {
+    int data;
+    struct node *left, *right;
+};
+
+struct node *newNode(int x) {
+    struct node *p = (struct node *)malloc(sizeof(struct node));
+    p-&gt;data = x;
+    p-&gt;left = p-&gt;right = NULL;
+    return p;
+}
+
+// put x in the first free place, level by level
+struct node *insertLevel(struct node *root, int x) {
+    struct node *queue[MAX];
+    int front = 0, rear = 0;
+    if (root == NULL) return newNode(x);
+    queue[rear++] = root;
+    while (1) {
+        struct node *p = queue[front++];
+        if (p-&gt;left == NULL)  { p-&gt;left = newNode(x);  return root; }
+        if (p-&gt;right == NULL) { p-&gt;right = newNode(x); return root; }
+        queue[rear++] = p-&gt;left;
+        queue[rear++] = p-&gt;right;
+    }
+}
+
+void levelOrder(struct node *root) {
+    struct node *queue[MAX];
+    int front = 0, rear = 0;
+    if (root == NULL) return;
+    queue[rear++] = root;
+    while (front &lt; rear) {
+        int size = rear - front;  // nodes on this level
+        while (size-- &gt; 0) {
+            struct node *p = queue[front++];
+            printf("%d ", p-&gt;data);
+            if (p-&gt;left != NULL)  queue[rear++] = p-&gt;left;
+            if (p-&gt;right != NULL) queue[rear++] = p-&gt;right;
+        }
+        printf("\n");             // next level on a new line
+    }
+}
+
+int main() {
+    struct node *root = NULL;
+    int n, x;
+    printf("How many values? ");
+    scanf("%d", &amp;n);
+    printf("Enter them: ");
+    for (int i = 0; i &lt; n; i++) {
+        scanf("%d", &amp;x);
+        root = insertLevel(root, x);
+    }
+    printf("\nLevel order:\n");
+    levelOrder(root);
+    return 0;
+}</div>
+<p>For 7 values 1 2 3 4 5 6 7 it prints three lines: 1, then 2 3, then 4 5 6 7.</p>
+<p>How it works: <a href="../unit-4/#level-order">Unit 4</a>.</p>
+</details>
+<details class="extra" id="c-expr"><summary><span class="xl">Program</span>Expression tree from postfix, with its value</summary>
+<div class="formula-block code">#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+#include &lt;ctype.h&gt;
+#define MAX 50
+
+struct node {
+    char data;
+    struct node *left, *right;
+};
+
+struct node *newNode(char x) {
+    struct node *p = (struct node *)malloc(sizeof(struct node));
+    p-&gt;data = x;
+    p-&gt;left = p-&gt;right = NULL;
+    return p;
+}
+
+struct node *fromPostfix(char exp[]) {
+    struct node *stack[MAX];
+    int top = -1;
+    for (int i = 0; exp[i] != '\0'; i++) {      // left to right
+        struct node *p = newNode(exp[i]);
+        if (!isalnum((unsigned char)exp[i])) {  // operator
+            p-&gt;right = stack[top--];            // first pop: right
+            p-&gt;left = stack[top--];             // second pop: left
+        }
+        stack[++top] = p;
+    }
+    return stack[top];                          // the root
+}
+
+void prefix(struct node *root) {  // preorder
+    if (root == NULL) return;
+    printf("%c", root-&gt;data);
+    prefix(root-&gt;left);
+    prefix(root-&gt;right);
+}
+
+void infix(struct node *root) {           // inorder, with brackets
+    if (root == NULL) return;
+    if (root-&gt;left != NULL) printf("(");  // only around an operator
+    infix(root-&gt;left);
+    printf("%c", root-&gt;data);
+    infix(root-&gt;right);
+    if (root-&gt;left != NULL) printf(")");
+}
+
+void postfix(struct node *root) {  // postorder
+    if (root == NULL) return;
+    postfix(root-&gt;left);
+    postfix(root-&gt;right);
+    printf("%c", root-&gt;data);
+}
+
+float evaluate(struct node *root) {
+    if (root-&gt;left == NULL)  // operand: one digit
+        return root-&gt;data - '0';
+    float a = evaluate(root-&gt;left);
+    float b = evaluate(root-&gt;right);
+    switch (root-&gt;data) {
+        case '+': return a + b;
+        case '-': return a - b;
+        case '*': return a * b;
+        default:  return a / b;
+    }
+}
+
+int main() {
+    struct node *root = fromPostfix("23*21-/541-*+");
+    printf("Prefix:  "); prefix(root);
+    printf("\nInfix:   "); infix(root);
+    printf("\nPostfix: "); postfix(root);
+    printf("\nValue:   %.2f\n", evaluate(root));
+    return 0;
+}</div>
+<p><strong>Output</strong></p><div class="formula-block">Prefix:  +/*23-21*5-41
+Infix:   (((2*3)/(2-1))+(5*(4-1)))
+Postfix: 23*21-/541-*+
+Value:   21.00</div>
+<p>The program reads operands of one digit. How it works: <a href="../unit-4/#expr-eval">Unit 4</a>.</p>
+</details>
+<details class="extra" id="c-decision"><summary><span class="xl">Program</span>Decision tree for a simple classification</summary>
+<div class="formula-block code">#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+#include &lt;string.h&gt;
+
+struct node {
+    char feature[12];       // what to test: "income", "score", "guarantor"
+    int limit;              // the test is: value &gt;= limit
+    char result[16];        // used in a leaf only
+    struct node *yes, *no;  // both NULL in a leaf
+};
+
+struct node *question(char f[], int limit, struct node *yes, struct node *no) {
+    struct node *p = (struct node *)malloc(sizeof(struct node));
+    strcpy(p-&gt;feature, f);
+    p-&gt;limit = limit;
+    p-&gt;result[0] = '\0';
+    p-&gt;yes = yes;
+    p-&gt;no = no;
+    return p;
+}
+
+struct node *leaf(char result[]) {
+    struct node *p = question("", 0, NULL, NULL);
+    strcpy(p-&gt;result, result);
+    return p;
+}
+
+char *classify(struct node *p, int income, int score, int guarantor) {
+    while (p-&gt;yes != NULL) {  // not a leaf: ask the question
+        int value = guarantor;
+        if (strcmp(p-&gt;feature, "income") == 0) value = income;
+        if (strcmp(p-&gt;feature, "score") == 0)  value = score;
+        p = (value &gt;= p-&gt;limit) ? p-&gt;yes : p-&gt;no;
+    }
+    return p-&gt;result;
+}
+
+int main() {
+    struct node *root =
+        question("income", 30000,
+            question("score", 650, leaf("Approve"), leaf("Manual review")),
+            question("guarantor", 1, leaf("Manual review"), leaf("Reject")));
+    printf("%s\n", classify(root, 45000, 700, 0));
+    printf("%s\n", classify(root, 45000, 600, 0));
+    printf("%s\n", classify(root, 20000, 700, 1));
+    printf("%s\n", classify(root, 20000, 500, 0));
+    return 0;
+}</div>
+<p>How it works: <a href="../unit-4/#extra-topics">Unit 4</a>.</p>
+</details>
+<details class="extra" id="c-pq"><summary><span class="xl">Program</span>Priority queue using a heap, with insertion</summary>
+<div class="formula-block code">#include &lt;stdio.h&gt;
+#define MAX 100
+
+int heap[MAX], n = 0;  // n = number of keys in the heap
+
+void swap(int *x, int *y) {
+    int t = *x; *x = *y; *y = t;
+}
+
+void insert(int x) {
+    if (n == MAX) { printf("Overflow\n"); return; }
+    int i = n++;                                    // next free place
+    heap[i] = x;
+    while (i &gt; 0 &amp;&amp; heap[i] &gt; heap[(i - 1) / 2]) {  // larger than its parent
+        swap(&amp;heap[i], &amp;heap[(i - 1) / 2]);
+        i = (i - 1) / 2;
+    }
+}
+
+void siftDown(int a[], int i, int n) {
+    while (2 * i + 1 &lt; n) {                     // while a left child exists
+        int c = 2 * i + 1;
+        if (c + 1 &lt; n &amp;&amp; a[c + 1] &gt; a[c]) c++;  // c = the larger child
+        if (a[i] &gt;= a[c]) break;                // heap order is correct
+        swap(&amp;a[i], &amp;a[c]);
+        i = c;
+    }
+}
+
+int deleteMax() {
+    if (n == 0) { printf("Underflow\n"); return -1; }
+    int max = heap[0];
+    heap[0] = heap[--n];  // last key moves to the root
+    siftDown(heap, 0, n);
+    return max;
+}
+
+int peek() { return n &gt; 0 ? heap[0] : -1; }
+
+void display() {
+    for (int i = 0; i &lt; n; i++) printf("%d ", heap[i]);
+    printf("\n");
+}
+
+int main() {
+    int a[] = {40, 10, 30, 50, 20, 60};
+    for (int i = 0; i &lt; 6; i++) {
+        insert(a[i]);
+        printf("insert %d: ", a[i]);
+        display();
+    }
+    printf("highest priority = %d\n", peek());
+    while (n &gt; 0) {
+        printf("delete %d: ", deleteMax());
+        display();
+    }
+    deleteMax();
+    return 0;
+}</div>
+<p><strong>Output</strong></p><div class="formula-block">insert 40: 40 
+insert 10: 40 10 
+insert 30: 40 10 30 
+insert 50: 50 40 30 10 
+insert 20: 50 40 30 10 20 
+insert 60: 60 40 50 10 20 30 
+highest priority = 60
+delete 60: 50 40 30 10 20 
+delete 50: 40 20 30 10 
+delete 40: 30 20 10 
+delete 30: 20 10 
+delete 20: 10 
+delete 10: 
+Underflow</div>
+<p>How it works: <a href="../unit-5/#pq-via-heap">Unit 5</a>.</p>
+</details>
+<details class="extra" id="c-avl"><summary><span class="xl">Program</span>AVL tree</summary>
+<div class="formula-block code">#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+
+struct node {
+    int data, height;
+    struct node *left, *right;
+};
+
+int height(struct node *t) { return t == NULL ? -1 : t-&gt;height; }
+int bf(struct node *t)     { return height(t-&gt;left) - height(t-&gt;right); }
+
+void update(struct node *t) {  // height from the two children
+    int l = height(t-&gt;left), r = height(t-&gt;right);
+    t-&gt;height = 1 + (l &gt; r ? l : r);
+}
+
+struct node *rotateRight(struct node *z) {
+    struct node *y = z-&gt;left;
+    z-&gt;left = y-&gt;right;  // middle subtree changes parent
+    y-&gt;right = z;
+    update(z);           // z is now lower: update it first
+    update(y);
+    return y;            // y is the new top
+}
+
+struct node *rotateLeft(struct node *z) {
+    struct node *y = z-&gt;right;
+    z-&gt;right = y-&gt;left;
+    y-&gt;left = z;
+    update(z);
+    update(y);
+    return y;
+}
+
+struct node *insert(struct node *t, int x) {
+    if (t == NULL) {  // ordinary BST insertion
+        struct node *p = (struct node *)malloc(sizeof(struct node));
+        p-&gt;data = x;
+        p-&gt;height = 0;
+        p-&gt;left = p-&gt;right = NULL;
+        return p;
+    }
+    if (x &lt; t-&gt;data)      t-&gt;left = insert(t-&gt;left, x);
+    else if (x &gt; t-&gt;data) t-&gt;right = insert(t-&gt;right, x);
+    else return t;    // no repeated keys
+
+    update(t);
+    if (bf(t) == 2) {              // left side too high
+        if (x &gt; t-&gt;left-&gt;data) {   // LR: rotate the child first
+            printf("LR at %d\n", t-&gt;data);
+            t-&gt;left = rotateLeft(t-&gt;left);
+        } else printf("LL at %d\n", t-&gt;data);
+        return rotateRight(t);
+    }
+    if (bf(t) == -2) {             // right side too high
+        if (x &lt; t-&gt;right-&gt;data) {  // RL: rotate the child first
+            printf("RL at %d\n", t-&gt;data);
+            t-&gt;right = rotateRight(t-&gt;right);
+        } else printf("RR at %d\n", t-&gt;data);
+        return rotateLeft(t);
+    }
+    return t;
+}
+
+void preorder(struct node *t) {
+    if (t == NULL) return;
+    printf("%d(%d) ", t-&gt;data, bf(t));
+    preorder(t-&gt;left);
+    preorder(t-&gt;right);
+}
+
+void inorder(struct node *t) {
+    if (t == NULL) return;
+    inorder(t-&gt;left);
+    printf("%d ", t-&gt;data);
+    inorder(t-&gt;right);
+}
+
+int main() {
+    int a[] = {15, 9, 12, 19, 8, 17, 4};
+    struct node *root = NULL;
+    for (int i = 0; i &lt; 7; i++) root = insert(root, a[i]);
+    printf("Preorder with balance factors: ");
+    preorder(root);
+    printf("\nInorder: ");
+    inorder(root);
+    printf("\nHeight: %d\n", height(root));
+    return 0;
+}</div>
+<p><strong>Output</strong></p><div class="formula-block">LR at 15
+RL at 15
+LL at 9
+Preorder with balance factors: 12(0) 8(0) 4(0) 9(0) 17(0) 15(0) 19(0) 
+Inorder: 4 8 9 12 15 17 19 
+Height: 2</div>
+<p><strong>Viva:</strong> How many repairs for one insertion? At most one, single or double. How it works: <a href="../unit-5/#avl-rotations">Unit 5</a>.</p>
+</details>
+<details class="extra" id="c-btree"><summary><span class="xl">Program</span>B-tree</summary>
+<p>A node has one extra place, so it can hold M keys for a moment before it is split.</p>
+<div class="formula-block code">#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+#define M 3  // order: at most M children
+
+struct node {
+    int n, leaf;  // number of keys; 1 if a leaf
+    int key[M];   // one extra place, used before a split
+    struct node *child[M + 1];
+};
+
+struct node *newNode(int leaf) {
+    struct node *p = (struct node *)calloc(1, sizeof(struct node));
+    p-&gt;leaf = leaf;
+    return p;
+}
+
+int search(struct node *t, int x) {         // 1 if found
+    int i = 0;
+    while (i &lt; t-&gt;n &amp;&amp; x &gt; t-&gt;key[i]) i++;  // first key that is not smaller
+    if (i &lt; t-&gt;n &amp;&amp; x == t-&gt;key[i]) return 1;
+    return t-&gt;leaf ? 0 : search(t-&gt;child[i], x);
+}
+
+void split(struct node *p, int i) {  // child i of p has M keys
+    struct node *c = p-&gt;child[i], *r = newNode(c-&gt;leaf);
+    int mid = c-&gt;n / 2, j;
+    r-&gt;n = c-&gt;n - mid - 1;           // keys after the middle go to r
+    for (j = 0; j &lt; r-&gt;n; j++) r-&gt;key[j] = c-&gt;key[mid + 1 + j];
+    if (!c-&gt;leaf)
+        for (j = 0; j &lt;= r-&gt;n; j++) r-&gt;child[j] = c-&gt;child[mid + 1 + j];
+    for (j = p-&gt;n; j &gt; i; j--) {     // make room in the parent
+        p-&gt;key[j] = p-&gt;key[j - 1];
+        p-&gt;child[j + 1] = p-&gt;child[j];
+    }
+    p-&gt;key[i] = c-&gt;key[mid];         // the middle key moves up
+    p-&gt;child[i + 1] = r;
+    p-&gt;n++;
+    c-&gt;n = mid;                      // keys before the middle stay
+}
+
+void insertInto(struct node *t, int x) {
+    int i = t-&gt;n;
+    if (t-&gt;leaf) {
+        while (i &gt; 0 &amp;&amp; x &lt; t-&gt;key[i - 1]) { t-&gt;key[i] = t-&gt;key[i - 1]; i--; }
+        t-&gt;key[i] = x;
+        t-&gt;n++;
+        return;
+    }
+    while (i &gt; 0 &amp;&amp; x &lt; t-&gt;key[i - 1]) i--;  // choose the child
+    insertInto(t-&gt;child[i], x);
+    if (t-&gt;child[i]-&gt;n == M) split(t, i);    // the child is too full
+}
+
+struct node *insert(struct node *root, int x) {
+    if (root == NULL) root = newNode(1);
+    insertInto(root, x);
+    if (root-&gt;n == M) {  // the root is too full: new root
+        struct node *r = newNode(0);
+        r-&gt;child[0] = root;
+        split(r, 0);
+        root = r;
+    }
+    return root;
+}
+
+void display(struct node *t, int level) {
+    printf("%*s[", 4 * level, "");
+    for (int i = 0; i &lt; t-&gt;n; i++) printf(i ? " %d" : "%d", t-&gt;key[i]);
+    printf("]\n");
+    if (!t-&gt;leaf)
+        for (int i = 0; i &lt;= t-&gt;n; i++) display(t-&gt;child[i], level + 1);
+}
+
+int main() {
+    struct node *root = NULL;
+    for (int x = 10; x &lt;= 70; x += 10) {
+        root = insert(root, x);
+        printf("After inserting %d:\n", x);
+        display(root, 0);
+    }
+    printf("search 50: %s\n", search(root, 50) ? "found" : "not found");
+    printf("search 55: %s\n", search(root, 55) ? "found" : "not found");
+    return 0;
+}</div>
+<p><strong>Output</strong> after the last insertion (the program prints the tree after each one). Each level is moved to the right:</p>
+<div class="formula-block">After inserting 70:
+[40]
+    [20]
+        [10]
+        [30]
+    [60]
+        [50]
+        [70]
+search 50: found
+search 55: not found</div>
+<p>Change <code>M</code> for another order. If a full node has two middle keys (even order), this program moves up the right one.</p>
+<p><strong>Viva:</strong> When does the tree become higher? Only when the root splits. How it works: <a href="../unit-5/#btree">Unit 5</a>.</p>
+</details>
+<details class="extra" id="c-trie"><summary><span class="xl">Program</span>Dictionary using a trie</summary>
+<p>Each node has 26 pointers, one for each letter, and an end mark.</p>
+<div class="formula-block code">#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+#include &lt;string.h&gt;
+
+struct node {
+    struct node *next[26];  // one place for each letter a to z
+    int end;                // 1 if a word ends here
+};
+
+struct node *newNode() {
+    return (struct node *)calloc(1, sizeof(struct node));
+}
+
+void insert(struct node *root, char w[]) {
+    struct node *p = root;
+    for (int i = 0; w[i] != '\0'; i++) {
+        int c = w[i] - 'a';  // 'a' is 0, 'b' is 1, ...
+        if (p-&gt;next[c] == NULL) p-&gt;next[c] = newNode();
+        p = p-&gt;next[c];
+    }
+    p-&gt;end = 1;
+}
+
+struct node *walk(struct node *root, char s[]) {  // follow the letters of s
+    struct node *p = root;
+    for (int i = 0; s[i] != '\0' &amp;&amp; p != NULL; i++) p = p-&gt;next[s[i] - 'a'];
+    return p;                                     // NULL if the path breaks
+}
+
+int search(struct node *root, char w[]) {
+    struct node *p = walk(root, w);
+    return p != NULL &amp;&amp; p-&gt;end;
+}
+
+void printAll(struct node *p, char word[], int len) {
+    if (p-&gt;end) { word[len] = '\0'; printf("  %s\n", word); }
+    for (int c = 0; c &lt; 26; c++)  // a to z: alphabetical order
+        if (p-&gt;next[c] != NULL) {
+            word[len] = 'a' + c;
+            printAll(p-&gt;next[c], word, len + 1);
+        }
+}
+
+void suggest(struct node *root, char prefix[]) {  // autocomplete
+    char word[50];
+    struct node *p = walk(root, prefix);
+    printf("Words starting with \"%s\":\n", prefix);
+    if (p == NULL) { printf("  none\n"); return; }
+    strcpy(word, prefix);
+    printAll(p, word, (int)strlen(prefix));
+}
+
+int delete(struct node *p, char w[]) {  // returns 1 if p is not needed now
+    if (w[0] == '\0') p-&gt;end = 0;       // the word no longer ends here
+    else {
+        int c = w[0] - 'a';
+        if (p-&gt;next[c] != NULL &amp;&amp; delete(p-&gt;next[c], w + 1)) {
+            free(p-&gt;next[c]);
+            p-&gt;next[c] = NULL;
+        }
+    }
+    if (p-&gt;end) return 0;
+    for (int c = 0; c &lt; 26; c++)
+        if (p-&gt;next[c] != NULL) return 0;
+    return 1;                           // no word and no child: remove it
+}
+
+int main() {
+    char *words[] = {"out", "one", "me", "my", "men", "mud", "mug",
+                     "wine", "wife", "wifi"};
+    struct node *root = newNode();
+    for (int i = 0; i &lt; 10; i++) insert(root, words[i]);
+    printf("men: %s\n", search(root, "men") ? "found" : "not found");
+    printf("mu: %s\n", search(root, "mu") ? "found" : "not found");
+    suggest(root, "me");
+    suggest(root, "wif");
+    delete(root, "men");
+    printf("After deleting men:\n");
+    suggest(root, "m");
+    return 0;
+}</div>
+<p><strong>Output</strong></p><div class="formula-block">men: found
+mu: not found
+Words starting with "me":
+  me
+  men
+Words starting with "wif":
+  wife
+  wifi
+After deleting men:
+Words starting with "m":
+  me
+  mud
+  mug
+  my</div>
+<p><strong>Viva:</strong> Why an end mark? One word can be the beginning of another. How it works: <a href="../unit-5/#tries">Unit 5</a>.</p>
+</details>
+<details class="extra" id="c-graph"><summary><span class="xl">Program</span>Graph with an adjacency matrix: is it connected?</summary>
+<div class="formula-block code">#include &lt;stdio.h&gt;
+#define MAX 20
+
+int adj[MAX][MAX], visited[MAX], n;
+
+void dfs(int u) {
+    visited[u] = 1;
+    for (int v = 0; v &lt; n; v++)
+        if (adj[u][v] == 1 &amp;&amp; !visited[v]) dfs(v);
+}
+
+int main() {
+    int e, u, v, count = 0;
+    printf("Vertices and edges: ");
+    if (scanf("%d %d", &amp;n, &amp;e) != 2 || n &lt; 1 || n &gt; MAX) return 0;
+    printf("Enter each edge as two vertices (0 to n-1):\n");
+    for (int i = 0; i &lt; e; i++) {
+        if (scanf("%d %d", &amp;u, &amp;v) != 2) return 0;
+        if (u &lt; 0 || u &gt;= n || v &lt; 0 || v &gt;= n) continue;
+        adj[u][v] = adj[v][u] = 1;  // undirected: both cells
+    }
+    printf("\nAdjacency matrix:\n");
+    for (int i = 0; i &lt; n; i++) {
+        for (int j = 0; j &lt; n; j++) printf("%d ", adj[i][j]);
+        printf("\n");
+    }
+    for (int i = 0; i &lt; n; i++)     // each new start is a new component
+        if (!visited[i]) { dfs(i); count++; }
+    if (count == 1) printf("The graph is connected\n");
+    else printf("The graph is not connected: %d components\n", count);
+    return 0;
+}</div>
+<p>For 7 vertices and the edges 0–1, 0–2, 1–3, 1–4, 2–5, 4–5, 5–6, enter <code>7 7</code> and then the edges. The program prints:</p>
+<div class="formula-block">Adjacency matrix:
+0 1 1 0 0 0 0
+1 0 0 1 1 0 0
+1 0 0 0 0 1 0
+0 1 0 0 0 0 0
+0 1 0 0 0 1 0
+0 0 1 0 1 0 1
+0 0 0 0 0 1 0
+The graph is connected</div>
+<p><strong>Viva:</strong> When is the matrix symmetric? When the graph is undirected. How it works: <a href="../unit-5/#graph-matrix-code">Unit 5</a>.</p>
+</details>
+<details class="extra" id="c-double"><summary><span class="xl">Program</span>Double hashing</summary>
+<div class="formula-block code">#include &lt;stdio.h&gt;
+#define M 11  // table size, a prime number
+#define R 7   // a smaller prime
+#define EMPTY -1
+
+int table[M];
+
+int h1(int k) { return k % M; }      // first cell
+int h2(int k) { return R - k % R; }  // step size, 1 to 7, never 0
+
+int insert(int key) {
+    printf("%d: cells", key);
+    for (int i = 0; i &lt; M; i++) {
+        int j = (h1(key) + i * h2(key)) % M;
+        printf(" %d", j);
+        if (table[j] == EMPTY) {
+            table[j] = key;
+            printf("\n");
+            return j;
+        }
+    }
+    printf(" - no free cell\n");
+    return -1;
+}
+
+int search(int key) {
+    for (int i = 0; i &lt; M; i++) {
+        int j = (h1(key) + i * h2(key)) % M;
+        if (table[j] == key) return j;
+        if (table[j] == EMPTY) return -1;  // an empty cell ends the search
+    }
+    return -1;
+}
+
+int main() {
+    int a[] = {79, 69, 98, 72, 14, 50};
+    for (int i = 0; i &lt; M; i++) table[i] = EMPTY;
+    for (int i = 0; i &lt; 6; i++) insert(a[i]);
+    printf("Table: ");
+    for (int i = 0; i &lt; M; i++)
+        if (table[i] == EMPTY) printf("- ");
+        else printf("%d ", table[i]);
+    printf("\nsearch 14: index %d\n", search(14));
+    printf("search 25: index %d\n", search(25));
+    return 0;
+}</div>
+<p><strong>Output</strong></p><div class="formula-block">79: cells 2
+69: cells 3
+98: cells 10
+72: cells 6
+14: cells 3 10 6 2 9
+50: cells 6 1
+Table: - 50 79 69 - - 72 - - 14 98 
+search 14: index 9
+search 25: index -1</div>
+<p><strong>Viva:</strong> Why must h2 never be 0? The search would never move. The trace is in <a href="../unit-5/#double-hash">Unit 5</a>.</p>
+</details>
+<h2 id="in-notes">Programs explained in the units</h2>
+<p>These also answer past exam questions, so they stay in the unit notes.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table><thead><tr><th scope="col">Program</th><th scope="col">Where</th></tr></thead><tbody>
+<tr><td>Search in a linked list; reverse a list; merge sorted lists</td><td>Unit 1: <a href="../unit-1/#search">search</a>, <a href="../unit-1/#sl-reverse">reverse</a>, <a href="../unit-1/#sl-merge">merge</a></td></tr>
+<tr><td>Polynomial addition and subtraction</td><td><a href="../unit-1/#polynomial">Unit 1</a></td></tr>
+<tr><td>Stack using an array</td><td><a href="../unit-2/#q-stack-program">Unit 2</a></td></tr>
+<tr><td>Tower of Hanoi, recursive and with a stack</td><td>Unit 2: <a href="../unit-2/#q-hanoi-program">recursive</a>, <a href="../unit-2/#sl-hanoi-stack">with a stack</a></td></tr>
+<tr><td>Queue using an array; ring buffer</td><td>Unit 3: <a href="../unit-3/#q-enq-deq">queue</a>, <a href="../unit-3/#sec-3-2">ring buffer</a></td></tr>
+<tr><td>Deque; priority queue (add and delete)</td><td>Unit 3: <a href="../unit-3/#sec-2-1">deque</a>, <a href="../unit-3/#pq-ways">priority queue</a></td></tr>
+<tr><td>Stack using queues; queue using stacks</td><td>Unit 3: <a href="../unit-3/#stack-from-queues">stack</a>, <a href="../unit-3/#queue-from-stacks">queue</a></td></tr>
+<tr><td>Maze; round-robin simulation</td><td>Unit 3: <a href="../unit-3/#maze">maze</a>, <a href="../unit-3/#round-robin">round robin</a></td></tr>
+<tr><td>Dictionary using a BST; threaded binary tree</td><td>Unit 4: <a href="../unit-4/#bst-dict">dictionary</a>, <a href="../unit-4/#threaded-impl">threaded tree</a></td></tr>
+</tbody></table></div>
+<a class="backtotop" href="#index">↑ Back to contents</a>
+</section>
+</main></div>
+<script>
+const sections=document.querySelectorAll('.section[id]'),navLinks=document.querySelectorAll('.navlink');
+const setActive=()=>{let cur='';const y=window.scrollY+140;
+ sections.forEach(s=>{if(s.offsetTop<=y)cur=s.id});
+ navLinks.forEach(l=>{l.style.color='';l.style.fontWeight='';
+  if(l.getAttribute('href')==='#'+cur){l.style.color='var(--blue)';l.style.fontWeight='600'}})};
+window.addEventListener('scroll',setActive);setActive();
+(function(){var r=document.documentElement,b=document.getElementById('themeToggle'),i=document.getElementById('themeIco'),l=document.getElementById('themeLbl');
+ function paint(){var d=r.getAttribute('data-theme')==='dark';i.textContent=d?'☀️':'🌙';l.textContent=d?'Light':'Dark';b.setAttribute('aria-pressed',d)}
+ b.addEventListener('click',function(){r.setAttribute('data-theme',r.getAttribute('data-theme')==='dark'?'light':'dark');paint()});paint()})();
+</script>
+</body>
+</html>

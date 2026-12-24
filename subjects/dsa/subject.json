@@ -13,48 +13,88 @@
       "source": "DSA - Unit 1 - Exam Notes.html",
       "title": "Introduction & Linked Lists",
       "topics": "ADT, data types, static vs dynamic memory, singly / doubly / circular lists, polynomials, sparse matrices, Josephus, loop detection",
-      "lab": "syllabus-map",
       "accent": "#1D4E89",
-      "updated": "2026-11-11"
+      "updated": "2026-12-24"
     },
     {
       "n": 2,
       "source": "DSA - Unit 2 - Exam Notes.html",
       "title": "Stacks",
       "topics": "Stack ADT, array & linked stacks, infix / postfix / prefix conversion and evaluation, parenthesis balancing, recursion, Tower of Hanoi",
-      "lab": "syllabus-map",
       "accent": "#4C3F91",
-      "updated": "2026-11-13"
+      "updated": "2026-12-24"
     },
     {
       "n": 3,
       "source": "DSA - Unit 3 - Exam Notes.html",
       "title": "Queues",
       "topics": "Simple, circular, deque and priority queues, array & linked implementations, multiple queues, scheduling, ring buffers, Josephus, BFS",
-      "lab": "sec-4-1",
       "accent": "#12796F",
-      "updated": "2026-11-11"
+      "updated": "2026-12-24"
     },
     {
       "n": 4,
       "source": "DSA - Unit 4 - Exam Notes.html",
       "title": "Trees",
       "topics": "N-ary trees & forests, binary trees, BST operations, traversals, Morris traversal, LCA, expression trees, threaded binary trees",
-      "lab": "lab-programs",
       "accent": "#93316B",
-      "updated": "2026-11-11"
+      "updated": "2026-12-24"
     },
     {
       "n": 5,
       "source": "DSA - Unit 5 - Exam Notes.html",
       "title": "Heaps, Advanced Trees, Graphs & Hashing",
       "topics": "Binary heap & heap sort, AVL, B / B+ trees, splay trees, tries, graph representation, BFS / DFS, open & closed hashing",
-      "lab": "lab-index",
       "accent": "#A66A0D",
-      "updated": "2026-11-11"
+      "updated": "2026-12-24"
+    },
+    {
+      "n": "Lab",
+      "source": "DSA - Lab Programs.html",
+      "title": "Lab Programs",
+      "topics": "Infix to postfix, prefix evaluation, message queue, polynomial multiplication, queue using circular list, hashing, priority queue using heap, expression tree, binary tree, BST, AVL tree, B-tree, trie, graph, double hashing",
+      "accent": "#4C3F91",
+      "updated": "2026-12-24"
     }
   ],
   "changelog": [
+    {
+      "date": "2026-12-24",
+      "units": [
+        "Lab"
+      ],
+      "text": "Lab programs now have their own page",
+      "detail": "The 16 programs of the college lab list with steps, sample runs and viva questions, plus 12 programs moved out of Units 1-5. The Lab button on each unit is gone."
+    },
+    {
+      "date": "2026-12-24",
+      "units": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "text": "All units rewritten in simpler words",
+      "detail": "All five units restructured: basics first, one code style, full programs and answers. Missing past questions added."
+    },
+    {
+      "date": "2026-12-24",
+      "units": [
+        2
+      ],
+      "text": "Fixed the rule for ^ in infix to prefix and postfix",
+      "detail": "^ is right-associative: infix to postfix does not pop an equal ^, infix to prefix does."
+    },
+    {
+      "date": "2026-12-24",
+      "units": [
+        4,
+        5
+      ],
+      "text": "Fixed the threaded tree and splay tree answers",
+      "detail": "CIE-III Jan 2025 Q4b: node 12 has children 9 and 14. Splay: Zig-Zig rotates at the grandparent first; Zag-Zig example corrected."
+    },
     {
       "date": "2026-12-23",
       "units": [],

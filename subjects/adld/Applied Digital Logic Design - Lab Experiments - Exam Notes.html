@@ -8,6 +8,12 @@
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../site/guide-base.css" data-guide-base>
 <style>
+.prog td{white-space:nowrap}
+@media(min-width:641px){.section .diagram-hint{display:none}}
+.section .diagram-hint{font-size:12.5px;color:var(--ink-soft);margin:0 0 6px;text-align:center}
+.diagram-scroll{overflow-x:auto}
+.diagram-scroll svg{width:100%;height:auto;display:block}
+@media(max-width:640px){.diagram-scroll.wide svg{min-width:620px}}
 .callout p:last-child,.callout ul:last-child{margin-bottom:0}
 .source-note{font-size:12.5px;color:var(--ink-soft);margin-top:18px}
 </style>
@@ -67,14 +73,14 @@ document.documentElement.setAttribute('data-theme',m?'dark':'light')})();</scrip
   <p class="desc">Every CS234AI laboratory experiment in one easy-to-follow guide: trainer-kit combinational &amp; sequential circuits, IC pinouts, Logisim 4-bit CPU, Verilog HDL on FPGA, PC motherboard standards, and direct links to CIE / SEE exam questions.</p>
   <div class="meta">
     <span><b>15</b> sections (all 12 experiments)</span>
-    <span><b>17</b> diagrams &amp; pinouts</span>
-    <span><b>23</b> linked CIE/SEE questions</span>
+    <span><b>22</b> diagrams</span>
+    <span><b>30</b> linked exam questions</span>
     <span>Lab Manual <b>2025–26</b></span>
   </div>
 
   <div class="part-divider">Part 1 — Combinational Trainer-Kit Labs (Exp 1–4)</div>
   <div class="index-grid">
-    <a class="index-card" href="#lab-overview" style="--card-color:var(--blue)"><div class="num">1.1</div><h3>Lab Overview, Rubrics &amp; IC Reference</h3><p>12-experiment roadmap, 10M/20M/50M rubrics, and all 15 TTL IC pinouts.</p></a>
+    <a class="index-card" href="#lab-overview" style="--card-color:var(--blue)"><div class="num">1.1</div><h3>Lab Overview, Rubrics &amp; IC Reference</h3><p>12-experiment roadmap, 10M/20M/50M rubrics, and the power pins of every IC.</p></a>
     <a class="index-card" href="#lab-exp1" style="--card-color:var(--blue)"><div class="num">1.2</div><h3>Exp 1 — Excess-3 &amp; Adder/Subtractor (7483)</h3><p>BCD ⇄ Excess-3 converter and 8-bit cascaded add/subtract exercises.</p></a>
     <a class="index-card" href="#lab-exp2" style="--card-color:var(--blue)"><div class="num">1.3</div><h3>Exp 2 — Full Adder &amp; Subtractor (74153)</h3><p>Dual 4:1 MUX realization of Sum/Carry and Diff/Borrow + Assignment 3.</p></a>
     <a class="index-card" href="#lab-exp3" style="--card-color:var(--blue)"><div class="num">1.4</div><h3>Exp 3 — 1-Bit &amp; 2-Bit Magnitude Comparator</h3><p>Basic-gate &amp; NAND/XNOR circuits with completed 4-row and 16-row tables.</p></a>
@@ -86,13 +92,13 @@ document.documentElement.setAttribute('data-theme',m?'dark':'light')})();</scrip
     <a class="index-card" href="#lab-exp5" style="--card-color:var(--indigo)"><div class="num">2.1</div><h3>Exp 5 — Master-Slave JK Flip-Flop</h3><p>9-gate NAND circuit (7410 + 7400), IC 7476 pinout, Pr&prime;/Cr&prime; table, D/T conversion.</p></a>
     <a class="index-card" href="#lab-exp6a" style="--card-color:var(--indigo)"><div class="num">2.2</div><h3>Exp 6A — IC 74192 Programmable Counters</h3><p>Mod-10 Up/Down, Mod-6 Up (2→7), Mod-4 Down (8→5), and multi-stage cascading.</p></a>
     <a class="index-card" href="#lab-exp6b" style="--card-color:var(--indigo)"><div class="num">2.3</div><h3>Exp 6B — USR, Ring &amp; Johnson Counters</h3><p>4-bit Universal Shift Register (SISO/SIPO/PISO/PIPO) + Mod-4 Ring &amp; Mod-8 Johnson.</p></a>
-    <a class="index-card" href="#lab-exp7" style="--card-color:var(--indigo)"><div class="num">2.4</div><h3>Exp 7 — Mod-N Synchronous Counters</h3><p>Decade counter (self-correcting!) and 4→6→7→3→1→4 avoiding lock-out.</p></a>
+    <a class="index-card" href="#lab-exp7" style="--card-color:var(--indigo)"><div class="num">2.4</div><h3>Exp 7 — Mod-N Synchronous Counters</h3><p>Decade counter (self-correcting) and 4→6→7→3→1→4 avoiding lock-out.</p></a>
   </div>
 
   <div class="part-divider">Part 3 — 4-Bit CPU Design in Logisim (Exp 8–10)</div>
   <div class="index-grid">
     <a class="index-card" href="#lab-exp8-9" style="--card-color:var(--teal)"><div class="num">3.1</div><h3>Exp 8 &amp; 9 — 4-Bit Harvard RISC CPU</h3><p>ALU, R0–R7 register file, 1024×16 ROM, 256×4 RAM, and hardwired control unit.</p></a>
-    <a class="index-card" href="#lab-exp10" style="--card-color:var(--teal)"><div class="num">3.2</div><h3>Exp 10 — Instruction Set &amp; ALP Programs</h3><p>16-bit machine-code format and all 4 manual assembly programs traced &amp; verified.</p></a>
+    <a class="index-card" href="#lab-exp10" style="--card-color:var(--teal)"><div class="num">3.2</div><h3>Exp 10 — Instruction Set &amp; ALP Programs</h3><p>16-bit machine-code format and all 4 manual assembly programs with their hex codes.</p></a>
   </div>
 
   <div class="part-divider">Part 4 — FPGA Verilog &amp; PC Hardware Labs (Exp 11–12)</div>
@@ -112,7 +118,7 @@ document.documentElement.setAttribute('data-theme',m?'dark':'light')})();</scrip
   <div class="section-head"><span class="tag">1.1</span><h1>Lab Overview, Rubrics &amp; IC Quick Reference</h1></div>
   <p class="section-sub">A single roadmap for all 12 CS234AI lab experiments — what you build, which IC or tool you use, and where the matching theory and exam questions live.</p>
 
-  <p>This guide covers <strong>all 12 Part-A laboratory experiments</strong> from the CS234AI ADLD &amp; CO Lab Manual<cite class="src" data-src="L1"></cite> (2025–26), plus the Part-B Experiential Learning (EL) evaluation rubric. Because the printed manual leaves most truth tables, K-maps, state tables, Verilog listings, and inferences blank, <strong>every table and circuit here is completed and verified in code</strong>. Each experiment follows the record structure your faculty checks: <em>Intuition &amp; Theory → Components / IC Pinout → Circuit Diagram → Verified Truth / State Table → Step-by-Step Procedure → Related CIE/SEE Questions → Viva Q&amp;A</em>.</p>
+  <p>This guide covers <strong>all 12 Part-A laboratory experiments</strong> from the CS234AI ADLD &amp; CO Lab Manual<cite class="src" data-src="L1"></cite> (2025–26), plus the Part-B Experiential Learning (EL) evaluation rubric. The tables, K-maps and inferences that the printed manual leaves blank are filled in here. Each experiment has the aim, the circuit, the completed table, the procedure and viva questions. Exam questions linked to the experiments are listed in <a href="#question-bank">5.2</a>.</p>
 
   <h2>Complete 12-Experiment Roadmap</h2>
   <table>
@@ -122,16 +128,16 @@ document.documentElement.setAttribute('data-theme',m?'dark':'light')})();</scrip
     <tr><td><a href="#lab-exp3"><strong>3</strong></a></td><td>1-bit &amp; 2-bit Magnitude Comparator using basic gates</td><td>Trainer kit: <code>7408</code>, <code>7400</code>, <code>7410</code>, <code>7404</code>, <code>7486</code></td><td><a href="../unit-2/#one-bit-comparator">Unit 2 §2.1</a>, <a href="../unit-2/#two-bit-comparator">§2.3</a></td></tr>
     <tr><td><a href="#lab-exp4"><strong>4</strong></a></td><td>(4A) Binary ⇄ Gray with 2:4 decoder; (4B) BCD-to-7-seg &amp; 10:4 priority encoder</td><td>Trainer kit: <code>74139</code>, <code>7420</code>, <code>7447</code>, <code>74147</code></td><td><a href="../unit-2/#decoders">Unit 2 §3.1</a>, <a href="../unit-2/#encoders">§3.2</a></td></tr>
     <tr><td><a href="#lab-exp5"><strong>5</strong></a></td><td>Master-Slave JK Flip-Flop using NAND gates &amp; IC 7476 (+ D/T conversion)</td><td>Trainer kit: <code>7410</code>, <code>7400</code>, <code>7476</code></td><td><a href="../unit-2/#master-slave">Unit 2 §5.7</a>, <a href="../unit-2/#ff-conversion">§5.11</a></td></tr>
-    <tr><td><a href="#lab-exp6a"><strong>6A</strong></a></td><td>Programmable Up/Down Decade, Mod-6 Up &amp; Mod-4 Down Counter</td><td>Trainer kit: <code>74192</code>, <code>7404</code>, <code>7420</code></td><td><a href="../unit-3/#ripple">Unit 3 §1.1</a>, <a href="../unit-3/#sync">§1.2</a></td></tr>
-    <tr><td><a href="#lab-exp6b"><strong>6B</strong></a></td><td>4-bit Universal Shift Register (SISO/SIPO/PISO/PIPO), Ring &amp; Johnson Counters</td><td>Simulator: 4× D FF, 4:1 MUX, NOT</td><td><a href="../unit-2/#usr">Unit 2 §6.6</a>, <a href="../unit-3/#shift-counters">Unit 3 §1.3</a></td></tr>
-    <tr><td><a href="#lab-exp7"><strong>7</strong></a></td><td>Mod-N Synchronous Counters (Decade &amp; 4-6-7-3-1-4 avoiding lock-out)</td><td>Simulator: JK/D/T FFs + AND/OR gates</td><td><a href="../unit-3/#sync-design">Unit 3 §1.4</a>, <a href="../unit-3/#self-correct">§1.5</a></td></tr>
+    <tr><td><a href="#lab-exp6a"><strong>6A</strong></a></td><td>Programmable Up/Down Decade, Mod-6 Up &amp; Mod-4 Down Counter</td><td>Trainer kit: <code>74192</code>, <code>7404</code>, <code>7420</code></td><td><a href="../unit-3/#ripple">Unit 3 §1</a>, <a href="../unit-3/#sync">§2</a></td></tr>
+    <tr><td><a href="#lab-exp6b"><strong>6B</strong></a></td><td>4-bit Universal Shift Register (SISO/SIPO/PISO/PIPO), Ring &amp; Johnson Counters</td><td>Simulator: 4× D FF, 4:1 MUX, NOT</td><td><a href="../unit-2/#usr">Unit 2 §6.6</a>, <a href="../unit-3/#shift-counters">Unit 3 §3</a></td></tr>
+    <tr><td><a href="#lab-exp7"><strong>7</strong></a></td><td>Mod-N Synchronous Counters (Decade &amp; 4-6-7-3-1-4 avoiding lock-out)</td><td>Simulator: JK/D/T FFs + AND/OR gates</td><td><a href="../unit-3/#sync-design">Unit 3 §4</a>, <a href="../unit-3/#self-correct">§5</a></td></tr>
     <tr><td><a href="#lab-exp8-9"><strong>8 &amp; 9</strong></a></td><td>4-bit Harvard RISC CPU: ALU, Register File, ROM/RAM &amp; Control Unit</td><td>Logisim simulator</td><td><a href="../unit-5/#hardware">Unit 5 §1.2</a>, <a href="../unit-5/#multibus">§1.4</a>, <a href="../unit-5/#hardwired">§1.5</a></td></tr>
     <tr><td><a href="#lab-exp10"><strong>10</strong></a></td><td>Instruction Set Preparation, Machine Coding &amp; 4 Assembly Programs</td><td>Logisim simulator</td><td><a href="../unit-4/#instructions">Unit 4 §2.3</a>, <a href="../unit-4/#assembly">§2.5</a></td></tr>
     <tr><td><a href="#lab-exp11"><strong>11</strong></a></td><td>4-bit Carry Look-Ahead Adder &amp; 4-bit Iterative Comparator</td><td>Verilog HDL + FPGA Kit</td><td><a href="../unit-2/#cla-adder">Unit 2 §1.3</a>, <a href="../unit-2/#n-bit-comparator">§2.2</a></td></tr>
     <tr><td><a href="#lab-exp12"><strong>12</strong></a></td><td>Evaluate &amp; Compare Memory &amp; I/O Standards on a PC Motherboard</td><td>PC Motherboard + datasheets</td><td><a href="../unit-5/#memory-basics">Unit 5 §2.1</a>, <a href="../unit-5/#io-devices">§3.1</a>, <a href="../unit-5/#dma">§3.3</a></td></tr>
   </table>
 
-  <h2>Evaluation Rubrics (from Lab Manual pp. 7–9)</h2>
+  <details class="further"><summary>How the lab is marked</summary><div class="detail-body">
   <div class="grid2">
     <div class="card">
       <strong>Part A — Regular Lab &amp; Lab Test (30 Marks CIE)</strong>
@@ -149,26 +155,26 @@ document.documentElement.setAttribute('data-theme',m?'dark':'light')})();</scrip
         <li><strong>Tracks:</strong> Microcontroller embedded system, Assembly application, or Verilog HDL on FPGA (batch of 3).</li>
       </ul>
     </div>
-  </div>
+  </div></div></details>
 
   <h2>Complete TTL IC Quick-Reference Table</h2>
-  <p>Before plugging any chip into the trainer kit, check its <strong>V<sub>cc</sub> (+5 V) and GND pins</strong> — three ICs in this lab (<code>7483</code>, <code>7476</code>) break the usual "top-left V<sub>cc</sub> / bottom-right GND" rule!</p>
+  <p>Before plugging any chip into the trainer kit, check its <strong>V<sub>cc</sub> (+5 V) and GND pins</strong> — two ICs in this lab (<code>7483</code>, <code>7476</code>) break the usual "top-left V<sub>cc</sub> / bottom-right GND" rule.</p>
   <table>
     <tr><th>IC</th><th>Function</th><th>Pins</th><th>V<sub>cc</sub> / GND</th><th>Used in</th></tr>
     <tr><td><code>7400</code></td><td>Quad 2-input NAND</td><td>14</td><td>14 / 7</td><td>Exp 3, 5</td></tr>
-    <tr><td><code>7402</code></td><td>Quad 2-input NOR (outputs on pins 1, 4, 10, 13!)</td><td>14</td><td>14 / 7</td><td>Intro / general</td></tr>
+    <tr><td><code>7402</code></td><td>Quad 2-input NOR (outputs on pins 1, 4, 10, 13)</td><td>14</td><td>14 / 7</td><td>Intro / general</td></tr>
     <tr><td><code>7404</code></td><td>Hex Inverter (NOT)</td><td>14</td><td>14 / 7</td><td>Exp 2, 3, 4A, 6A</td></tr>
     <tr><td><code>7408</code></td><td>Quad 2-input AND</td><td>14</td><td>14 / 7</td><td>Exp 3</td></tr>
     <tr><td><code>7410</code></td><td>Triple 3-input NAND</td><td>14</td><td>14 / 7</td><td>Exp 3, 5</td></tr>
     <tr><td><code>7420</code></td><td>Dual 4-input NAND (pins 3 &amp; 11 are NC)</td><td>14</td><td>14 / 7</td><td>Exp 4A, 6A</td></tr>
     <tr><td><code>7432</code></td><td>Quad 2-input OR</td><td>14</td><td>14 / 7</td><td>Intro / general</td></tr>
     <tr><td><code>7486</code></td><td>Quad 2-input XOR</td><td>14</td><td>14 / 7</td><td>Exp 1, 3</td></tr>
-    <tr><td><code>7483</code></td><td>4-bit binary parallel full adder</td><td>16</td><td><strong>5 / 12</strong> (non-standard!)</td><td>Exp 1</td></tr>
+    <tr><td><code>7483</code></td><td>4-bit binary parallel full adder</td><td>16</td><td><strong>5 / 12</strong> (non-standard)</td><td>Exp 1</td></tr>
     <tr><td><code>74153</code></td><td>Dual 4:1 multiplexer (shared selects S<sub>1</sub>, S<sub>0</sub>)</td><td>16</td><td>16 / 8</td><td>Exp 2</td></tr>
     <tr><td><code>74139</code></td><td>Dual 2:4 decoder (active-low enables &amp; outputs)</td><td>16</td><td>16 / 8</td><td>Exp 4A</td></tr>
     <tr><td><code>7447</code></td><td>BCD to 7-segment decoder/driver (common anode, active-low)</td><td>16</td><td>16 / 8</td><td>Exp 4B</td></tr>
     <tr><td><code>74147</code></td><td>10:4 decimal-to-BCD priority encoder (active-low I/O)</td><td>16</td><td>16 / 8</td><td>Exp 4B</td></tr>
-    <tr><td><code>7476</code></td><td>Dual Master-Slave JK Flip-Flop with active-low PRE&prime;/CLR&prime;</td><td>16</td><td><strong>5 / 13</strong> (non-standard!)</td><td>Exp 5</td></tr>
+    <tr><td><code>7476</code></td><td>Dual Master-Slave JK Flip-Flop with active-low PRE&prime;/CLR&prime;</td><td>16</td><td><strong>5 / 13</strong> (non-standard)</td><td>Exp 5</td></tr>
     <tr><td><code>74192</code></td><td>4-bit synchronous presettable decade Up/Down counter</td><td>16</td><td>16 / 8</td><td>Exp 6A</td></tr>
   </table>
 
@@ -190,7 +196,7 @@ document.documentElement.setAttribute('data-theme',m?'dark':'light')})();</scrip
   <p><strong>Aim:</strong> to design an Excess-3 ⇄ BCD code converter using the 4-bit parallel adder IC 7483 (and XOR gates 7486) and to use the same adder as an adder/subtractor. <strong>Components:</strong> IC 7483 ×1, IC 7486 (quad XOR) ×1, digital trainer kit and ~20 patch cords.</p>
   <p><strong>Theory.</strong> A <em>code converter</em> makes two systems that use different binary codes for the same information compatible. <strong>BCD</strong> is the weighted 8-4-2-1 code for the decimal digits 0–9 (137<sub>10</sub> = 0001 0011 0111). <strong>Excess-3</strong> is an <em>unweighted</em> code obtained by adding 0011 to the BCD of each digit. Both use four bits, so the converter has inputs B<sub>3</sub>B<sub>2</sub>B<sub>1</sub>B<sub>0</sub> and outputs E<sub>3</sub>E<sub>2</sub>E<sub>1</sub>E<sub>0</sub>. A <strong>parallel adder</strong> adds two 4-bit numbers at once; it becomes a subtractor by feeding it the 2's complement of the second operand (XOR gates give the 1's complement, and C<sub>in</sub> = 1 adds the 1).</p>
   <h2>Circuit and connections</h2>
-  <p>This is exactly the converter of <a href="../unit-2/#excess3-bcd">Unit 2 §1.8 / Fig 12</a>: the BCD (or Excess-3) digit goes to A<sub>4</sub>A<sub>3</sub>A<sub>2</sub>A<sub>1</sub>; the second operand lines are the constant <strong>0011</strong> — the two upper XOR inputs tied to GND (0) and the two lower ones to V<sub>cc</sub> (1) — each XORed with the control line, which also drives C<sub>in</sub>:</p>
+  <p>This is exactly the converter of <a href="../unit-2/#excess3-bcd">Unit 2 §1.8</a>: the BCD (or Excess-3) digit goes to A<sub>4</sub>A<sub>3</sub>A<sub>2</sub>A<sub>1</sub>; the second operand lines are the constant <strong>0011</strong> — the two upper XOR inputs tied to GND (0) and the two lower ones to V<sub>cc</sub> (1) — each XORed with the control line, which also drives C<sub>in</sub>:</p>
   <ul>
     <li><strong>Control = 0:</strong> second operand = 0011, C<sub>in</sub> = 0 → output = input + 3 → <strong>BCD → Excess-3</strong>.</li>
     <li><strong>Control = 1:</strong> second operand = 1100 (inverted), C<sub>in</sub> = 1 → input + 1100 + 1 = input − 3 → <strong>Excess-3 → BCD</strong>.</li>
@@ -201,7 +207,8 @@ document.documentElement.setAttribute('data-theme',m?'dark':'light')})();</scrip
     <tr><td>16, 4, 7, 11 (B4, B3, B2, B1)</td><td>outputs of the four XOR gates</td><td>13 (C<sub>in</sub>)</td><td>control line</td></tr>
     <tr><td>15, 2, 6, 9 (S4, S3, S2, S1)</td><td>output code (LEDs)</td><td>14 (C<sub>out</sub>)</td><td>LED (carry; ignore for conversion)</td></tr>
   </table>
-  <h2>Truth tables (completed)</h2>
+  <div class="svg-wrap" id="fig-lab-conv"><p class="diagram-hint">Swipe or scroll sideways to read the full diagram.</p><div class="diagram-scroll wide" tabindex="0" role="region" aria-label="Scrollable diagram"><svg viewBox="0 0 650 316" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="BCD to Excess-3 and Excess-3 to BCD converter with IC 7483 and IC 7486"><rect x="390" y="40" width="120" height="262" rx="4" fill="#E4F3F0" stroke="#12796F" stroke-width="1.6"/><text x="452" y="24" text-anchor="middle" font-size="14" font-weight="700" fill="#12796F" font-family="Inter,system-ui,sans-serif">IC 7483</text><polyline points="120,62 390,62" stroke="#1C1E21" stroke-width="1.5" fill="none" stroke-linejoin="round"/><text x="408" y="67" text-anchor="middle" font-size="13" font-weight="700" fill="#1C1E21" font-family="Inter,system-ui,sans-serif">A<tspan dy="3" font-size="9.4">4</tspan></text><text x="384" y="57" text-anchor="end" font-size="11" font-weight="600" fill="#5B6169" font-family="Inter,system-ui,sans-serif">1</text><polyline points="120,88 390,88" stroke="#1C1E21" stroke-width="1.5" fill="none" stroke-linejoin="round"/><text x="408" y="93" text-anchor="middle" font-size="13" font-weight="700" fill="#1C1E21" font-family="Inter,system-ui,sans-serif">A<tspan dy="3" font-size="9.4">3</tspan></text><text x="384" y="83" text-anchor="end" font-size="11" font-weight="600" fill="#5B6169" font-family="Inter,system-ui,sans-serif">3</text><polyline points="120,114 390,114" stroke="#1C1E21" stroke-width="1.5" fill="none" stroke-linejoin="round"/><text x="408" y="119" text-anchor="middle" font-size="13" font-weight="700" fill="#1C1E21" font-family="Inter,system-ui,sans-serif">A<tspan dy="3" font-size="9.4">2</tspan></text><text x="384" y="109" text-anchor="end" font-size="11" font-weight="600" fill="#5B6169" font-family="Inter,system-ui,sans-serif">8</text><polyline points="120,140 390,140" stroke="#1C1E21" stroke-width="1.5" fill="none" stroke-linejoin="round"/><text x="408" y="145" text-anchor="middle" font-size="13" font-weight="700" fill="#1C1E21" font-family="Inter,system-ui,sans-serif">A<tspan dy="3" font-size="9.4">1</tspan></text><text x="384" y="135" text-anchor="end" font-size="11" font-weight="600" fill="#5B6169" font-family="Inter,system-ui,sans-serif">10</text><text x="112" y="106" text-anchor="end" font-size="13" font-weight="600" fill="#1C1E21" font-family="Inter,system-ui,sans-serif">4-bit input digit</text><path d="M250,164 Q274.7,164 288,176.0 Q274.7,188 250,188 Q260.64,176.0 250,164" fill="#FFFFFF" stroke="#1C1E21" stroke-width="1.4"/><path d="M245,164 Q255.64,176.0 245,188" fill="none" stroke="#1C1E21" stroke-width="1.4"/><polyline points="160,170.7 245,170.7" stroke="#1C1E21" stroke-width="1.5" fill="none" stroke-linejoin="round"/><text x="152" y="175.72" text-anchor="end" font-size="14" font-weight="700" fill="#1D4E89" font-family="Inter,system-ui,sans-serif">0</text><polyline points="206,181.3 245,181.3" stroke="#93316B" stroke-width="1.5" fill="none" stroke-linejoin="round"/><circle cx="206" cy="181.3" r="2.9" fill="#93316B" stroke="#93316B" stroke-width="0"/><polyline points="288,176.0 390,176" stroke="#1C1E21" stroke-width="1.5" fill="none" stroke-linejoin="round"/><text x="408" y="181" text-anchor="middle" font-size="13" font-weight="700" fill="#1C1E21" font-family="Inter,system-ui,sans-serif">B<tspan dy="3" font-size="9.4">4</tspan></text><text x="384" y="171" text-anchor="end" font-size="11" font-weight="600" fill="#5B6169" font-family="Inter,system-ui,sans-serif">16</text><path d="M250,194 Q274.7,194 288,206.0 Q274.7,218 250,218 Q260.64,206.0 250,194" fill="#FFFFFF" stroke="#1C1E21" stroke-width="1.4"/><path d="M245,194 Q255.64,206.0 245,218" fill="none" stroke="#1C1E21" stroke-width="1.4"/><polyline points="160,200.7 245,200.7" stroke="#1C1E21" stroke-width="1.5" fill="none" stroke-linejoin="round"/><text x="152" y="205.72" text-anchor="end" font-size="14" font-weight="700" fill="#1D4E89" font-family="Inter,system-ui,sans-serif">0</text><polyline points="206,211.3 245,211.3" stroke="#93316B" stroke-width="1.5" fill="none" stroke-linejoin="round"/><circle cx="206" cy="211.3" r="2.9" fill="#93316B" stroke="#93316B" stroke-width="0"/><polyline points="288,206.0 390,206" stroke="#1C1E21" stroke-width="1.5" fill="none" stroke-linejoin="round"/><text x="408" y="211" text-anchor="middle" font-size="13" font-weight="700" fill="#1C1E21" font-family="Inter,system-ui,sans-serif">B<tspan dy="3" font-size="9.4">3</tspan></text><text x="384" y="201" text-anchor="end" font-size="11" font-weight="600" fill="#5B6169" font-family="Inter,system-ui,sans-serif">4</text><path d="M250,224 Q274.7,224 288,236.0 Q274.7,248 250,248 Q260.64,236.0 250,224" fill="#FFFFFF" stroke="#1C1E21" stroke-width="1.4"/><path d="M245,224 Q255.64,236.0 245,248" fill="none" stroke="#1C1E21" stroke-width="1.4"/><polyline points="160,230.7 245,230.7" stroke="#1C1E21" stroke-width="1.5" fill="none" stroke-linejoin="round"/><text x="152" y="235.72" text-anchor="end" font-size="14" font-weight="700" fill="#1D4E89" font-family="Inter,system-ui,sans-serif">1</text><polyline points="206,241.3 245,241.3" stroke="#93316B" stroke-width="1.5" fill="none" stroke-linejoin="round"/><circle cx="206" cy="241.3" r="2.9" fill="#93316B" stroke="#93316B" stroke-width="0"/><polyline points="288,236.0 390,236" stroke="#1C1E21" stroke-width="1.5" fill="none" stroke-linejoin="round"/><text x="408" y="241" text-anchor="middle" font-size="13" font-weight="700" fill="#1C1E21" font-family="Inter,system-ui,sans-serif">B<tspan dy="3" font-size="9.4">2</tspan></text><text x="384" y="231" text-anchor="end" font-size="11" font-weight="600" fill="#5B6169" font-family="Inter,system-ui,sans-serif">7</text><path d="M250,254 Q274.7,254 288,266.0 Q274.7,278 250,278 Q260.64,266.0 250,254" fill="#FFFFFF" stroke="#1C1E21" stroke-width="1.4"/><path d="M245,254 Q255.64,266.0 245,278" fill="none" stroke="#1C1E21" stroke-width="1.4"/><polyline points="160,260.7 245,260.7" stroke="#1C1E21" stroke-width="1.5" fill="none" stroke-linejoin="round"/><text x="152" y="265.72" text-anchor="end" font-size="14" font-weight="700" fill="#1D4E89" font-family="Inter,system-ui,sans-serif">1</text><polyline points="206,271.3 245,271.3" stroke="#93316B" stroke-width="1.5" fill="none" stroke-linejoin="round"/><circle cx="206" cy="271.3" r="2.9" fill="#93316B" stroke="#93316B" stroke-width="0"/><polyline points="288,266.0 390,266" stroke="#1C1E21" stroke-width="1.5" fill="none" stroke-linejoin="round"/><text x="408" y="271" text-anchor="middle" font-size="13" font-weight="700" fill="#1C1E21" font-family="Inter,system-ui,sans-serif">B<tspan dy="3" font-size="9.4">1</tspan></text><text x="384" y="261" text-anchor="end" font-size="11" font-weight="600" fill="#5B6169" font-family="Inter,system-ui,sans-serif">11</text><polyline points="206,180 206,290" stroke="#93316B" stroke-width="1.5" fill="none" stroke-linejoin="round"/><polyline points="120,290 390,290" stroke="#93316B" stroke-width="1.5" fill="none" stroke-linejoin="round"/><circle cx="206" cy="290" r="2.9" fill="#93316B" stroke="#93316B" stroke-width="0"/><text x="112" y="295" text-anchor="end" font-size="13" font-weight="700" fill="#93316B" font-family="Inter,system-ui,sans-serif">Control M</text><text x="398" y="295" text-anchor="start" font-size="13" font-weight="700" fill="#1C1E21" font-family="Inter,system-ui,sans-serif">Cin</text><text x="384" y="285" text-anchor="end" font-size="11" font-weight="600" fill="#5B6169" font-family="Inter,system-ui,sans-serif">13</text><line x1="510" y1="90" x2="560" y2="90" stroke="#1C1E21" stroke-width="1.5" fill="none"/><text x="492" y="95" text-anchor="middle" font-size="13" font-weight="700" fill="#1C1E21" font-family="Inter,system-ui,sans-serif">S<tspan dy="3" font-size="9.4">4</tspan></text><text x="516" y="85" text-anchor="start" font-size="11" font-weight="600" fill="#5B6169" font-family="Inter,system-ui,sans-serif">15</text><line x1="510" y1="120" x2="560" y2="120" stroke="#1C1E21" stroke-width="1.5" fill="none"/><text x="492" y="125" text-anchor="middle" font-size="13" font-weight="700" fill="#1C1E21" font-family="Inter,system-ui,sans-serif">S<tspan dy="3" font-size="9.4">3</tspan></text><text x="516" y="115" text-anchor="start" font-size="11" font-weight="600" fill="#5B6169" font-family="Inter,system-ui,sans-serif">2</text><line x1="510" y1="150" x2="560" y2="150" stroke="#1C1E21" stroke-width="1.5" fill="none"/><text x="492" y="155" text-anchor="middle" font-size="13" font-weight="700" fill="#1C1E21" font-family="Inter,system-ui,sans-serif">S<tspan dy="3" font-size="9.4">2</tspan></text><text x="516" y="145" text-anchor="start" font-size="11" font-weight="600" fill="#5B6169" font-family="Inter,system-ui,sans-serif">6</text><line x1="510" y1="180" x2="560" y2="180" stroke="#1C1E21" stroke-width="1.5" fill="none"/><text x="492" y="185" text-anchor="middle" font-size="13" font-weight="700" fill="#1C1E21" font-family="Inter,system-ui,sans-serif">S<tspan dy="3" font-size="9.4">1</tspan></text><text x="516" y="175" text-anchor="start" font-size="11" font-weight="600" fill="#5B6169" font-family="Inter,system-ui,sans-serif">9</text><text x="568" y="132" text-anchor="start" font-size="13" font-weight="600" fill="#1C1E21" font-family="Inter,system-ui,sans-serif">output code</text><text x="568" y="148" text-anchor="start" font-size="12" font-weight="400" fill="#1C1E21" font-family="Inter,system-ui,sans-serif">(LEDs)</text><line x1="510" y1="240" x2="560" y2="240" stroke="#1C1E21" stroke-width="1.5" fill="none"/><text x="504" y="245" text-anchor="end" font-size="13" font-weight="700" fill="#1C1E21" font-family="Inter,system-ui,sans-serif">Cout</text><text x="516" y="235" text-anchor="start" font-size="11" font-weight="600" fill="#5B6169" font-family="Inter,system-ui,sans-serif">14</text><text x="568" y="245" text-anchor="start" font-size="12" font-weight="400" fill="#1C1E21" font-family="Inter,system-ui,sans-serif">ignore</text><text x="269" y="160" text-anchor="middle" font-size="13" font-weight="700" fill="#1C1E21" font-family="Inter,system-ui,sans-serif">IC 7486</text></svg></div><div class="cap">Fig 1. Exp 1B circuit. M = 0: the adder adds 0011 (BCD to Excess-3). M = 1: the XOR gates give 1100 and C<sub>in</sub> = 1, so it subtracts 3 (Excess-3 to BCD). Pin 5 is V<sub>cc</sub>, pin 12 is GND.</div></div>
+<h2>Truth tables (completed)</h2>
   <div class="grid2">
     <div>  <table>
     <tr><th>Decimal</th><th>BCD (B<sub>3</sub>B<sub>2</sub>B<sub>1</sub>B<sub>0</sub>)</th><th>Excess-3 (E<sub>3</sub>E<sub>2</sub>E<sub>1</sub>E<sub>0</sub>)</th></tr>
@@ -232,8 +239,10 @@ document.documentElement.setAttribute('data-theme',m?'dark':'light')})();</scrip
     </table>
 </div>
   </div>
-  <p>Each row was reproduced by simulating the adder (input + 0011 with C<sub>in</sub> = 0; input + 1100 + 1 with C<sub>in</sub> = 1) — no mismatches for digits 0–9. <strong>Inference:</strong> one 4-bit adder with XOR-controlled operand realises both conversions; the circuit is a combinational code converter with no memory.</p>
-  <h2>Part A — add/subtract exercises (observe outputs)</h2>
+  <p><strong>Inference:</strong> one 4-bit adder with XOR-controlled operand realises both conversions; the circuit is a combinational code converter with no memory.</p>
+  <h3>Procedure</h3>
+<ol class="steps"><li>Check the IC, put it in the socket with the power off, then connect V<sub>cc</sub> and GND.</li><li>Connect the circuit of Fig 1: the digit on A<sub>4</sub>–A<sub>1</sub>, the XOR outputs on B<sub>4</sub>–B<sub>1</sub>, and M on every XOR and on C<sub>in</sub>.</li><li>Set M = 0. Apply 0000 to 1001 on the switches and note the Excess-3 output on the LEDs.</li><li>Set M = 1. Apply 0011 to 1100 and note the BCD output.</li><li>Compare both sets of readings with the tables above.</li></ol>
+<h2>Part A — add/subtract exercises (observe outputs)</h2>
   <p>The four exercises exceed 4 bits (e.g. 59 needs 6 bits), so they are done on an <strong>8-bit adder/subtractor made from two cascaded 7483s</strong>: C<sub>out</sub> of the lower IC feeds C<sub>in</sub> of the upper IC, and for subtraction all eight B bits go through XORs driven by the mode line, which is also C<sub>in</sub> of the lower IC.</p>
   <div class="svg-wrap">
     <svg viewBox="0 0 760 250" xmlns="http://www.w3.org/2000/svg" role="img">
@@ -263,7 +272,7 @@ document.documentElement.setAttribute('data-theme',m?'dark':'light')})();</scrip
 <text x="380.0" y="212.0" font-size="10" text-anchor="middle" fill="#5B6169" font-weight="500" font-family="JetBrains Mono, monospace">Add: Cin#1 = 0.   Subtract: pass all 8 B bits through XORs driven by M and set Cin#1 = M = 1.</text>
 <text x="380.0" y="232.0" font-size="10" text-anchor="middle" fill="#5B6169" font-weight="500" font-family="JetBrains Mono, monospace">Cout of the final stage = 1 for a subtraction means NO borrow (A ≥ B).</text>
 </svg>
-    <div class="cap">Fig 1. Two 7483s cascaded for 8-bit operands (Exp 1 Part A). The lower IC handles bits 1–4, the upper IC bits 5–8; the final C<sub>out</sub> is the 8-bit carry.</div>
+    <div class="cap">Fig 2. Two 7483s cascaded for 8-bit operands (Exp 1 Part A). The lower IC handles bits 1–4, the upper IC bits 5–8; the final C<sub>out</sub> is the 8-bit carry.</div>
   </div>
 
   <table>
@@ -276,17 +285,13 @@ document.documentElement.setAttribute('data-theme',m?'dark':'light')})();</scrip
 
   <div class="callout key">
     <span class="label">How to read the results</span>
-    Examples 1 and 3: C<sub>out</sub> = 0 (add: no overflow beyond 8 bits) and C<sub>out</sub> = 1 (subtract: <em>no borrow</em>). Example 2: with C<sub>out</sub> = 1 the true sum is 9 bits (296); as signed 8-bit numbers 79h = +121 and AFh = −81, so the 8-bit result 28h = +40 is the correct signed answer — carry-out and signed overflow are different things. Example 4: C<sub>out</sub> = 0 in a subtraction means the answer is negative; E7h is its 8-bit 2's complement, and negating again gives 19h = 25, so the result is −25. Every case matches the manual's remark that "the carry produced is the complement of what is expected" when subtracting.
+    Examples 1 and 3: C<sub>out</sub> = 0 (add: no overflow beyond 8 bits) and C<sub>out</sub> = 1 (subtract: <em>no borrow</em>). Example 2: as unsigned numbers, 121 + 175 = 296, so C<sub>out</sub> = 1. As signed numbers, 121 + (−81) = 40, which is 28h. Both readings are right. Example 4: C<sub>out</sub> = 0 in a subtraction means the answer is negative; E7h is its 8-bit 2's complement, and negating again gives 19h = 25, so the result is −25. Every case matches the manual's remark that "the carry produced is the complement of what is expected" when subtracting.
   </div>
   <div class="callout clarify">
     <span class="label">Clarifying an ambiguous point in the source</span>
     The manual does not say how the 6-/8-bit numbers 40, 59, 79h, AFh, 67, 48, A3h, BCh are to be entered on a 4-bit IC. Splitting each into two nibbles and using two cascaded 7483s (above) is the natural reading; with a single IC you would perform the low nibble first, save C<sub>out</sub>, then the high nibble with that carry as C<sub>in</sub>. Also see <a href="../unit-2/#nand-ic7483">Unit 2 §1.7</a> for the 7483 / 74283 naming mismatch in the manual's aim.
   </div>
-    <div class="callout key">
-    <span class="label">Related CIE / Theory Exam Questions</span>
-    <strong>CIE-I 2025–26 Q4a (5M, <code>ADLD-CIE1-2025-26-B4a</code>):</strong> Design a digital circuit using a 4-bit binary adder to convert 8421 BCD to Excess-3, construct the truth table, and verify with <code>A = 1001</code> and <code>B = 0011</code> (result: <code>1100</code>, Excess-3 of 9). See <a href="../unit-2/#excess3-bcd">Unit 2 §1.8</a> and the <a href="#question-bank">Question Bank</a>.
-  </div>
-<h2>Viva questions <span class="pill">added for revision — not in the manual</span></h2>
+<h2>Viva questions</h2>
   <ol>
     <li><em>Why add 3 to get Excess-3?</em> It makes the code self-complementing (9's complement of a digit = bitwise complement of its code) and avoids the all-zero code.</li>
     <li><em>What does C<sub>in</sub> = 1 do in subtract mode?</em> Adds the "+1" that turns the 1's complement of B into its 2's complement.</li>
@@ -454,7 +459,7 @@ document.documentElement.setAttribute('data-theme',m?'dark':'light')})();</scrip
 <text x="652.0" y="88.0" font-size="9.5" text-anchor="start" fill="#5B6169" font-weight="500" font-family="JetBrains Mono, monospace">0 V</text>
 <text x="390.0" y="316.0" font-size="10" text-anchor="middle" fill="#5B6169" font-weight="500" font-family="JetBrains Mono, monospace">Select lines: A → S1 (pin 2), B → S0 (pin 14).  C′ is produced with one gate of IC 7404.</text>
 </svg>
-    <div class="cap">Fig 2. Exp 2 wiring. Left: full adder — MUX A inputs (pins 6, 5, 4, 3 = I0a…I3a) = C, C′, C′, C; MUX B inputs (pins 10, 11, 12, 13 = I0b…I3b) = 0, C, C, 1. Right: full subtractor — same for Diff; Borrow inputs C, 1, 0, C. Enables (pins 1, 15) are grounded; V<sub>cc</sub> = pin 16, GND = pin 8.</div>
+    <div class="cap">Fig 3. Exp 2 wiring. Left: full adder — MUX A inputs (pins 6, 5, 4, 3 = I0a…I3a) = C, C′, C′, C; MUX B inputs (pins 10, 11, 12, 13 = I0b…I3b) = 0, C, C, 1. Right: full subtractor — same for Diff; Borrow inputs C, 1, 0, C. Enables (pins 1, 15) are grounded; V<sub>cc</sub> = pin 16, GND = pin 8.</div>
   </div>
 
   <table>
@@ -467,7 +472,7 @@ document.documentElement.setAttribute('data-theme',m?'dark':'light')})();</scrip
     <tr><td>Borrow (subtractor)</td><td>10 (I0b) = C; 11 (I1b) = 1; 12 (I2b) = 0; 13 (I3b) = C; output 9</td><td>C / logic 1 / logic 0 / C; LED</td></tr>
     <tr><td>Enables</td><td>1 (E<sub>a</sub>′), 15 (E<sub>b</sub>′)</td><td>GND (active)</td></tr>
   </table>
-  <h2>Truth table (completed; wiring simulated in code and checked against the arithmetic definition)</h2>
+  <h2>Truth table (completed)</h2>
   <table>
     <tr><th>A</th><th>B</th><th>C</th><th>Sum</th><th>Carry</th><th>Diff</th><th>Borrow</th></tr>
     <tr><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
@@ -480,16 +485,12 @@ document.documentElement.setAttribute('data-theme',m?'dark':'light')})();</scrip
     <tr><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td></tr>
     </table>
 
-  <p><strong>Procedure:</strong> verify the IC numbers; fix the IC in the socket and connect V<sub>cc</sub> and GND; wire as in Fig 25; connect A, B, C to switches and the outputs to LEDs; apply all eight combinations and compare the LEDs with the table. <strong>Inference:</strong> one 74153 plus a single inverter realises a full adder or a full subtractor; the Sum/Difference wiring is identical for both, only the carry/borrow MUX differs.</p>
+  <p><strong>Procedure:</strong> verify the IC numbers; fix the IC in the socket and connect V<sub>cc</sub> and GND; wire as in Fig 3; connect A, B, C to switches and the outputs to LEDs; apply all eight combinations and compare the LEDs with the table. <strong>Inference:</strong> one 74153 plus a single inverter realises a full adder or a full subtractor; the Sum/Difference wiring is identical for both, only the carry/borrow MUX differs.</p>
   <div class="callout key">
     <span class="label">Assignment 3 (end of Exp 2 in the manual)</span>
-    "Realise an 8:1 MUX using 2:1 and 4:1 MUXes, and a 16:1 using 8:1 and 4:1." Answer in <a href="../unit-2/#multiplexers">§3.3</a> (Fig 19 and the table of MUX trees).
+    "Realise an 8:1 MUX using 2:1 and 4:1 MUXes, and a 16:1 using 8:1 and 4:1." Answer in <a href="../unit-2/#multiplexers">§3.3</a> (the 8:1 MUX tree and the table of MUX trees).
   </div>
-    <div class="callout key">
-    <span class="label">Related CIE / Theory Exam Questions</span>
-    <strong>CIE-I 2025–26 Q1.5 (1M, <code>ADLD-CIE1-2025-26-A1.5</code>):</strong> Implement <code>F(A,B) = A + B&prime;</code> using a 2:1 MUX &middot; <strong>Q6a (4M, <code>ADLD-CIE1-2025-26-B6a</code>):</strong> Build a 16:1 MUX tree using 2:1 and 8:1 MUXes (matches Lab Assignment 3!) &middot; <strong>Q6b (6M, <code>ADLD-CIE1-2025-26-B6b</code>):</strong> Realize <code>F(w,x,y,z) = &Sigma;m(4,5,7,8,10,12,15)</code> using a 4:1 MUX. See <a href="../unit-2/#mux-fn">Unit 2 §3.5</a> and the <a href="#question-bank">Question Bank</a>.
-  </div>
-<h2>Viva questions <span class="pill">added for revision — not in the manual</span></h2>
+<h2>Viva questions</h2>
   <ol>
     <li><em>Why are S1 and S0 common in the 74153?</em> The two MUXes share the select pins to save pins, so both halves always look at the same data-input number.</li>
     <li><em>How many selects does an n-variable function need?</em> n, or n−1 with the last variable entered on the data lines (as here).</li>
@@ -518,8 +519,9 @@ document.documentElement.setAttribute('data-theme',m?'dark':'light')})();</scrip
     </table>
 
   <div class="formula-block">A&lt;B = A′B        A=B = A⊙B = AB + A′B′ (XNOR)        A&gt;B = AB′</div>
-  <p>Each K-map has a single 1 (or two diagonal 1s for A=B), so the expressions above are already minimal. Circuit: one NOT per input, two AND gates for A&lt;B and A&gt;B, and an XOR followed by a NOT (or an XNOR) for A=B.</p>
-  <h2>2-bit comparator — truth table (completed)</h2>
+  <p>Each K-map has a single 1 (or two diagonal 1s for A=B), so the expressions above are already minimal. Fig 4 shows the circuit: one NOT per input, two AND gates for A&lt;B and A&gt;B, and an XOR followed by a NOT (or an XNOR) for A=B.</p>
+  <div class="svg-wrap" id="fig-lab-cmp1"><div class="diagram-scroll" tabindex="0" role="region" aria-label="Scrollable diagram"><svg viewBox="0 0 456 318" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="1-bit comparator"><path d="M186,62.0 L220.0,62.0 A18.0,18.0 0 0 1 220.0,98.0 L186,98.0 Z" fill="#FFFFFF" stroke="#1C1E21" stroke-width="1.5"/><polyline points="68,71.0 186,71.0" stroke="#1C1E21" stroke-width="1.5" fill="none" stroke-linejoin="round"/><circle cx="68" cy="71.0" r="2.9" fill="#1C1E21" stroke="#1C1E21" stroke-width="0"/><polyline points="102,89.0 186,89.0" stroke="#1C1E21" stroke-width="1.5" fill="none" stroke-linejoin="round"/><circle cx="102" cy="89.0" r="2.9" fill="#1C1E21" stroke="#1C1E21" stroke-width="0"/><polyline points="238,80.0 396,80.0" stroke="#1C1E21" stroke-width="1.5" fill="none" stroke-linejoin="round"/><path d="M186,128.0 L220.0,128.0 A18.0,18.0 0 0 1 220.0,164.0 L186,164.0 Z" fill="#FFFFFF" stroke="#1C1E21" stroke-width="1.5"/><polyline points="34,137.0 186,137.0" stroke="#1C1E21" stroke-width="1.5" fill="none" stroke-linejoin="round"/><circle cx="34" cy="137.0" r="2.9" fill="#1C1E21" stroke="#1C1E21" stroke-width="0"/><polyline points="102,155.0 186,155.0" stroke="#1C1E21" stroke-width="1.5" fill="none" stroke-linejoin="round"/><circle cx="102" cy="155.0" r="2.9" fill="#1C1E21" stroke="#1C1E21" stroke-width="0"/><path d="M186,186.0 L220.0,186.0 A18.0,18.0 0 0 1 220.0,222.0 L186,222.0 Z" fill="#FFFFFF" stroke="#1C1E21" stroke-width="1.5"/><polyline points="68,195.0 186,195.0" stroke="#1C1E21" stroke-width="1.5" fill="none" stroke-linejoin="round"/><circle cx="68" cy="195.0" r="2.9" fill="#1C1E21" stroke="#1C1E21" stroke-width="0"/><polyline points="136,213.0 186,213.0" stroke="#1C1E21" stroke-width="1.5" fill="none" stroke-linejoin="round"/><circle cx="136" cy="213.0" r="2.9" fill="#1C1E21" stroke="#1C1E21" stroke-width="0"/><line x1="322" y1="165.0" x2="327.2" y2="165.0" stroke="#1C1E21" stroke-width="1.5" fill="none"/><line x1="322" y1="185.0" x2="327.2" y2="185.0" stroke="#1C1E21" stroke-width="1.5" fill="none"/><path d="M322,155.0 Q356.72,155.0 378,175.0 Q356.72,195.0 322,195.0 Q336.0,175.0 322,155.0" fill="#FFFFFF" stroke="#1C1E21" stroke-width="1.5"/><polyline points="238,146.0 308,146.0 308,165.0 322,165.0" stroke="#1C1E21" stroke-width="1.5" fill="none" stroke-linejoin="round"/><polyline points="238,204.0 308,204.0 308,185.0 322,185.0" stroke="#1C1E21" stroke-width="1.5" fill="none" stroke-linejoin="round"/><polyline points="378,175.0 396,175.0" stroke="#1C1E21" stroke-width="1.5" fill="none" stroke-linejoin="round"/><path d="M186,252.0 L220.0,252.0 A18.0,18.0 0 0 1 220.0,288.0 L186,288.0 Z" fill="#FFFFFF" stroke="#1C1E21" stroke-width="1.5"/><polyline points="34,261.0 186,261.0" stroke="#1C1E21" stroke-width="1.5" fill="none" stroke-linejoin="round"/><circle cx="34" cy="261.0" r="2.9" fill="#1C1E21" stroke="#1C1E21" stroke-width="0"/><polyline points="136,279.0 186,279.0" stroke="#1C1E21" stroke-width="1.5" fill="none" stroke-linejoin="round"/><circle cx="136" cy="279.0" r="2.9" fill="#1C1E21" stroke="#1C1E21" stroke-width="0"/><polyline points="238,270.0 396,270.0" stroke="#1C1E21" stroke-width="1.5" fill="none" stroke-linejoin="round"/><text x="404" y="85.0" text-anchor="start" font-size="15" font-weight="700" fill="#1D4E89" font-family="Inter,system-ui,sans-serif">A&lt;B</text><text x="404" y="180.0" text-anchor="start" font-size="15" font-weight="700" fill="#1D4E89" font-family="Inter,system-ui,sans-serif">A=B</text><text x="404" y="275.0" text-anchor="start" font-size="15" font-weight="700" fill="#1D4E89" font-family="Inter,system-ui,sans-serif">A&gt;B</text><polyline points="34,30 34,261.0" stroke="#1C1E21" stroke-width="1.5" fill="none" stroke-linejoin="round"/><text x="34" y="22" text-anchor="middle" font-size="14" font-weight="700" fill="#1C1E21" font-family="Inter,system-ui,sans-serif">A</text><polyline points="68,30 68,195.0" stroke="#93316B" stroke-width="1.5" fill="none" stroke-linejoin="round"/><text x="68" y="22" text-anchor="middle" font-size="14" font-weight="700" fill="#93316B" font-family="Inter,system-ui,sans-serif">A</text><line x1="63.8" y1="8.7" x2="72.2" y2="8.7" stroke="#93316B" stroke-width="1.1" fill="none"/><polyline points="102,30 102,155.0" stroke="#1C1E21" stroke-width="1.5" fill="none" stroke-linejoin="round"/><text x="102" y="22" text-anchor="middle" font-size="14" font-weight="700" fill="#1C1E21" font-family="Inter,system-ui,sans-serif">B</text><polyline points="136,30 136,279.0" stroke="#93316B" stroke-width="1.5" fill="none" stroke-linejoin="round"/><text x="136" y="22" text-anchor="middle" font-size="14" font-weight="700" fill="#93316B" font-family="Inter,system-ui,sans-serif">B</text><line x1="131.8" y1="8.7" x2="140.2" y2="8.7" stroke="#93316B" stroke-width="1.1" fill="none"/></svg></div><div class="cap">Fig 4. 1-bit comparator. A′ and B′ come from two NOT gates (7404). The A = B part is an XNOR, so it can also be built from one XOR (7486) and one NOT.</div></div>
+<h2>2-bit comparator — truth table (completed)</h2>
   <table>
     <tr><th>A<sub>1</sub></th><th>A<sub>0</sub></th><th>B<sub>1</sub></th><th>B<sub>0</sub></th><th>A&lt;B</th><th>A=B</th><th>A&gt;B</th></tr>
     <tr><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td></tr>
@@ -643,19 +645,15 @@ A&lt;B = A<sub>1</sub>′B<sub>1</sub> + A<sub>0</sub>′B<sub>1</sub>B<sub>0</s
 <text x="652.0" y="359.0" font-size="13" text-anchor="start" fill="#1C1E21" font-weight="600" font-family="JetBrains Mono, monospace">A &lt; B</text>
 <text x="600.0" y="290.0" font-size="9.5" text-anchor="middle" fill="#93316B" font-weight="500" font-family="JetBrains Mono, monospace">x<tspan dy="3" font-size="0.72em">1</tspan><tspan dy="-3">​</tspan> = XNOR(A<tspan dy="3" font-size="0.72em">1</tspan><tspan dy="-3">​</tspan>, B<tspan dy="3" font-size="0.72em">1</tspan><tspan dy="-3">​</tspan>) (net label)</text>
 </svg>
-    <div class="cap">Fig 3. 2-bit comparator, lab form (NAND + XNOR). x<sub>1</sub> = A<sub>1</sub>⊙B<sub>1</sub> is shown as a net label; it enables the lower-bit gates only when the MSBs are equal. Inputs and their complements run down the vertical rails.</div>
+    <div class="cap">Fig 5. 2-bit comparator, lab form (NAND + XNOR). x<sub>1</sub> = A<sub>1</sub>⊙B<sub>1</sub> is shown as a net label; it enables the lower-bit gates only when the MSBs are equal. Inputs and their complements run down the vertical rails.</div>
   </div>
 
   <div class="callout key">
     <span class="label">The two forms are the same function</span>
     The lab circuit and the minimal SOP of §2.3 were compared over all 16 input combinations and against the arithmetic comparison — identical in every row. Algebraically, x<sub>1</sub>·A<sub>0</sub>B<sub>0</sub>′ = A<sub>1</sub>B<sub>1</sub>A<sub>0</sub>B<sub>0</sub>′ + A<sub>1</sub>′B<sub>1</sub>′A<sub>0</sub>B<sub>0</sub>′; the first product is absorbed by A<sub>1</sub>A<sub>0</sub>B<sub>0</sub>′ and the second by A<sub>0</sub>B<sub>1</sub>′B<sub>0</sub>′, which gives the SOP form. The lab form is cheaper on ICs (it re-uses x<sub>1</sub>); the SOP form is what a K-map gives directly — quote the one the question asks for.
   </div>
-  <p><strong>Procedure and inference:</strong> as in the general procedure (§4.1); apply all 16 combinations of A<sub>1</sub>A<sub>0</sub>B<sub>1</sub>B<sub>0</sub> and check that exactly one LED is lit each time and that it agrees with the table. Inference: the three outputs are mutually exclusive and exhaustive, and the circuit correctly orders any two 2-bit numbers.</p>
-    <div class="callout key">
-    <span class="label">Related CIE / Theory Exam Questions</span>
-    <strong>CIE-I 2025–26 Q1.2 (2M, <code>ADLD-CIE1-2025-26-A1.2</code>):</strong> Give the truth table and circuit diagram for a 1-bit comparator. See <a href="../unit-2/#one-bit-comparator">Unit 2 §2.1</a> and <a href="../unit-2/#two-bit-comparator">Unit 2 §2.3</a>.
-  </div>
-<h2>Viva questions <span class="pill">added for revision — not in the manual</span></h2>
+  <p><strong>Procedure and inference:</strong> as in the <a href="#lab-overview">general procedure (§1.1)</a>; apply all 16 combinations of A<sub>1</sub>A<sub>0</sub>B<sub>1</sub>B<sub>0</sub> and check that exactly one LED is lit each time and that it agrees with the table. Inference: the three outputs are mutually exclusive and exhaustive, and the circuit correctly orders any two 2-bit numbers.</p>
+<h2>Viva questions</h2>
   <ol>
     <li><em>How many rows and K-maps for a 2-bit comparator?</em> 16 rows; three 4-variable K-maps (one per output).</li>
     <li><em>Which gate gives equality of two bits?</em> XNOR.</li>
@@ -784,17 +782,17 @@ A&lt;B = A<sub>1</sub>′B<sub>1</sub> + A<sub>0</sub>′B<sub>1</sub>B<sub>0</s
 <text x="380.0" y="348.0" font-size="10" text-anchor="middle" fill="#1C1E21" font-weight="500" font-family="JetBrains Mono, monospace">G1 = m2+m3+m4+m5  ← pins 10, 9, 4, 5</text>
 <text x="380.0" y="366.0" font-size="10" text-anchor="middle" fill="#1C1E21" font-weight="500" font-family="JetBrains Mono, monospace">G2 = B<tspan dy="3" font-size="0.72em">2</tspan><tspan dy="-3">​</tspan> (straight wire, no gate)</text>
 </svg>
-    <div class="cap">Fig 4. Exp 4A — binary to Gray with a 74139 used as a 3:8 decoder. B<sub>2</sub> drives one active-low enable and, through a 7404, the other; B<sub>1</sub>B<sub>0</sub> drive both address pairs; two 7420 NANDs collect the minterm lines.</div>
+    <div class="cap">Fig 6. Exp 4A — binary to Gray with a 74139 used as a 3:8 decoder. B<sub>2</sub> drives one active-low enable and, through a 7404, the other; B<sub>1</sub>B<sub>0</sub> drive both address pairs; two 7420 NANDs collect the minterm lines.</div>
   </div>
 
-  <p>Wiring in words: pins 2 &amp; 14 (A0a, A0b) ← B<sub>0</sub>; pins 3 &amp; 13 (A1a, A1b) ← B<sub>1</sub>; pin 15 (E<sub>b</sub>′) ← B<sub>2</sub> so that decoder b is enabled for B<sub>2</sub> = 0 (minterms 0–3 on pins 12, 11, 10, 9); pin 1 (E<sub>a</sub>′) ← B<sub>2</sub>′ (7404) so that decoder a is enabled for B<sub>2</sub> = 1 (minterms 4–7 on pins 4, 5, 6, 7); pin 16 ← V<sub>cc</sub>, pin 8 ← GND. The wiring was simulated for all eight inputs and gives exactly the table above.</p>
+  <p>Wiring in words: pins 2 &amp; 14 (A0a, A0b) ← B<sub>0</sub>; pins 3 &amp; 13 (A1a, A1b) ← B<sub>1</sub>; pin 15 (E<sub>b</sub>′) ← B<sub>2</sub> so that decoder b is enabled for B<sub>2</sub> = 0 (minterms 0–3 on pins 12, 11, 10, 9); pin 1 (E<sub>a</sub>′) ← B<sub>2</sub>′ (7404) so that decoder a is enabled for B<sub>2</sub> = 1 (minterms 4–7 on pins 4, 5, 6, 7); pin 16 ← V<sub>cc</sub>, pin 8 ← GND.</p>
   <div class="callout key">
     <span class="label">SOP and POS with a decoder (the manual's note)</span>
     "Realise the given SOP and POS expressions using the decoder." With <em>active-low</em> outputs: <strong>SOP → NAND</strong> of the lines of the minterms present (as above); <strong>POS → AND</strong> of the lines of the maxterms present, because the active-low line Y<sub>k</sub>′ is itself the maxterm M<sub>k</sub> = m<sub>k</sub>′. Example: G<sub>0</sub> = ΠM(0, 3, 4, 7) = Y<sub>0</sub>′·Y<sub>3</sub>′·Y<sub>4</sub>′·Y<sub>7</sub>′ (a 4-input AND, e.g. 7421); G<sub>1</sub> = ΠM(0, 1, 6, 7).
   </div>
   <div class="callout clarify">
-    <span class="label">Not in your materials — added for syllabus completeness</span>
-    The aim says "and vice-versa" (Gray → binary) but the manual shows no circuit or table for it. With inputs G<sub>2</sub>G<sub>1</sub>G<sub>0</sub> in place of B<sub>2</sub>B<sub>1</sub>B<sub>0</sub> the same hardware works with different NAND wiring: <strong>B<sub>2</sub> = G<sub>2</sub>, B<sub>1</sub> = G<sub>2</sub>⊕G<sub>1</sub> = Σm(2, 3, 4, 5), B<sub>0</sub> = G<sub>2</sub>⊕G<sub>1</sub>⊕G<sub>0</sub> = Σm(1, 2, 4, 7)</strong> (verified):
+    <span class="label">Gray to binary with the same hardware</span>
+    The aim says "and vice-versa" (Gray → binary) but the manual shows no circuit or table for it. With inputs G<sub>2</sub>G<sub>1</sub>G<sub>0</sub> in place of B<sub>2</sub>B<sub>1</sub>B<sub>0</sub> the same hardware works with different NAND wiring: <strong>B<sub>2</sub> = G<sub>2</sub>, B<sub>1</sub> = G<sub>2</sub>⊕G<sub>1</sub> = Σm(2, 3, 4, 5), B<sub>0</sub> = G<sub>2</sub>⊕G<sub>1</sub>⊕G<sub>0</sub> = Σm(1, 2, 4, 7)</strong>:
   </div>
   <table>
     <tr><th>G<sub>2</sub></th><th>G<sub>1</sub></th><th>G<sub>0</sub></th><th>B<sub>2</sub></th><th>B<sub>1</sub></th><th>B<sub>0</sub></th></tr>
@@ -905,10 +903,10 @@ A&lt;B = A<sub>1</sub>′B<sub>1</sub> + A<sub>0</sub>′B<sub>1</sub>B<sub>0</s
 <text x="478.0" y="77.0" font-size="9.5" text-anchor="start" fill="#93316B" font-weight="500" font-family="JetBrains Mono, monospace">f (pin 15)</text>
 <text x="478.0" y="99.0" font-size="9.5" text-anchor="start" fill="#93316B" font-weight="500" font-family="JetBrains Mono, monospace">g (pin 14)</text>
 </svg>
-    <div class="cap">Fig 5. Exp 4B — 7447 pin diagram and wiring: DCBA on pins 6, 2, 1, 7; LT′, BI′/RBO′, RBI′ (pins 3, 4, 5) and V<sub>cc</sub> (16) to +5 V; GND (8) to 0 V; outputs a–g on pins 13, 12, 11, 10, 9, 15, 14 to the display (anode to +5 V through a resistor).</div>
+    <div class="cap">Fig 7. Exp 4B — 7447 pin diagram and wiring: DCBA on pins 6, 2, 1, 7; LT′, BI′/RBO′, RBI′ (pins 3, 4, 5) and V<sub>cc</sub> (16) to +5 V; GND (8) to 0 V; outputs a–g on pins 13, 12, 11, 10, 9, 15, 14 to the display (anode to +5 V through a resistor).</div>
   </div>
 
-  <h3>Truth table (verified against the segment patterns)</h3>
+  <h3>Truth table (completed)</h3>
   <table>
     <tr><th>In D</th><th>In C</th><th>In B</th><th>In A</th><th>seg a</th><th>seg b</th><th>seg c</th><th>seg d</th><th>seg e</th><th>seg f</th><th>seg g</th><th>Digit</th><th>Segments ON</th></tr>
     <tr><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td><td>abcdef</td></tr>
@@ -923,7 +921,7 @@ A&lt;B = A<sub>1</sub>′B<sub>1</sub> + A<sub>0</sub>′B<sub>1</sub>B<sub>0</s
     <tr><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td><td>9</td><td>abcdfg</td></tr>
     </table>
 
-  <p>Each 7-bit row is the printed table of the manual, and was cross-checked against the set of segments that form each digit (a segment ON ⇒ output 0 on a common-anode display): all ten rows agree (digit 6 lights segment a, as the manual's table shows). Inference: for BCD inputs 0–9 the display shows the corresponding decimal digit; codes 1010–1111 are invalid for BCD and give meaningless patterns.</p>
+  <p>Each 7-bit row is the printed table of the manual, where output 0 means the segment is ON. <strong>On a real 7447 the digits 6 and 9 have no tail:</strong> segment a stays off for 6 and segment d stays off for 9. The wiring is still correct. Inference: for BCD inputs 0–9 the display shows the corresponding decimal digit; codes 1010–1111 are invalid for BCD and give meaningless patterns.</p>
   <h2>Part B — Encoder IC 74147 (decimal to BCD priority encoder)</h2>
   <p><strong>Aim:</strong> realise an encoder using the 74147. <strong>Theory.</strong> The 74HC/HCT147 is a <strong>9-input priority encoder</strong> (10-line-to-4-line): nine <strong>active-LOW</strong> inputs I1′–I9′ and four <strong>active-LOW</strong> outputs D′C′B′A′ giving the BCD code of the highest-priority active input (I9′ highest). When several inputs are active simultaneously the highest-numbered one wins. The decimal "0" is implied: when <em>all nine inputs are HIGH</em> all four outputs are HIGH (the complement of 0000). Because the outputs are active-low, the displayed code is the <strong>complement</strong> of the BCD digit — e.g. input I5′ low gives D′C′B′A′ = 1010, the complement of 0101.</p>
   <div class="svg-wrap">
@@ -987,7 +985,7 @@ A&lt;B = A<sub>1</sub>′B<sub>1</sub> + A<sub>0</sub>′B<sub>1</sub>B<sub>0</s
 <text x="500.0" y="120.0" font-size="10" text-anchor="start" fill="#5B6169" font-weight="500" font-family="JetBrains Mono, monospace">(D′C′B′A′) = complement of BCD</text>
 <text x="500.0" y="140.0" font-size="10" text-anchor="start" fill="#5B6169" font-weight="500" font-family="JetBrains Mono, monospace">No input LOW → 1111 (decimal 0)</text>
 </svg>
-    <div class="cap">Fig 6. Exp 4B — 74147 pin diagram (all pins active-LOW): inputs as printed in the manual: I4′–I8′ on pins 1–5, I1′, I2′, I3′ on pins 11, 12, 13 and I9′ on pin 10; outputs A′, B′, C′, D′ on pins 9, 7, 6, 14; V<sub>cc</sub> 16, GND 8, pin 15 NC. (Both of the manual's panels agree; check the datasheet of the IC in your kit if pin 10–13 behave differently.)</div>
+    <div class="cap">Fig 8. Exp 4B — 74147 pin diagram (all pins active-LOW): inputs as printed in the manual: I4′–I8′ on pins 1–5, I1′, I2′, I3′ on pins 11, 12, 13 and I9′ on pin 10; outputs A′, B′, C′, D′ on pins 9, 7, 6, 14; V<sub>cc</sub> 16, GND 8, pin 15 NC. (Both of the manual's panels agree; check the datasheet of the IC in your kit if pin 10–13 behave differently.)</div>
   </div>
 
   <table>
@@ -1005,11 +1003,7 @@ A&lt;B = A<sub>1</sub>′B<sub>1</sub> + A<sub>0</sub>′B<sub>1</sub>B<sub>0</s
     </table>
 
   <p>"×" = don't care (lower-priority inputs, any level); H/L = HIGH/LOW logic level. Generated from the definition "output = complement of the BCD code of the highest LOW input". Simultaneous inputs (I9′ and I3′ both LOW) give the code of I9, 0110. The general ideas — priority, valid/none-active case — are explained in <a href="../unit-2/#encoders">§3.2</a>.</p>
-    <div class="callout key">
-    <span class="label">Related CIE / Theory Exam Questions</span>
-    <strong>CIE-I 2025–26 Q5a (5M, <code>ADLD-CIE1-2025-26-B5a</code>):</strong> Design a 4-bit binary-to-Gray converter using a 4:16 NAND decoder with enable <code>E&prime;</code> (direct 4-bit extension of Exp 4A!) &middot; <strong>Q1.6 (1M) &amp; Q5b (5M):</strong> Maxterm generator &amp; decoder alarm circuits. See <a href="../unit-2/#decoders">Unit 2 §3.1</a> and <a href="../unit-2/#encoders">Unit 2 §3.2</a>.
-  </div>
-<h2>Viva questions <span class="pill">added for revision — not in the manual</span></h2>
+<h2>Viva questions</h2>
   <ol>
     <li><em>Why NAND gates after the 74139?</em> Its outputs are active-low, so a NAND of selected lines is an OR of minterms (De Morgan).</li>
     <li><em>How is the Gray code different from binary?</em> Only one bit changes between successive numbers; G<sub>n</sub> = B<sub>n</sub>, G<sub>i</sub> = B<sub>i+1</sub>⊕B<sub>i</sub>.</li>
@@ -1025,9 +1019,9 @@ A&lt;B = A<sub>1</sub>′B<sub>1</sub> + A<sub>0</sub>′B<sub>1</sub>B<sub>0</s
   <div class="section-head"><span class="tag">2.1</span><h1>Experiment 5 — Master-Slave JK Flip-Flop (NAND Gates &amp; IC 7476)</h1></div>
   <p class="section-sub">Building a race-free Master-Slave JK flip-flop from 9 NAND gates, testing IC 7476 with asynchronous Preset/Clear, and converting it to D and T flip-flops.</p>
 
-  <h2>Why Master-Slave? (The 30-Second Intuition)</h2>
-  <p>A plain level-triggered JK flip-flop has a famous bug: when <code>J = 1</code>, <code>K = 1</code>, and <code>CLK = 1</code>, the output <code>Q</code> toggles — and because <code>Q</code> feeds right back into the input NAND gates while the clock is still HIGH, it toggles <em>again and again</em> uncontrollably (the <strong>race-around condition</strong>; see <a href="../unit-2/#master-slave">Unit 2 §5.7</a>).</p>
-  <p>The <strong>Master-Slave</strong> trick solves this with an airlock: put <strong>two clocked latches back-to-back</strong> with an inverter on the clock. When <code>CLK = 1</code>, the <strong>Master</strong> opens and samples <code>J, K</code> while the <strong>Slave</strong> is locked shut (so <code>Q<sub>S</sub></code> cannot change yet — no feedback loop!). When <code>CLK</code> falls to <code>0</code>, the Master locks shut and the Slave opens to copy the Master's value to <code>Q<sub>S</sub></code>. Result: <strong>at most one toggle per clock pulse</strong>, appearing on the falling edge.</p>
+  <h2>Why master–slave?</h2>
+  <p>A plain level-triggered JK flip-flop has a problem: when <code>J = 1</code>, <code>K = 1</code>, and <code>CLK = 1</code>, the output <code>Q</code> toggles — and because <code>Q</code> feeds right back into the input NAND gates while the clock is still HIGH, it toggles <em>again and again</em> uncontrollably (the <strong>race-around condition</strong>; see <a href="../unit-2/#master-slave">Unit 2 §5.7</a>).</p>
+  <p>The <strong>Master-Slave</strong> trick solves this: put <strong>two clocked latches back-to-back</strong> with an inverter on the clock. When <code>CLK = 1</code>, the <strong>Master</strong> opens and samples <code>J, K</code> while the <strong>Slave</strong> is locked shut (so <code>Q<sub>S</sub></code> cannot change yet). When <code>CLK</code> falls to <code>0</code>, the Master locks shut and the Slave opens to copy the Master's value to <code>Q<sub>S</sub></code>. Result: <strong>at most one toggle per clock pulse</strong>, appearing on the falling edge.</p>
 
   <h2>Aim &amp; Components</h2>
   <p><strong>Aim:</strong> To realize and verify a Master-Slave JK Flip-Flop using NAND gates (<code>7410</code>, <code>7400</code>) and using the dedicated dual-JK IC <code>7476</code>, and to realize D and T flip-flops from it. <strong>Components:</strong> IC <code>7410</code> (triple 3-input NAND) ×2 (uses all 6 gates), IC <code>7400</code> (quad 2-input NAND) ×1 (uses 3 gates), IC <code>7476</code> ×1, digital trainer kit and ~35 patch cords.</p>
@@ -1136,20 +1130,20 @@ A&lt;B = A<sub>1</sub>′B<sub>1</sub> + A<sub>0</sub>′B<sub>1</sub>B<sub>0</s
 
       <!-- Labels -->
       <text x="16" y="92" font-size="12" fill="#1C1E21" font-weight="700" font-family="JetBrains Mono, monospace">J</text>
-      <text x="12" y="146" font-size="11" fill="#A66A0D" font-weight="700" font-family="JetBrains Mono, monospace">CLK</text>
+      <text x="26" y="136" font-size="11" fill="#A66A0D" font-weight="700" font-family="JetBrains Mono, monospace">CLK</text>
       <text x="16" y="201" font-size="12" fill="#1C1E21" font-weight="700" font-family="JetBrains Mono, monospace">K</text>
       <text x="345" y="81" font-size="10.5" fill="#4C3F91" font-weight="600" font-family="JetBrains Mono, monospace">Qm</text>
       <text x="345" y="212" font-size="10.5" fill="#4C3F91" font-weight="600" font-family="JetBrains Mono, monospace">Qm'</text>
-      <text x="646" y="56" font-size="11" fill="#1D4E89" font-weight="700" font-family="JetBrains Mono, monospace">Pr' (active-LOW)</text>
-      <text x="646" y="230" font-size="11" fill="#93316B" font-weight="700" font-family="JetBrains Mono, monospace">Cr' (active-LOW)</text>
+      <text x="646" y="56" font-size="11" fill="#1D4E89" font-weight="700" font-family="JetBrains Mono, monospace">Pr'</text>
+      <text x="646" y="230" font-size="11" fill="#93316B" font-weight="700" font-family="JetBrains Mono, monospace">Cr'</text>
       <text x="748" y="82" font-size="12" fill="#12796F" font-weight="700" font-family="JetBrains Mono, monospace">Qs</text>
       <text x="748" y="212" font-size="12" fill="#93316B" font-weight="700" font-family="JetBrains Mono, monospace">Qs'</text>
     </svg>
-    <div class="cap">Fig 7. Master-Slave JK Flip-Flop built from 6× 3-input NAND gates (2× IC 7410) and 3× 2-input NAND gates (1× IC 7400). Tie both Pr&prime; and Cr&prime; to +5 V (HIGH) for normal clocked operation.</div>
+    <div class="cap">Fig 9. Master-Slave JK Flip-Flop built from 6× 3-input NAND gates (2× IC 7410) and 3× 2-input NAND gates (1× IC 7400). Tie both Pr&prime; and Cr&prime; to +5 V (HIGH) for normal clocked operation.</div>
   </div>
 
   <h2>IC 7476 Pinout (Dual JK Flip-Flop)</h2>
-  <p>The manual also lists <code>IC 7476</code> — two independent negative-edge-triggered / master-slave JK flip-flops in one 16-pin chip. Watch the non-standard power pins: <strong>V<sub>cc</sub> = pin 5</strong>, <strong>GND = pin 13</strong>!</p>
+  <p>The manual also lists <code>IC 7476</code> — two independent negative-edge-triggered / master-slave JK flip-flops in one 16-pin chip. Watch the non-standard power pins: <strong>V<sub>cc</sub> = pin 5</strong>, <strong>GND = pin 13</strong>.</p>
   <div class="svg-wrap">
     <svg viewBox="0 0 740 205" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="IC 7476 16-pin DIP pinout diagram">
       <rect x="90" y="55" width="560" height="90" rx="6" fill="#EEECF7" stroke="#4C3F91" stroke-width="2"/>
@@ -1177,7 +1171,7 @@ A&lt;B = A<sub>1</sub>′B<sub>1</sub> + A<sub>0</sub>′B<sub>1</sub>B<sub>0</s
         <line x1="615" y1="145" x2="615" y2="162" stroke="#5B6169" stroke-width="1.5"/><text x="615" y="178" fill="#1D4E89">8: CLR2'</text>
       </g>
     </svg>
-    <div class="cap">Fig 8. IC 7476 pin configuration (top view, notch on the left). Note that the manual's p. 12 diagram labels FF1's J/K as J0/K0 and FF2's as J1/K1; pins are identical.</div>
+    <div class="cap">Fig 10. IC 7476 pin configuration (top view, notch on the left). Note that the manual's p. 12 diagram labels FF1's J/K as J0/K0 and FF2's as J1/K1; pins are identical.</div>
   </div>
 
   <h2>Completed Truth Table (with Asynchronous Preset &amp; Clear)</h2>
@@ -1197,15 +1191,12 @@ A&lt;B = A<sub>1</sub>′B<sub>1</sub> + A<sub>0</sub>′B<sub>1</sub>B<sub>0</s
     <li><strong>D Flip-Flop from MS-JK:</strong> Connect <code>J = D</code> and <code>K = D&prime;</code> (via one spare NAND gate of <code>7400</code> wired as an inverter). Then <code>D = 0 → J=0, K=1 → Q<sub>n+1</sub> = 0</code>; <code>D = 1 → J=1, K=0 → Q<sub>n+1</sub> = 1</code>.</li>
     <li><strong>T Flip-Flop from MS-JK:</strong> Tie <code>J = K = T</code>. Then <code>T = 0 → Hold (Q<sub>n</sub>)</code>; <code>T = 1 → Toggle (Q&prime;<sub>n</sub>)</code>.</li>
   </ul>
+  <div class="svg-wrap" id="fig-lab-dt"><p class="diagram-hint">Swipe or scroll sideways to read the full diagram.</p><div class="diagram-scroll wide" tabindex="0" role="region" aria-label="Scrollable diagram"><svg viewBox="0 0 600 176" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="D flip-flop and T flip-flop made from a JK flip-flop"><rect x="170" y="30" width="84" height="110" rx="4" fill="#E4F3F0" stroke="#12796F" stroke-width="1.6"/><text x="184" y="59" text-anchor="middle" font-size="14" font-weight="700" fill="#1C1E21" font-family="Inter,system-ui,sans-serif">J</text><text x="184" y="125" text-anchor="middle" font-size="14" font-weight="700" fill="#1C1E21" font-family="Inter,system-ui,sans-serif">K</text><text x="240" y="59" text-anchor="middle" font-size="14" font-weight="700" fill="#1C1E21" font-family="Inter,system-ui,sans-serif">Q</text><text x="240" y="125" text-anchor="middle" font-size="14" font-weight="700" fill="#1C1E21" font-family="Inter,system-ui,sans-serif">Q</text><line x1="235.8" y1="111.7" x2="244.2" y2="111.7" stroke="#1C1E21" stroke-width="1.1" fill="none"/><line x1="254" y1="54" x2="280" y2="54" stroke="#1C1E21" stroke-width="1.5" fill="none"/><line x1="254" y1="120" x2="280" y2="120" stroke="#1C1E21" stroke-width="1.5" fill="none"/><polyline points="170,80 181,87 170,94" stroke="#4C3F91" stroke-width="1.8" fill="none" stroke-linejoin="round"/><circle cx="166" cy="87" r="4" fill="#FFFFFF" stroke="#4C3F91" stroke-width="1.6"/><line x1="140" y1="87" x2="162" y2="87" stroke="#4C3F91" stroke-width="1.6" fill="none"/><text x="136" y="91" text-anchor="end" font-size="12" font-weight="700" fill="#4C3F91" font-family="Inter,system-ui,sans-serif">CLK</text><line x1="40" y1="54" x2="170" y2="54" stroke="#1C1E21" stroke-width="1.5" fill="none"/><text x="32" y="59" text-anchor="end" font-size="15" font-weight="700" fill="#1C1E21" font-family="Inter,system-ui,sans-serif">D</text><line x1="70" y1="54" x2="70" y2="120" stroke="#1C1E21" stroke-width="1.5" fill="none"/><circle cx="70" cy="54" r="2.6" fill="#1C1E21" stroke="#1C1E21" stroke-width="0"/><line x1="70" y1="120" x2="96" y2="120" stroke="#1C1E21" stroke-width="1.5" fill="none"/><polygon points="96,108 120,120.0 96,132" fill="#FFFFFF" stroke="#1C1E21" stroke-width="1.4"/><circle cx="123.5" cy="120.0" r="3.5" fill="#FFFFFF" stroke="#1C1E21" stroke-width="1.4"/><line x1="127" y1="120" x2="170" y2="120" stroke="#1C1E21" stroke-width="1.5" fill="none"/><text x="112" y="150" text-anchor="middle" font-size="12" font-weight="400" fill="#5B6169" font-family="Inter,system-ui,sans-serif">NOT</text><text x="212" y="164" text-anchor="middle" font-size="13" font-weight="700" fill="#12796F" font-family="Inter,system-ui,sans-serif">D flip-flop: J = D, K = D′</text><rect x="480" y="30" width="84" height="110" rx="4" fill="#E4F3F0" stroke="#12796F" stroke-width="1.6"/><text x="494" y="59" text-anchor="middle" font-size="14" font-weight="700" fill="#1C1E21" font-family="Inter,system-ui,sans-serif">J</text><text x="494" y="125" text-anchor="middle" font-size="14" font-weight="700" fill="#1C1E21" font-family="Inter,system-ui,sans-serif">K</text><text x="550" y="59" text-anchor="middle" font-size="14" font-weight="700" fill="#1C1E21" font-family="Inter,system-ui,sans-serif">Q</text><text x="550" y="125" text-anchor="middle" font-size="14" font-weight="700" fill="#1C1E21" font-family="Inter,system-ui,sans-serif">Q</text><line x1="545.8" y1="111.7" x2="554.2" y2="111.7" stroke="#1C1E21" stroke-width="1.1" fill="none"/><line x1="564" y1="54" x2="590" y2="54" stroke="#1C1E21" stroke-width="1.5" fill="none"/><line x1="564" y1="120" x2="590" y2="120" stroke="#1C1E21" stroke-width="1.5" fill="none"/><polyline points="480,80 491,87 480,94" stroke="#4C3F91" stroke-width="1.8" fill="none" stroke-linejoin="round"/><circle cx="476" cy="87" r="4" fill="#FFFFFF" stroke="#4C3F91" stroke-width="1.6"/><line x1="450" y1="87" x2="472" y2="87" stroke="#4C3F91" stroke-width="1.6" fill="none"/><text x="446" y="91" text-anchor="end" font-size="12" font-weight="700" fill="#4C3F91" font-family="Inter,system-ui,sans-serif">CLK</text><line x1="350" y1="54" x2="480" y2="54" stroke="#1C1E21" stroke-width="1.5" fill="none"/><text x="342" y="59" text-anchor="end" font-size="15" font-weight="700" fill="#1C1E21" font-family="Inter,system-ui,sans-serif">T</text><line x1="380" y1="54" x2="380" y2="120" stroke="#1C1E21" stroke-width="1.5" fill="none"/><circle cx="380" cy="54" r="2.6" fill="#1C1E21" stroke="#1C1E21" stroke-width="0"/><line x1="380" y1="120" x2="480" y2="120" stroke="#1C1E21" stroke-width="1.5" fill="none"/><text x="522" y="164" text-anchor="middle" font-size="13" font-weight="700" fill="#12796F" font-family="Inter,system-ui,sans-serif">T flip-flop: J = K = T</text></svg></div><div class="cap">Fig 11. D and T flip-flops from a master–slave JK flip-flop. Keep Pr′ = Cr′ = 1.</div></div><h3>Procedure</h3>
+<ol class="steps"><li>Connect the NAND circuit as shown, or use one half of the 7476. Remember the 7476 power pins: 5 and 13.</li><li>Keep Pr′ and Cr′ at logic 1.</li><li>Set J and K, give one clock pulse and note Q. Do this for JK = 00, 01, 10 and 11.</li><li>Now make Pr′ = 0 with Cr′ = 1, then Cr′ = 0 with Pr′ = 1, and note that Q changes without a clock pulse.</li><li>Connect the D and T forms above and check each one.</li></ol>
 
-  <p><strong>Inference:</strong> The Master-Slave JK flip-flop cleanly eliminates the race-around condition by isolating the slave from the master while <code>CLK = 1</code> and transferring the state only on the <code>1 → 0</code> falling clock transition.</p>
+  <p><strong>Inference:</strong> The Master-Slave JK flip-flop eliminates the race-around condition by isolating the slave from the master while <code>CLK = 1</code> and transferring the state only on the <code>1 → 0</code> falling clock transition.</p>
 
-  <div class="callout key">
-    <span class="label">Related CIE / Theory Exam Questions</span>
-    <strong>CIE-II 2025–26 Q2a (5M, <code>ADLD-CIE2-2025-26-B2a</code>):</strong> Describe the working principle of a JK master-slave flip-flop with waveforms and explain why it eliminates race-around &middot; <strong>Q2b (5M, <code>ADLD-CIE2-2025-26-B2b</code>):</strong> Characteristic equations of JK &amp; D FF and D→JK conversion &middot; <strong>Q1.2 (1M) &amp; Q1.3 (2M):</strong> JK excitation &amp; feedback output trace. See <a href="../unit-2/#master-slave">Unit 2 §5.7</a> and the <a href="#question-bank">Question Bank</a>.
-  </div>
-
-  <h2>Viva questions <span class="pill">added for revision</span></h2>
+  <h2>Viva questions</h2>
   <ol>
     <li><em>Why do we keep Pr&prime; = 1 and Cr&prime; = 1 during normal operation?</em> They are active-LOW asynchronous overrides; pulling either LOW forces Q immediately regardless of the clock.</li>
     <li><em>What is the "1s catching" problem in a pulse-triggered Master-Slave JK FF?</em> Because the master is transparent during the entire <code>CLK = 1</code> half-cycle, a brief glitch on J or K while <code>CLK = 1</code> gets latched into the master and transferred to the slave at the falling edge.</li>
@@ -1220,13 +1211,13 @@ A&lt;B = A<sub>1</sub>′B<sub>1</sub> + A<sub>0</sub>′B<sub>1</sub>B<sub>0</s
   <div class="section-head"><span class="tag">2.2</span><h1>Experiment 6A — Up/Down &amp; Presettable Counters (IC 74192)</h1></div>
   <p class="section-sub">Using the synchronous decade up/down counter IC 74192 for Mod-10 counting, presettable Mod-6 Up (2→7), presettable Mod-4 Down (8→5), and multi-stage cascading.</p>
 
-  <h2>How IC 74192 Works (The Mental Model)</h2>
+  <h2>How IC 74192 works</h2>
   <p><code>IC 74192</code> is a <strong>4-bit synchronous BCD (decade, 0–9) Up/Down counter</strong>. Instead of one clock and a direction switch, it has <strong>two separate clock pins</strong>:</p>
   <ul>
     <li><strong>Count UP:</strong> Hold <code>CLK DOWN = 1</code> and apply rising-edge mono-pulses (<code>↑</code>) to <code>CLK UP</code> (pin 5). Counts <code>0 → 1 → … → 9 → 0</code>.</li>
     <li><strong>Count DOWN:</strong> Hold <code>CLK UP = 1</code> and apply rising-edge mono-pulses (<code>↑</code>) to <code>CLK DOWN</code> (pin 4). Counts <code>9 → 8 → … → 0 → 9</code>.</li>
     <li><strong>Asynchronous Clear (<code>CLR</code>, pin 14):</strong> <strong>Active-HIGH!</strong> Setting <code>CLR = 1</code> immediately forces <code>Q<sub>3</sub>Q<sub>2</sub>Q<sub>1</sub>Q<sub>0</sub> = 0000</code>, overriding LOAD&prime; and both clocks. Keep <code>CLR = 0</code> to count.</li>
-    <li><strong>Asynchronous Parallel Load (<code>LOAD&prime;</code>, pin 11):</strong> <strong>Active-LOW!</strong> Setting <code>LOAD&prime; = 0</code> (with <code>CLR = 0</code>) immediately copies the 4-bit preset number <code>P<sub>3</sub>P<sub>2</sub>P<sub>1</sub>P<sub>0</sub></code> onto <code>Q<sub>3</sub>Q<sub>2</sub>Q<sub>1</sub>Q<sub>0</sub></code>. That's how we build any custom Mod-N range!</li>
+    <li><strong>Asynchronous Parallel Load (<code>LOAD&prime;</code>, pin 11):</strong> <strong>Active-LOW!</strong> Setting <code>LOAD&prime; = 0</code> (with <code>CLR = 0</code>) immediately copies the 4-bit preset number <code>P<sub>3</sub>P<sub>2</sub>P<sub>1</sub>P<sub>0</sub></code> onto <code>Q<sub>3</sub>Q<sub>2</sub>Q<sub>1</sub>Q<sub>0</sub></code>. This lets us start a count from any number.</li>
   </ul>
 
   <h2>Aim &amp; Components</h2>
@@ -1259,10 +1250,10 @@ A&lt;B = A<sub>1</sub>′B<sub>1</sub> + A<sub>0</sub>′B<sub>1</sub>B<sub>0</s
         <line x1="615" y1="145" x2="615" y2="162" stroke="#93316B" stroke-width="2"/><text x="615" y="178" fill="#93316B" font-weight="700">8: GND</text>
       </g>
     </svg>
-    <div class="cap">Fig 9. IC 74192 pin diagram. BO&prime; (pin 13) = Borrow output (active-LOW at count 0 on CLKD LOW); CO&prime; (pin 12) = Carry output (active-LOW at count 9 on CLKU LOW).</div>
+    <div class="cap">Fig 12. IC 74192 pin diagram. BO&prime; (pin 13) = Borrow output (active-LOW at count 0 on CLKD LOW); CO&prime; (pin 12) = Carry output (active-LOW at count 9 on CLKU LOW).</div>
   </div>
 
-  <h2>Mode Control Table (Corrected)</h2>
+  <h2>Mode control table</h2>
   <table>
     <tr><th>LOAD&prime; (pin 11)</th><th>CLR (pin 14)</th><th>CLK UP (pin 5)</th><th>CLK DOWN (pin 4)</th><th>Mode / Output</th></tr>
     <tr><td>X</td><td><strong>1</strong></td><td>X</td><td>X</td><td><strong>Clear to 0000</strong> (asynchronous)</td></tr>
@@ -1278,99 +1269,20 @@ A&lt;B = A<sub>1</sub>′B<sub>1</sub> + A<sub>0</sub>′B<sub>1</sub>B<sub>0</s
   </div>
 
   <h2>Presettable Mod-6 Up (2 → 7) &amp; Mod-4 Down (8 → 5) Circuits</h2>
-  <p>The trick for any custom range <code>[start … end]</code> is: <strong>tie the preset inputs <code>P<sub>3</sub>..P<sub>0</sub></code> to <code>start</code></strong>, and use a <strong>4-input NAND gate (IC 7420) + inverters (IC 7404)</strong> to detect the <em>first forbidden state right past <code>end</code></em>. The instant that state appears, the NAND output drops LOW, pulsing <code>LOAD&prime;</code> (pin 11) and reloading <code>start</code> asynchronously!</p>
-  <div class="svg-wrap">
-    <svg viewBox="0 0 820 265" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="IC 74192 Presettable Mod-6 Up and Mod-4 Down Counter circuits">
-      <!-- LEFT: Mod-6 Up (2 to 7) -->
-      <text x="200" y="22" font-size="12.5" text-anchor="middle" fill="#4C3F91" font-weight="700" font-family="Inter, sans-serif">Mod-6 Up Counter (counts 2 → 3 → 4 → 5 → 6 → 7)</text>
-      <rect x="115" y="42" width="120" height="105" rx="6" fill="#EEECF7" stroke="#4C3F91" stroke-width="1.8"/>
-      <text x="175" y="92" font-size="13" text-anchor="middle" fill="#4C3F91" font-weight="700" font-family="JetBrains Mono, monospace">IC 74192</text>
-      <text x="175" y="109" font-size="9.5" text-anchor="middle" fill="#5B6169" font-family="JetBrains Mono, monospace">CLR=0, CLKD=1</text>
-      <!-- Presets P3..P0 = 0010 -->
-      <g font-family="JetBrains Mono, monospace" font-size="10">
-        <text x="55" y="61" fill="#1C1E21">P3 = 0</text><line x1="95" y1="57" x2="115" y2="57" stroke="#1C1E21" stroke-width="1.4"/>
-        <text x="55" y="81" fill="#1C1E21">P2 = 0</text><line x1="95" y1="77" x2="115" y2="77" stroke="#1C1E21" stroke-width="1.4"/>
-        <text x="55" y="101" fill="#1D4E89" font-weight="700">P1 = 1</text><line x1="95" y1="97" x2="115" y2="97" stroke="#1D4E89" stroke-width="1.4"/>
-        <text x="55" y="121" fill="#1C1E21">P0 = 0</text><line x1="95" y1="117" x2="115" y2="117" stroke="#1C1E21" stroke-width="1.4"/>
-        <text x="35" y="92" fill="#4C3F91" font-weight="700">2</text>
-        <!-- Outputs Q3..Q0 -->
-        <line x1="235" y1="57" x2="365" y2="57" stroke="#12796F" stroke-width="1.5"/><text x="242" y="53" fill="#12796F">Q3</text>
-        <line x1="235" y1="77" x2="365" y2="77" stroke="#1C1E21" stroke-width="1.4"/><text x="242" y="73" fill="#5B6169">Q2</text>
-        <line x1="235" y1="97" x2="365" y2="97" stroke="#1C1E21" stroke-width="1.4"/><text x="242" y="93" fill="#5B6169">Q1</text>
-        <line x1="235" y1="117" x2="365" y2="117" stroke="#1C1E21" stroke-width="1.4"/><text x="242" y="113" fill="#5B6169">Q0</text>
-      </g>
-      <!-- Taps down to 7420 NAND (detect 1000 = 8) -->
-      <g fill="none" stroke="#1C1E21" stroke-width="1.3">
-        <line x1="275" y1="57" x2="275" y2="178"/>
-        <line x1="300" y1="77" x2="300" y2="178"/>
-        <line x1="325" y1="97" x2="325" y2="178"/>
-        <line x1="350" y1="117" x2="350" y2="178"/>
-      </g>
-      <!-- NOT bubbles on Q2, Q1, Q0 -->
-      <circle cx="300" cy="166" r="5" fill="#F7EEDD" stroke="#A66A0D" stroke-width="1.4"/>
-      <circle cx="325" cy="166" r="5" fill="#F7EEDD" stroke="#A66A0D" stroke-width="1.4"/>
-      <circle cx="350" cy="166" r="5" fill="#F7EEDD" stroke="#A66A0D" stroke-width="1.4"/>
-      <!-- 7420 NAND box -->
-      <rect x="262" y="178" width="100" height="36" rx="6" fill="#FFFFFF" stroke="#93316B" stroke-width="1.6"/>
-      <circle cx="312" cy="218" r="4" fill="#FFFFFF" stroke="#93316B" stroke-width="1.6"/>
-      <text x="312" y="196" font-size="10.5" text-anchor="middle" fill="#93316B" font-weight="700" font-family="JetBrains Mono, monospace">7420 NAND</text>
-      <text x="312" y="209" font-size="8.5" text-anchor="middle" fill="#5B6169" font-family="JetBrains Mono, monospace">detect 8 (1000)</text>
-      <polyline points="312,222 312,240 175,240 175,147" fill="none" stroke="#93316B" stroke-width="1.6"/>
-      <text x="175" y="255" font-size="10" text-anchor="middle" fill="#93316B" font-weight="600" font-family="JetBrains Mono, monospace">LOAD' (pin 11) ← (Q3·Q2'·Q1'·Q0')'</text>
+  <p>The trick for any custom range <code>[start … end]</code> is: <strong>tie the preset inputs <code>P<sub>3</sub>..P<sub>0</sub></code> to <code>start</code></strong>, and use a <strong>4-input NAND gate (IC 7420) + inverters (IC 7404)</strong> to detect the <em>first forbidden state right past <code>end</code></em>. The instant that state appears, the NAND output drops LOW, pulsing <code>LOAD&prime;</code> (pin 11) and reloading <code>start</code> at once.</p>
+  <div class="svg-wrap" id="fig-lab-preset"><p class="diagram-hint">Swipe or scroll sideways to read the full diagram.</p><div class="diagram-scroll wide" tabindex="0" role="region" aria-label="Scrollable diagram"><svg viewBox="0 0 860 334" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Presettable up and down counters with IC 74192"><text x="200" y="20" text-anchor="middle" font-size="14" font-weight="700" fill="#4C3F91" font-family="Inter,system-ui,sans-serif">Mod-6 up counter: 2 to 7</text><rect x="120" y="36" width="130" height="196" rx="4" fill="#EEECF7" stroke="#4C3F91" stroke-width="1.7"/><text x="185" y="136" text-anchor="middle" font-size="14" font-weight="700" fill="#4C3F91" font-family="Inter,system-ui,sans-serif">IC 74192</text><line x1="80" y1="58" x2="120" y2="58" stroke="#1C1E21" stroke-width="1.5" fill="none"/><text x="136" y="63" text-anchor="middle" font-size="13" font-weight="700" fill="#1C1E21" font-family="Inter,system-ui,sans-serif">P<tspan dy="3" font-size="9.4">3</tspan></text><text x="114" y="53" text-anchor="end" font-size="11" font-weight="600" fill="#5B6169" font-family="Inter,system-ui,sans-serif">9</text><text x="72" y="63" text-anchor="end" font-size="14" font-weight="700" fill="#1D4E89" font-family="Inter,system-ui,sans-serif">0</text><line x1="250" y1="58" x2="384" y2="58" stroke="#1C1E21" stroke-width="1.5" fill="none"/><text x="234" y="63" text-anchor="middle" font-size="13" font-weight="700" fill="#1C1E21" font-family="Inter,system-ui,sans-serif">Q<tspan dy="3" font-size="9.4">3</tspan></text><text x="256" y="53" text-anchor="start" font-size="11" font-weight="600" fill="#5B6169" font-family="Inter,system-ui,sans-serif">7</text><text x="400" y="63" text-anchor="middle" font-size="13" font-weight="700" fill="#12796F" font-family="Inter,system-ui,sans-serif">Q<tspan dy="3" font-size="9.4">3</tspan></text><circle cx="290" cy="58" r="2.6" fill="#1C1E21" stroke="#1C1E21" stroke-width="0"/><line x1="290" y1="58" x2="290" y2="250" stroke="#1C1E21" stroke-width="1.5" fill="none"/><line x1="80" y1="82" x2="120" y2="82" stroke="#1C1E21" stroke-width="1.5" fill="none"/><text x="136" y="87" text-anchor="middle" font-size="13" font-weight="700" fill="#1C1E21" font-family="Inter,system-ui,sans-serif">P<tspan dy="3" font-size="9.4">2</tspan></text><text x="114" y="77" text-anchor="end" font-size="11" font-weight="600" fill="#5B6169" font-family="Inter,system-ui,sans-serif">10</text><text x="72" y="87" text-anchor="end" font-size="14" font-weight="700" fill="#1D4E89" font-family="Inter,system-ui,sans-serif">0</text><line x1="250" y1="82" x2="384" y2="82" stroke="#1C1E21" stroke-width="1.5" fill="none"/><text x="234" y="87" text-anchor="middle" font-size="13" font-weight="700" fill="#1C1E21" font-family="Inter,system-ui,sans-serif">Q<tspan dy="3" font-size="9.4">2</tspan></text><text x="256" y="77" text-anchor="start" font-size="11" font-weight="600" fill="#5B6169" font-family="Inter,system-ui,sans-serif">6</text><text x="400" y="87" text-anchor="middle" font-size="13" font-weight="700" fill="#12796F" font-family="Inter,system-ui,sans-serif">Q<tspan dy="3" font-size="9.4">2</tspan></text><circle cx="316" cy="82" r="2.6" fill="#1C1E21" stroke="#1C1E21" stroke-width="0"/><line x1="316" y1="82" x2="316" y2="240" stroke="#1C1E21" stroke-width="1.5" fill="none"/><circle cx="316" cy="245" r="5" fill="#F7EEDD" stroke="#A66A0D" stroke-width="1.6"/><line x1="80" y1="106" x2="120" y2="106" stroke="#1C1E21" stroke-width="1.5" fill="none"/><text x="136" y="111" text-anchor="middle" font-size="13" font-weight="700" fill="#1C1E21" font-family="Inter,system-ui,sans-serif">P<tspan dy="3" font-size="9.4">1</tspan></text><text x="114" y="101" text-anchor="end" font-size="11" font-weight="600" fill="#5B6169" font-family="Inter,system-ui,sans-serif">1</text><text x="72" y="111" text-anchor="end" font-size="14" font-weight="700" fill="#1D4E89" font-family="Inter,system-ui,sans-serif">1</text><line x1="250" y1="106" x2="384" y2="106" stroke="#1C1E21" stroke-width="1.5" fill="none"/><text x="234" y="111" text-anchor="middle" font-size="13" font-weight="700" fill="#1C1E21" font-family="Inter,system-ui,sans-serif">Q<tspan dy="3" font-size="9.4">1</tspan></text><text x="256" y="101" text-anchor="start" font-size="11" font-weight="600" fill="#5B6169" font-family="Inter,system-ui,sans-serif">2</text><text x="400" y="111" text-anchor="middle" font-size="13" font-weight="700" fill="#12796F" font-family="Inter,system-ui,sans-serif">Q<tspan dy="3" font-size="9.4">1</tspan></text><circle cx="342" cy="106" r="2.6" fill="#1C1E21" stroke="#1C1E21" stroke-width="0"/><line x1="342" y1="106" x2="342" y2="240" stroke="#1C1E21" stroke-width="1.5" fill="none"/><circle cx="342" cy="245" r="5" fill="#F7EEDD" stroke="#A66A0D" stroke-width="1.6"/><line x1="80" y1="130" x2="120" y2="130" stroke="#1C1E21" stroke-width="1.5" fill="none"/><text x="136" y="135" text-anchor="middle" font-size="13" font-weight="700" fill="#1C1E21" font-family="Inter,system-ui,sans-serif">P<tspan dy="3" font-size="9.4">0</tspan></text><text x="114" y="125" text-anchor="end" font-size="11" font-weight="600" fill="#5B6169" font-family="Inter,system-ui,sans-serif">15</text><text x="72" y="135" text-anchor="end" font-size="14" font-weight="700" fill="#1D4E89" font-family="Inter,system-ui,sans-serif">0</text><line x1="250" y1="130" x2="384" y2="130" stroke="#1C1E21" stroke-width="1.5" fill="none"/><text x="234" y="135" text-anchor="middle" font-size="13" font-weight="700" fill="#1C1E21" font-family="Inter,system-ui,sans-serif">Q<tspan dy="3" font-size="9.4">0</tspan></text><text x="256" y="125" text-anchor="start" font-size="11" font-weight="600" fill="#5B6169" font-family="Inter,system-ui,sans-serif">3</text><text x="400" y="135" text-anchor="middle" font-size="13" font-weight="700" fill="#12796F" font-family="Inter,system-ui,sans-serif">Q<tspan dy="3" font-size="9.4">0</tspan></text><circle cx="368" cy="130" r="2.6" fill="#1C1E21" stroke="#1C1E21" stroke-width="0"/><line x1="368" y1="130" x2="368" y2="240" stroke="#1C1E21" stroke-width="1.5" fill="none"/><circle cx="368" cy="245" r="5" fill="#F7EEDD" stroke="#A66A0D" stroke-width="1.6"/><line x1="80" y1="162" x2="120" y2="162" stroke="#4C3F91" stroke-width="1.5" fill="none"/><text x="127" y="167" text-anchor="start" font-size="12.5" font-weight="700" fill="#1C1E21" font-family="Inter,system-ui,sans-serif">UP</text><text x="114" y="157" text-anchor="end" font-size="11" font-weight="600" fill="#5B6169" font-family="Inter,system-ui,sans-serif">5</text><text x="72" y="167" text-anchor="end" font-size="13" font-weight="700" fill="#4C3F91" font-family="Inter,system-ui,sans-serif">pulses</text><line x1="80" y1="186" x2="120" y2="186" stroke="#4C3F91" stroke-width="1.5" fill="none"/><text x="127" y="191" text-anchor="start" font-size="12.5" font-weight="700" fill="#1C1E21" font-family="Inter,system-ui,sans-serif">DOWN</text><text x="114" y="181" text-anchor="end" font-size="11" font-weight="600" fill="#5B6169" font-family="Inter,system-ui,sans-serif">4</text><text x="72" y="191" text-anchor="end" font-size="13" font-weight="700" fill="#1D4E89" font-family="Inter,system-ui,sans-serif">1</text><line x1="80" y1="210" x2="120" y2="210" stroke="#4C3F91" stroke-width="1.5" fill="none"/><text x="127" y="215" text-anchor="start" font-size="12.5" font-weight="700" fill="#1C1E21" font-family="Inter,system-ui,sans-serif">CLR</text><text x="114" y="205" text-anchor="end" font-size="11" font-weight="600" fill="#5B6169" font-family="Inter,system-ui,sans-serif">14</text><text x="72" y="215" text-anchor="end" font-size="13" font-weight="700" fill="#1D4E89" font-family="Inter,system-ui,sans-serif">0</text><rect x="278" y="250" width="102" height="30" rx="4" fill="#FFFFFF" stroke="#93316B" stroke-width="1.6"/><text x="329" y="270" text-anchor="middle" font-size="13" font-weight="700" fill="#93316B" font-family="Inter,system-ui,sans-serif">NAND 7420</text><circle cx="329" cy="284" r="4" fill="#FFFFFF" stroke="#93316B" stroke-width="1.6"/><polyline points="329,288 329,304 185,304 185,240" stroke="#93316B" stroke-width="1.7" fill="none" stroke-linejoin="round"/><circle cx="185" cy="236" r="4" fill="#FFFFFF" stroke="#93316B" stroke-width="1.6"/><text x="185" y="224" text-anchor="middle" font-size="12.5" font-weight="700" fill="#93316B" font-family="Inter,system-ui,sans-serif">LOAD′</text><text x="178" y="254" text-anchor="end" font-size="11" font-weight="600" fill="#5B6169" font-family="Inter,system-ui,sans-serif">11</text><text x="200" y="324" text-anchor="middle" font-size="12.5" font-weight="600" fill="#93316B" font-family="Inter,system-ui,sans-serif">NAND goes to 0 at 8 = 1000, which loads 2 = 0010</text><text x="640" y="20" text-anchor="middle" font-size="14" font-weight="700" fill="#4C3F91" font-family="Inter,system-ui,sans-serif">Mod-4 down counter: 8 to 5</text><rect x="560" y="36" width="130" height="196" rx="4" fill="#EEECF7" stroke="#4C3F91" stroke-width="1.7"/><text x="625" y="136" text-anchor="middle" font-size="14" font-weight="700" fill="#4C3F91" font-family="Inter,system-ui,sans-serif">IC 74192</text><line x1="520" y1="58" x2="560" y2="58" stroke="#1C1E21" stroke-width="1.5" fill="none"/><text x="576" y="63" text-anchor="middle" font-size="13" font-weight="700" fill="#1C1E21" font-family="Inter,system-ui,sans-serif">P<tspan dy="3" font-size="9.4">3</tspan></text><text x="554" y="53" text-anchor="end" font-size="11" font-weight="600" fill="#5B6169" font-family="Inter,system-ui,sans-serif">9</text><text x="512" y="63" text-anchor="end" font-size="14" font-weight="700" fill="#1D4E89" font-family="Inter,system-ui,sans-serif">1</text><line x1="690" y1="58" x2="824" y2="58" stroke="#1C1E21" stroke-width="1.5" fill="none"/><text x="674" y="63" text-anchor="middle" font-size="13" font-weight="700" fill="#1C1E21" font-family="Inter,system-ui,sans-serif">Q<tspan dy="3" font-size="9.4">3</tspan></text><text x="696" y="53" text-anchor="start" font-size="11" font-weight="600" fill="#5B6169" font-family="Inter,system-ui,sans-serif">7</text><text x="840" y="63" text-anchor="middle" font-size="13" font-weight="700" fill="#12796F" font-family="Inter,system-ui,sans-serif">Q<tspan dy="3" font-size="9.4">3</tspan></text><circle cx="730" cy="58" r="2.6" fill="#1C1E21" stroke="#1C1E21" stroke-width="0"/><line x1="730" y1="58" x2="730" y2="240" stroke="#1C1E21" stroke-width="1.5" fill="none"/><circle cx="730" cy="245" r="5" fill="#F7EEDD" stroke="#A66A0D" stroke-width="1.6"/><line x1="520" y1="82" x2="560" y2="82" stroke="#1C1E21" stroke-width="1.5" fill="none"/><text x="576" y="87" text-anchor="middle" font-size="13" font-weight="700" fill="#1C1E21" font-family="Inter,system-ui,sans-serif">P<tspan dy="3" font-size="9.4">2</tspan></text><text x="554" y="77" text-anchor="end" font-size="11" font-weight="600" fill="#5B6169" font-family="Inter,system-ui,sans-serif">10</text><text x="512" y="87" text-anchor="end" font-size="14" font-weight="700" fill="#1D4E89" font-family="Inter,system-ui,sans-serif">0</text><line x1="690" y1="82" x2="824" y2="82" stroke="#1C1E21" stroke-width="1.5" fill="none"/><text x="674" y="87" text-anchor="middle" font-size="13" font-weight="700" fill="#1C1E21" font-family="Inter,system-ui,sans-serif">Q<tspan dy="3" font-size="9.4">2</tspan></text><text x="696" y="77" text-anchor="start" font-size="11" font-weight="600" fill="#5B6169" font-family="Inter,system-ui,sans-serif">6</text><text x="840" y="87" text-anchor="middle" font-size="13" font-weight="700" fill="#12796F" font-family="Inter,system-ui,sans-serif">Q<tspan dy="3" font-size="9.4">2</tspan></text><circle cx="756" cy="82" r="2.6" fill="#1C1E21" stroke="#1C1E21" stroke-width="0"/><line x1="756" y1="82" x2="756" y2="250" stroke="#1C1E21" stroke-width="1.5" fill="none"/><line x1="520" y1="106" x2="560" y2="106" stroke="#1C1E21" stroke-width="1.5" fill="none"/><text x="576" y="111" text-anchor="middle" font-size="13" font-weight="700" fill="#1C1E21" font-family="Inter,system-ui,sans-serif">P<tspan dy="3" font-size="9.4">1</tspan></text><text x="554" y="101" text-anchor="end" font-size="11" font-weight="600" fill="#5B6169" font-family="Inter,system-ui,sans-serif">1</text><text x="512" y="111" text-anchor="end" font-size="14" font-weight="700" fill="#1D4E89" font-family="Inter,system-ui,sans-serif">0</text><line x1="690" y1="106" x2="824" y2="106" stroke="#1C1E21" stroke-width="1.5" fill="none"/><text x="674" y="111" text-anchor="middle" font-size="13" font-weight="700" fill="#1C1E21" font-family="Inter,system-ui,sans-serif">Q<tspan dy="3" font-size="9.4">1</tspan></text><text x="696" y="101" text-anchor="start" font-size="11" font-weight="600" fill="#5B6169" font-family="Inter,system-ui,sans-serif">2</text><text x="840" y="111" text-anchor="middle" font-size="13" font-weight="700" fill="#12796F" font-family="Inter,system-ui,sans-serif">Q<tspan dy="3" font-size="9.4">1</tspan></text><circle cx="782" cy="106" r="2.6" fill="#1C1E21" stroke="#1C1E21" stroke-width="0"/><line x1="782" y1="106" x2="782" y2="240" stroke="#1C1E21" stroke-width="1.5" fill="none"/><circle cx="782" cy="245" r="5" fill="#F7EEDD" stroke="#A66A0D" stroke-width="1.6"/><line x1="520" y1="130" x2="560" y2="130" stroke="#1C1E21" stroke-width="1.5" fill="none"/><text x="576" y="135" text-anchor="middle" font-size="13" font-weight="700" fill="#1C1E21" font-family="Inter,system-ui,sans-serif">P<tspan dy="3" font-size="9.4">0</tspan></text><text x="554" y="125" text-anchor="end" font-size="11" font-weight="600" fill="#5B6169" font-family="Inter,system-ui,sans-serif">15</text><text x="512" y="135" text-anchor="end" font-size="14" font-weight="700" fill="#1D4E89" font-family="Inter,system-ui,sans-serif">0</text><line x1="690" y1="130" x2="824" y2="130" stroke="#1C1E21" stroke-width="1.5" fill="none"/><text x="674" y="135" text-anchor="middle" font-size="13" font-weight="700" fill="#1C1E21" font-family="Inter,system-ui,sans-serif">Q<tspan dy="3" font-size="9.4">0</tspan></text><text x="696" y="125" text-anchor="start" font-size="11" font-weight="600" fill="#5B6169" font-family="Inter,system-ui,sans-serif">3</text><text x="840" y="135" text-anchor="middle" font-size="13" font-weight="700" fill="#12796F" font-family="Inter,system-ui,sans-serif">Q<tspan dy="3" font-size="9.4">0</tspan></text><circle cx="808" cy="130" r="2.6" fill="#1C1E21" stroke="#1C1E21" stroke-width="0"/><line x1="808" y1="130" x2="808" y2="240" stroke="#1C1E21" stroke-width="1.5" fill="none"/><circle cx="808" cy="245" r="5" fill="#F7EEDD" stroke="#A66A0D" stroke-width="1.6"/><line x1="520" y1="162" x2="560" y2="162" stroke="#4C3F91" stroke-width="1.5" fill="none"/><text x="567" y="167" text-anchor="start" font-size="12.5" font-weight="700" fill="#1C1E21" font-family="Inter,system-ui,sans-serif">UP</text><text x="554" y="157" text-anchor="end" font-size="11" font-weight="600" fill="#5B6169" font-family="Inter,system-ui,sans-serif">5</text><text x="512" y="167" text-anchor="end" font-size="13" font-weight="700" fill="#1D4E89" font-family="Inter,system-ui,sans-serif">1</text><line x1="520" y1="186" x2="560" y2="186" stroke="#4C3F91" stroke-width="1.5" fill="none"/><text x="567" y="191" text-anchor="start" font-size="12.5" font-weight="700" fill="#1C1E21" font-family="Inter,system-ui,sans-serif">DOWN</text><text x="554" y="181" text-anchor="end" font-size="11" font-weight="600" fill="#5B6169" font-family="Inter,system-ui,sans-serif">4</text><text x="512" y="191" text-anchor="end" font-size="13" font-weight="700" fill="#4C3F91" font-family="Inter,system-ui,sans-serif">pulses</text><line x1="520" y1="210" x2="560" y2="210" stroke="#4C3F91" stroke-width="1.5" fill="none"/><text x="567" y="215" text-anchor="start" font-size="12.5" font-weight="700" fill="#1C1E21" font-family="Inter,system-ui,sans-serif">CLR</text><text x="554" y="205" text-anchor="end" font-size="11" font-weight="600" fill="#5B6169" font-family="Inter,system-ui,sans-serif">14</text><text x="512" y="215" text-anchor="end" font-size="13" font-weight="700" fill="#1D4E89" font-family="Inter,system-ui,sans-serif">0</text><rect x="718" y="250" width="102" height="30" rx="4" fill="#FFFFFF" stroke="#93316B" stroke-width="1.6"/><text x="769" y="270" text-anchor="middle" font-size="13" font-weight="700" fill="#93316B" font-family="Inter,system-ui,sans-serif">NAND 7420</text><circle cx="769" cy="284" r="4" fill="#FFFFFF" stroke="#93316B" stroke-width="1.6"/><polyline points="769,288 769,304 625,304 625,240" stroke="#93316B" stroke-width="1.7" fill="none" stroke-linejoin="round"/><circle cx="625" cy="236" r="4" fill="#FFFFFF" stroke="#93316B" stroke-width="1.6"/><text x="625" y="224" text-anchor="middle" font-size="12.5" font-weight="700" fill="#93316B" font-family="Inter,system-ui,sans-serif">LOAD′</text><text x="618" y="254" text-anchor="end" font-size="11" font-weight="600" fill="#5B6169" font-family="Inter,system-ui,sans-serif">11</text><text x="640" y="324" text-anchor="middle" font-size="12.5" font-weight="600" fill="#93316B" font-family="Inter,system-ui,sans-serif">NAND goes to 0 at 4 = 0100, which loads 8 = 1000</text></svg></div><div class="cap">Fig 13. Presettable counters with IC 74192. The small numbers are pin numbers. Each amber circle is one inverter of IC 7404. Pin 16 is V<sub>cc</sub>, pin 8 is GND.</div></div>
 
-      <!-- Divider -->
-      <line x1="410" y1="14" x2="410" y2="255" stroke="#E4E0D3" stroke-width="1.5" stroke-dasharray="4,4"/>
-
-      <!-- RIGHT: Mod-4 Down (8 to 5) -->
-      <text x="615" y="22" font-size="12.5" text-anchor="middle" fill="#1D4E89" font-weight="700" font-family="Inter, sans-serif">Mod-4 Down Counter (counts 8 → 7 → 6 → 5)</text>
-      <rect x="525" y="42" width="120" height="105" rx="6" fill="#E8EFF8" stroke="#1D4E89" stroke-width="1.8"/>
-      <text x="585" y="92" font-size="13" text-anchor="middle" fill="#1D4E89" font-weight="700" font-family="JetBrains Mono, monospace">IC 74192</text>
-      <text x="585" y="109" font-size="9.5" text-anchor="middle" fill="#5B6169" font-family="JetBrains Mono, monospace">CLR=0, CLKU=1</text>
-      <!-- Presets P3..P0 = 1000 -->
-      <g font-family="JetBrains Mono, monospace" font-size="10">
-        <text x="465" y="61" fill="#1D4E89" font-weight="700">P3 = 1</text><line x1="505" y1="57" x2="525" y2="57" stroke="#1D4E89" stroke-width="1.4"/>
-        <text x="465" y="81" fill="#1C1E21">P2 = 0</text><line x1="505" y1="77" x2="525" y2="77" stroke="#1C1E21" stroke-width="1.4"/>
-        <text x="465" y="101" fill="#1C1E21">P1 = 0</text><line x1="505" y1="97" x2="525" y2="97" stroke="#1C1E21" stroke-width="1.4"/>
-        <text x="465" y="121" fill="#1C1E21">P0 = 0</text><line x1="505" y1="117" x2="525" y2="117" stroke="#1C1E21" stroke-width="1.4"/>
-        <text x="445" y="92" fill="#1D4E89" font-weight="700">8</text>
-        <!-- Outputs Q3..Q0 -->
-        <line x1="645" y1="57" x2="775" y2="57" stroke="#1C1E21" stroke-width="1.4"/><text x="652" y="53" fill="#5B6169">Q3</text>
-        <line x1="645" y1="77" x2="775" y2="77" stroke="#12796F" stroke-width="1.5"/><text x="652" y="73" fill="#12796F">Q2</text>
-        <line x1="645" y1="97" x2="775" y2="97" stroke="#1C1E21" stroke-width="1.4"/><text x="652" y="93" fill="#5B6169">Q1</text>
-        <line x1="645" y1="117" x2="775" y2="117" stroke="#1C1E21" stroke-width="1.4"/><text x="652" y="113" fill="#5B6169">Q0</text>
-      </g>
-      <g fill="none" stroke="#1C1E21" stroke-width="1.3">
-        <line x1="685" y1="57" x2="685" y2="178"/>
-        <line x1="710" y1="77" x2="710" y2="178"/>
-        <line x1="735" y1="97" x2="735" y2="178"/>
-        <line x1="760" y1="117" x2="760" y2="178"/>
-      </g>
-      <!-- NOT bubbles on Q3, Q1, Q0 -->
-      <circle cx="685" cy="166" r="5" fill="#F7EEDD" stroke="#A66A0D" stroke-width="1.4"/>
-      <circle cx="735" cy="166" r="5" fill="#F7EEDD" stroke="#A66A0D" stroke-width="1.4"/>
-      <circle cx="760" cy="166" r="5" fill="#F7EEDD" stroke="#A66A0D" stroke-width="1.4"/>
-      <rect x="672" y="178" width="100" height="36" rx="6" fill="#FFFFFF" stroke="#93316B" stroke-width="1.6"/>
-      <circle cx="722" cy="218" r="4" fill="#FFFFFF" stroke="#93316B" stroke-width="1.6"/>
-      <text x="722" y="196" font-size="10.5" text-anchor="middle" fill="#93316B" font-weight="700" font-family="JetBrains Mono, monospace">7420 NAND</text>
-      <text x="722" y="209" font-size="8.5" text-anchor="middle" fill="#5B6169" font-family="JetBrains Mono, monospace">detect 4 (0100)</text>
-      <polyline points="722,222 722,240 585,240 585,147" fill="none" stroke="#93316B" stroke-width="1.6"/>
-      <text x="585" y="255" font-size="10" text-anchor="middle" fill="#93316B" font-weight="600" font-family="JetBrains Mono, monospace">LOAD' (pin 11) ← (Q3'·Q2·Q1'·Q0')'</text>
-    </svg>
-    <div class="cap">Fig 10. Presettable Mod-6 Up (2→7) and Mod-4 Down (8→5) counters using IC 74192 + IC 7404 (amber bubbles) + IC 7420 4-input NAND. Both sequences were verified in Python.</div>
-  </div>
-
+  <h3>Procedures</h3>
+<table><tr><th>Counter</th><th>First set the start value</th><th>Then start counting</th><th>Pulses go to</th><th>Count seen</th></tr><tr><td>Mod-10 up</td><td>CLK DOWN = 1, LOAD′ = 1, CLR = 1 (clears to 0)</td><td>CLR = 0</td><td>CLK UP</td><td>0, 1, …, 9, 0</td></tr><tr><td>Mod-10 down</td><td>CLK UP = 1, CLR = 0, LOAD′ = 0 (loads P<sub>3</sub>–P<sub>0</sub>)</td><td>LOAD′ = 1</td><td>CLK DOWN</td><td>down to 0, then 9</td></tr><tr><td>2 to 7</td><td>P<sub>3</sub>P<sub>2</sub>P<sub>1</sub>P<sub>0</sub> = 0010, CLK DOWN = 1, CLR = 0, LOAD′ = 0</td><td>Connect LOAD′ to the NAND output</td><td>CLK UP</td><td>2, 3, 4, 5, 6, 7, 2</td></tr><tr><td>8 to 5</td><td>P<sub>3</sub>P<sub>2</sub>P<sub>1</sub>P<sub>0</sub> = 1000, CLK UP = 1, CLR = 0, LOAD′ = 0</td><td>Connect LOAD′ to the NAND output</td><td>CLK DOWN</td><td>8, 7, 6, 5, 8</td></tr></table>
+<p>Give single pulses and read Q<sub>3</sub>Q<sub>2</sub>Q<sub>1</sub>Q<sub>0</sub> on the LEDs after each one.</p>
   <h2>Lab Assignment — Multi-Stage Up/Down Counter (00–99)</h2>
   <p>To cascade two <code>IC 74192</code>s for a 2-digit BCD (Mod-100) Up/Down counter: connect Stage 1's <strong>CARRY&prime; (pin 12) → Stage 2's CLK UP (pin 5)</strong> and Stage 1's <strong>BORROW&prime; (pin 13) → Stage 2's CLK DOWN (pin 4)</strong>. Tie both <code>CLR</code> pins together and both <code>LOAD&prime;</code> pins together. When Stage 1 rolls over from 9→0 (counting up), <code>CO&prime;</code> pulses LOW then HIGH, clocking Stage 2 up by 1.</p>
+  <div class="svg-wrap" id="fig-lab-stage2"><p class="diagram-hint">Swipe or scroll sideways to read the full diagram.</p><div class="diagram-scroll wide" tabindex="0" role="region" aria-label="Scrollable diagram"><svg viewBox="0 0 640 268" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two-digit up/down counter from two 74192 ICs"><rect x="150" y="70" width="150" height="130" rx="4" fill="#EEECF7" stroke="#4C3F91" stroke-width="1.7"/><text x="225" y="128" text-anchor="middle" font-size="14" font-weight="700" fill="#4C3F91" font-family="Inter,system-ui,sans-serif">IC 74192</text><text x="225" y="146" text-anchor="middle" font-size="12.5" font-weight="600" fill="#5B6169" font-family="Inter,system-ui,sans-serif">Stage 1: units</text><text x="157" y="105" text-anchor="start" font-size="12.5" font-weight="700" fill="#1C1E21" font-family="Inter,system-ui,sans-serif">UP</text><text x="144" y="95" text-anchor="end" font-size="11" font-weight="600" fill="#5B6169" font-family="Inter,system-ui,sans-serif">5</text><text x="157" y="177" text-anchor="start" font-size="12.5" font-weight="700" fill="#1C1E21" font-family="Inter,system-ui,sans-serif">DOWN</text><text x="144" y="167" text-anchor="end" font-size="11" font-weight="600" fill="#5B6169" font-family="Inter,system-ui,sans-serif">4</text><text x="293" y="105" text-anchor="end" font-size="12.5" font-weight="700" fill="#1C1E21" font-family="Inter,system-ui,sans-serif">CO′</text><text x="306" y="95" text-anchor="start" font-size="11" font-weight="600" fill="#5B6169" font-family="Inter,system-ui,sans-serif">12</text><text x="293" y="177" text-anchor="end" font-size="12.5" font-weight="700" fill="#1C1E21" font-family="Inter,system-ui,sans-serif">BO′</text><text x="306" y="167" text-anchor="start" font-size="11" font-weight="600" fill="#5B6169" font-family="Inter,system-ui,sans-serif">13</text><line x1="180" y1="200" x2="180" y2="222" stroke="#12796F" stroke-width="1.5" fill="none"/><text x="180" y="238" text-anchor="middle" font-size="13" font-weight="700" fill="#12796F" font-family="Inter,system-ui,sans-serif">Q<tspan dy="3" font-size="9.4">3</tspan></text><line x1="210" y1="200" x2="210" y2="222" stroke="#12796F" stroke-width="1.5" fill="none"/><text x="210" y="238" text-anchor="middle" font-size="13" font-weight="700" fill="#12796F" font-family="Inter,system-ui,sans-serif">Q<tspan dy="3" font-size="9.4">2</tspan></text><line x1="240" y1="200" x2="240" y2="222" stroke="#12796F" stroke-width="1.5" fill="none"/><text x="240" y="238" text-anchor="middle" font-size="13" font-weight="700" fill="#12796F" font-family="Inter,system-ui,sans-serif">Q<tspan dy="3" font-size="9.4">1</tspan></text><line x1="270" y1="200" x2="270" y2="222" stroke="#12796F" stroke-width="1.5" fill="none"/><text x="270" y="238" text-anchor="middle" font-size="13" font-weight="700" fill="#12796F" font-family="Inter,system-ui,sans-serif">Q<tspan dy="3" font-size="9.4">0</tspan></text><text x="225" y="258" text-anchor="middle" font-size="12.5" font-weight="600" fill="#12796F" font-family="Inter,system-ui,sans-serif">units digit</text><line x1="190" y1="28" x2="190" y2="70" stroke="#93316B" stroke-width="1.5" fill="none"/><circle cx="190" cy="28" r="2.6" fill="#93316B" stroke="#93316B" stroke-width="0"/><text x="196" y="64" text-anchor="start" font-size="11" font-weight="600" fill="#5B6169" font-family="Inter,system-ui,sans-serif">14</text><text x="190" y="86" text-anchor="middle" font-size="12" font-weight="700" fill="#93316B" font-family="Inter,system-ui,sans-serif">CLR</text><line x1="260" y1="46" x2="260" y2="62" stroke="#1D4E89" stroke-width="1.5" fill="none"/><circle cx="260" cy="46" r="2.6" fill="#1D4E89" stroke="#1D4E89" stroke-width="0"/><circle cx="260" cy="66" r="4" fill="#FFFFFF" stroke="#1D4E89" stroke-width="1.6"/><text x="268" y="64" text-anchor="start" font-size="11" font-weight="600" fill="#5B6169" font-family="Inter,system-ui,sans-serif">11</text><text x="258" y="86" text-anchor="middle" font-size="12" font-weight="700" fill="#1D4E89" font-family="Inter,system-ui,sans-serif">LOAD′</text><rect x="470" y="70" width="150" height="130" rx="4" fill="#EEECF7" stroke="#4C3F91" stroke-width="1.7"/><text x="545" y="128" text-anchor="middle" font-size="14" font-weight="700" fill="#4C3F91" font-family="Inter,system-ui,sans-serif">IC 74192</text><text x="545" y="146" text-anchor="middle" font-size="12.5" font-weight="600" fill="#5B6169" font-family="Inter,system-ui,sans-serif">Stage 2: tens</text><text x="477" y="105" text-anchor="start" font-size="12.5" font-weight="700" fill="#1C1E21" font-family="Inter,system-ui,sans-serif">UP</text><text x="464" y="95" text-anchor="end" font-size="11" font-weight="600" fill="#5B6169" font-family="Inter,system-ui,sans-serif">5</text><text x="477" y="177" text-anchor="start" font-size="12.5" font-weight="700" fill="#1C1E21" font-family="Inter,system-ui,sans-serif">DOWN</text><text x="464" y="167" text-anchor="end" font-size="11" font-weight="600" fill="#5B6169" font-family="Inter,system-ui,sans-serif">4</text><text x="613" y="105" text-anchor="end" font-size="12.5" font-weight="700" fill="#1C1E21" font-family="Inter,system-ui,sans-serif">CO′</text><text x="626" y="95" text-anchor="start" font-size="11" font-weight="600" fill="#5B6169" font-family="Inter,system-ui,sans-serif">12</text><text x="613" y="177" text-anchor="end" font-size="12.5" font-weight="700" fill="#1C1E21" font-family="Inter,system-ui,sans-serif">BO′</text><text x="626" y="167" text-anchor="start" font-size="11" font-weight="600" fill="#5B6169" font-family="Inter,system-ui,sans-serif">13</text><line x1="500" y1="200" x2="500" y2="222" stroke="#12796F" stroke-width="1.5" fill="none"/><text x="500" y="238" text-anchor="middle" font-size="13" font-weight="700" fill="#12796F" font-family="Inter,system-ui,sans-serif">Q<tspan dy="3" font-size="9.4">3</tspan></text><line x1="530" y1="200" x2="530" y2="222" stroke="#12796F" stroke-width="1.5" fill="none"/><text x="530" y="238" text-anchor="middle" font-size="13" font-weight="700" fill="#12796F" font-family="Inter,system-ui,sans-serif">Q<tspan dy="3" font-size="9.4">2</tspan></text><line x1="560" y1="200" x2="560" y2="222" stroke="#12796F" stroke-width="1.5" fill="none"/><text x="560" y="238" text-anchor="middle" font-size="13" font-weight="700" fill="#12796F" font-family="Inter,system-ui,sans-serif">Q<tspan dy="3" font-size="9.4">1</tspan></text><line x1="590" y1="200" x2="590" y2="222" stroke="#12796F" stroke-width="1.5" fill="none"/><text x="590" y="238" text-anchor="middle" font-size="13" font-weight="700" fill="#12796F" font-family="Inter,system-ui,sans-serif">Q<tspan dy="3" font-size="9.4">0</tspan></text><text x="545" y="258" text-anchor="middle" font-size="12.5" font-weight="600" fill="#12796F" font-family="Inter,system-ui,sans-serif">tens digit</text><line x1="510" y1="28" x2="510" y2="70" stroke="#93316B" stroke-width="1.5" fill="none"/><circle cx="510" cy="28" r="2.6" fill="#93316B" stroke="#93316B" stroke-width="0"/><text x="516" y="64" text-anchor="start" font-size="11" font-weight="600" fill="#5B6169" font-family="Inter,system-ui,sans-serif">14</text><text x="510" y="86" text-anchor="middle" font-size="12" font-weight="700" fill="#93316B" font-family="Inter,system-ui,sans-serif">CLR</text><line x1="580" y1="46" x2="580" y2="62" stroke="#1D4E89" stroke-width="1.5" fill="none"/><circle cx="580" cy="46" r="2.6" fill="#1D4E89" stroke="#1D4E89" stroke-width="0"/><circle cx="580" cy="66" r="4" fill="#FFFFFF" stroke="#1D4E89" stroke-width="1.6"/><text x="588" y="64" text-anchor="start" font-size="11" font-weight="600" fill="#5B6169" font-family="Inter,system-ui,sans-serif">11</text><text x="578" y="86" text-anchor="middle" font-size="12" font-weight="700" fill="#1D4E89" font-family="Inter,system-ui,sans-serif">LOAD′</text><line x1="90" y1="28" x2="510" y2="28" stroke="#93316B" stroke-width="1.5" fill="none"/><line x1="90" y1="46" x2="580" y2="46" stroke="#1D4E89" stroke-width="1.5" fill="none"/><text x="84" y="32" text-anchor="end" font-size="13" font-weight="700" fill="#93316B" font-family="Inter,system-ui,sans-serif">CLR</text><text x="84" y="51" text-anchor="end" font-size="13" font-weight="700" fill="#1D4E89" font-family="Inter,system-ui,sans-serif">LOAD′</text><line x1="90" y1="100" x2="150" y2="100" stroke="#4C3F91" stroke-width="1.6" fill="none"/><line x1="90" y1="172" x2="150" y2="172" stroke="#4C3F91" stroke-width="1.6" fill="none"/><text x="84" y="105" text-anchor="end" font-size="13" font-weight="700" fill="#4C3F91" font-family="Inter,system-ui,sans-serif">up pulses</text><text x="84" y="177" text-anchor="end" font-size="13" font-weight="700" fill="#4C3F91" font-family="Inter,system-ui,sans-serif">down pulses</text><line x1="300" y1="100" x2="462.0" y2="100.0" stroke="#1C1E21" stroke-width="1.6" fill="none"/><polygon points="470,100 462.0,103.6 462.0,96.4" fill="#1C1E21" stroke="#1C1E21" stroke-width="0.5"/><line x1="300" y1="172" x2="462.0" y2="172.0" stroke="#1C1E21" stroke-width="1.6" fill="none"/><polygon points="470,172 462.0,175.6 462.0,168.4" fill="#1C1E21" stroke="#1C1E21" stroke-width="0.5"/><text x="385" y="92" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1C1E21" font-family="Inter,system-ui,sans-serif">carry</text><text x="385" y="164" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1C1E21" font-family="Inter,system-ui,sans-serif">borrow</text></svg></div><div class="cap">Fig 14. Two-stage up/down counter, 00 to 99. When the units digit goes from 9 to 0, CO′ gives one low pulse and its rising edge adds 1 to the tens digit. BO′ does the same when counting down from 0 to 9.</div></div>
 
-  <div class="callout key">
-    <span class="label">Related CIE / Theory Exam Questions</span>
-    <strong>CIE-II 2025–26 Q1.1 (1M, <code>ADLD-CIE2-2025-26-A1.1</code>):</strong> Flip-flops needed for Mod-20 counter (<code>⌈log<sub>2</sub> 20⌉ = 5</code>) &middot; <strong>Q1.5 (2M, <code>ADLD-CIE2-2025-26-A1.5</code>):</strong> 4-bit counter with NAND clear on Q<sub>3</sub>, Q<sub>2</sub> (resets at <code>1100 = 12</code>, so last observed count is <code>11</code> / <code>1011</code>) &middot; <strong>Q3b (5M, <code>ADLD-CIE2-2025-26-B3b</code>):</strong> Mod-6 asynchronous up counter. See <a href="../unit-3/#ripple">Unit 3 §1.1</a>.
-  </div>
-
-  <h2>Viva questions <span class="pill">added for revision</span></h2>
+  <h2>Viva questions</h2>
   <ol>
     <li><em>Why do we detect state 8 (not 7) to count 2→7?</em> Because 7 must remain visible for a full clock period; only on the next pulse (when it tries to enter 8) do we asynchronously reload 2.</li>
-    <li><em>What is the difference between IC 74192 and IC 74193?</em> Same pinout! <code>74192</code> is a BCD decade counter (0–9), whereas <code>74193</code> is a 4-bit binary counter (0–15).</li>
+    <li><em>What is the difference between IC 74192 and IC 74193?</em> The pins are the same. <code>74192</code> is a BCD decade counter (0–9), whereas <code>74193</code> is a 4-bit binary counter (0–15).</li>
     <li><em>Why must the unused clock pin be held HIGH (1) instead of LOW (0)?</em> Inside the 74192, the two clock paths are gated; holding the unused clock HIGH prevents spurious carry/borrow glitches and guarantees clean rising-edge triggering on the active clock.</li>
   </ol>
 
@@ -1382,7 +1294,7 @@ A&lt;B = A<sub>1</sub>′B<sub>1</sub> + A<sub>0</sub>′B<sub>1</sub>B<sub>0</s
   <div class="section-head"><span class="tag">2.3</span><h1>Experiment 6B — 4-Bit Universal Shift Register, Ring &amp; Johnson Counters</h1></div>
   <p class="section-sub">Simulating all four shift-register modes (SISO, SIPO, PISO, PIPO) in one Universal Shift Register, then wiring feedback loops for Ring (Mod-4) and Johnson (Mod-8) counters.</p>
 
-  <h2>The Big Idea: One Register, Four Modes</h2>
+  <h2>One register, four modes</h2>
   <p>A <strong>4-bit Universal Shift Register (USR)</strong> puts a <strong>4:1 multiplexer</strong> in front of each of four D flip-flops (<code>Q<sub>3</sub>, Q<sub>2</sub>, Q<sub>1</sub>, Q<sub>0</sub></code>). Two shared mode-select lines (<code>S<sub>1</sub>, S<sub>0</sub></code>) pick what every flip-flop loads on the next clock edge (see <a href="../unit-2/#usr">Unit 2 §6.6</a>):</p>
   <table>
     <tr><th>S<sub>1</sub></th><th>S<sub>0</sub></th><th>Mode</th><th>MUX input wired to D<sub>i</sub></th><th>How to verify SISO / SIPO / PISO / PIPO</th></tr>
@@ -1452,14 +1364,14 @@ A&lt;B = A<sub>1</sub>′B<sub>1</sub> + A<sub>0</sub>′B<sub>1</sub>B<sub>0</s
         <polyline points="622,152 608,152 608,210" fill="none" stroke="#A66A0D" stroke-width="1.3"/>
       </g>
     </svg>
-    <div class="cap">Fig 11. 4-bit Universal Shift Register (Exp 6B). Mode 00 = Hold, 01 = Shift Right, 10 = Shift Left, 11 = Parallel Load.</div>
+    <div class="cap">Fig 15. 4-bit Universal Shift Register (Exp 6B). Mode 00 = Hold, 01 = Shift Right, 10 = Shift Left, 11 = Parallel Load.</div>
   </div>
 
   <h2>Ring Counter (Mod-4) vs Johnson / Twisted-Ring Counter (Mod-8)</h2>
   <p>Put the shift register in <strong>Shift Right</strong> mode and add one feedback wire from the last stage (<code>Q<sub>0</sub></code>) back to the first stage's serial input (<code>D<sub>3</sub></code>):</p>
   <ul>
     <li><strong>Ring Counter:</strong> Feed <strong><code>Q<sub>0</sub> → D<sub>3</sub></code></strong> directly. Preset a single <code>1</code> (<code>1000</code>), then shift — the <code>1</code> chases around in a circle, giving <strong>N = 4 states</strong>.</li>
-    <li><strong>Johnson Counter:</strong> Feed <strong><code>Q&prime;<sub>0</sub> → D<sub>3</sub></code></strong> (inverted!). Start from all zeros (<code>0000</code>) — first it fills with <code>1</code>s, then refills with <code>0</code>s, giving <strong>2N = 8 states</strong> (twice as many states for the same 4 flip-flops!).</li>
+    <li><strong>Johnson Counter:</strong> Feed <strong><code>Q&prime;<sub>0</sub> → D<sub>3</sub></code></strong> (inverted). Start from all zeros (<code>0000</code>) — first it fills with <code>1</code>s, then refills with <code>0</code>s, giving <strong>2N = 8 states</strong> (twice as many states for the same 4 flip-flops).</li>
   </ul>
 
   <div class="svg-wrap">
@@ -1499,11 +1411,11 @@ A&lt;B = A<sub>1</sub>′B<sub>1</sub> + A<sub>0</sub>′B<sub>1</sub>B<sub>0</s
         <line x1="645" y1="113" x2="645" y2="145" stroke="#A66A0D"/><line x1="730" y1="113" x2="730" y2="145" stroke="#A66A0D"/>
       </g>
       <text x="605" y="168" font-size="10" text-anchor="middle" fill="#93316B" font-weight="600" font-family="JetBrains Mono, monospace">Inverted feedback: Q0' → D3 (init 0000)</text>
-    </svg>
-    <div class="cap">Fig 12. Converting a 4-bit right-shift register into a Ring counter (left, Q0 → D3) or a Johnson / twisted-ring counter (right, Q0&prime; → D3).</div>
+    <text x="43" y="71" font-size="11" text-anchor="middle" fill="#1C1E21" font-weight="700" font-family="JetBrains Mono, monospace">D</text><text x="87" y="71" font-size="11" text-anchor="middle" fill="#1C1E21" font-weight="700" font-family="JetBrains Mono, monospace">Q</text><text x="85" y="107" font-size="11" text-anchor="middle" fill="#1C1E21" font-weight="700" font-family="JetBrains Mono, monospace">Q'</text><text x="128" y="71" font-size="11" text-anchor="middle" fill="#1C1E21" font-weight="700" font-family="JetBrains Mono, monospace">D</text><text x="172" y="71" font-size="11" text-anchor="middle" fill="#1C1E21" font-weight="700" font-family="JetBrains Mono, monospace">Q</text><text x="170" y="107" font-size="11" text-anchor="middle" fill="#1C1E21" font-weight="700" font-family="JetBrains Mono, monospace">Q'</text><text x="213" y="71" font-size="11" text-anchor="middle" fill="#1C1E21" font-weight="700" font-family="JetBrains Mono, monospace">D</text><text x="257" y="71" font-size="11" text-anchor="middle" fill="#1C1E21" font-weight="700" font-family="JetBrains Mono, monospace">Q</text><text x="255" y="107" font-size="11" text-anchor="middle" fill="#1C1E21" font-weight="700" font-family="JetBrains Mono, monospace">Q'</text><text x="298" y="71" font-size="11" text-anchor="middle" fill="#1C1E21" font-weight="700" font-family="JetBrains Mono, monospace">D</text><text x="342" y="71" font-size="11" text-anchor="middle" fill="#1C1E21" font-weight="700" font-family="JetBrains Mono, monospace">Q</text><text x="340" y="107" font-size="11" text-anchor="middle" fill="#1C1E21" font-weight="700" font-family="JetBrains Mono, monospace">Q'</text><text x="453" y="71" font-size="11" text-anchor="middle" fill="#1C1E21" font-weight="700" font-family="JetBrains Mono, monospace">D</text><text x="497" y="71" font-size="11" text-anchor="middle" fill="#1C1E21" font-weight="700" font-family="JetBrains Mono, monospace">Q</text><text x="495" y="107" font-size="11" text-anchor="middle" fill="#1C1E21" font-weight="700" font-family="JetBrains Mono, monospace">Q'</text><text x="538" y="71" font-size="11" text-anchor="middle" fill="#1C1E21" font-weight="700" font-family="JetBrains Mono, monospace">D</text><text x="582" y="71" font-size="11" text-anchor="middle" fill="#1C1E21" font-weight="700" font-family="JetBrains Mono, monospace">Q</text><text x="580" y="107" font-size="11" text-anchor="middle" fill="#1C1E21" font-weight="700" font-family="JetBrains Mono, monospace">Q'</text><text x="623" y="71" font-size="11" text-anchor="middle" fill="#1C1E21" font-weight="700" font-family="JetBrains Mono, monospace">D</text><text x="667" y="71" font-size="11" text-anchor="middle" fill="#1C1E21" font-weight="700" font-family="JetBrains Mono, monospace">Q</text><text x="665" y="107" font-size="11" text-anchor="middle" fill="#1C1E21" font-weight="700" font-family="JetBrains Mono, monospace">Q'</text><text x="708" y="71" font-size="11" text-anchor="middle" fill="#1C1E21" font-weight="700" font-family="JetBrains Mono, monospace">D</text><text x="752" y="71" font-size="11" text-anchor="middle" fill="#1C1E21" font-weight="700" font-family="JetBrains Mono, monospace">Q</text><text x="750" y="107" font-size="11" text-anchor="middle" fill="#1C1E21" font-weight="700" font-family="JetBrains Mono, monospace">Q'</text><text x="32" y="159" font-size="10" text-anchor="middle" fill="#A66A0D" font-weight="700" font-family="JetBrains Mono, monospace">CLK</text><text x="442" y="159" font-size="10" text-anchor="middle" fill="#A66A0D" font-weight="700" font-family="JetBrains Mono, monospace">CLK</text></svg>
+    <div class="cap">Fig 16. Converting a 4-bit right-shift register into a Ring counter (left, Q0 → D3) or a Johnson / twisted-ring counter (right, Q0&prime; → D3).</div>
   </div>
 
-  <h2>Completed Truth Tables (Verified in Python)</h2>
+  <h2>Completed tables</h2>
   <div class="grid2">
     <div>
       <table>
@@ -1534,16 +1446,11 @@ A&lt;B = A<sub>1</sub>′B<sub>1</sub> + A<sub>0</sub>′B<sub>1</sub>B<sub>0</s
     </div>
   </div>
 
-  <div class="callout key">
-    <span class="label">Related CIE / Theory Exam Questions</span>
-    <strong>CIE-II 2025–26 Q3a (5M, <code>ADLD-CIE2-2025-26-B3a</code>):</strong> Construct a 4-bit register using 4 D FFs and 4:1 MUXes with modes Hold / Complement / Clear / Parallel Load (same architecture as this USR!) &middot; <strong>Q5b-ii (5M, <code>ADLD-CIE2-2025-26-B5b</code>):</strong> Differentiate between Ring Counter and Johnson Counter. See <a href="../unit-2/#usr">Unit 2 §6.6</a> and <a href="../unit-3/#shift-counters">Unit 3 §1.3</a>.
-  </div>
-
-  <h2>Viva questions <span class="pill">added for revision</span></h2>
+  <h2>Viva questions</h2>
   <ol>
-    <li><em>Why does a Ring counter need an initial preset of <code>1000</code>, while a Johnson counter starts from <code>0000</code>?</em> In a Ring counter, <code>0000</code> just feeds <code>0</code> forever; in a Johnson counter, <code>Q&prime;<sub>0</sub> = 1</code> automatically injects a <code>1</code> on the first clock!</li>
+    <li><em>Why does a Ring counter need an initial preset of <code>1000</code>, while a Johnson counter starts from <code>0000</code>?</em> In a Ring counter, <code>0000</code> just feeds <code>0</code> forever; in a Johnson counter, <code>Q&prime;<sub>0</sub> = 1</code> automatically injects a <code>1</code> on the first clock.</li>
     <li><em>How many flip-flops are needed for a Mod-10 Johnson counter vs a Mod-10 Ring counter?</em> Johnson needs <code>10 / 2 = 5</code> FFs; Ring needs <code>10</code> FFs; a binary counter needs <code>⌈log<sub>2</sub> 10⌉ = 4</code> FFs.</li>
-    <li><em>Why is a Johnson counter glitch-free to decode?</em> Adjacent states differ in only <strong>1 bit</strong> (Gray-like property), and each state can be decoded with a single 2-input AND gate!</li>
+    <li><em>Why is a Johnson counter glitch-free to decode?</em> Adjacent states differ in only <strong>1 bit</strong> (Gray-like property), and each state can be decoded with a single 2-input AND gate.</li>
   </ol>
 
   <p class="source-note">Sources: <cite class="src" data-src="L1" data-p="43-45"></cite></p>
@@ -1559,7 +1466,7 @@ A&lt;B = A<sub>1</sub>′B<sub>1</sub> + A<sub>0</sub>′B<sub>1</sub>B<sub>0</s
     <li><strong>Draw the State Diagram</strong> (and if lock-out must be avoided, point every <em>unused</em> state into a valid state).</li>
     <li><strong>Build the Excitation Table:</strong> For each Present State → Next State transition, fill <code>J, K</code> using the JK excitation rule: <code>0→0: 0X</code>, <code>0→1: 1X</code>, <code>1→0: X1</code>, <code>1→1: X0</code>.</li>
     <li><strong>Simplify with K-Maps:</strong> Write minimal Boolean expressions for every <code>J<sub>i</sub></code> and <code>K<sub>i</sub></code>.</li>
-    <li><strong>Wire &amp; Simulate:</strong> Connect all flip-flops to a <strong>common clock</strong>, feed the gate outputs to <code>J<sub>i</sub>, K<sub>i</sub></code>, and verify every state (including unused ones!).</li>
+    <li><strong>Wire &amp; Simulate:</strong> Connect all flip-flops to a <strong>common clock</strong>, feed the gate outputs to <code>J<sub>i</sub>, K<sub>i</sub></code>, and verify every state (including unused ones).</li>
   </ol>
 
   <h2>Part A — Decade (Mod-10) Synchronous Counter using JK Flip-Flops</h2>
@@ -1578,15 +1485,15 @@ A&lt;B = A<sub>1</sub>′B<sub>1</sub> + A<sub>0</sub>′B<sub>1</sub>B<sub>0</s
     <tr><td>9</td><td>1001</td><td>0000</td><td>X 1</td><td>0 X</td><td>0 X</td><td>X 1</td></tr>
   </table>
 
-  <div class="formula-block"><span class="cm">// Simplified JK excitation equations (verified in Python; tying J = K saves gates!)</span>
+  <div class="formula-block"><span class="cm">// Simplified JK equations. Using J = K saves gates.</span>
 <span class="c1">J0 = K0 = 1</span>                       <span class="cm">// FF0 toggles every clock</span>
 <span class="c1">J1 = K1 = Q3' · Q0</span>                <span class="cm">// FF1 toggles when Q0=1 and not in 8/9</span>
 <span class="c1">J2 = K2 = Q1 · Q0</span>                 <span class="cm">// FF2 toggles when Q1=Q0=1</span>
 <span class="c1">J3 = K3 = Q3·Q0 + Q2·Q1·Q0</span>        <span class="cm">// Sets at 7 (0111→1000), resets at 9 (1001→0000)</span></div>
 
   <div class="callout key">
-    <span class="label">Bonus Self-Correction Check (verified in Python)</span>
-    What happens if noise puts this decade counter into an unused state (10–15)? Running the equations above gives: <code>10 → 11 → 6</code>, <code>12 → 13 → 4</code>, and <code>14 → 15 → 2</code>. Every unused state returns to the valid 0–9 loop within 2 clocks — so the circuit is <strong>automatically self-correcting</strong>!
+    <span class="label">What if it starts in an unused state?</span>
+    Put states 10 to 15 into the equations: <code>10 → 11 → 6</code>, <code>12 → 13 → 4</code>, and <code>14 → 15 → 2</code>. Every unused state returns to the valid 0–9 loop within 2 clocks, so the circuit is <strong>self-correcting</strong>.
   </div>
 
   <div class="svg-wrap">
@@ -1665,8 +1572,8 @@ A&lt;B = A<sub>1</sub>′B<sub>1</sub> + A<sub>0</sub>′B<sub>1</sub>B<sub>0</s
       <text x="14" y="92" font-size="10" fill="#12796F" font-weight="700" font-family="JetBrains Mono, monospace">1</text>
       <text x="24" y="184" font-size="10" fill="#A66A0D" font-weight="700" font-family="JetBrains Mono, monospace">CLK</text>
       <text x="400" y="220" font-size="9.5" text-anchor="middle" fill="#5B6169" font-family="JetBrains Mono, monospace">AND1 = Q3'·Q0   |   AND2 = Q1·Q0   |   AND3 = Q3·Q0   |   AND4 = Q2·(Q1·Q0)   |   OR → J3=K3</text>
-    </svg>
-    <div class="cap">Fig 13. Synchronous Decade (Mod-10) Counter using 4 JK flip-flops. All flip-flops share one common clock line.</div>
+    <text x="74" y="100" font-size="11" text-anchor="middle" fill="#1C1E21" font-weight="700" font-family="JetBrains Mono, monospace">J</text><text x="74" y="146" font-size="11" text-anchor="middle" fill="#1C1E21" font-weight="700" font-family="JetBrains Mono, monospace">K</text><text x="132" y="104" font-size="11" text-anchor="middle" fill="#1C1E21" font-weight="700" font-family="JetBrains Mono, monospace">Q</text><text x="264" y="100" font-size="11" text-anchor="middle" fill="#1C1E21" font-weight="700" font-family="JetBrains Mono, monospace">J</text><text x="264" y="146" font-size="11" text-anchor="middle" fill="#1C1E21" font-weight="700" font-family="JetBrains Mono, monospace">K</text><text x="322" y="104" font-size="11" text-anchor="middle" fill="#1C1E21" font-weight="700" font-family="JetBrains Mono, monospace">Q</text><text x="454" y="100" font-size="11" text-anchor="middle" fill="#1C1E21" font-weight="700" font-family="JetBrains Mono, monospace">J</text><text x="454" y="146" font-size="11" text-anchor="middle" fill="#1C1E21" font-weight="700" font-family="JetBrains Mono, monospace">K</text><text x="512" y="104" font-size="11" text-anchor="middle" fill="#1C1E21" font-weight="700" font-family="JetBrains Mono, monospace">Q</text><text x="674" y="100" font-size="11" text-anchor="middle" fill="#1C1E21" font-weight="700" font-family="JetBrains Mono, monospace">J</text><text x="674" y="146" font-size="11" text-anchor="middle" fill="#1C1E21" font-weight="700" font-family="JetBrains Mono, monospace">K</text><text x="732" y="104" font-size="11" text-anchor="middle" fill="#1C1E21" font-weight="700" font-family="JetBrains Mono, monospace">Q</text><text x="729" y="146" font-size="11" text-anchor="middle" fill="#1C1E21" font-weight="700" font-family="JetBrains Mono, monospace">Q'</text></svg>
+    <div class="cap">Fig 17. Synchronous Decade (Mod-10) Counter using 4 JK flip-flops. All flip-flops share one common clock line.</div>
   </div>
 
   <h2>Part B — Custom Sequence 4 → 6 → 7 → 3 → 1 → 4 (Avoiding Lock-Out)</h2>
@@ -1718,7 +1625,7 @@ A&lt;B = A<sub>1</sub>′B<sub>1</sub> + A<sub>0</sub>′B<sub>1</sub>B<sub>0</s
       <line x1="535" y1="98" x2="633" y2="98" stroke="#4C3F91" stroke-width="1.8" marker-end="url(#arr-s7)"/>
       <polyline points="655,118 655,142 95,142 95,120" fill="none" stroke="#4C3F91" stroke-width="1.8" marker-end="url(#arr-s7)"/>
     </svg>
-    <div class="cap">Fig 14. State diagram for Exp 7B (4 → 6 → 7 → 3 → 1 → 4). Dashed plum circles are unused states forced directly into the main cycle to prevent lock-out.</div>
+    <div class="cap">Fig 18. State diagram for Exp 7B (4 → 6 → 7 → 3 → 1 → 4). Dashed plum circles are unused states forced directly into the main cycle to prevent lock-out.</div>
   </div>
 
   <table>
@@ -1733,19 +1640,17 @@ A&lt;B = A<sub>1</sub>′B<sub>1</sub> + A<sub>0</sub>′B<sub>1</sub>B<sub>0</s
     <tr><td>7</td><td>111</td><td>011 (3)</td><td>X 1</td><td>X 0</td><td>X 0</td><td>Valid cycle</td></tr>
   </table>
 
-  <div class="formula-block"><span class="cm">// Minimal JK equations from 3-variable K-maps (all 8 transitions verified in Python)</span>
+  <div class="formula-block"><span class="cm">// Minimal JK equations from 3-variable K-maps </span>
 <span class="c1">J2 = Q1' · Q0</span>    |    <span class="c2">K2 = Q1 · Q0</span>
 <span class="c1">J1 = Q2</span>          |    <span class="c2">K1 = Q2' · Q0</span>
 <span class="c1">J0 = Q2' + Q1</span>    |    <span class="c2">K0 = Q1'</span></div>
 
-  <p><strong>Inference:</strong> Synchronous counters switch all flip-flops simultaneously on one clock edge (eliminating ripple delay), and explicitly routing unused states back into the main loop guarantees lock-out-free operation.</p>
+  <div class="svg-wrap" id="fig-lab-c7b"><p class="diagram-hint">Swipe or scroll sideways to read the full diagram.</p><div class="diagram-scroll wide" tabindex="0" role="region" aria-label="Scrollable diagram"><svg viewBox="0 0 606 524" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Synchronous counter 4, 6, 7, 3, 1 with JK flip-flops"><path d="M220,62.0 L254.0,62.0 A18.0,18.0 0 0 1 254.0,98.0 L220,98.0 Z" fill="#FFFFFF" stroke="#1C1E21" stroke-width="1.5"/><polyline points="136,71.0 220,71.0" stroke="#1C1E21" stroke-width="1.5" fill="none" stroke-linejoin="round"/><circle cx="136" cy="71.0" r="2.9" fill="#1C1E21" stroke="#1C1E21" stroke-width="0"/><polyline points="170,89.0 220,89.0" stroke="#1C1E21" stroke-width="1.5" fill="none" stroke-linejoin="round"/><circle cx="170" cy="89.0" r="2.9" fill="#1C1E21" stroke="#1C1E21" stroke-width="0"/><polyline points="272,80.0 430,80.0" stroke="#1C1E21" stroke-width="1.5" fill="none" stroke-linejoin="round"/><path d="M220,128.0 L254.0,128.0 A18.0,18.0 0 0 1 254.0,164.0 L220,164.0 Z" fill="#FFFFFF" stroke="#1C1E21" stroke-width="1.5"/><polyline points="102,137.0 220,137.0" stroke="#1C1E21" stroke-width="1.5" fill="none" stroke-linejoin="round"/><circle cx="102" cy="137.0" r="2.9" fill="#1C1E21" stroke="#1C1E21" stroke-width="0"/><polyline points="170,155.0 220,155.0" stroke="#1C1E21" stroke-width="1.5" fill="none" stroke-linejoin="round"/><circle cx="170" cy="155.0" r="2.9" fill="#1C1E21" stroke="#1C1E21" stroke-width="0"/><polyline points="272,146.0 430,146.0" stroke="#1C1E21" stroke-width="1.5" fill="none" stroke-linejoin="round"/><polyline points="34,212 272,212" stroke="#1C1E21" stroke-width="1.5" fill="none" stroke-linejoin="round"/><circle cx="34" cy="212" r="2.9" fill="#1C1E21" stroke="#1C1E21" stroke-width="0"/><polyline points="272,212 430,212" stroke="#1C1E21" stroke-width="1.5" fill="none" stroke-linejoin="round"/><path d="M220,260.0 L254.0,260.0 A18.0,18.0 0 0 1 254.0,296.0 L220,296.0 Z" fill="#FFFFFF" stroke="#1C1E21" stroke-width="1.5"/><polyline points="68,269.0 220,269.0" stroke="#1C1E21" stroke-width="1.5" fill="none" stroke-linejoin="round"/><circle cx="68" cy="269.0" r="2.9" fill="#1C1E21" stroke="#1C1E21" stroke-width="0"/><polyline points="170,287.0 220,287.0" stroke="#1C1E21" stroke-width="1.5" fill="none" stroke-linejoin="round"/><circle cx="170" cy="287.0" r="2.9" fill="#1C1E21" stroke="#1C1E21" stroke-width="0"/><polyline points="272,278.0 430,278.0" stroke="#1C1E21" stroke-width="1.5" fill="none" stroke-linejoin="round"/><polyline points="68,344 272,344" stroke="#1C1E21" stroke-width="1.5" fill="none" stroke-linejoin="round"/><circle cx="68" cy="344" r="2.9" fill="#1C1E21" stroke="#1C1E21" stroke-width="0"/><polyline points="102,402 272,402" stroke="#1C1E21" stroke-width="1.5" fill="none" stroke-linejoin="round"/><circle cx="102" cy="402" r="2.9" fill="#1C1E21" stroke="#1C1E21" stroke-width="0"/><line x1="356" y1="363.0" x2="361.2" y2="363.0" stroke="#1C1E21" stroke-width="1.5" fill="none"/><line x1="356" y1="383.0" x2="361.2" y2="383.0" stroke="#1C1E21" stroke-width="1.5" fill="none"/><path d="M356,353.0 Q390.72,353.0 412,373.0 Q390.72,393.0 356,393.0 Q370.0,373.0 356,353.0" fill="#FFFFFF" stroke="#1C1E21" stroke-width="1.5"/><polyline points="272,344 342,344 342,363.0 356,363.0" stroke="#1C1E21" stroke-width="1.5" fill="none" stroke-linejoin="round"/><polyline points="272,402 342,402 342,383.0 356,383.0" stroke="#1C1E21" stroke-width="1.5" fill="none" stroke-linejoin="round"/><polyline points="412,373.0 430,373.0" stroke="#1C1E21" stroke-width="1.5" fill="none" stroke-linejoin="round"/><polyline points="136,468 272,468" stroke="#1C1E21" stroke-width="1.5" fill="none" stroke-linejoin="round"/><circle cx="136" cy="468" r="2.9" fill="#1C1E21" stroke="#1C1E21" stroke-width="0"/><polyline points="272,468 430,468" stroke="#1C1E21" stroke-width="1.5" fill="none" stroke-linejoin="round"/><rect x="456" y="54.0" width="78" height="118.0" rx="4" fill="#E4F3F0" stroke="#12796F" stroke-width="1.6"/><polyline points="430,80.0 456,80.0" stroke="#1C1E21" stroke-width="1.5" fill="none" stroke-linejoin="round"/><text x="469" y="85.0" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1C1E21" font-family="Inter,system-ui,sans-serif">J</text><polyline points="430,146.0 456,146.0" stroke="#1C1E21" stroke-width="1.5" fill="none" stroke-linejoin="round"/><text x="469" y="151.0" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1C1E21" font-family="Inter,system-ui,sans-serif">K</text><polyline points="456,106.0 467,113.0 456,120.0" stroke="#4C3F91" stroke-width="1.8" fill="none" stroke-linejoin="round"/><line x1="440" y1="113.0" x2="456" y2="113.0" stroke="#4C3F91" stroke-width="1.7" fill="none"/><text x="437" y="117.5" text-anchor="end" font-size="11" font-weight="700" fill="#4C3F91" font-family="Inter,system-ui,sans-serif">CLK</text><line x1="534" y1="76.0" x2="556" y2="76.0" stroke="#12796F" stroke-width="1.6" fill="none"/><text x="520" y="81.0" text-anchor="middle" font-size="13" font-weight="700" fill="#1C1E21" font-family="Inter,system-ui,sans-serif">Q</text><text x="562" y="81.0" text-anchor="start" font-size="15" font-weight="700" fill="#12796F" font-family="Inter,system-ui,sans-serif">Q<tspan dy="3" font-size="10.8">2</tspan></text><line x1="534" y1="152.0" x2="556" y2="152.0" stroke="#12796F" stroke-width="1.6" fill="none"/><text x="520" y="157.0" text-anchor="middle" font-size="13" font-weight="700" fill="#1C1E21" font-family="Inter,system-ui,sans-serif">Q</text><line x1="516.1" y1="144.7" x2="523.9" y2="144.7" stroke="#1C1E21" stroke-width="1.1" fill="none"/><text x="562" y="157.0" text-anchor="start" font-size="15" font-weight="700" fill="#12796F" font-family="Inter,system-ui,sans-serif">Q̅<tspan dy="3" font-size="10.8">2</tspan></text><rect x="456" y="186" width="78" height="118.0" rx="4" fill="#E4F3F0" stroke="#12796F" stroke-width="1.6"/><polyline points="430,212 456,212" stroke="#1C1E21" stroke-width="1.5" fill="none" stroke-linejoin="round"/><text x="469" y="217" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1C1E21" font-family="Inter,system-ui,sans-serif">J</text><polyline points="430,278.0 456,278.0" stroke="#1C1E21" stroke-width="1.5" fill="none" stroke-linejoin="round"/><text x="469" y="283.0" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1C1E21" font-family="Inter,system-ui,sans-serif">K</text><polyline points="456,238.0 467,245.0 456,252.0" stroke="#4C3F91" stroke-width="1.8" fill="none" stroke-linejoin="round"/><line x1="440" y1="245.0" x2="456" y2="245.0" stroke="#4C3F91" stroke-width="1.7" fill="none"/><text x="437" y="249.5" text-anchor="end" font-size="11" font-weight="700" fill="#4C3F91" font-family="Inter,system-ui,sans-serif">CLK</text><line x1="534" y1="208" x2="556" y2="208" stroke="#12796F" stroke-width="1.6" fill="none"/><text x="520" y="213" text-anchor="middle" font-size="13" font-weight="700" fill="#1C1E21" font-family="Inter,system-ui,sans-serif">Q</text><text x="562" y="213" text-anchor="start" font-size="15" font-weight="700" fill="#12796F" font-family="Inter,system-ui,sans-serif">Q<tspan dy="3" font-size="10.8">1</tspan></text><line x1="534" y1="284.0" x2="556" y2="284.0" stroke="#12796F" stroke-width="1.6" fill="none"/><text x="520" y="289.0" text-anchor="middle" font-size="13" font-weight="700" fill="#1C1E21" font-family="Inter,system-ui,sans-serif">Q</text><line x1="516.1" y1="276.6" x2="523.9" y2="276.6" stroke="#1C1E21" stroke-width="1.1" fill="none"/><text x="562" y="289.0" text-anchor="start" font-size="15" font-weight="700" fill="#12796F" font-family="Inter,system-ui,sans-serif">Q̅<tspan dy="3" font-size="10.8">1</tspan></text><rect x="456" y="347.0" width="78" height="147.0" rx="4" fill="#E4F3F0" stroke="#12796F" stroke-width="1.6"/><polyline points="430,373.0 456,373.0" stroke="#1C1E21" stroke-width="1.5" fill="none" stroke-linejoin="round"/><text x="469" y="378.0" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1C1E21" font-family="Inter,system-ui,sans-serif">J</text><polyline points="430,468 456,468" stroke="#1C1E21" stroke-width="1.5" fill="none" stroke-linejoin="round"/><text x="469" y="473" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1C1E21" font-family="Inter,system-ui,sans-serif">K</text><polyline points="456,413.5 467,420.5 456,427.5" stroke="#4C3F91" stroke-width="1.8" fill="none" stroke-linejoin="round"/><line x1="440" y1="420.5" x2="456" y2="420.5" stroke="#4C3F91" stroke-width="1.7" fill="none"/><text x="437" y="425.0" text-anchor="end" font-size="11" font-weight="700" fill="#4C3F91" font-family="Inter,system-ui,sans-serif">CLK</text><line x1="534" y1="369.0" x2="556" y2="369.0" stroke="#12796F" stroke-width="1.6" fill="none"/><text x="520" y="374.0" text-anchor="middle" font-size="13" font-weight="700" fill="#1C1E21" font-family="Inter,system-ui,sans-serif">Q</text><text x="562" y="374.0" text-anchor="start" font-size="15" font-weight="700" fill="#12796F" font-family="Inter,system-ui,sans-serif">Q<tspan dy="3" font-size="10.8">0</tspan></text><line x1="534" y1="474" x2="556" y2="474" stroke="#12796F" stroke-width="1.6" fill="none"/><text x="520" y="479" text-anchor="middle" font-size="13" font-weight="700" fill="#1C1E21" font-family="Inter,system-ui,sans-serif">Q</text><line x1="516.1" y1="466.6" x2="523.9" y2="466.6" stroke="#1C1E21" stroke-width="1.1" fill="none"/><text x="562" y="479" text-anchor="start" font-size="15" font-weight="700" fill="#12796F" font-family="Inter,system-ui,sans-serif">Q̅<tspan dy="3" font-size="10.8">0</tspan></text><polyline points="34,30 34,212" stroke="#1C1E21" stroke-width="1.5" fill="none" stroke-linejoin="round"/><text x="34" y="22" text-anchor="middle" font-size="14" font-weight="700" fill="#1C1E21" font-family="Inter,system-ui,sans-serif">Q<tspan dy="3" font-size="10.1">2</tspan></text><polyline points="68,30 68,344" stroke="#93316B" stroke-width="1.5" fill="none" stroke-linejoin="round"/><text x="68" y="22" text-anchor="middle" font-size="14" font-weight="700" fill="#93316B" font-family="Inter,system-ui,sans-serif">Q̅<tspan dy="3" font-size="10.1">2</tspan></text><polyline points="102,30 102,402" stroke="#1C1E21" stroke-width="1.5" fill="none" stroke-linejoin="round"/><text x="102" y="22" text-anchor="middle" font-size="14" font-weight="700" fill="#1C1E21" font-family="Inter,system-ui,sans-serif">Q<tspan dy="3" font-size="10.1">1</tspan></text><polyline points="136,30 136,468" stroke="#93316B" stroke-width="1.5" fill="none" stroke-linejoin="round"/><text x="136" y="22" text-anchor="middle" font-size="14" font-weight="700" fill="#93316B" font-family="Inter,system-ui,sans-serif">Q̅<tspan dy="3" font-size="10.1">1</tspan></text><polyline points="170,30 170,287.0" stroke="#1C1E21" stroke-width="1.5" fill="none" stroke-linejoin="round"/><text x="170" y="22" text-anchor="middle" font-size="14" font-weight="700" fill="#1C1E21" font-family="Inter,system-ui,sans-serif">Q<tspan dy="3" font-size="10.1">0</tspan></text></svg></div><div class="cap">Fig 19. Circuit of the 4, 6, 7, 3, 1 counter. All three flip-flops get the same clock. Signals with the same name are connected.</div></div><h3>Procedure</h3>
+<ol class="steps"><li>Place the flip-flops in the simulator and join all their clock inputs.</li><li>Add the gates for each J and K from the equations.</li><li>Give clock pulses and compare each next state with the table.</li><li>Set each unused state with the preset and clear inputs, give one pulse, and check that it goes to the state in the table.</li></ol>
 
-  <div class="callout key">
-    <span class="label">Related CIE / Theory Exam Questions</span>
-    <strong>CIE-II 2025–26 Q6 (10M, <code>ADLD-CIE2-2025-26-B6</code>):</strong> Design a synchronous counter for <code>0, 3, 5, 6</code> using T flip-flops avoiding lock-out by forcing unused states to the next counting state — exact same 4-step procedure as Exp 7B! See <a href="../unit-3/#sync-design">Unit 3 §1.4</a> and <a href="../unit-3/#self-correct">Unit 3 §1.5</a>.
-  </div>
+<p><strong>Inference:</strong> Synchronous counters switch all flip-flops simultaneously on one clock edge (eliminating ripple delay), and explicitly routing unused states back into the main loop guarantees lock-out-free operation.</p>
 
-  <h2>Viva questions <span class="pill">added for revision</span></h2>
+  <h2>Viva questions</h2>
   <ol>
     <li><em>What is the lock-out condition?</em> When a counter powers up (or glitches) into an unused state and loops among unused states forever without ever re-entering the desired count sequence.</li>
     <li><em>Why is a synchronous counter faster than a ripple counter?</em> Every flip-flop receives the clock simultaneously, so the delay is <code>t<sub>pd(FF)</sub> + t<sub>pd(gates)</sub></code> instead of <code>N × t<sub>pd(FF)</sub></code>.</li>
@@ -1759,8 +1664,9 @@ A&lt;B = A<sub>1</sub>′B<sub>1</sub> + A<sub>0</sub>′B<sub>1</sub>B<sub>0</s
   <div class="section-head"><span class="tag">3.1</span><h1>Experiments 8 &amp; 9 — 4-Bit Harvard RISC CPU in Logisim</h1></div>
   <p class="section-sub">Designing a complete 4-bit processor in Logisim: Experiment 8 builds the ALU and Register File (R0–R7); Experiment 9 adds ROM/RAM memory, Instruction Register, and the Control Unit.</p>
 
-  <h2>Why Harvard + Multi-Bus Makes This Easy to Build</h2>
-  <p>In a <strong>Harvard architecture</strong>, instructions live in a separate <strong>Program ROM</strong> while data lives in a separate <strong>Data RAM</strong>. Combined with a <strong>multi-bus RISC datapath</strong> (two read buses out of the register file into the ALU, one write-back bus into the destination register), an instruction like <code>ADD R0, R1, R3</code> executes cleanly in a single datapath flow — no bus contention, no tangled tristate buffers!</p>
+  <h2>Why Harvard architecture with several buses?</h2>
+  <p>In a <strong>Harvard architecture</strong>, instructions live in a separate <strong>Program ROM</strong> while data lives in a separate <strong>Data RAM</strong>. Combined with a <strong>multi-bus RISC datapath</strong> (two read buses out of the register file into the ALU, one write-back bus into the destination register), an instruction like <code>ADD R0, R1, R3</code> reads both registers at the same time and writes the result back in one step.</p>
+  <p>The manual gives one combined task for Experiments 8, 9 and 10. Splitting it into Exp 8 (ALU and registers) and Exp 9 (memory and control) is only our way of ordering the work.</p>
 
   <h2>CPU Specifications (from Lab Manual p. 47)</h2>
   <table>
@@ -1866,7 +1772,7 @@ A&lt;B = A<sub>1</sub>′B<sub>1</sub> + A<sub>0</sub>′B<sub>1</sub>B<sub>0</s
       <text x="530" y="266" font-size="9.5" text-anchor="middle" fill="#12796F" font-weight="600" font-family="JetBrains Mono, monospace">4-bit Write-Back Bus (to Rd)</text>
       <text x="425" y="238" font-size="9" text-anchor="middle" fill="#A66A0D" font-weight="600" font-family="JetBrains Mono, monospace">Control Signals (ALU_Op, RegWrite, ImmSel)</text>
     </svg>
-    <div class="cap">Fig 15. Complete 4-bit Harvard RISC CPU architecture for Logisim (Experiments 8 &amp; 9). Separate Program ROM and Data RAM let fetch and execute happen cleanly without bus conflicts.</div>
+    <div class="cap">Fig 20. Complete 4-bit Harvard RISC CPU architecture for Logisim (Experiments 8 &amp; 9). Separate Program ROM and Data RAM let fetch and execute happen without bus conflicts.</div>
   </div>
 
   <h2>Step-by-Step Build Checklist in Logisim</h2>
@@ -1877,75 +1783,59 @@ A&lt;B = A<sub>1</sub>′B<sub>1</sub> + A<sub>0</sub>′B<sub>1</sub>B<sub>0</s
     <li><strong>Exp 9 — Control Unit &amp; Display.</strong> Map the opcode bits to <code>ALU_Op</code>, <code>ImmSel</code> (<code>1</code> for <code>MOV #imm</code>, <code>0</code> for register-register ops), and <code>RegWrite = 1</code>. Attach Logisim's Hex Digit Display to the ALU output / write-back bus so every instruction result is visible immediately.</li>
   </ol>
 
-  <div class="callout key">
-    <span class="label">Related CIE / Improvement Exam Questions</span>
-    <strong>Improvement Test 2025–26 Q6 (10M, <code>ADLD-IMPROVEMENT-2025-26-B6</code>):</strong> Single-bus vs three-bus CPU datapath &amp; control sequence for <code>ADD R1, R2, R3</code> &middot; <strong>Q2b (6M, <code>ADLD-IMPROVEMENT-2025-26-B2b</code>):</strong> Hardwired control unit block diagram &middot; <strong>Q3a (4M, <code>ADLD-IMPROVEMENT-2025-26-B3a</code>):</strong> Processor–memory interconnection &middot; <strong>Q1.5 (2M, <code>ADLD-IMPROVEMENT-2025-26-A1.5</code>):</strong> Role of PC, IR, SP, LR. See <a href="../unit-5/#multibus">Unit 5 §1.4</a> and <a href="../unit-5/#hardwired">Unit 5 §1.5</a>.
-  </div>
-
   <p class="source-note">Sources: <cite class="src" data-src="L1" data-p="50"></cite></p>
   <a class="backtotop" href="#index">↑ Back to index</a>
 </section>
 
 <section class="page section" id="lab-exp10" style="--accent:var(--teal);--accent-soft:var(--teal-soft);">
   <div class="section-head"><span class="tag">3.2</span><h1>Experiment 10 — Instruction Set Encoding &amp; Assembly Programs</h1></div>
-  <p class="section-sub">Designing a clean 16-bit machine-code format for the 4-bit CPU, encoding instructions into hex for Logisim ROM, and tracing all four manual assembly programs.</p>
+  <p class="section-sub">Designing a clean 16-bit machine-code format for the 4-bit CPU, the hex code of every instruction for the Logisim ROM, and tracing all four manual assembly programs.</p>
 
   <h2>16-Bit Instruction Format (Representative RISC Layout)</h2>
-  <p>The manual specifies 16-bit instructions, 8 registers (<code>R0–R7</code> → 3 bits each), 4-bit immediates (<code>0–F</code>), and 7 operations (<code>MOV</code>, <code>ADD</code>, <code>SUB</code>, <code>AND</code>, <code>OR</code>, <code>XOR</code>, <code>NOT</code> → 3–4 bits of opcode). A clean, easy-to-wire bit split in Logisim is:</p>
+  <p>The manual specifies 16-bit instructions, 8 registers (<code>R0–R7</code> → 3 bits each), 4-bit immediates (<code>0–F</code>), and 7 operations (<code>MOV</code>, <code>ADD</code>, <code>SUB</code>, <code>AND</code>, <code>OR</code>, <code>XOR</code>, <code>NOT</code> → 3–4 bits of opcode). The manual fixes only the size, 16 bits. It gives no bit format. <strong>The format below is this guide's choice</strong>, and all hex codes on this page use it:</p>
   <table>
     <tr><th>Bits 15–12 (4b)</th><th>Bits 11–9 (3b)</th><th>Bits 8–6 (3b)</th><th>Bits 5–2 (4b)</th><th>Bits 1–0</th></tr>
     <tr><td><strong>Opcode</strong> (<code>0000</code>=MOV, <code>0001</code>=ADD, <code>0010</code>=SUB, <code>0011</code>=AND, <code>0100</code>=OR, <code>0101</code>=XOR, <code>0110</code>=NOT)</td><td><strong>Rd</strong> (dest reg <code>0–7</code>)</td><td><strong>Rs1</strong> (src1 reg <code>0–7</code>)</td><td><strong>Imm4</strong> (for <code>MOV #imm</code>) or <strong>0 + Rs2</strong> (3b)</td><td>Unused (<code>00</code>) / Mode</td></tr>
   </table>
   <p style="font-size:13.5px;color:var(--ink-soft)"><em>Note:</em> Any consistent bit-field assignment works as long as your IR splitter and Control Unit agree — the lab manual also recommends the two Logisim 4-bit CPU tutorial videos on p. 47 (<a href="https://youtu.be/NNRLZNNECZE" target="_blank" rel="noopener">Lecture #1 ↗</a> and <a href="https://youtu.be/WQ-PJr8y3vQ" target="_blank" rel="noopener">Lecture #2 ↗</a>).</p>
 
-  <h2>All 4 Lab Manual Assembly Programs — Traced &amp; Verified in Python</h2>
+  <h2>How to write the hex code</h2>
+<div class="formula-block">ADD R0, R1, R3     Rd = R3, Rs1 = R0, Rs2 = R1
+opcode  Rd   Rs1  0+Rs2  unused
+0001    011  000  0001   00
+= 0001 0110 0000 0100 = 1604h
+
+MOV #5, R0         Rd = R0, Imm4 = 5, Rs1 is not used (000)
+0000    000  000  0101   00
+= 0000 0000 0001 0100 = 0014h</div>
+<p>In Logisim, right-click the ROM, choose Edit Contents and type the codes from address 0. If your splitter uses another bit order, the codes change.</p>
+<h2>The four programs of the manual</h2>
   <p>Each instruction uses the manual's format <code>OP Src1, Src2, Dst</code> (3-address RISC) or <code>MOV #imm, Dst</code>. All values are 4-bit unsigned hex (<code>0–F</code>, mod 16).</p>
 
   <div class="grid2">
-    <div class="card">
+    <div>
       <strong>Program 1</strong>
-      <div class="formula-block asm">MOV #5, R0        ; R0 ← 5 (0101)
-MOV #4, R1        ; R1 ← 4 (0100)
-MOV #A, R2        ; R2 ← Ah = 10 (1010)
-ADD R0, R1, R3    ; R3 ← 5 + 4 = 9 (1001)
-AND R3, R2, R4    ; R4 ← 1001 &amp; 1010 = 1000 (8h)</div>
+      <table class="prog"><tr><th>Address</th><th>Hex</th><th>Instruction</th><th>Result</th></tr><tr><td>0</td><td><code>0014</code></td><td><code>MOV #5, R0</code></td><td>R0 = 0101 = 5h</td></tr><tr><td>1</td><td><code>0210</code></td><td><code>MOV #4, R1</code></td><td>R1 = 0100 = 4h</td></tr><tr><td>2</td><td><code>0428</code></td><td><code>MOV #A, R2</code></td><td>R2 = 1010 = Ah</td></tr><tr><td>3</td><td><code>1604</code></td><td><code>ADD R0, R1, R3</code></td><td>R3 = 1001 = 9h</td></tr><tr><td>4</td><td><code>38C8</code></td><td><code>AND R3, R2, R4</code></td><td>R4 = 1000 = 8h</td></tr></table>
       <p style="font-size:13.5px;margin:0"><strong>Final registers:</strong> <code>R0=5, R1=4, R2=A, R3=9, R4=8</code>.</p>
     </div>
-    <div class="card">
+    <div>
       <strong>Program 2</strong>
-      <div class="formula-block asm">MOV #3, R1        ; R1 ← 3 (0011)
-MOV #2, R2        ; R2 ← 2 (0010)
-ADD R1, R2, R4    ; R4 ← 3 + 2 = 5 (0101)
-ADD R1, R2, R5    ; R5 ← 3 + 2 = 5 (0101)
-OR  R1, R2, R6    ; R6 ← 0011 | 0010 = 0011 (3h)</div>
+      <table class="prog"><tr><th>Address</th><th>Hex</th><th>Instruction</th><th>Result</th></tr><tr><td>0</td><td><code>020C</code></td><td><code>MOV #3, R1</code></td><td>R1 = 0011 = 3h</td></tr><tr><td>1</td><td><code>0408</code></td><td><code>MOV #2, R2</code></td><td>R2 = 0010 = 2h</td></tr><tr><td>2</td><td><code>1848</code></td><td><code>ADD R1, R2, R4</code></td><td>R4 = 0101 = 5h</td></tr><tr><td>3</td><td><code>1A48</code></td><td><code>ADD R1, R2, R5</code></td><td>R5 = 0101 = 5h</td></tr><tr><td>4</td><td><code>4C48</code></td><td><code>OR R1, R2, R6</code></td><td>R6 = 0011 = 3h</td></tr></table>
       <p style="font-size:13.5px;margin:0"><strong>Final registers:</strong> <code>R1=3, R2=2, R4=5, R5=5, R6=3</code>. <em>(Note: manual lists ADD twice; if your instructor intended SUB for R5, 3−2 = 1.)</em></p>
     </div>
-    <div class="card">
+    <div>
       <strong>Program 3</strong>
-      <div class="formula-block asm">MOV #4, R1        ; R1 ← 4 (0100)
-MOV #8, R2        ; R2 ← 8 (1000)
-ADD R1, R2, R3    ; R3 ← 4 + 8 = Ch = 12 (1100)
-XOR R1, R2, R4    ; R4 ← 0100 ^ 1000 = 1100 (Ch)
-AND R1, R2, R6    ; R6 ← 0100 &amp; 1000 = 0000 (0h)</div>
-      <p style="font-size:13.5px;margin:0"><strong>Final registers:</strong> <code>R1=4, R2=8, R3=C, R4=C, R6=0</code> (Zero flag Z = 1 on R6!).</p>
+      <table class="prog"><tr><th>Address</th><th>Hex</th><th>Instruction</th><th>Result</th></tr><tr><td>0</td><td><code>0210</code></td><td><code>MOV #4, R1</code></td><td>R1 = 0100 = 4h</td></tr><tr><td>1</td><td><code>0420</code></td><td><code>MOV #8, R2</code></td><td>R2 = 1000 = 8h</td></tr><tr><td>2</td><td><code>1648</code></td><td><code>ADD R1, R2, R3</code></td><td>R3 = 1100 = Ch</td></tr><tr><td>3</td><td><code>5848</code></td><td><code>XOR R1, R2, R4</code></td><td>R4 = 1100 = Ch</td></tr><tr><td>4</td><td><code>3C48</code></td><td><code>AND R1, R2, R6</code></td><td>R6 = 0000 = 0h</td></tr></table>
+      <p style="font-size:13.5px;margin:0"><strong>Final registers:</strong> <code>R1=4, R2=8, R3=C, R4=C, R6=0</code> (zero flag Z = 1 for R6).</p>
     </div>
-    <div class="card">
-      <strong>Program 4 (Carry-out demo!)</strong>
-      <div class="formula-block asm">MOV #A, R0        ; R0 ← Ah = 10 (1010)
-MOV #B, R1        ; R1 ← Bh = 11 (1011)
-ADD R0, R1, R7    ; R7 ← (10+11) mod 16 = 5 (0101), Cout=1!
-AND R0, R1, R3    ; R3 ← 1010 &amp; 1011 = 1010 (Ah)
-XOR R0, R1, R2    ; R2 ← 1010 ^ 1011 = 0001 (1h)</div>
+    <div>
+      <strong>Program 4 (with a carry)</strong>
+      <table class="prog"><tr><th>Address</th><th>Hex</th><th>Instruction</th><th>Result</th></tr><tr><td>0</td><td><code>0028</code></td><td><code>MOV #A, R0</code></td><td>R0 = 1010 = Ah</td></tr><tr><td>1</td><td><code>022C</code></td><td><code>MOV #B, R1</code></td><td>R1 = 1011 = Bh</td></tr><tr><td>2</td><td><code>1E04</code></td><td><code>ADD R0, R1, R7</code></td><td>R7 = 0101 = 5h</td></tr><tr><td>3</td><td><code>3604</code></td><td><code>AND R0, R1, R3</code></td><td>R3 = 1010 = Ah</td></tr><tr><td>4</td><td><code>5404</code></td><td><code>XOR R0, R1, R2</code></td><td>R2 = 0001 = 1h</td></tr></table>
       <p style="font-size:13.5px;margin:0"><strong>Final registers:</strong> <code>R0=A, R1=B, R7=5 (C=1), R3=A, R2=1</code>.</p>
     </div>
   </div>
 
-  <div class="callout key">
-    <span class="label">Related CIE / Improvement Exam Questions</span>
-    <strong>Improvement Test 2025–26 Q1.1 (1M, <code>ADLD-IMPROVEMENT-2025-26-A1.1</code>):</strong> What is ISA? &middot; <strong>Q1.2 (1M):</strong> Four condition flags (N, Z, V, C) &middot; <strong>Q1.3 (1M):</strong> Trace MOV/ADD/MOVE &middot; <strong>Q1.7 (2M):</strong> 16-bit machine coding of <code>ADD R0, R5, R15</code> &middot; <strong>Q4a (4M):</strong> 2-address vs 3-address ALP. See <a href="../unit-4/#instructions">Unit 4 §2.3</a> and <a href="../unit-4/#assembly">Unit 4 §2.5</a>.
-  </div>
-
-  <h2>Viva questions <span class="pill">added for revision</span></h2>
+  <h2>Viva questions</h2>
   <ol>
     <li><em>Why does Program 4 produce <code>R7 = 5</code> instead of 21?</em> Because the datapath is 4 bits wide: <code>10 + 11 = 21 = 10101<sub>2</sub></code>; the lower 4 bits (<code>0101 = 5</code>) go into <code>R7</code> and the 5th bit sets the <strong>Carry flag (C = 1)</strong>.</li>
     <li><em>Why is Harvard architecture used here instead of von Neumann?</em> Separate ROM and RAM allow instruction fetch and data access without sharing a single memory bus, drastically simplifying the Logisim control unit.</li>
@@ -1960,7 +1850,7 @@ XOR R0, R1, R2    ; R2 ← 1010 ^ 1011 = 0001 (1h)</div>
   <p class="section-sub">Writing clean, synthesizable Verilog HDL using iterative/structural design, verifying with a testbench, and implementing on an FPGA development board.</p>
 
   <h2>What "Iterative Design" Means in Hardware &amp; Verilog</h2>
-  <p>Instead of writing one giant truth table (a 4-bit adder or comparator has <code>2<sup>8</sup> = 256</code> input rows!), <strong>iterative (modular) design</strong> builds a tiny <strong>1-bit building block</strong> (cell) and instantiates it 4 times:</p>
+  <p>Instead of writing one giant truth table (a 4-bit adder or comparator has <code>2<sup>8</sup> = 256</code> input rows), <strong>iterative (modular) design</strong> builds a tiny <strong>1-bit building block</strong> (cell) and instantiates it 4 times:</p>
   <ul>
     <li><strong>4-bit Carry Look-Ahead (CLA) Adder:</strong> Each bit slice computes generate <code>G<sub>i</sub> = A<sub>i</sub>·B<sub>i</sub></code> and propagate <code>P<sub>i</sub> = A<sub>i</sub> ⊕ B<sub>i</sub></code> in parallel; a <strong>CLA block</strong> computes all carries <code>C<sub>1</sub>..C<sub>4</sub></code> in 2 gate levels without waiting for ripple; then <code>S<sub>i</sub> = P<sub>i</sub> ⊕ C<sub>i</sub></code> (see <a href="../unit-2/#cla-adder">Unit 2 §1.3</a>).</li>
     <li><strong>4-bit Iterative Magnitude Comparator:</strong> Chain four identical 1-bit comparator cells from <strong>MSB (bit 3) down to LSB (bit 0)</strong> (or LSB→MSB). Once a higher bit already decides <code>A &gt; B</code> or <code>A &lt; B</code>, that decision passes straight through; only if higher bits are equal (<code>E<sub>in</sub> = 1</code>) does the current bit compare <code>A<sub>i</sub></code> and <code>B<sub>i</sub></code> (see <a href="../unit-2/#n-bit-comparator">Unit 2 §2.2</a>).</li>
@@ -2013,7 +1903,7 @@ XOR R0, R1, R2    ; R2 ← 1010 ^ 1011 = 0001 (1h)</div>
       <text x="458" y="54" font-size="9" text-anchor="middle" fill="#A66A0D" font-weight="600" font-family="JetBrains Mono, monospace">Init: G=0, L=0, E=1</text>
       <text x="600" y="170" font-size="9.5" text-anchor="middle" fill="#12796F" font-weight="600" font-family="JetBrains Mono, monospace">Cascade (G, L, E) between cells → Final A&gt;B, A=B, A&lt;B</text>
     </svg>
-    <div class="cap">Fig 16. Modular/iterative design of the 4-bit CLA adder (left) and 4-bit magnitude comparator (right) implemented in Verilog HDL on an FPGA kit.</div>
+    <div class="cap">Fig 21. Modular/iterative design of the 4-bit CLA adder (left) and 4-bit magnitude comparator (right) implemented in Verilog HDL on an FPGA kit.</div>
   </div>
 
   <h2>Synthesizable Verilog HDL — Part A: 4-Bit Carry Look-Ahead Adder</h2>
@@ -2080,20 +1970,40 @@ module comp_4bit_iter (
     comp_1bit_cell c0 (A[0], B[0], g1,   e1,   l1,   A_gt_B, A_eq_B, A_lt_B);
 endmodule</div>
 
+  <h2>Testbench for both circuits</h2>
+  <p>It tries every input: 512 cases for the adder and all 256 pairs for the comparator. A correct design prints <code>errors = 0</code>.</p>
+  <div class="formula-block code">module tb;
+    reg  [3:0] A, B;
+    reg        Cin;
+    wire [3:0] Sum;
+    wire       Cout, gt, eq, lt;
+    integer i, errors;
+
+    cla_4bit       u1 (A, B, Cin, Sum, Cout);
+    comp_4bit_iter u2 (A, B, gt, eq, lt);
+
+    initial begin
+        errors = 0;
+        for (i = 0; i &lt; 512; i = i + 1) begin
+            {Cin, A, B} = i;
+            #10;
+            if ({Cout, Sum} != A + B + Cin)              errors = errors + 1;
+            if ({gt, eq, lt} != {A &gt; B, A == B, A &lt; B})  errors = errors + 1;
+        end
+        $display("errors = %0d", errors);
+        $finish;
+    end
+endmodule</div>
+
   <h2>FPGA Implementation Flow (Vivado / Quartus / ISE)</h2>
   <ol class="steps">
     <li><strong>RTL Entry:</strong> Create a new Verilog project, select your board's FPGA part number (from the lab FPGA kit datasheet), and add the module files above.</li>
-    <li><strong>Behavioural Simulation:</strong> Run a testbench driving corner cases (e.g., <code>A=4'hF, B=4'h1, Cin=0 → Sum=0, Cout=1</code>; comparator <code>A&gt;B</code>, <code>A=B</code>, <code>A&lt;B</code>) and inspect the waveform.</li>
+    <li><strong>Behavioural Simulation:</strong> Run the testbench above and look at a few cases in the waveform (e.g. <code>A=4'hF, B=4'h1, Cin=0 → Sum=0, Cout=1</code>; comparator <code>A&gt;B</code>, <code>A=B</code>, <code>A&lt;B</code>) and inspect the waveform.</li>
     <li><strong>Synthesis &amp; Pin Constraints (<code>.xdc</code> / <code>.ucf</code>):</strong> Map <code>A[3:0]</code>, <code>B[3:0]</code>, <code>Cin</code> to onboard slide switches and <code>Sum[3:0]</code>, <code>Cout</code> / <code>A_gt_B, A_eq_B, A_lt_B</code> to onboard LEDs.</li>
     <li><strong>Generate Bitstream &amp; Program FPGA:</strong> Download the <code>.bit</code> file over JTAG/USB and verify switch/LED outputs on the physical FPGA board.</li>
   </ol>
 
-  <div class="callout key">
-    <span class="label">Related CIE / Theory Exam Questions</span>
-    <strong>CIE-I 2025–26 Q4b (5M, <code>ADLD-CIE1-2025-26-B4b</code>):</strong> Design and implement a 4-bit Carry Look-Ahead (CLA) Adder, derive carry &amp; sum expressions, and explain how it improves over a ripple-carry adder &middot; <strong>Q1.2 (2M, <code>ADLD-CIE1-2025-26-A1.2</code>):</strong> 1-bit comparator truth table &amp; circuit. See <a href="../unit-2/#cla-adder">Unit 2 §1.3</a> and <a href="../unit-2/#n-bit-comparator">Unit 2 §2.2</a>.
-  </div>
-
-  <h2>Viva questions <span class="pill">added for revision</span></h2>
+  <h2>Viva questions</h2>
   <ol>
     <li><em>Why is CLA faster than a ripple-carry adder, and why don't we build a single 64-bit CLA?</em> CLA eliminates carry ripple (O(1) gate levels), but gate fan-in grows linearly with bit width — so 64-bit adders cascade 4-bit CLA blocks using group generate/propagate.</li>
     <li><em>What is the difference between an FPGA and a microcontroller?</em> A microcontroller executes instructions sequentially on a fixed CPU; an FPGA configures programmable logic blocks (LUTs + flip-flops + routing) so your Verilog circuits run in <strong>true hardware parallelism</strong>.</li>
@@ -2162,7 +2072,7 @@ endmodule</div>
         <polyline points="470,166 470,173 685,173 685,180" stroke="#5B6169" stroke-width="1.4"/>
       </g>
     </svg>
-    <div class="cap">Fig 17. Modern PC motherboard interconnect architecture (Exp 12). Latency-critical links (RAM, GPU, primary NVMe) connect directly to the CPU; general I/O connects via the PCH chipset.</div>
+    <div class="cap">Fig 22. Modern PC motherboard interconnect architecture (Exp 12). Latency-critical links (RAM, GPU, primary NVMe) connect directly to the CPU; general I/O connects via the PCH chipset.</div>
   </div>
 
   <h2>Comparison Table 1 — Memory Standards (Main RAM &amp; Firmware ROM)</h2>
@@ -2185,12 +2095,7 @@ endmodule</div>
     <tr><td><strong>Ethernet (RJ-45)</strong></td><td>IEEE 802.3 (1G / 2.5G)</td><td>1 Gbps / 2.5 Gbps</td><td>8P8C modular jack</td><td>Wired LAN (interrupt + DMA ring buffers)</td></tr>
   </table>
 
-  <div class="callout key">
-    <span class="label">Related Theory &amp; Exam Links</span>
-    <strong>Improvement Test 2025–26 Q3a (4M, <code>ADLD-IMPROVEMENT-2025-26-B3a</code>):</strong> Processor–memory interconnection &amp; buses &middot; See <a href="../unit-5/#memory-basics">Unit 5 §2.1 (Memory Hierarchy)</a>, <a href="../unit-5/#ram">§2.2 (Semiconductor RAM)</a>, <a href="../unit-5/#io-devices">§3.1 (External Devices)</a>, and <a href="../unit-5/#dma">§3.3 (DMA)</a>.
-  </div>
-
-  <h2>Viva questions <span class="pill">added for revision</span></h2>
+  <h2>Viva questions</h2>
   <ol>
     <li><em>Why is an M.2 NVMe SSD 10× faster than a SATA III SSD?</em> SATA is capped at 6 Gbps (~600 MB/s) and uses the legacy AHCI queue (1 queue, 32 commands); NVMe rides directly over 4 PCIe lanes (~7 GB/s on Gen4) with up to 64K parallel command queues.</li>
     <li><em>Why did DDR5 move the voltage regulator (PMIC) onto the DIMM itself?</em> At 1.1 V and 4800+ MT/s, local regulation on the DIMM gives cleaner power delivery and better signal integrity than routing low-voltage high-current rails from the motherboard.</li>
@@ -2202,16 +2107,16 @@ endmodule</div>
 
 <section class="page section" id="quick-revision" style="--accent:var(--amber);--accent-soft:var(--amber-soft);">
   <div class="section-head"><span class="tag">5.1</span><h1>Quick Revision &amp; Lab Exam Cheat Sheet</h1></div>
-  <p class="section-sub">High-yield one-liners, pinout traps, and troubleshooting tips to scan 10 minutes before your lab conduction or viva.</p>
+  <p class="section-sub">Short facts to read just before the lab test or viva.</p>
 
   <div class="grid2">
     <div class="card">
-      <strong>Pinout &amp; Active-Level Traps (Top Viva Questions!)</strong>
+      <strong>Pinout &amp; Active-Level Traps </strong>
       <ul>
         <li><strong>Non-standard V<sub>cc</sub>/GND:</strong> <code>7483</code> is <strong>5 / 12</strong>; <code>7476</code> is <strong>5 / 13</strong> (every other 16-pin IC here is 16 / 8; 14-pin ICs are 14 / 7).</li>
         <li><strong>Active-LOW vs Active-HIGH:</strong> <code>74192 CLR</code> (pin 14) is <strong>active-HIGH</strong> (1 = clear), while <code>LOAD&prime;</code> (pin 11) is <strong>active-LOW</strong> (0 = load).</li>
-        <li><strong>74153 (Exp 2):</strong> Enables <code>1G&prime;, 2G&prime;</code> (pins 1, 15) must be tied to <strong>GND</strong>!</li>
-        <li><strong>7447 (Exp 4B):</strong> Common-anode display — segments light on <strong>LOW (0)</strong>; tie <code>LT&prime;</code> (3), <code>BI&prime;</code> (4), <code>RBI&prime;</code> (5) to <strong>+5 V</strong>!</li>
+        <li><strong>74153 (Exp 2):</strong> Enables <code>1G&prime;, 2G&prime;</code> (pins 1, 15) must be tied to <strong>GND</strong>.</li>
+        <li><strong>7447 (Exp 4B):</strong> Common-anode display — segments light on <strong>LOW (0)</strong>; tie <code>LT&prime;</code> (3), <code>BI&prime;</code> (4), <code>RBI&prime;</code> (5) to <strong>+5 V</strong>.</li>
         <li><strong>74147 (Exp 4B):</strong> Both inputs and outputs are <strong>active-LOW</strong>; all inputs HIGH encodes decimal <code>0</code> (all outputs HIGH).</li>
       </ul>
     </div>
@@ -2238,49 +2143,51 @@ endmodule</div>
 
 <section class="page section" id="question-bank" style="--accent:var(--amber);--accent-soft:var(--amber-soft);">
   <div class="section-head"><span class="tag">5.2</span><h1>Linked CIE / SEE / Improvement Question Bank</h1></div>
-  <p class="section-sub">Every extracted CS234AI exam question (2025–26 CIE-I, CIE-II, Improvement Test, plus earlier CIE/SEE papers) that directly tests a lab experiment — linked to both the lab section and the full theory derivation.</p>
+  <p class="section-sub">Exam questions that match a lab experiment, with links to the experiment and to the full answer in the unit guides.</p>
 
-  <div class="callout clarify">
-    <span class="label">Scope &amp; Source IDs</span>
-    Question IDs below (e.g. <code>ADLD-CIE1-2025-26-B4a</code>) match the verified transcripts in <code>adld/notes/adld/transcripts/whatsapp-2026-11-20-*.md</code>. Clicking the <strong>Lab</strong> link opens the circuit/procedure on this page; clicking the <strong>Theory</strong> link jumps straight to the corresponding theory unit on this site.
-  </div>
-
-  <h3>Experiments 1–4 · Combinational Logic Labs (CIE-I 2025–26 &amp; 2023–25 Papers)</h3>
+  <h3>Experiments 1–4 · Combinational Logic Labs </h3>
   <table>
-    <tr><th>Source &amp; Marks</th><th>Question (from extracted transcripts)</th><th>Lab &amp; Theory Links</th></tr>
-    <tr><td>CIE-I 2025–26 Q4a · 5M<br><code>ADLD-CIE1-2025-26-B4a</code></td><td>Design a digital circuit using a 4-bit binary adder to convert a decimal digit in 8421 BCD into Excess-3 code. Construct the truth table, explain the approach, and verify with <code>A = 1001, B = 0011</code>.</td><td>→ <a href="#lab-exp1">Exp 1</a> · <a href="../unit-2/#excess3-bcd">Unit 2 §1.8</a></td></tr>
-    <tr><td>CIE-I 2025–26 Q1.5 · 1M<br><code>ADLD-CIE1-2025-26-A1.5</code></td><td>Implement the function <code>F(A,B) = A + B&prime;</code> using a 2-to-1 MUX.</td><td>→ <a href="#lab-exp2">Exp 2</a> · <a href="../unit-2/#mux-fn">Unit 2 §3.5</a></td></tr>
-    <tr><td>CIE-I 2025–26 Q6a · 4M<br><code>ADLD-CIE1-2025-26-B6a</code></td><td>Design a multiplexer tree to implement a 16-to-1 line MUX using 2-to-1 and 8-to-1 multiplexers. Explain its working and verify with an example.</td><td>→ <a href="#lab-exp2">Exp 2 (Asgn 3)</a> · <a href="../unit-2/#multiplexers">Unit 2 §3.3</a></td></tr>
-    <tr><td>CIE-I 2025–26 Q6b · 6M<br><code>ADLD-CIE1-2025-26-B6b</code></td><td>Realize <code>F(w,x,y,z) = &Sigma;m(4,5,7,8,10,12,15)</code> using a 4-to-1 MUX and external gates with <code>y, z</code> on <code>S1, S0</code>.</td><td>→ <a href="#lab-exp2">Exp 2</a> · <a href="../unit-2/#mux-fn">Unit 2 §3.5</a></td></tr>
+    <tr><th>Source &amp; Marks</th><th>Question </th><th>Lab &amp; Theory Links</th></tr>
+    <tr><td>CIE-I 2025–26 Q4a · 5M</td><td>Design a digital circuit using a 4-bit binary adder to convert a decimal digit in 8421 BCD into Excess-3 code. Construct the truth table, explain the approach, and verify with <code>A = 1001, B = 0011</code>.</td><td>→ <a href="#lab-exp1">Exp 1</a> · <a href="../unit-2/#excess3-bcd">Unit 2 §1.8</a></td></tr>
+    <tr><td>CIE-I 2025–26 Q1.5 · 1M</td><td>Implement the function <code>F(A,B) = A + B&prime;</code> using a 2-to-1 MUX.</td><td>→ <a href="#lab-exp2">Exp 2</a> · <a href="../unit-2/#mux-fn">Unit 2 §3.5</a></td></tr>
+    <tr><td>CIE-I 2025–26 Q6a · 4M</td><td>Design a multiplexer tree to implement a 16-to-1 line MUX using 2-to-1 and 8-to-1 multiplexers. Explain its working and verify with an example.</td><td>→ <a href="#lab-exp2">Exp 2 (Asgn 3)</a> · <a href="../unit-2/#multiplexers">Unit 2 §3.3</a></td></tr>
+    <tr><td>CIE-I 2025–26 Q6b · 6M</td><td>Realize <code>F(w,x,y,z) = &Sigma;m(4,5,7,8,10,12,15)</code> using a 4-to-1 MUX and external gates with <code>y, z</code> on <code>S1, S0</code>.</td><td>→ <a href="#lab-exp2">Exp 2</a> · <a href="../unit-2/#mux-fn">Unit 2 §3.5</a></td></tr>
     <tr><td>CIE 2023–24 T2 Q1(b) / QB1 Q23</td><td>Realize a full adder (and full subtractor) using a 4:1 multiplexer (IC 74153).</td><td>→ <a href="#lab-exp2">Exp 2</a> · <a href="../unit-2/#alt-realizations">Unit 2 §3.6</a></td></tr>
-    <tr><td>CIE-I 2025–26 Q1.2 · 2M<br><code>ADLD-CIE1-2025-26-A1.2</code></td><td>Give the truth table and circuit diagram for a 1-bit comparator.</td><td>→ <a href="#lab-exp3">Exp 3</a> · <a href="../unit-2/#one-bit-comparator">Unit 2 §2.1</a></td></tr>
-    <tr><td>CIE-I 2025–26 Q5a · 5M<br><code>ADLD-CIE1-2025-26-B5a</code></td><td>Design a binary-to-Gray code converter using a 4-to-16 line decoder constructed with NAND gates and enable input <code>E&prime;</code>.</td><td>→ <a href="#lab-exp4">Exp 4A</a> · <a href="../unit-2/#decoders">Unit 2 §3.1</a></td></tr>
-    <tr><td>CIE-I 2025–26 Q1.6 &amp; Q5b · 1M + 5M<br><code>ADLD-CIE1-2025-26-A1.6 / B5b</code></td><td>Implement <code>F(A,B,C) = &Pi;M(0,2,4,5)</code> with a 3:8 maxterm generator; design a 4:16 decoder alarm triggering on <code>1100, 1110, 1011</code>.</td><td>→ <a href="#lab-exp4">Exp 4</a> · <a href="../unit-2/#decoders">Unit 2 §3.1</a></td></tr>
+    <tr><td>CIE-I 2025–26 Q1.2 · 2M</td><td>Give the truth table and circuit diagram for a 1-bit comparator.</td><td>→ <a href="#lab-exp3">Exp 3</a> · <a href="../unit-2/#one-bit-comparator">Unit 2 §2.1</a></td></tr>
+    <tr><td>CIE-I 2025–26 Q5a · 5M</td><td>Design a binary-to-Gray code converter using a 4-to-16 line decoder constructed with NAND gates and enable input <code>E&prime;</code>.</td><td>→ <a href="#lab-exp4">Exp 4A</a> · <a href="../unit-2/#decoders">Unit 2 §3.1</a></td></tr>
+    <tr><td>CIE-I 2025–26 Q1.6 &amp; Q5b · 1M + 5M</td><td>Implement <code>F(A,B,C) = &Pi;M(0,2,4,5)</code> with a 3:8 maxterm generator; design a 4:16 decoder alarm triggering on <code>1100, 1110, 1011</code>.</td><td>→ <a href="#lab-exp4">Exp 4</a> · <a href="../unit-2/#decoders">Unit 2 §3.1</a></td></tr>
   </table>
 
-  <h3>Experiments 5–7 · Sequential Logic, Shift Registers &amp; Counters (CIE-II 2025–26)</h3>
+  <h3>Experiments 5–7 · Sequential Logic, Shift Registers &amp; Counters</h3>
   <table>
-    <tr><th>Source &amp; Marks</th><th>Question (from extracted transcripts)</th><th>Lab &amp; Theory Links</th></tr>
-    <tr><td>CIE-II 2025–26 Q2a · 5M<br><code>ADLD-CIE2-2025-26-B2a</code></td><td>Describe the working principle of a JK master–slave flip-flop with suitable waveforms. Explain why it eliminates the race-around condition.</td><td>→ <a href="#lab-exp5">Exp 5</a> · <a href="../unit-2/#master-slave">Unit 2 §5.7</a></td></tr>
-    <tr><td>CIE-II 2025–26 Q2b · 5M<br><code>ADLD-CIE2-2025-26-B2b</code></td><td>Derive characteristic equations for JK and D flip-flops and show how a D flip-flop can be converted to a JK flip-flop.</td><td>→ <a href="#lab-exp5">Exp 5</a> · <a href="../unit-2/#ff-conversion">Unit 2 §5.11</a></td></tr>
-    <tr><td>CIE-II 2025–26 Q1.2 &amp; Q1.3 · 1M + 2M<br><code>ADLD-CIE2-2025-26-A1.2 / A1.3</code></td><td>Find J, K for <code>0 → 1</code> transition; trace 6 clock pulses of a JK FF with <code>J = Q&prime;, K = 1</code> starting at <code>Q = 0</code>.</td><td>→ <a href="#lab-exp5">Exp 5</a> · <a href="../unit-2/#char-eq">Unit 2 §5.10</a></td></tr>
-    <tr><td>CIE-II 2025–26 Q1.1 &amp; Q1.5 · 1M + 2M<br><code>ADLD-CIE2-2025-26-A1.1 / A1.5</code></td><td>Flip-flops required for a Mod-20 counter; last count observed on a 4-bit counter with NAND clear on <code>Q3, Q2</code>.</td><td>→ <a href="#lab-exp6a">Exp 6A</a> · <a href="../unit-3/#ripple">Unit 3 §1.1</a></td></tr>
-    <tr><td>CIE-II 2025–26 Q3b · 5M<br><code>ADLD-CIE2-2025-26-B3b</code></td><td>Discuss propagation delay in ripple counters and design a negative-edge-triggered Mod-6 asynchronous up counter using T flip-flops.</td><td>→ <a href="#lab-exp6a">Exp 6A</a> · <a href="../unit-3/#ripple">Unit 3 §1.1</a></td></tr>
-    <tr><td>CIE-II 2025–26 Q3a · 5M<br><code>ADLD-CIE2-2025-26-B3a</code></td><td>Construct a 4-bit register with four D flip-flops and 4×1 MUXes with mode inputs <code>m1, m0</code> (No Change / Complement / Sync Clear / Parallel Load).</td><td>→ <a href="#lab-exp6b">Exp 6B</a> · <a href="../unit-2/#usr">Unit 2 §6.6</a></td></tr>
-    <tr><td>CIE-II 2025–26 Q5b-ii · 5M<br><code>ADLD-CIE2-2025-26-B5b</code></td><td>Differentiate between Ring Counter and Johnson Counter.</td><td>→ <a href="#lab-exp6b">Exp 6B</a> · <a href="../unit-3/#shift-counters">Unit 3 §1.3</a></td></tr>
-    <tr><td>CIE-II 2025–26 Q6 · 10M<br><code>ADLD-CIE2-2025-26-B6</code></td><td>Design a synchronous counter for the count sequence <code>0, 3, 5, 6</code> using T flip-flops (avoid lock-out condition by forcing unused states to next counting state).</td><td>→ <a href="#lab-exp7">Exp 7B</a> · <a href="../unit-3/#self-correct">Unit 3 §1.5</a></td></tr>
+    <tr><th>Source &amp; Marks</th><th>Question </th><th>Lab &amp; Theory Links</th></tr>
+    <tr><td>CIE-II 2025–26 Q2a · 5M</td><td>Describe the working principle of a JK master–slave flip-flop with suitable waveforms. Explain why it eliminates the race-around condition.</td><td>→ <a href="#lab-exp5">Exp 5</a> · <a href="../unit-2/#master-slave">Unit 2 §5.7</a></td></tr>
+    <tr><td>CIE-II 2025–26 Q2b · 5M</td><td>Derive characteristic equations for JK and D flip-flops and show how a D flip-flop can be converted to a JK flip-flop.</td><td>→ <a href="#lab-exp5">Exp 5</a> · <a href="../unit-2/#ff-conversion">Unit 2 §5.11</a></td></tr>
+    <tr><td>CIE-II 2025–26 Q1.2 &amp; Q1.3 · 1M + 2M</td><td>Find J, K for <code>0 → 1</code> transition; trace 6 clock pulses of a JK FF with <code>J = Q&prime;, K = 1</code> starting at <code>Q = 0</code>.</td><td>→ <a href="#lab-exp5">Exp 5</a> · <a href="../unit-2/#char-eq">Unit 2 §5.10</a></td></tr>
+    <tr><td>CIE-II 2025–26 Q1.1 &amp; Q1.5 · 1M + 2M</td><td>Flip-flops required for a Mod-20 counter; last count observed on a 4-bit counter with NAND clear on <code>Q3, Q2</code>. (5 flip-flops; it clears at 1100 = 12, so the last count is 11.)</td><td>→ <a href="#lab-exp6a">Exp 6A</a> · <a href="../unit-3/#ripple">Unit 3 §1</a></td></tr>
+    <tr><td>CIE-II 2025–26 Q3b · 5M</td><td>Discuss propagation delay in ripple counters and design a negative-edge-triggered Mod-6 asynchronous up counter using T flip-flops.</td><td>→ <a href="#lab-exp6a">Exp 6A</a> · <a href="../unit-3/#ripple">Unit 3 §1</a></td></tr>
+    <tr><td>CIE-II 2025–26 Q3a · 5M</td><td>Construct a 4-bit register with four D flip-flops and 4×1 MUXes with mode inputs <code>m1, m0</code> (No Change / Complement / Sync Clear / Parallel Load).</td><td>→ <a href="#lab-exp6b">Exp 6B</a> · <a href="../unit-2/#usr">Unit 2 §6.6</a></td></tr>
+    <tr><td>CIE-II 2025–26 Q5b-ii · 5M</td><td>Differentiate between Ring Counter and Johnson Counter.</td><td>→ <a href="#lab-exp6b">Exp 6B</a> · <a href="../unit-3/#shift-counters">Unit 3 §3</a></td></tr>
+    <tr><td>CIE-II 2025–26 Q6 · 10M</td><td>Design a synchronous counter for the count sequence <code>0, 3, 5, 6</code> using T flip-flops (avoid lock-out condition by forcing unused states to next counting state).</td><td>→ <a href="#lab-exp7">Exp 7B</a> · <a href="../unit-3/#self-correct">Unit 3 §5</a></td></tr>
+  <tr><td>CIE-II 2026–27 Q1a · 5M</td><td>Explain the JK master–slave flip-flop with waveforms, function table and circuit. How do the two stages remove the race-around condition?</td><td>→ <a href="#lab-exp5">Exp 5</a> · <a href="../unit-2/#master-slave">Unit 2</a></td></tr>
+<tr><td>CIE-II 2026–27 Q1b · 5M</td><td>Characteristic equations of JK and SR flip-flops, and SR to JK conversion.</td><td>→ <a href="#lab-exp5">Exp 5</a> · <a href="../unit-2/#ff-conversion">Unit 2</a></td></tr>
+<tr><td>CIE-II 2026–27 Q2a · 5M</td><td>4-bit register with D flip-flops and 4 × 1 MUXes: clear, parallel load, shift right, circular shift left.</td><td>→ <a href="#lab-exp6b">Exp 6B</a> · <a href="../unit-2/#usr">Unit 2</a></td></tr>
+<tr><td>CIE-II 2026–27 Q2b · 5M</td><td>Working of a 4-bit ring counter with circuit and timing waveform, starting from 1000.</td><td>→ <a href="#lab-exp6b">Exp 6B</a> · <a href="../unit-3/#shift-counters">Unit 3 §3</a></td></tr>
+<tr><td>CIE-II 2026–27 Q3 · 10M</td><td>4-bit mod-10 asynchronous counter with T flip-flops: reset circuit, transition table, timing diagram.</td><td>→ <a href="#lab-exp6a">Exp 6A</a> · <a href="../unit-3/#ripple">Unit 3 §1</a></td></tr>
+<tr><td>CIE-II 2026–27 Q5 · 10M</td><td>Synchronous JK counter for 0, 1, 4, 7, 3, 0 without lock-out.</td><td>→ <a href="#lab-exp7">Exp 7B</a> · <a href="../unit-3/#self-correct">Unit 3 §5</a></td></tr>
   </table>
 
-  <h3>Experiments 8–12 · 4-Bit CPU, FPGA CLA/Comparator &amp; PC Hardware (CIE-I &amp; Improvement 2025–26)</h3>
+  <h3>Experiments 8–12 · 4-Bit CPU, FPGA CLA/Comparator &amp; PC Hardware</h3>
   <table>
-    <tr><th>Source &amp; Marks</th><th>Question (from extracted transcripts)</th><th>Lab &amp; Theory Links</th></tr>
-    <tr><td>Improvement 2025–26 Q1.1–Q1.3, Q1.5 · 5M<br><code>ADLD-IMPROVEMENT-2025-26-A1.1–A1.5</code></td><td>Define ISA; name 4 condition flags; trace MOV/ADD/MOVE instructions; explain roles of PC, IR, SP, LR.</td><td>→ <a href="#lab-exp8-9">Exp 8–9</a>, <a href="#lab-exp10">Exp 10</a> · <a href="../unit-4/#operational-concepts">Unit 4 §1.2</a></td></tr>
-    <tr><td>Improvement 2025–26 Q1.7 · 2M<br><code>ADLD-IMPROVEMENT-2025-26-A1.7</code></td><td>Machine coding of <code>ADD R0, R5, R15</code> in a 16-bit template (note: source width conflict flagged in Unit 4).</td><td>→ <a href="#lab-exp10">Exp 10</a> · <a href="../unit-4/#instructions">Unit 4 §2.3</a></td></tr>
-    <tr><td>Improvement 2025–26 Q2b · 6M<br><code>ADLD-IMPROVEMENT-2025-26-B2b</code></td><td>Using a suitable block diagram, explain the design and operation of a hardwired control unit in a CPU.</td><td>→ <a href="#lab-exp8-9">Exp 8–9</a> · <a href="../unit-5/#hardwired">Unit 5 §1.5</a></td></tr>
-    <tr><td>Improvement 2025–26 Q3a · 4M<br><code>ADLD-IMPROVEMENT-2025-26-B3a</code></td><td>Draw the processor–memory interconnection diagram and describe the use of all buses.</td><td>→ <a href="#lab-exp8-9">Exp 8–9</a>, <a href="#lab-exp12">Exp 12</a> · <a href="../unit-4/#operational-concepts">Unit 4 §1.2</a></td></tr>
-    <tr><td>Improvement 2025–26 Q4a · 4M<br><code>ADLD-IMPROVEMENT-2025-26-B4a</code></td><td>Write two-address and three-address ALP codes for <code>y = x<sup>3</sup> + 15x + 10</code> and compare efficiency.</td><td>→ <a href="#lab-exp10">Exp 10</a> · <a href="../unit-4/#assembly">Unit 4 §2.5</a></td></tr>
-    <tr><td>Improvement 2025–26 Q6 · 10M<br><code>ADLD-IMPROVEMENT-2025-26-B6</code></td><td>Design single-bus and three-bus CPU datapaths and write the control sequence for <code>ADD R1, R2, R3</code>.</td><td>→ <a href="#lab-exp8-9">Exp 8–9</a> · <a href="../unit-5/#multibus">Unit 5 §1.4</a></td></tr>
-    <tr><td>CIE-I 2025–26 Q4b · 5M<br><code>ADLD-CIE1-2025-26-B4b</code></td><td>Design and implement a 4-bit Carry Look-Ahead (CLA) Adder; derive carry &amp; sum expressions and explain carry propagation improvement.</td><td>→ <a href="#lab-exp11">Exp 11</a> · <a href="../unit-2/#cla-adder">Unit 2 §1.3</a></td></tr>
+    <tr><th>Source &amp; Marks</th><th>Question </th><th>Lab &amp; Theory Links</th></tr>
+    <tr><td>Improvement 2025–26 Q1.1–Q1.3, Q1.5 · 5M</td><td>Define ISA; name 4 condition flags; trace MOV/ADD/MOVE instructions; explain roles of PC, IR, SP, LR.</td><td>→ <a href="#lab-exp8-9">Exp 8–9</a>, <a href="#lab-exp10">Exp 10</a> · <a href="../unit-4/#operational-concepts">Unit 4 §1.2</a></td></tr>
+    <tr><td>Improvement 2025–26 Q1.7 · 2M</td><td>Machine coding of <code>ADD R0, R5, R15</code> in a 16-bit template.</td><td>→ <a href="#lab-exp10">Exp 10</a> · <a href="../unit-4/#instructions">Unit 4 §2.3</a></td></tr>
+    <tr><td>Improvement 2025–26 Q2b · 6M</td><td>Using a suitable block diagram, explain the design and operation of a hardwired control unit in a CPU.</td><td>→ <a href="#lab-exp8-9">Exp 8–9</a> · <a href="../unit-5/#hardwired">Unit 5 §1.5</a></td></tr>
+    <tr><td>Improvement 2025–26 Q3a · 4M</td><td>Draw the processor–memory interconnection diagram and describe the use of all buses.</td><td>→ <a href="#lab-exp8-9">Exp 8–9</a>, <a href="#lab-exp12">Exp 12</a> · <a href="../unit-4/#operational-concepts">Unit 4 §1.2</a></td></tr>
+    <tr><td>Improvement 2025–26 Q4a · 4M</td><td>Write two-address and three-address ALP codes for <code>y = x<sup>3</sup> + 15x + 10</code> and compare efficiency.</td><td>→ <a href="#lab-exp10">Exp 10</a> · <a href="../unit-4/#assembly">Unit 4 §2.5</a></td></tr>
+    <tr><td>Improvement 2025–26 Q6 · 10M</td><td>Design single-bus and three-bus CPU datapaths and write the control sequence for <code>ADD R1, R2, R3</code>.</td><td>→ <a href="#lab-exp8-9">Exp 8–9</a> · <a href="../unit-5/#multibus">Unit 5 §1.4</a></td></tr>
+    <tr><td>CIE-I 2025–26 Q4b · 5M</td><td>Design and implement a 4-bit Carry Look-Ahead (CLA) Adder; derive carry &amp; sum expressions and explain carry propagation improvement.</td><td>→ <a href="#lab-exp11">Exp 11</a> · <a href="../unit-2/#cla-adder">Unit 2 §1.3</a></td></tr>
+  <tr><td>CIE-I 2026–27 Q4a</td><td>Design a 4-bit carry look-ahead adder: carry equations from generate and propagate, sum bits and the logic circuit.</td><td>→ <a href="#lab-exp11">Exp 11</a> · <a href="../unit-2/#cla-adder">Unit 2 §1.3</a></td></tr>
   </table>
 
   <a class="backtotop" href="#index">↑ Back to index</a>
