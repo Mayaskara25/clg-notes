@@ -4,7 +4,11 @@ handouts, the past exam questions on it, and textbook pointers.
 
 Input, per unit:  subjects/<slug>/packs/unit-<n>.json   {"sections": {"<section id>": {"<source id>": "22-23,25"}}}
                   subjects/<slug>/source-text/<ID>.txt   page text, pages separated by \\f (site/tools/extract_sources.py)
-Output:           public/<slug>/unit-<n>/pack/<section id>.txt and pack/index.txt
+Output:           public/<slug>/unit-<n>/pack/<section id>.txt         full pack (notes, faculty pages, questions)
+                  public/<slug>/unit-<n>/pack/<section id>.short.txt   notes and questions only, for free chat plans
+                  .../pack/index.txt (topic list)  start.txt (prompt to paste into a chat)  all.txt (unit in one file)
+                  public/ai/all.txt   prompt covering every subject
+A unit without a packs/*.json file still gets packs for its numbered sections, without faculty pages.
 Standard library only; nothing here runs in the browser.
 """
 import collections, html, json, os, re
@@ -129,12 +133,47 @@ def bank_questions(c):
     return out
 
 
+STUDY_RULES = [
+    "How to teach me:",
+    "- Open one topic link at a time, only when we reach that topic. Do not open the others in advance.",
+    "- Teach that one topic from what the link says, then stop. Go to the next topic only when I say \"next\".",
+    "- Keep it simple and not too long, and answer my doubts before moving on.",
+    "- If you cannot open a link, tell me and ask me to paste that page's text here. Never guess what it says.",
+    "- Each topic file links a longer version with the faculty slides. Open it only if I ask for more detail.",
+]
+
+
+def tokens(n):
+    return f"~{max(1, round(n / 4000))}k tokens"
+
+
+def write_text(path, lines):
+    with open(path, "w", encoding="utf-8") as f:
+        f.write("\n".join(lines).rstrip() + "\n")
+
+
+def all_prompt(cfg, units):
+    """The prompt covering every subject: one topic-list link per unit, so it stays small."""
+    L = ["I am studying for my college exams from my class's notes. These are all the subjects and units.",
+         "Ask me which subject and unit to study, open only that unit's topic list, and teach from it.",
+         ""] + STUDY_RULES
+    course = None
+    for x in units:
+        if x["course"] != course:
+            course = x["course"]
+            L += ["", course]
+        L.append(f"- Unit {x['n']}, {x['title']}: {x['url']}pack/index.txt")
+    L += ["", f"Website: {cfg['url']}/"]
+    return L
+
+
 def build_packs(cfg, s, u, c, out_dir, unit_url, sections, err):
     """Write the packs for one unit. c = guide HTML before citation rendering. Returns the section ids packed."""
-    spec_path = os.path.join(s["dir"], "packs", f"unit-{u['n']}.json")
-    if not os.path.isfile(spec_path):
-        return []
-    spec_all = json.load(open(spec_path, encoding="utf-8"))
+    spec_path = os.path.join(s["dir"], "packs", f"{u['slug']}.json")
+    if os.path.isfile(spec_path):
+        spec_all = json.load(open(spec_path, encoding="utf-8"))
+    else:
+        spec_all = {"sections": {x["id"]: {} for x in sections if re.match(r"[A-Z]?\d", x["tag"])}}
     spec, drop = spec_all.get("sections", {}), spec_all.get("drop_lines", [])
     sources = {x["id"]: x for x in s.get("sources", [])}
     titles = {x["id"]: x for x in sections}
@@ -147,7 +186,7 @@ def build_packs(cfg, s, u, c, out_dir, unit_url, sections, err):
     bank = [(src, q, list(dict.fromkeys(owner.get(x, x) for x in links))) for src, q, links in bank_questions(c)]
     name = f"{s['code']} Unit {u['n']}"
     os.makedirs(out_dir, exist_ok=True)
-    index, done = [], []
+    index, done, whole = [], [], []
     order = {x["id"]: i for i, x in enumerate(sections)}
     for sid, srcs in sorted(spec.items(), key=lambda kv: order.get(kv[0], 1e9)):
         body = section_html(c, sid)
@@ -155,7 +194,7 @@ def build_packs(cfg, s, u, c, out_dir, unit_url, sections, err):
             err(f"{name} packs: section #{sid} is not in the guide")
             continue
         sec = titles.get(sid, {"tag": "", "title": sid})
-        head = (sec["tag"] + " " if re.match(r"\d", sec["tag"]) else "") + sec["title"]
+        head = (sec["tag"] + " " if re.match(r"[A-Z]?\d", sec["tag"]) else "") + sec["title"]
         L = [f"# {s['code']} · Unit {u['n']} · {head}",
              "",
              f"Study pack for {s['course']}{' (' + s['course_code'] + ')' if s.get('course_code') else ''}, current syllabus.",
@@ -171,6 +210,7 @@ def build_packs(cfg, s, u, c, out_dir, unit_url, sections, err):
              "## 1. Class notes",
              "",
              to_text(body)]
+        notes = to_text(body)
         # faculty material
         L += ["", "## 2. Faculty material on this topic", ""]
         used, budget = 0, MAX_SOURCE_CHARS
@@ -210,8 +250,11 @@ def build_packs(cfg, s, u, c, out_dir, unit_url, sections, err):
             if skipped:
                 L += ["", f"(Pages {ranges(skipped)} are left out to keep this pack small; see the PDF.)"]
             L.append("")
+        if not srcs:
+            L.append("No faculty pages are linked to this topic.")
         # past questions
         qs = [q for q in bank if sid in q[2]]
+        tail = len(L)
         L += ["## 3. Past exam questions on this topic", ""]
         if qs:
             for src_label, q, links in qs:
@@ -236,17 +279,37 @@ def build_packs(cfg, s, u, c, out_dir, unit_url, sections, err):
         text = "\n".join(L).rstrip() + "\n"
         with open(os.path.join(out_dir, sid + ".txt"), "w", encoding="utf-8") as f:
             f.write(text)
-        index.append((head, sid, len(text)))
+        short = [f"# {s['code']} · Unit {u['n']} · {head}",
+                 "",
+                 "Class notes and past exam questions for this topic, from the student's own course. Teach from these.",
+                 f"Longer version with the faculty slides, only if more detail is asked for: {unit_url}pack/{sid}.txt",
+                 f"Topic list of this unit: {unit_url}pack/index.txt",
+                 "",
+                 "## Class notes",
+                 "",
+                 notes,
+                 ""] + L[tail:]
+        write_text(os.path.join(out_dir, sid + ".short.txt"), short)
+        whole.append("\n".join([f"# {head}", "", notes, ""] + L[tail:]).rstrip())
+        index.append((head, sid, len("\n".join(short))))
         done.append(sid)
     if index:
-        I = [f"# {s['code']} · Unit {u['n']} · {u['title']} — study packs",
-             "",
-             f"One plain-text file per topic of {s['course']}, Unit {u['n']}. Each holds the class notes for the",
-             "topic, the matching pages of the faculty slides and handouts, and the past exam questions on it.",
-             "Fetch only the topic you need. Sizes are approximate tokens.",
-             f"Full guide: {unit_url}",
-             ""]
-        I += [f"- {head}: {unit_url}pack/{sid}.txt  (~{n // 4:,} tokens)" for head, sid, n in index]
-        with open(os.path.join(out_dir, "index.txt"), "w", encoding="utf-8") as f:
-            f.write("\n".join(I) + "\n")
+        topics = [f"{k}. {head}: {unit_url}pack/{sid}.short.txt  ({tokens(n)})" for k, (head, sid, n) in enumerate(index, 1)]
+        write_text(os.path.join(out_dir, "index.txt"),
+                   [f"# {name} · {u['title']} — topics of {s['course']}, in order",
+                    "",
+                    "Open one topic at a time, only when the student reaches it. Teach it, then wait for \"next\".",
+                    f"Full guide: {unit_url}",
+                    ""] + topics)
+        write_text(os.path.join(out_dir, "start.txt"),
+                   [f"I am studying {s['course']}, Unit {u['n']} ({u['title']}) for my college exam from my class's notes.",
+                    "Teach me the unit topic by topic, starting with topic 1.",
+                    ""] + STUDY_RULES + ["", "Topics:"] + topics)
+        write_text(os.path.join(out_dir, "all.txt"),
+                   [f"# {name} · {u['title']} — the whole unit: class notes and past exam questions",
+                    "",
+                    "Teach this one topic at a time and wait for \"next\" before the following one.",
+                    f"Guide: {unit_url}",
+                    "",
+                    "\n\n".join(whole)])
     return done

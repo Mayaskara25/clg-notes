@@ -58,6 +58,7 @@
     }
   ],
   "changelog": [
+    {"date": "2026-12-25", "units": [], "text": "Study with AI: copy a whole unit's topics", "detail": "Study-with-AI box on the home and subject pages; short per-topic packs, a topic list and a one-file version of every unit."},
     {
       "date": "2026-12-24",
       "units": [

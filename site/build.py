@@ -28,7 +28,7 @@ from datetime import date
 from html.parser import HTMLParser
 from urllib.parse import quote
 from code_highlight import highlight_code_blocks
-from packs import build_packs
+from packs import all_prompt, build_packs, write_text
 from fold_notes import fold_notes
 import papers
 
@@ -581,6 +581,25 @@ def changelog_items(entries, code=None, slug=None, limit=5):
     return out
 
 
+def study_box(units, up, script, everything=False):
+    """"Study with AI": pick a unit, copy a short prompt that links its topics. units: entries made in main()."""
+    if not units:
+        return ""
+    opts = [f'<option value="{up}ai/all.txt">All subjects</option>'] if everything else []
+    for code in dict.fromkeys(x["code"] for x in units):
+        opts.append(f'<optgroup label="{e(code)}">' + "".join(
+            f'<option value="{up}{x["path"]}pack/start.txt" data-all="{up}{x["path"]}pack/all.txt" '
+            f'data-size="{round(x["size"] / 4000)}">{e(code)} · Unit {e(str(x["n"]))}</option>'
+            for x in units if x["code"] == code) + "</optgroup>")
+    return ('<section class="study" id="study"><h2 class="h">Study with AI</h2>'
+            '<p>Copy, paste into ChatGPT, Claude or Gemini, then say <b>next</b> after each topic. On a free plan, start a new chat for each unit.</p>'
+            '<div class="row"><select id="studyPick" aria-label="What to study">' + "".join(opts) + '</select>'
+            '<button type="button" id="studyCopy">Copy prompt</button></div>'
+            '<p class="small"><a id="studyView" target="_blank">See the text</a>'
+            '<span id="studyFile"> · AI can\'t open links? <a id="studyAll" download>Download the unit</a> and attach it '
+            '(<span id="studySize"></span>k tokens)</span></p></section>\n<script>\n' + script + "</script>")
+
+
 def main():
     cfg = json.loads(read(os.path.join(SITE, "site.json")))
     ver = version()
@@ -639,6 +658,7 @@ def main():
 
     search, subject_cards, all_log, built, unsolved = [], [], [], {}, []
     answer_count, answer_skipped, fold_count, paper_answers = 0, 0, 0, 0
+    study, study_js = [], read(os.path.join(SITE, "study.js"))   # units a chatbot can be given
     for s in subjects:
         code, slug = s["code"], s["slug"]
         cards, guides = [], {}
@@ -662,6 +682,10 @@ def main():
             secs = sections(c)
             packed = build_packs(cfg, s, u, raw, os.path.join(OUT, slug, u["slug"], "pack"),
                                  f'{cfg["url"]}/{slug}/{u["slug"]}/', secs, err)
+            if packed:
+                study.append({"slug": slug, "code": code, "course": s["course"], "n": n, "title": u["title"],
+                              "path": f"{slug}/{u['slug']}/", "url": f'{cfg["url"]}/{slug}/{u["slug"]}/',
+                              "size": os.path.getsize(os.path.join(OUT, slug, u["slug"], "pack", "all.txt"))})
             if not secs:
                 err(f"{name}: no sections found (expected <section class=\"section\" id=...>)")
             ids = set(re.findall(r'id="([\w-]+)"', c))
@@ -768,6 +792,7 @@ def main():
             "UPDATED": f"Updated {human(latest)}" if latest else "In progress",
             "ANALYTICS": analytics, "VERSION": ver, "REPO": cfg["repo"], "ISSUE_Q": code.replace(" ", "+"),
             "UNITS": "\n".join(cards), "CHANGELOG": "\n".join(log), "PAPERS_BOX": papers_box,
+            "STUDY": study_box([x for x in study if x["slug"] == slug], "../", study_js),
             "THEME_HEAD": theme_head, "THEME_LINKS": theme_js, "SEARCH_JS": search_js, "SEARCH_BASE": "../", "SEARCH_SCOPE": js_str(slug),
             "SEARCH_HINT": e(s.get("search_hint", "e.g. a topic, algorithm or definition")),
             "HIDE_IF_EMPTY": "" if s["units"] else " hidden",
@@ -814,10 +839,13 @@ def main():
         "STYLE": style, "TITLE": e(cfg["title"]),
         "UPDATED_HUMAN": human(latest), "VERSION": ver, "REPO": cfg["repo"], "ANALYTICS": analytics,
         "SUBJECTS": "\n".join(subject_cards),
+        "STUDY": study_box(study, "", study_js, everything=True),
         "CHANGELOG": "\n".join(home_log) or '<li class="none">Nothing yet.</li>',
         "THEME_HEAD": theme_head, "THEME_LINKS": theme_js, "SEARCH_JS": search_js, "SEARCH_BASE": "", "SEARCH_SCOPE": "",
     }, "home")
     write(os.path.join(OUT, "index.html"), home)
+    os.makedirs(os.path.join(OUT, "ai"), exist_ok=True)
+    write_text(os.path.join(OUT, "ai", "all.txt"), all_prompt(cfg, study))
     write(os.path.join(OUT, "search.json"), json.dumps(search, ensure_ascii=False, separators=(",", ":")))
     write(os.path.join(OUT, "ask-ai.js"), read(os.path.join(SITE, "ask-ai.js")))
     # search engines and AI training crawlers stay out; the fetchers an AI chat uses when a
