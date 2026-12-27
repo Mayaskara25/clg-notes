@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QCE Unit 3 — Measurement of Multiple-Qubit States — Exam Notes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Newsreader:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../site/guide-base.css" data-guide-base>
+<style>
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.2;font-size:.86em;margin:0 .15em}
+.fr>span:first-child{border-bottom:1px solid currentColor;padding:0 .25em 1px}.fr>span:last-child{padding:1px .25em 0}
+.rt{border-top:1px solid currentColor;padding:0 .1em}
+.mx{display:inline-grid;vertical-align:middle;gap:1px 12px;padding:2px 9px;margin:0 3px;line-height:1.4;text-align:center;border-left:1.5px solid currentColor;border-right:1.5px solid currentColor;border-radius:9px;font-size:.92em}
+sup,sub{font-size:.72em;line-height:0}
+.tw{overflow-x:auto;margin:18px 0}.tw table{margin:0}
+.qbox p:last-child,.callout p:last-child{margin-bottom:0}.callout ul{margin-bottom:0}
+.formula-block sup,.formula-block sub{line-height:0}
+@media(max-width:760px){.svg-wrap svg.wide{min-width:620px}.cover{padding:60px 20px}.cover h1{font-size:34px}}
+@media print{.sidebar,.theme-toggle,.backtotop{display:none}.qbox,.svg-wrap,.callout{break-inside:avoid}}
+
+/* override: keep case-sensitive quantum state labels in table headers */
+th{text-transform:none;font-size:13px;letter-spacing:0}
+/* override: keep formula annotations together */
+.formula-block .cm{display:inline-block}
+.formula-block .fr{margin-top:4px;margin-bottom:4px}
+.formula-block .mx{margin-top:4px;margin-bottom:4px}
+
+/* override: retain the case of symbols in worked answer headings */
+.qbox .ans-label{text-transform:none;letter-spacing:.01em;font-size:13.5px;color:var(--ink-soft)}
+.section .formula-block strong,.section .formula-block em{color:inherit}
+.kt{white-space:nowrap}
+
+</style>
+<meta name="color-scheme" content="light dark">
+<script>(function(){var m=false;try{m=matchMedia('(prefers-color-scheme: dark)').matches}catch(e){}
+document.documentElement.setAttribute('data-theme',m?'dark':'light')})();</script></head>
+<body><button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle light and dark mode"><span class="ico" id="themeIco">🌙</span><span id="themeLbl">Dark</span></button>
+<div class="shell"><nav class="sidebar"><div class="brand"><span class="eyebrow">CS236AT · Semester III</span><span class="title">Quantum Computing Essentials</span><span class="sub">Unit 3 · Measurement of Multiple-Qubit States</span></div>
+<a class="navlink top-of-part" href="#index"><span class="dot"></span>Index</a><a class="navlink top-of-part" href="#syllabus"><span class="dot"></span>Syllabus map</a><div class="navgroup"><div class="part-label">Topics</div>
+<a class="navlink" href="#u3-linalg"><span class="dot"></span>3.1 Matrices, eigenvalues and Hermitian operators</a>
+<a class="navlink" href="#u3-dirac"><span class="dot"></span>3.2 Dirac notation for linear transformations</a>
+<a class="navlink" href="#u3-proj"><span class="dot"></span>3.3 Projection operators for measurement</a>
+<a class="navlink" href="#u3-herm"><span class="dot"></span>3.4 Hermitian operator formalism for measurement</a>
+<a class="navlink" href="#u3-epr"><span class="dot"></span>3.5 EPR paradox</a>
+<a class="navlink" href="#u3-bell"><span class="dot"></span>3.6 Bell's theorem</a>
+</div><div class="navgroup"><div class="part-label">Worked questions</div>
+<a class="navlink" href="#u3-solved"><span class="dot"></span>3.7 Unit III solved numericals</a>
+<a class="navlink" href="#u3-ex"><span class="dot"></span>3.8 Unit III notes exercises</a>
+<a class="navlink" href="#u3-sets"><span class="dot"></span>3.9 Unit III set questions</a>
+</div><div class="navgroup"><div class="part-label">Revision</div>
+<a class="navlink" href="#revise"><span class="dot"></span>Quick revision</a>
+<a class="navlink" href="#qbank"><span class="dot"></span>Question bank</a>
+<a class="navlink" href="#nindex"><span class="dot"></span>Index of class-notes questions</a>
+</div></nav>
+<div class="main"><section class="cover section" id="index">
+<div class="kicker">Quantum Computing Essentials · CS236AT · Unit 3</div><h1>Measurement of Multiple-Qubit States</h1>
+<p class="desc">Linear operators, projectors, Hermitian observables, the EPR paradox and Bell’s theorem.</p>
+<div class="meta"><span><b>9</b> topic sections</span><span><b>33</b> solved questions</span><span><b>4</b> diagrams</span></div>
+<div class="part-divider">Topics</div><div class="index-grid">
+<a class="index-card" style="--card-color:var(--teal)" href="#u3-linalg"><span class="num">3.1</span><h3>Matrices, eigenvalues and Hermitian operators</h3><p>The linear algebra that measurement is built on, with the three standard proofs.</p></a>
+<a class="index-card" style="--card-color:var(--teal)" href="#u3-dirac"><span class="num">3.2</span><h3>Dirac notation for linear transformations</h3><p>Inner and outer products, and writing any operator as a sum of outer products. Covers CIE-2 Q1b and Q5b.</p></a>
+<a class="index-card" style="--card-color:var(--teal)" href="#u3-proj"><span class="num">3.3</span><h3>Projection operators for measurement</h3><p>Describing any measurement with projectors, including measurements that reveal only part of the information.</p></a>
+<a class="index-card" style="--card-color:var(--teal)" href="#u3-herm"><span class="num">3.4</span><h3>Hermitian operator formalism for measurement</h3><p>Packaging projectors and outcome labels into one operator, the observable. Covers CIE-2 Q2b and Q5a.</p></a>
+<a class="index-card" style="--card-color:var(--teal)" href="#u3-epr"><span class="num">3.5</span><h3>EPR paradox</h3><p>Einstein, Podolsky and Rosen's argument, hidden variables, and why entanglement cannot send signals.</p></a>
+<a class="index-card" style="--card-color:var(--teal)" href="#u3-bell"><span class="num">3.6</span><h3>Bell's theorem</h3><p>An inequality every local hidden variable theory must satisfy, and the quantum prediction that breaks it.</p></a>
+</div><div class="part-divider">Worked questions</div><div class="index-grid">
+<a class="index-card" style="--card-color:var(--teal)" href="#u3-solved"><span class="num">3.7</span><h3>Unit III solved numericals</h3><p>Observables, projectors and Bell tests.</p></a>
+<a class="index-card" style="--card-color:var(--teal)" href="#u3-ex"><span class="num">3.8</span><h3>Unit III notes exercises</h3><p>The remaining exercises E3 to E16 from the class notes, on operators, projectors and Bell's theorem.</p></a>
+<a class="index-card" style="--card-color:var(--teal)" href="#u3-sets"><span class="num">3.9</span><h3>Unit III set questions</h3><p>The parts of Sets A to D in the class notes that are not already solved above.</p></a>
+</div><div class="part-divider">Revision</div><div class="index-grid">
+<a class="index-card" style="--card-color:var(--ink)" href="#revise"><span class="num">R.1</span><h3>Quick revision</h3><p>Formula sheet, one-line answers and exam planning for the last evening.</p></a>
+<a class="index-card" style="--card-color:var(--ink)" href="#qbank"><span class="num">R.2</span><h3>Question bank</h3><p>CIE questions for this unit and links to their answers.</p></a>
+<a class="index-card" style="--card-color:var(--ink)" href="#nindex"><span class="num">R.3</span><h3>Index of class-notes questions</h3><p>Every exercise and set question in the class notes, with a link to its answer.</p></a>
+</div></section>
+<section class="page section" id="syllabus" style="--accent:var(--ink);--accent-soft:var(--line-soft);">
+<div class="section-head"><span class="tag">MAP</span><h1>Syllabus map</h1></div>
+<p class="section-sub">Where to find the Unit III syllabus topics in this guide.</p>
+<div class="tw"><table><tr><th>Unit</th><th>Syllabus topic</th><th>Section</th></tr>
+<tr><td rowspan="4"><strong>III</strong> (9 h)<br>Measurement of multiple-qubit states</td><td>Dirac bra/ket notation for linear transformations</td><td><a href="#u3-linalg">3.1</a>, <a href="#u3-dirac">3.2</a></td></tr>
+<tr><td>Projection operators for measurement</td><td><a href="#u3-proj">3.3</a></td></tr>
+<tr><td>Hermitian operator formalism for measurement</td><td><a href="#u3-herm">3.4</a></td></tr>
+<tr><td>EPR paradox and Bell's theorem</td><td><a href="#u3-epr">3.5</a>, <a href="#u3-bell">3.6</a></td></tr>
+</table></div>
+<div class="callout clarify"><span class="label">How the sources combine, and where this guide fills gaps</span>
+<ul><li>The class notes are the main source for all five units. The slides add material to Units I, III and IV. No slides were supplied for Units II and V.</li>
+<li>Errors found in the notes and slides are corrected in purple boxes next to the topic.</li>
+<li>Questions marked "Extra practice" were written for this guide. Those marked "Notes" come from your class notes. The <a href="#nindex">exercise index</a> links to the solutions for this unit. The marks on "Notes" questions are suggested, because the class notes do not give any.</li></ul></div>
+<a class="backtotop" href="#index">↑ Back to index</a></section>
+<section class="page section" id="u3-linalg" style="--accent:var(--teal);--accent-soft:var(--teal-soft);">
+<div class="section-head"><span class="tag">3.1</span><h1>Matrices, eigenvalues and Hermitian operators</h1></div>
+<p class="section-sub">The linear algebra that measurement is built on, with the three standard proofs. <cite class="src" data-src="N3" data-p="5-8"></cite> <cite class="src" data-src="D3" data-p="4"></cite> <cite class="src" data-src="D3" data-p="10"></cite></p>
+<h2>Eigenvalues and eigenvectors</h2>
+<p>A non-zero vector <span class="kt">|v⟩</span> is an <strong>eigenvector</strong> of the operator A with <strong>eigenvalue</strong> λ if A<span class="kt">|v⟩</span> = λ<span class="kt">|v⟩</span>. The operator only stretches the vector and does not turn it.</p>
+<div class="formula-block">Find λ from   det(A − λI) = 0   <span class="cm">characteristic equation</span>
+Then solve    (A − λI)|v⟩ = 0,  and normalise</div>
+<p>If λ has several independent eigenvectors it is <strong>degenerate</strong>, and they span the λ-<strong>eigenspace</strong>.</p>
+<h2>Hermitian operators</h2>
+<p>The <strong>adjoint</strong> A<sup>†</sup> is the conjugate transpose. A is <strong>Hermitian</strong> (self-adjoint) if A<sup>†</sup> = A. For a 2×2 matrix this means real diagonal entries and off-diagonal entries that are conjugates of each other.</p>
+<p><strong>Useful rules:</strong> (AB)<sup>†</sup> = B<sup>†</sup>A<sup>†</sup>; (A<span class="kt">|v⟩</span>)<sup>†</sup> = ⟨v|A<sup>†</sup>; (A<sup>†</sup>)<sup>†</sup> = A.</p>
+<h3>Property 1: eigenvalues are real</h3>
+<p>Let A<span class="kt">|v⟩</span> = λ<span class="kt">|v⟩</span> with ⟨v<span class="kt">|v⟩</span> = 1. Then ⟨v|A<span class="kt">|v⟩</span> = λ. Taking the conjugate, λ̄ = ⟨v|A<sup>†</sup><span class="kt">|v⟩</span> = ⟨v|A<span class="kt">|v⟩</span> = λ. So λ is real.</p>
+<h3>Property 2: eigenvectors of different eigenvalues are orthogonal</h3>
+<p>Let A<span class="kt">|v⟩</span> = λ<span class="kt">|v⟩</span> and A<span class="kt">|w⟩</span> = μ<span class="kt">|w⟩</span> with λ ≠ μ. Compute ⟨v|A<span class="kt">|w⟩</span> in two ways. Acting to the right gives μ⟨v<span class="kt">|w⟩</span>. Acting to the left, with A = A<sup>†</sup> and λ real, gives λ⟨v<span class="kt">|w⟩</span>. So (λ − μ)⟨v<span class="kt">|w⟩</span> = 0, and since λ ≠ μ, ⟨v<span class="kt">|w⟩</span> = 0.</p>
+<h3>Property 3: spectral decomposition</h3>
+<p>A Hermitian operator has an orthonormal basis of eigenvectors, and</p>
+<div class="formula-block">A = Σ<sub>i</sub> λ<sub>i</sub> P<sub>i</sub>      P<sub>i</sub> = projector onto the λ<sub>i</sub>-eigenspace      Σ<sub>i</sub> P<sub>i</sub> = I</div>
+<div class="qbox" id="u3-notes-e1"><div class="qmeta"><span class="qsrc">Notes E1</span><span class="marks">6 marks</span></div><div class="qtext">Find the eigenvalues, eigenvectors and spectral decomposition of A = [[2,1],[1,2]].</div><div class="ans-label">Answer</div>
+<div class="ans-label">Eigenvalues</div>
+<p>A<span class="kt">|v⟩</span> = λ<span class="kt">|v⟩</span> has a non-zero solution only if det(A − λI) = 0.</p>
+<div class="formula-block">det<span class="mx" style="grid-template-columns:repeat(2,auto)"><span>2 − λ</span><span>1</span><span>1</span><span>2 − λ</span></span> = (2 − λ)² − 1 = 0   ⇒   2 − λ = ±1   ⇒   λ = 3 or λ = 1</div>
+<p>Both are real, as expected, since A is real and symmetric and therefore Hermitian.</p>
+<div class="ans-label">Eigenvectors</div>
+<p>Solve (A − λI)<span class="kt">|v⟩</span> = 0 for <span class="kt">|v⟩</span> = (x, y)ᵀ and normalise.</p>
+<div class="formula-block">λ = 3:  −x + y = 0  ⇒  x = y    ⇒  <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span><span class="mx" style="grid-template-columns:repeat(1,auto)"><span>1</span><span>1</span></span> = |+⟩
+λ = 1:   x + y = 0  ⇒  x = −y   ⇒  <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span><span class="mx" style="grid-template-columns:repeat(1,auto)"><span>1</span><span>−1</span></span> = |−⟩</div>
+<p>They are orthogonal, ⟨+<span class="kt">|−⟩</span> = 0, as they must be for different eigenvalues.</p>
+<div class="ans-label">Spectral decomposition</div>
+<div class="formula-block">A = 3|+⟩⟨+| + 1|−⟩⟨−| = <span class="fr"><span>3</span><span>2</span></span><span class="mx" style="grid-template-columns:repeat(2,auto)"><span>1</span><span>1</span><span>1</span><span>1</span></span> + <span class="fr"><span>1</span><span>2</span></span><span class="mx" style="grid-template-columns:repeat(2,auto)"><span>1</span><span>−1</span><span>−1</span><span>1</span></span> = <span class="mx" style="grid-template-columns:repeat(2,auto)"><span>2</span><span>1</span><span>1</span><span>2</span></span></div>
+<p><strong>Remark.</strong> A = 2I + X. Adding a multiple of I shifts every eigenvalue by the same amount but leaves the eigenvectors alone, so A has the same eigenvectors as X.</p>
+</div>
+<a class="backtotop" href="#index">↑ Back to index</a></section>
+<section class="page section" id="u3-dirac" style="--accent:var(--teal);--accent-soft:var(--teal-soft);">
+<div class="section-head"><span class="tag">3.2</span><h1>Dirac notation for linear transformations</h1></div>
+<p class="section-sub">Inner and outer products, and writing any operator as a sum of outer products. Covers CIE-2 Q1b and Q5b. <cite class="src" data-src="N3" data-p="9-11"></cite> <cite class="src" data-src="D3" data-p="3-5"></cite></p>
+<h2>Inner and outer products</h2>
+<div class="tw"><table><tr><th></th><th>Inner product ⟨a|b⟩</th><th>Outer product |a⟩⟨b|</th></tr>
+<tr><td>Shape</td><td>row × column = a number</td><td>column × row = a matrix</td></tr>
+<tr><td>Meaning</td><td>Overlap, amplitude</td><td>Operator that sends <span class="kt">|b⟩</span> to <span class="kt">|a⟩</span></td></tr>
+<tr><td>Example</td><td>⟨0<span class="kt">|1⟩</span> = 0</td><td><span class="kt">|0⟩</span>⟨1| = <span class="mx" style="grid-template-columns:repeat(2,auto)"><span>0</span><span>1</span><span>0</span><span>0</span></span></td></tr>
+</table></div>
+<p>An outer product acts on a vector by regrouping: (<span class="kt">|a⟩</span>⟨b|)<span class="kt">|v⟩</span> = <span class="kt">|a⟩</span>(⟨b<span class="kt">|v⟩</span>) = ⟨b<span class="kt">|v⟩</span> <span class="kt">|a⟩</span>.</p>
+<div class="formula-block">|0⟩⟨0| = <span class="mx" style="grid-template-columns:repeat(2,auto)"><span>1</span><span>0</span><span>0</span><span>0</span></span>    |0⟩⟨1| = <span class="mx" style="grid-template-columns:repeat(2,auto)"><span>0</span><span>1</span><span>0</span><span>0</span></span>    |1⟩⟨0| = <span class="mx" style="grid-template-columns:repeat(2,auto)"><span>0</span><span>0</span><span>1</span><span>0</span></span>    |1⟩⟨1| = <span class="mx" style="grid-template-columns:repeat(2,auto)"><span>0</span><span>0</span><span>0</span><span>1</span></span></div>
+<p><strong>Completeness:</strong> for any orthonormal basis, Σ<sub>i</sub> <span class="kt">|β<sub>i</sub>⟩</span>⟨β<sub>i</sub>| = I. For one qubit, <span class="kt">|0⟩</span>⟨0| + <span class="kt">|1⟩</span>⟨1| = I.</p>
+<div class="qbox" id="cie-2-q1b"><div class="qmeta"><span class="qsrc">CIE-2 Q1b</span><span class="marks">4 marks</span></div><div class="qtext">Analyze Dirac bra-ket notation using suitable examples and demonstrate the mathematical representation and computation of inner products and outer products of quantum states.</div><div class="ans-label">Answer</div><div>
+<p><strong>Notation.</strong> A ket <span class="kt">|v⟩</span> is a column vector. The bra ⟨v| is its conjugate transpose. For <span class="kt">|v⟩</span> = <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(<span class="kt">|0⟩</span> + i<span class="kt">|1⟩</span>), <span class="kt">|v⟩</span> = <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span><span class="mx" style="grid-template-columns:repeat(1,auto)"><span>1</span><span>i</span></span> and ⟨v| = <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span><span class="mx" style="grid-template-columns:repeat(2,auto)"><span>1</span><span>−i</span></span>.</p>
+<div class="ans-label">Inner product: gives a number</div>
+<div class="formula-block">⟨v|v⟩ = <span class="fr"><span>1</span><span>2</span></span>(1·1 + (−i)(i)) = <span class="fr"><span>1</span><span>2</span></span>(1 + 1) = 1   <span class="cm">unit vector</span>
+⟨+|v⟩ = <span class="fr"><span>1</span><span>2</span></span>(1 + i)      |⟨+|v⟩|² = <span class="fr"><span>1</span><span>4</span></span>(1 + 1) = <span class="fr"><span>1</span><span>2</span></span>   <span class="cm">probability of + is <span class="fr"><span>1</span><span>2</span></span></span></div>
+<div class="ans-label">Outer product: gives an operator</div>
+<div class="formula-block">|v⟩⟨v| = <span class="fr"><span>1</span><span>2</span></span><span class="mx" style="grid-template-columns:repeat(1,auto)"><span>1</span><span>i</span></span><span class="mx" style="grid-template-columns:repeat(2,auto)"><span>1</span><span>−i</span></span> = <span class="fr"><span>1</span><span>2</span></span><span class="mx" style="grid-template-columns:repeat(2,auto)"><span>1</span><span>−i</span><span>i</span><span>1</span></span>
+|+⟩⟨+| = <span class="fr"><span>1</span><span>2</span></span><span class="mx" style="grid-template-columns:repeat(2,auto)"><span>1</span><span>1</span><span>1</span><span>1</span></span>
+(|+⟩⟨+|)|0⟩ = ⟨+|0⟩|+⟩ = <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>|+⟩   <span class="cm">projects |0⟩ onto |+⟩</span></div>
+<p><strong>Why the notation is useful.</strong> It is compact, does not depend on a basis, and shows at a glance whether an expression is a number (bra-ket) or an operator (ket-bra).</p>
+</div></div>
+<h2>Any operator as a sum of outer products</h2>
+<div class="formula-block">O = Σ<sub>i,j</sub> a<sub>ij</sub> |i⟩⟨j|        with matrix entry  a<sub>ij</sub> = ⟨i|O|j⟩   <span class="cm">row i, column j</span></div>
+<p><strong>Derivation.</strong> Insert the identity on both sides: O = I O I = Σ<sub>i</sub><span class="kt">|i⟩</span>⟨i| O Σ<sub>j</sub><span class="kt">|j⟩</span>⟨j| = Σ<sub>i,j</sub> ⟨i|O<span class="kt">|j⟩</span> <span class="kt">|i⟩</span>⟨j|.</p>
+<p><strong>Reading a gate.</strong> An operator that sends <span class="kt">|0⟩</span> → <span class="kt">|a⟩</span> and <span class="kt">|1⟩</span> → <span class="kt">|b⟩</span> is <span class="kt">|a⟩</span>⟨0| + <span class="kt">|b⟩</span>⟨1|. So X = <span class="kt">|1⟩</span>⟨0| + <span class="kt">|0⟩</span>⟨1| and Z = <span class="kt">|0⟩</span>⟨0| − <span class="kt">|1⟩</span>⟨1|.</p>
+<div class="qbox" id="cie-2-q5b"><div class="qmeta"><span class="qsrc">CIE-2 Q5b</span><span class="marks">4 marks</span></div><div class="qtext">Explain how a linear operator can be represented using outer products in Dirac notation. Express O = [[2,1],[3,4]] as a sum of outer products.</div><div class="ans-label">Answer</div>
+<p>Each <span class="kt">|i⟩</span>⟨j| is a matrix with a single 1 in row i, column j. So any matrix is the sum of its entries times these units: O = Σ a<sub>ij</sub><span class="kt">|i⟩</span>⟨j|, where a<sub>ij</sub> = ⟨i|O<span class="kt">|j⟩</span>.</p>
+<div class="formula-block">a<sub>00</sub> = ⟨0|O|0⟩ = 2     a<sub>01</sub> = ⟨0|O|1⟩ = 1     a<sub>10</sub> = ⟨1|O|0⟩ = 3     a<sub>11</sub> = ⟨1|O|1⟩ = 4
+O = 2|0⟩⟨0| + 1|0⟩⟨1| + 3|1⟩⟨0| + 4|1⟩⟨1|</div>
+<p><strong>Check.</strong> O<span class="kt">|0⟩</span> = 2<span class="kt">|0⟩</span> + 3<span class="kt">|1⟩</span>, the first column. O<span class="kt">|1⟩</span> = <span class="kt">|0⟩</span> + 4<span class="kt">|1⟩</span>, the second column. Note that O is not Hermitian, since 1 ≠ 3.</p>
+</div>
+<a class="backtotop" href="#index">↑ Back to index</a></section>
+<section class="page section" id="u3-proj" style="--accent:var(--teal);--accent-soft:var(--teal-soft);">
+<div class="section-head"><span class="tag">3.3</span><h1>Projection operators for measurement</h1></div>
+<p class="section-sub">Describing any measurement with projectors, including measurements that reveal only part of the information. <cite class="src" data-src="N3" data-p="12-14"></cite> <cite class="src" data-src="D3" data-p="6-9"></cite></p>
+<p>A <strong>projector</strong> P<sub>S</sub> onto a subspace S keeps the part of a vector in S and removes the rest. If S has orthonormal basis {<span class="kt">|α<sub>1</sub>⟩</span>, …, <span class="kt">|α<sub>k</sub>⟩</span>},</p>
+<div class="formula-block">P<sub>S</sub> = |α<sub>1</sub>⟩⟨α<sub>1</sub>| + … + |α<sub>k</sub>⟩⟨α<sub>k</sub>|
+P² = P   <span class="cm">projecting twice changes nothing</span>
+P<sup>†</sup> = P   <span class="cm">projectors are Hermitian</span>
+eigenvalues are only 0 and 1</div>
+<div class="svg-wrap" id="fig-proj"><svg viewBox="0 0 520 260" width="500" role="img">
+<defs><marker id="aj" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#1C1E21"/></marker><marker id="ak" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#12796F"/></marker></defs>
+<g font-family="Inter, sans-serif" font-size="14" fill="#1C1E21">
+<polygon points="60,215 330,215 420,150 150,150" fill="#E4F3F0" stroke="#12796F" stroke-width="1.4"/><text x="80" y="206" fill="#12796F">subspace S</text>
+<line x1="160" y1="184" x2="320" y2="60" stroke="#1C1E21" stroke-width="2.2" marker-end="url(#aj)"/><line x1="160" y1="184" x2="318" y2="184" stroke="#12796F" stroke-width="3" marker-end="url(#ak)"/>
+<line x1="322" y1="66" x2="322" y2="180" stroke="#93316B" stroke-width="1.6" stroke-dasharray="5 4"/>
+<text x="222" y="104">|v⟩</text><text x="226" y="174" fill="#12796F">P|v⟩</text><text x="334" y="118" fill="#93316B">removed part (I − P)|v⟩</text><text x="260" y="246" text-anchor="middle" fill="#5B6169">probability = |P|v⟩|² = ⟨v|P|v⟩</text></g>
+</svg><div class="cap">Fig 10. The projector P sends |v⟩ to its shadow in S. Its squared length is the probability.</div></div>
+<p><strong>Why the probability is ⟨v|P<span class="kt">|v⟩</span>:</strong> |P<span class="kt">|v⟩</span>|² = ⟨v|P<sup>†</sup>P<span class="kt">|v⟩</span> = ⟨v|PP<span class="kt">|v⟩</span> = ⟨v|P<span class="kt">|v⟩</span>.</p>
+<div class="callout key"><span class="label">Measurement postulate with projectors</span>
+<p>A measurement with subspaces S<sub>1</sub> ⊕ … ⊕ S<sub>k</sub> has projectors P<sub>1</sub>, …, P<sub>k</sub>, with P<sub>i</sub>P<sub>j</sub> = 0 for i ≠ j and Σ P<sub>i</sub> = I. For a state <span class="kt">|ψ⟩</span>, outcome i has probability p<sub>i</sub> = ⟨ψ|P<sub>i</sub><span class="kt">|ψ⟩</span> and leaves the state P<sub>i</sub><span class="kt">|ψ⟩</span> / √p<sub>i</sub>.</p>
+</div>
+<h2>Examples</h2>
+<p><strong>One qubit, standard basis.</strong> P<sub>0</sub> = <span class="kt">|0⟩</span>⟨0|, P<sub>1</sub> = <span class="kt">|1⟩</span>⟨1|. For a<span class="kt">|0⟩</span> + b<span class="kt">|1⟩</span>, p<sub>0</sub> = |a|² and p<sub>1</sub> = |b|².</p>
+<p><strong>First qubit of two.</strong> P<sub>0</sub> = <span class="kt">|00⟩</span>⟨00| + <span class="kt">|01⟩</span>⟨01| = <span class="kt">|0⟩</span>⟨0| ⊗ I and P<sub>1</sub> = <span class="kt">|1⟩</span>⟨1| ⊗ I.</p>
+<p><strong>Parity (equality) measurement.</strong> This asks only "are the two bits equal?" and does not say what they are.</p>
+<div class="formula-block">P<sub>equal</sub> = |00⟩⟨00| + |11⟩⟨11|        P<sub>different</sub> = |01⟩⟨01| + |10⟩⟨10|</div>
+<div class="svg-wrap" id="fig-parity"><svg viewBox="0 0 600 180" width="600" class="wide" role="img">
+<g font-family="Inter, sans-serif" font-size="14" text-anchor="middle" fill="#1C1E21">
+<rect x="20" y="40" width="260" height="110" rx="10" fill="#E4F3F0" stroke="#12796F" stroke-width="1.6"/><rect x="320" y="40" width="260" height="110" rx="10" fill="#F6E9F0" stroke="#93316B" stroke-width="1.6"/>
+<text x="150" y="26" fill="#12796F" font-weight="600">Even: bits equal</text><text x="450" y="26" fill="#93316B" font-weight="600">Odd: bits differ</text>
+<text x="150" y="80">|00⟩ and |11⟩</text><text x="450" y="80">|01⟩ and |10⟩</text><text x="150" y="105" font-size="13">a|00⟩ + b|11⟩ is unchanged</text><text x="450" y="105" font-size="13">a|01⟩ + b|10⟩ is unchanged</text><text x="150" y="132" font-size="12.5" fill="#5B6169">contains Φ⁺ and Φ⁻</text><text x="450" y="132" font-size="12.5" fill="#5B6169">contains Ψ⁺ and Ψ⁻</text></g>
+</svg><div class="cap">Fig 11. The parity measurement has two 2-dimensional outcomes, so superpositions inside each one survive.</div></div>
+<p>A superposition a<span class="kt">|00⟩</span> + b<span class="kt">|11⟩</span> passes through undisturbed. <strong>Quantum error correction</strong> depends on this: parity checks reveal that a bit has flipped without revealing, and so destroying, the encoded data.</p>
+<p><strong>Bell-basis measurement.</strong> Projectors <span class="kt">|Φ<sup>+</sup>⟩</span>⟨Φ<sup>+</sup>| and so on. Applied to the product state <span class="kt">|01⟩</span> it gives <span class="kt">|Ψ<sup>+</sup>⟩</span> or <span class="kt">|Ψ<sup>−</sup>⟩</span>, each with probability ½. A measurement can therefore <em>create</em> entanglement.</p>
+<div class="qbox" id="u3-notes-set-c-a"><div class="qmeta"><span class="qsrc">Notes, Set C(a)</span><span class="marks">6 marks</span></div><div class="qtext">Measure |ψ⟩ = ½|00⟩ + ½|01⟩ + (1/√2)|11⟩ for bit equality. Find the outcomes, probabilities and final states.</div><div class="ans-label">Answer</div>
+<p><strong>Check.</strong> ¼ + ¼ + ½ = 1. The measurement asks whether the two bits are equal, so its two projectors are</p>
+<div class="formula-block">P<sub>1</sub> = |00⟩⟨00| + |11⟩⟨11|   (equal)          P<sub>2</sub> = |01⟩⟨01| + |10⟩⟨10|   (different)</div>
+<div class="ans-label">Outcome "equal"</div>
+<div class="formula-block">P<sub>1</sub>|ψ⟩ = <span class="fr"><span>1</span><span>2</span></span>|00⟩ + <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>|11⟩          p<sub>1</sub> = ⟨ψ|P<sub>1</sub>|ψ⟩ = <span class="fr"><span>1</span><span>4</span></span> + <span class="fr"><span>1</span><span>2</span></span> = <span class="fr"><span>3</span><span>4</span></span>
+state after = <span class="fr"><span>2</span><span>√<span class="rt">3</span></span></span>(<span class="fr"><span>1</span><span>2</span></span>|00⟩ + <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>|11⟩) = <span class="fr"><span>1</span><span>√<span class="rt">3</span></span></span>|00⟩ + √(2/3) |11⟩</div>
+<div class="ans-label">Outcome "different"</div>
+<div class="formula-block">P<sub>2</sub>|ψ⟩ = <span class="fr"><span>1</span><span>2</span></span>|01⟩                 p<sub>2</sub> = <span class="fr"><span>1</span><span>4</span></span>                 state after = |01⟩
+Check:  p<sub>1</sub> + p<sub>2</sub> = <span class="fr"><span>3</span><span>4</span></span> + <span class="fr"><span>1</span><span>4</span></span> = 1</div>
+<p><strong>Comment.</strong> After "equal" the system is still in a superposition, and an entangled one, because that subspace is two-dimensional. The ratio of the <span class="kt">|00⟩</span> and <span class="kt">|11⟩</span> amplitudes has not changed. After "different" the state is a single basis vector only because the <span class="kt">|10⟩</span> amplitude was zero to begin with.</p>
+</div>
+<a class="backtotop" href="#index">↑ Back to index</a></section>
+<section class="page section" id="u3-herm" style="--accent:var(--teal);--accent-soft:var(--teal-soft);">
+<div class="section-head"><span class="tag">3.4</span><h1>Hermitian operator formalism for measurement</h1></div>
+<p class="section-sub">Packaging projectors and outcome labels into one operator, the observable. Covers CIE-2 Q2b and Q5a. <cite class="src" data-src="N3" data-p="15-20"></cite> <cite class="src" data-src="D3" data-p="10-13"></cite></p>
+<p>A Hermitian operator O with spectral decomposition O = Σ λ<sub>i</sub>P<sub>i</sub> is a compact description of a measurement and is called an <strong>observable</strong>.</p>
+<div class="callout key"><span class="label">Measurement postulate with an observable</span>
+<p>Measuring O on <span class="kt">|ψ⟩</span> returns an eigenvalue λ<sub>i</sub> with probability ⟨ψ|P<sub>i</sub><span class="kt">|ψ⟩</span>, and leaves the state P<sub>i</sub><span class="kt">|ψ⟩</span> normalised. The average over many runs is ⟨O⟩ = Σ λ<sub>i</sub>p<sub>i</sub> = ⟨ψ|O<span class="kt">|ψ⟩</span>.</p>
+</div>
+<h2>Two common confusions</h2>
+<p><strong>The eigenvalues are only labels.</strong> Only the eigenspaces decide the probabilities. The operators <span class="mx" style="grid-template-columns:repeat(2,auto)"><span>2</span><span>0</span><span>0</span><span>−1</span></span>, <span class="mx" style="grid-template-columns:repeat(2,auto)"><span>1</span><span>0</span><span>0</span><span>−1</span></span> = Z and <span class="mx" style="grid-template-columns:repeat(2,auto)"><span>0</span><span>0</span><span>0</span><span>1</span></span> all describe the same standard-basis measurement with different labels.</p>
+<p><strong>The operator is not applied to the state.</strong> Measuring O does not turn <span class="kt">|ψ⟩</span> into O<span class="kt">|ψ⟩</span>. For example, measuring Z on <span class="kt">|+⟩</span> gives <span class="kt">|0⟩</span> or <span class="kt">|1⟩</span>, while Z<span class="kt">|+⟩</span> = <span class="kt">|−⟩</span> is a gate acting.</p>
+<h2>Common observables</h2>
+<div class="tw"><table><tr><th>Observable</th><th>Eigenvalues and eigenstates</th><th>Measures</th></tr>
+<tr><td>Z = <span class="mx" style="grid-template-columns:repeat(2,auto)"><span>1</span><span>0</span><span>0</span><span>−1</span></span></td><td>+1: <span class="kt">|0⟩</span>, −1: <span class="kt">|1⟩</span></td><td>Standard basis</td></tr>
+<tr><td>X = <span class="mx" style="grid-template-columns:repeat(2,auto)"><span>0</span><span>1</span><span>1</span><span>0</span></span></td><td>+1: <span class="kt">|+⟩</span>, −1: <span class="kt">|−⟩</span></td><td>Hadamard basis</td></tr>
+<tr><td>σ<sub>y</sub> = <span class="mx" style="grid-template-columns:repeat(2,auto)"><span>0</span><span>−i</span><span>i</span><span>0</span></span></td><td>+1: <span class="kt">|i⟩</span>, −1: <span class="kt">|−i⟩</span></td><td>Circular basis</td></tr>
+<tr><td>Z ⊗ I</td><td>+1: <span class="kt">|00⟩</span>, <span class="kt">|01⟩</span>; −1: <span class="kt">|10⟩</span>, <span class="kt">|11⟩</span></td><td>First qubit only</td></tr>
+<tr><td>Z ⊗ Z</td><td>+1: <span class="kt">|00⟩</span>, <span class="kt">|11⟩</span>; −1: <span class="kt">|01⟩</span>, <span class="kt">|10⟩</span></td><td>Parity</td></tr>
+</table></div>
+<div class="callout clarify"><span class="label">Two different matrices are called Y</span>
+<p>The observable σ<sub>y</sub> = <span class="mx" style="grid-template-columns:repeat(2,auto)"><span>0</span><span>−i</span><span>i</span><span>0</span></span> is Hermitian. The textbook used in Unit IV defines Y = ZX = <span class="mx" style="grid-template-columns:repeat(2,auto)"><span>0</span><span>1</span><span>−1</span><span>0</span></span>, which is not Hermitian. They are related by σ<sub>y</sub> = −iY, so as gates they differ only by a global phase. Use σ<sub>y</sub> for measurement, and state which one you mean.</p>
+</div>
+<h2>Combining measurements</h2>
+<p>If A is an observable on qubit 1 and B on qubit 2, A ⊗ B is an observable on the pair with eigenvalues λ<sub>i</sub>μ<sub>j</sub>. Some details to know:</p>
+<ul>
+<li><span class="kt">|11⟩</span>⟨11| = <span class="kt">|1⟩</span>⟨1| ⊗ <span class="kt">|1⟩</span>⟨1| factors, but measuring it asks only "are both 1?" with a yes or no. It is not the same as measuring each qubit separately, which gives two answers and disturbs the state more.</li>
+<li>An observable whose eigenspaces are the four Bell states with four different labels does not factor as A ⊗ B. It needs a joint measurement.</li>
+<li>However many eigenvalues we choose, one measurement on n qubits has at most 2<sup>n</sup> outcomes, so it yields at most n classical bits.</li>
+<li>Any measurement can be done as a unitary that rotates its basis to the standard basis, followed by a standard measurement. For the Hadamard basis: apply H, then measure.</li>
+</ul>
+<div class="tw"><table><tr><th>Decomposition</th><th>Tensor product</th><th>Direct sum</th></tr>
+<tr><td>Splits</td><td>The system into parts (qubits)</td><td>The space into measurement outcomes</td></tr>
+<tr><td>Formula</td><td>V = V<sub>1</sub> ⊗ V<sub>2</sub></td><td>V = S<sub>1</sub> ⊕ S<sub>2</sub></td></tr>
+<tr><td>Dimensions</td><td>Multiply</td><td>Add</td></tr>
+<tr><td>Relates to</td><td>Entanglement</td><td>Measurement and collapse</td></tr>
+</table></div>
+<div class="callout clarify"><span class="label">Correction to the slides</span>
+<p>Slide 12 of the Unit III deck gives the projector for S ⊗ T as P<sub>S</sub> + P<sub>T</sub>. The sum belongs to the <strong>direct sum</strong> of orthogonal subspaces: P<sub>S⊕T</sub> = P<sub>S</sub> + P<sub>T</sub>. For subspaces of two different subsystems the projector is a product, P<sub>S⊗T</sub> = P<sub>S</sub> ⊗ P<sub>T</sub>.</p>
+</div>
+<div class="qbox" id="cie-2-q2b"><div class="qmeta"><span class="qsrc">CIE-2 Q2b</span><span class="marks">4 marks</span></div><div class="qtext">Differentiate between projection operators and Hermitian operators with examples.</div><div class="ans-label">Answer</div>
+<p>A <strong>projection operator</strong> sends every vector to its component in one subspace S: P = Σ <span class="kt">|α<sub>i</sub>⟩</span>⟨α<sub>i</sub>| over an orthonormal basis of S. A <strong>Hermitian operator</strong> is any operator equal to its own conjugate transpose. In quantum measurement a projector stands for one outcome, and a Hermitian operator (an observable) stands for the whole measurement.</p>
+<div class="tw"><table><tr><th>Point</th><th>Projection operator P</th><th>Hermitian operator O</th></tr>
+<tr><td>Definition</td><td>P² = P and P<sup>†</sup> = P</td><td>O<sup>†</sup> = O</td></tr>
+<tr><td>Eigenvalues</td><td>Only 0 and 1</td><td>Any real numbers</td></tr>
+<tr><td>Action</td><td>Keeps the part of a vector in one subspace</td><td>Scales each eigenspace by its eigenvalue</td></tr>
+<tr><td>Role in measurement</td><td>Gives the probability ⟨ψ|P<span class="kt">|ψ⟩</span> of one outcome</td><td>Lists all outcomes, and ⟨ψ|O<span class="kt">|ψ⟩</span> is their average</td></tr>
+<tr><td>Relation</td><td>Every projector is Hermitian</td><td>Not every Hermitian operator is a projector; O = Σ λ<sub>i</sub>P<sub>i</sub></td></tr>
+<tr><td>Example</td><td><span class="kt">|0⟩</span>⟨0| = <span class="mx" style="grid-template-columns:repeat(2,auto)"><span>1</span><span>0</span><span>0</span><span>0</span></span></td><td>Z = <span class="mx" style="grid-template-columns:repeat(2,auto)"><span>1</span><span>0</span><span>0</span><span>−1</span></span> = <span class="kt">|0⟩</span>⟨0| − <span class="kt">|1⟩</span>⟨1|</td></tr>
+<tr><td>Check</td><td><span class="mx" style="grid-template-columns:repeat(2,auto)"><span>1</span><span>0</span><span>0</span><span>0</span></span>² = <span class="mx" style="grid-template-columns:repeat(2,auto)"><span>1</span><span>0</span><span>0</span><span>0</span></span></td><td>Z² = I ≠ Z, so Z is not a projector</td></tr>
+</table></div>
+<p><strong>Example in use.</strong> For <span class="kt">|+⟩</span>, the projector <span class="kt">|0⟩</span>⟨0| gives P(0) = ⟨+<span class="kt">|0⟩</span>⟨0<span class="kt">|+⟩</span> = ½. The observable Z gives outcomes +1 and −1 with probability ½ each and average ⟨+|Z<span class="kt">|+⟩</span> = 0.</p>
+</div>
+<div class="qbox" id="cie-2-q5a"><div class="qmeta"><span class="qsrc">CIE-2 Q5a</span><span class="marks">6 marks</span></div><div class="qtext">Given O = [[2,0],[0,−1]], verify that it is Hermitian and determine its eigenvalues and corresponding eigenvectors. For |+⟩, determine the possible measurement outcomes and their probabilities.</div><div class="ans-label">Answer</div><div>
+<div class="ans-label">Hermitian check</div>
+<p>O<sup>†</sup> = <span class="mx" style="grid-template-columns:repeat(2,auto)"><span>2</span><span>0</span><span>0</span><span>−1</span></span> = O, since the entries are real and the off-diagonal entries are equal. So O is Hermitian.</p>
+<div class="ans-label">Eigenvalues and eigenvectors</div>
+<div class="formula-block">det(O − λI) = (2 − λ)(−1 − λ) = 0   ⇒   λ = 2 or λ = −1
+O|0⟩ = 2|0⟩        eigenvector for 2:  |0⟩ = <span class="mx" style="grid-template-columns:repeat(1,auto)"><span>1</span><span>0</span></span>
+O|1⟩ = −1|1⟩       eigenvector for −1: |1⟩ = <span class="mx" style="grid-template-columns:repeat(1,auto)"><span>0</span><span>1</span></span>
+Spectral form:  O = 2|0⟩⟨0| − |1⟩⟨1|</div>
+<div class="ans-label">Measuring |+⟩</div>
+<div class="formula-block">P(2)  = |⟨0|+⟩|² = <span class="fr"><span>1</span><span>2</span></span>       state after: |0⟩
+P(−1) = |⟨1|+⟩|² = <span class="fr"><span>1</span><span>2</span></span>       state after: |1⟩
+Average: ⟨+|O|+⟩ = 2(<span class="fr"><span>1</span><span>2</span></span>) + (−1)(<span class="fr"><span>1</span><span>2</span></span>) = <span class="fr"><span>1</span><span>2</span></span></div>
+<p>The average, 0.5, is never itself an outcome. A single run gives only 2 or −1.</p>
+</div></div>
+<a class="backtotop" href="#index">↑ Back to index</a></section>
+<section class="page section" id="u3-epr" style="--accent:var(--teal);--accent-soft:var(--teal-soft);">
+<div class="section-head"><span class="tag">3.5</span><h1>EPR paradox</h1></div>
+<p class="section-sub">Einstein, Podolsky and Rosen's argument, hidden variables, and why entanglement cannot send signals. <cite class="src" data-src="N3" data-p="21-22"></cite> <cite class="src" data-src="D3" data-p="14-15"></cite></p>
+<p><strong>Set-up (1935; the qubit version is due to Bohm).</strong> A source creates <span class="kt">|Φ<sup>+</sup>⟩</span> = <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(<span class="kt">|00⟩</span> + <span class="kt">|11⟩</span>). One particle goes to Alice and the other to Bob, far apart.</p>
+<div class="svg-wrap" id="fig-epr"><svg viewBox="0 0 620 160" width="620" class="wide" role="img">
+<defs><marker id="aq" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#5B6169"/></marker></defs>
+<g font-family="Inter, sans-serif" font-size="13.5" text-anchor="middle" fill="#1C1E21"><rect x="245" y="45" width="130" height="60" rx="10" fill="#F7EEDD" stroke="#A66A0D" stroke-width="1.6"/><text x="310" y="71">EPR source</text><text x="310" y="91">|Φ⁺⟩</text>
+<rect x="15" y="45" width="130" height="60" rx="10" fill="#E4F3F0" stroke="#12796F" stroke-width="1.6"/><text x="80" y="71">Alice measures</text><text x="80" y="91">gets 0 or 1</text><rect x="475" y="45" width="130" height="60" rx="10" fill="#E4F3F0" stroke="#12796F" stroke-width="1.6"/><text x="540" y="71">Bob measures</text><text x="540" y="91">gets the same</text>
+<g stroke="#5B6169" stroke-width="1.8"><line x1="242" y1="75" x2="149" y2="75" marker-end="url(#aq)"/><line x1="378" y1="75" x2="471" y2="75" marker-end="url(#aq)"/></g><text x="310" y="138" fill="#5B6169" font-size="12.5">any distance apart; no signal passes between them</text></g>
+</svg><div class="cap">Fig 12. An EPR source. Alice's result fixes Bob's, however far apart they are.</div></div>
+<h2>The argument</h2>
+<ol class="steps">
+<li>If Alice measures 0, the state becomes <span class="kt">|00⟩</span> and Bob is certain to get 0.</li>
+<li>Relativity says nothing at Alice's side can affect Bob's particle instantly (<strong>locality</strong>).</li>
+<li>If Bob's result can be predicted with certainty without touching his particle, that value must already have been real (<strong>realism</strong>).</li>
+<li>The same argument works in the Hadamard basis, so the particle must have carried values for both.</li>
+<li>Quantum mechanics has no such values in its description. EPR concluded that it is <strong>incomplete</strong>.</li>
+</ol>
+<p>They suggested <strong>local hidden variables</strong>: extra information, set at the source and carried by each particle, that decides every result in advance.</p>
+<h2>Why faster-than-light signalling is impossible</h2>
+<p>Alice cannot choose her result. It is 0 or 1 with probability ½ each. Whatever basis she uses, or even if she does not measure, Bob sees 0 and 1 equally often. He sees the correlation only after comparing notes over an ordinary channel. The correlation is real, but it carries no message.</p>
+<div class="formula-block">Alice uses the standard basis:   Bob has |0⟩ or |1⟩, each <span class="fr"><span>1</span><span>2</span></span>   →  P(Bob gets 0) = <span class="fr"><span>1</span><span>2</span></span>
+Alice uses the Hadamard basis:   Bob has |+⟩ or |−⟩, each <span class="fr"><span>1</span><span>2</span></span>
+                                 P(Bob gets 0) = <span class="fr"><span>1</span><span>2</span></span>·<span class="fr"><span>1</span><span>2</span></span> + <span class="fr"><span>1</span><span>2</span></span>·<span class="fr"><span>1</span><span>2</span></span> = <span class="fr"><span>1</span><span>2</span></span></div>
+<p><strong>It is also wrong to say Alice's measurement causes Bob's result.</strong> Observers moving at different speeds can disagree about who measured first, and the statistics are the same either way. "Correlated" is the safe word.</p>
+<p>For almost 30 years this looked like a philosophical question. Bell showed that it can be tested.</p>
+<a class="backtotop" href="#index">↑ Back to index</a></section>
+<section class="page section" id="u3-bell" style="--accent:var(--teal);--accent-soft:var(--teal-soft);">
+<div class="section-head"><span class="tag">3.6</span><h1>Bell's theorem</h1></div>
+<p class="section-sub">An inequality every local hidden variable theory must satisfy, and the quantum prediction that breaks it. <cite class="src" data-src="N3" data-p="22-24"></cite> <cite class="src" data-src="D3" data-p="16-18"></cite></p>
+<div class="callout key"><span class="label">Bell's theorem (1964)</span>
+<p>No theory based on local hidden variables can reproduce all the predictions of quantum mechanics.</p>
+</div>
+<h2>The experiment</h2>
+<p>A source emits photon pairs in <span class="kt">|Φ<sup>+</sup>⟩</span>. Each photon meets a polaroid set at one of three angles: <strong>−60°, 0° or +60°</strong>. Record whether each photon passes (P) or is absorbed (A).</p>
+<div class="svg-wrap" id="fig-bell"><svg viewBox="0 0 620 190" width="620" class="wide" role="img">
+<defs><marker id="al" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#5B6169"/></marker></defs>
+<g font-family="Inter, sans-serif" font-size="13" text-anchor="middle" fill="#1C1E21"><rect x="255" y="62" width="110" height="50" rx="8" fill="#F7EEDD" stroke="#A66A0D" stroke-width="1.6"/><text x="310" y="92">source |Φ⁺⟩</text>
+<circle cx="130" cy="87" r="42" fill="#E4F3F0" stroke="#12796F" stroke-width="1.6"/><circle cx="490" cy="87" r="42" fill="#E4F3F0" stroke="#12796F" stroke-width="1.6"/>
+<g stroke-width="2.4"><g stroke="#1D4E89"><line x1="130" y1="51" x2="130" y2="123"/><line x1="490" y1="51" x2="490" y2="123"/></g><g stroke="#93316B"><line x1="99" y1="69" x2="161" y2="105"/><line x1="459" y1="69" x2="521" y2="105"/></g><g stroke="#A66A0D"><line x1="99" y1="105" x2="161" y2="69"/><line x1="459" y1="105" x2="521" y2="69"/></g></g>
+<g stroke="#5B6169" stroke-width="1.8"><line x1="252" y1="87" x2="177" y2="87" marker-end="url(#al)"/><line x1="368" y1="87" x2="443" y2="87" marker-end="url(#al)"/></g>
+<text x="130" y="24">Alice's polaroid</text><text x="490" y="24">Bob's polaroid</text><text x="310" y="160" fill="#5B6169">settings −60°, 0°, +60°, chosen at random on each side</text></g>
+</svg><div class="cap">Fig 13. Bell test. Each side independently picks one of three polaroid angles.</div></div>
+<h2>What quantum mechanics predicts</h2>
+<p>If the polaroids are at θ<sub>1</sub> and θ<sub>2</sub>, the two results agree with probability cos²(θ<sub>1</sub> − θ<sub>2</sub>).</p>
+<p><strong>Reason.</strong> <span class="kt">|Φ<sup>+</sup>⟩</span> has the same form in any rotated real basis, so if Alice's photon passes at θ<sub>1</sub>, Bob's photon is polarized along θ<sub>1</sub>. It then passes θ<sub>2</sub> with probability cos²(θ<sub>1</sub> − θ<sub>2</sub>).</p>
+<div class="formula-block">Same setting (3 of 9 pairs):         agree with probability cos²0° = 1
+Different settings (6 of 9 pairs):   angle 60° or 120°, agree with probability <span class="fr"><span>1</span><span>4</span></span>
+P(agree) = <span class="fr"><span>3</span><span>9</span></span>·1 + <span class="fr"><span>6</span><span>9</span></span>·<span class="fr"><span>1</span><span>4</span></span> = <span class="fr"><span>1</span><span>3</span></span> + <span class="fr"><span>1</span><span>6</span></span> = <span class="fr"><span>1</span><span>2</span></span></div>
+<h2>What local hidden variables predict</h2>
+<p>Equal settings always agree, so both photons must carry the same instruction list, such as PPA: what to do at each of the three angles. There are 8 lists.</p>
+<div class="tw"><table><tr><th>Lists</th><th>Agreeing setting pairs out of 9</th><th>P(agree)</th></tr>
+<tr><td>PPP, AAA</td><td>9</td><td>1</td></tr>
+<tr><td>The other six, such as PPA</td><td>2² + 1² = 5</td><td>5/9</td></tr>
+</table></div>
+<p>Any mixture of lists therefore gives <strong>P(agree) ≥ 5/9 ≈ 0.556</strong>. Quantum mechanics gives <strong>0.5</strong>, which is less than 5/9. The two theories disagree, and the experiment can decide.</p>
+<h2>Bell's inequality</h2>
+<p>Let a, b, c be three settings and P<sub>ab</sub> the probability that the two sides give the same result with settings a and b. For local hidden variables:</p>
+<div class="formula-block">P<sub>ab</sub> + P<sub>bc</sub> + P<sub>ac</sub> ≥ 1</div>
+<p><strong>Proof.</strong> Each photon carries one of two values, P or A, for each of the three settings. With three settings and two values, at least two settings must have the same value (the pigeonhole principle). So for every instruction list, at least one of the pairs ab, bc, ac agrees. Averaging over all lists, the three probabilities add to at least 1. ∎</p>
+<p><strong>Quantum violation.</strong> With −60°, 0° and 60°, each pair of settings differs by 60° or 120°, so each probability is ¼:</p>
+<div class="formula-block"><span class="fr"><span>1</span><span>4</span></span> + <span class="fr"><span>1</span><span>4</span></span> + <span class="fr"><span>1</span><span>4</span></span> = <span class="fr"><span>3</span><span>4</span></span> < 1   <span class="cm">inequality violated</span></div>
+<h2>What experiments show</h2>
+<p>Experiments agree with quantum mechanics and violate the inequality. Therefore nature is not described by <em>local</em> hidden variables: we must give up locality, realism, or both. Theories with <strong>non-local</strong> hidden variables are not excluded.</p>
+<div class="callout"><span class="label">Choose the angles carefully</span>
+<p>Not every choice of angles violates the inequality. With 0°, 45° and 90° the sum is ½ + ½ + 0 = 1, which satisfies it exactly. Use angles 60° apart.</p>
+</div>
+<div class="tw"><table><tr><th>Point</th><th>EPR (1935)</th><th>Bell (1964)</th></tr>
+<tr><td>Nature</td><td>Argument from principles</td><td>Testable inequality</td></tr>
+<tr><td>Claim</td><td>Quantum mechanics is incomplete</td><td>No local hidden variable theory can match it</td></tr>
+<tr><td>Uses</td><td>Perfect correlation at equal settings</td><td>Statistics at <strong>different</strong> settings</td></tr>
+<tr><td>Result</td><td>Suggested hidden variables</td><td>Experiments rule out local ones</td></tr>
+<tr><td>Use in computing</td><td>EPR pairs as a resource</td><td>Security test in E91</td></tr>
+</table></div>
+<a class="backtotop" href="#index">↑ Back to index</a></section>
+<section class="page section" id="u3-solved" style="--accent:var(--teal);--accent-soft:var(--teal-soft);">
+<div class="section-head"><span class="tag">3.7</span><h1>Unit III solved numericals</h1></div>
+<p class="section-sub">Observables, projectors and Bell tests. <cite class="src" data-src="N3" data-p="25-30"></cite> <cite class="src" data-src="N3" data-p="32-35"></cite> <cite class="src" data-src="D3" data-p="19-20"></cite></p>
+<div class="qbox"><div class="qmeta"><span class="qsrc">Extra practice</span><span class="marks">6 marks</span></div><div class="qtext">Measure the observable X on |ψ⟩ = ½|0⟩ + (√3/2)|1⟩. Find the outcomes, probabilities and mean.</div><div class="ans-label">Answer</div>
+<p><strong>Outcomes.</strong> They are the eigenvalues of X: +1 with eigenvector <span class="kt">|+⟩</span> and −1 with eigenvector <span class="kt">|−⟩</span>. So measuring X means measuring in the Hadamard basis.</p>
+<div class="ans-label">Probabilities</div>
+<div class="formula-block">⟨+|ψ⟩ = <span class="fr"><span>1 + √3</span><span>2√2</span></span>        P(+1) = <span class="fr"><span>2 + √3</span><span>4</span></span> ≈ 0.933       state after: |+⟩
+⟨−|ψ⟩ = <span class="fr"><span>1 − √3</span><span>2√2</span></span>        P(−1) = <span class="fr"><span>2 − √3</span><span>4</span></span> ≈ 0.067       state after: |−⟩</div>
+<div class="ans-label">Mean value</div>
+<div class="formula-block">⟨X⟩ = (+1)(0.933) + (−1)(0.067) = <span class="fr"><span>√3</span><span>2</span></span> ≈ 0.866</div>
+<p><strong>Check with ⟨ψ|X<span class="kt">|ψ⟩</span>.</strong> X swaps the amplitudes, so X<span class="kt">|ψ⟩</span> = <span class="fr"><span>√3</span><span>2</span></span><span class="kt">|0⟩</span> + ½<span class="kt">|1⟩</span> and</p>
+<div class="formula-block">⟨ψ|X|ψ⟩ = <span class="fr"><span>1</span><span>2</span></span> · <span class="fr"><span>√3</span><span>2</span></span> + <span class="fr"><span>√3</span><span>2</span></span> · <span class="fr"><span>1</span><span>2</span></span> = <span class="fr"><span>√3</span><span>2</span></span></div>
+<p>The two methods agree. The mean is never obtained in a single run, which gives only +1 or −1.</p>
+</div>
+<div class="qbox" id="u3-notes-e4"><div class="qmeta"><span class="qsrc">Notes E4</span><span class="marks">4 marks</span></div><div class="qtext">Compute |+⟩⟨+|, show that it is a projector, and find the probability of this outcome for |0⟩.</div><div class="ans-label">Answer</div>
+<div class="formula-block">|+⟩⟨+| = <span class="fr"><span>1</span><span>2</span></span><span class="mx" style="grid-template-columns:repeat(1,auto)"><span>1</span><span>1</span></span><span class="mx" style="grid-template-columns:repeat(2,auto)"><span>1</span><span>1</span></span> = <span class="fr"><span>1</span><span>2</span></span><span class="mx" style="grid-template-columns:repeat(2,auto)"><span>1</span><span>1</span><span>1</span><span>1</span></span></div>
+<p>A projector must satisfy P² = P and P<sup>†</sup> = P.</p>
+<div class="formula-block">P² = <span class="fr"><span>1</span><span>4</span></span><span class="mx" style="grid-template-columns:repeat(2,auto)"><span>1</span><span>1</span><span>1</span><span>1</span></span><span class="mx" style="grid-template-columns:repeat(2,auto)"><span>1</span><span>1</span><span>1</span><span>1</span></span> = <span class="fr"><span>1</span><span>4</span></span><span class="mx" style="grid-template-columns:repeat(2,auto)"><span>2</span><span>2</span><span>2</span><span>2</span></span> = <span class="fr"><span>1</span><span>2</span></span><span class="mx" style="grid-template-columns:repeat(2,auto)"><span>1</span><span>1</span><span>1</span><span>1</span></span> = P
+P<sup>†</sup> = P   <span class="cm">real and symmetric</span></div>
+<p>In Dirac notation the first line is shorter: <span class="kt">|+⟩</span>⟨+<span class="kt">|+⟩</span>⟨+| = <span class="kt">|+⟩</span> · 1 · ⟨+|, since ⟨+<span class="kt">|+⟩</span> = 1.</p>
+<p><strong>Probability.</strong> ⟨0|P<span class="kt">|0⟩</span> is the top-left entry of the matrix, ½. This equals |⟨+<span class="kt">|0⟩</span>|² = ½, and the state after this outcome is <span class="kt">|+⟩</span>.</p>
+</div>
+<div class="qbox" id="u3-notes-e10"><div class="qmeta"><span class="qsrc">Notes E10</span><span class="marks">6 marks</span></div><div class="qtext">Measure Z ⊗ Z on |Φ⁺⟩ and show that the state is unchanged. What has been learned? Compare with |+⟩|0⟩.</div><div class="ans-label">Answer</div>
+<p>Z ⊗ Z multiplies <span class="kt">|xy⟩</span> by (−1)<sup>x+y</sup>. Its eigenvalue is +1 on the span of <span class="kt">|00⟩</span> and <span class="kt">|11⟩</span> (equal bits) and −1 on the span of <span class="kt">|01⟩</span> and <span class="kt">|10⟩</span> (different bits).</p>
+<div class="ans-label">On |Φ⁺⟩</div>
+<div class="formula-block">P<sub>+1</sub> = |00⟩⟨00| + |11⟩⟨11|        P<sub>+1</sub>|Φ<sup>+</sup>⟩ = |Φ<sup>+</sup>⟩
+p<sub>+1</sub> = ⟨Φ<sup>+</sup>|P<sub>+1</sub>|Φ<sup>+</sup>⟩ = 1       p<sub>−1</sub> = 0       state after: |Φ<sup>+</sup>⟩</div>
+<p><strong>Learned:</strong> the two bits are equal. <strong>Not learned:</strong> whether they are both 0 or both 1. The superposition and the entanglement both survive.</p>
+<div class="ans-label">On |+⟩|0⟩ = (|00⟩ + |10⟩)/√2</div>
+<div class="formula-block">+1 with probability <span class="fr"><span>1</span><span>2</span></span>, leaving |00⟩          −1 with probability <span class="fr"><span>1</span><span>2</span></span>, leaving |10⟩</div>
+<p>Here the two terms lie in different subspaces, so the measurement does collapse the superposition.</p>
+<p><strong>Why it matters.</strong> Quantum error correction uses parity measurements like this. They show that a bit has flipped without revealing, and so destroying, the encoded data.</p>
+</div>
+<div class="qbox" id="u3-notes-e2"><div class="qmeta"><span class="qsrc">Notes E2</span><span class="marks">4 marks</span></div><div class="qtext">Which of these are Hermitian: A = [[1,i],[i,1]], B = [[1,i],[−i,1]], C = [[0,1],[1,2]], D = [[0,1],[0,0]]?</div><div class="ans-label">Answer</div>
+<p><strong>Test.</strong> Transpose the matrix, conjugate every entry, and compare with the original. For a 2 × 2 matrix the diagonal must be real and the two off-diagonal entries must be conjugates of each other.</p>
+<ul>
+<li><strong>A is not Hermitian.</strong> The off-diagonal entries are i and i, but the conjugate of i is −i. A<sup>†</sup> = <span class="mx" style="grid-template-columns:repeat(2,auto)"><span>1</span><span>−i</span><span>−i</span><span>1</span></span> ≠ A.</li>
+<li><strong>B is Hermitian.</strong> The diagonal is real, and i and −i are conjugates.</li>
+<li><strong>C is Hermitian.</strong> It is real and symmetric.</li>
+<li><strong>D is not Hermitian.</strong> The off-diagonal entries are 1 and 0. D = <span class="kt">|0⟩</span>⟨1|, and its adjoint is <span class="kt">|1⟩</span>⟨0|.</li>
+</ul>
+<p><strong>Consequence.</strong> Only B and C can be observables. A real matrix is Hermitian exactly when it is symmetric, but a complex symmetric matrix such as A usually is not.</p>
+</div>
+<div class="qbox"><div class="qmeta"><span class="qsrc">Extra practice</span><span class="marks">4 marks</span></div><div class="qtext">In a Bell test with settings 0°, 30° and 60°, is the inequality violated?</div><div class="ans-label">Answer</div>
+<p>Any local hidden-variable theory must satisfy P<sub>ab</sub> + P<sub>bc</sub> + P<sub>ac</sub> ≥ 1, where P<sub>xy</sub> is the probability that the two photons agree at settings x and y. Quantum mechanics gives P<sub>xy</sub> = cos²(x − y).</p>
+<div class="formula-block">P(0,30) = cos²30° = <span class="fr"><span>3</span><span>4</span></span>     P(30,60) = cos²30° = <span class="fr"><span>3</span><span>4</span></span>
+P(0,60) = cos²60° = <span class="fr"><span>1</span><span>4</span></span>
+Sum = 1.75 ≥ 1   <span class="cm">not violated</span></div>
+<p>So these settings do not expose the conflict. The angles are too close together, which makes agreement likely. With −60°, 0° and 60° each term is ¼ and the sum is ¾ &lt; 1, a clear violation. The choice of angles is part of the design of a Bell test.</p>
+</div>
+<a class="backtotop" href="#index">↑ Back to index</a></section>
+<section class="page section" id="u3-ex" style="--accent:var(--teal);--accent-soft:var(--teal-soft);">
+<div class="section-head"><span class="tag">3.8</span><h1>Unit III notes exercises</h1></div>
+<p class="section-sub">The remaining exercises E3 to E16 from the class notes, on operators, projectors and Bell's theorem. <cite class="src" data-src="N3" data-p="32-35"></cite></p>
+<div class="qbox" id="u3-notes-e3"><div class="qmeta"><span class="qsrc">Notes E3</span><span class="marks">4 marks</span></div><div class="qtext">Write the operator [[3, −2],[4, 1]] in Dirac notation.</div><div class="ans-label">Answer</div>
+<p>The entry in row i, column j is the coefficient of <span class="kt">|i⟩</span>⟨j|, because O<sub>ij</sub> = ⟨i|O<span class="kt">|j⟩</span>.</p>
+<div class="formula-block">O = 3|0⟩⟨0| − 2|0⟩⟨1| + 4|1⟩⟨0| + 1|1⟩⟨1|</div>
+<p><strong>Check by applying it.</strong> Each column is the image of a basis vector:</p>
+<div class="formula-block">O|0⟩ = 3|0⟩ + 4|1⟩          O|1⟩ = −2|0⟩ + |1⟩</div>
+<p>These are the first and second columns of the matrix. The operator is <strong>not Hermitian</strong>, since −2 and 4 are not conjugates. Dirac notation can represent any linear operator, not only observables.</p>
+</div>
+<div class="qbox" id="u3-notes-e5"><div class="qmeta"><span class="qsrc">Notes E5</span><span class="marks">4 marks</span></div><div class="qtext">For |x⟩ = (1, i)ᵀ and |y⟩ = (1, −i)ᵀ, show that ⟨x|y⟩ is a scalar and |x⟩⟨y| is a matrix.</div><div class="ans-label">Answer</div>
+<p>Conjugate to get the bras: ⟨x| = (1, −i) and ⟨y| = (1, i).</p>
+<div class="formula-block">⟨x|y⟩ = <span class="mx" style="grid-template-columns:repeat(2,auto)"><span>1</span><span>−i</span></span><span class="mx" style="grid-template-columns:repeat(1,auto)"><span>1</span><span>−i</span></span> = 1 + (−i)(−i) = 1 + i² = 0   <span class="cm">a number</span>
+|x⟩⟨y| = <span class="mx" style="grid-template-columns:repeat(1,auto)"><span>1</span><span>i</span></span><span class="mx" style="grid-template-columns:repeat(2,auto)"><span>1</span><span>i</span></span> = <span class="mx" style="grid-template-columns:repeat(2,auto)"><span>1</span><span>i</span><span>i</span><span>−1</span></span>   <span class="cm">a 2 × 2 matrix</span></div>
+<p><strong>Why.</strong> A row times a column (1×2 by 2×1) is a single number. A column times a row (2×1 by 1×2) is a 2×2 matrix. The first is an inner product and the second is an operator.</p>
+<p>Here the inner product is 0, so the two vectors are orthogonal. They are √2<span class="kt">|i⟩</span> and √2<span class="kt">|−i⟩</span>, so this was expected.</p>
+</div>
+<div class="qbox" id="u3-notes-e6"><div class="qmeta"><span class="qsrc">Notes E6</span><span class="marks">6 marks</span></div><div class="qtext">Write the projector onto the subspace where the second qubit is 1, and apply it to ½(|00⟩ + |01⟩ + |10⟩ + |11⟩). Find the probability and the final state.</div><div class="ans-label">Answer</div>
+<div class="ans-label">Projector</div>
+<p>The subspace is spanned by <span class="kt">|01⟩</span> and <span class="kt">|11⟩</span>.</p>
+<div class="formula-block">P = |01⟩⟨01| + |11⟩⟨11| = I ⊗ |1⟩⟨1|</div>
+<div class="ans-label">Apply it</div>
+<p>P keeps the terms whose second bit is 1 and removes the others.</p>
+<div class="formula-block">P|ψ⟩ = <span class="fr"><span>1</span><span>2</span></span>(|01⟩ + |11⟩)          p = ⟨ψ|P|ψ⟩ = <span class="fr"><span>1</span><span>4</span></span> + <span class="fr"><span>1</span><span>4</span></span> = <span class="fr"><span>1</span><span>2</span></span></div>
+<div class="ans-label">Final state</div>
+<p>Divide by √p = 1/√2:</p>
+<div class="formula-block"><span class="fr"><span><span class="fr"><span>1</span><span>2</span></span>(|01⟩ + |11⟩)</span><span>1/√2</span></span> = <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(|01⟩ + |11⟩) = |+⟩ ⊗ |1⟩</div>
+<p><strong>Interpretation.</strong> The original state is <span class="kt">|+⟩</span><span class="kt">|+⟩</span>, a product. Measuring the second qubit changes only that qubit and leaves the first in <span class="kt">|+⟩</span>. For an entangled state the first qubit would have changed as well.</p>
+</div>
+<div class="qbox" id="u3-notes-e7"><div class="qmeta"><span class="qsrc">Notes E7</span><span class="marks">6 marks</span></div><div class="qtext">Use projectors to describe measuring the first qubit of |Φ⁺⟩ in (i) the standard basis and (ii) the Hadamard basis.</div><div class="ans-label">Answer</div>
+<p>A measurement on qubit 1 only has projectors of the form <span class="kt">|u⟩</span>⟨u| ⊗ I. The I says that nothing is asked about qubit 2.</p>
+<div class="ans-label">(i) Standard basis</div>
+<div class="formula-block">P<sub>0</sub> = |0⟩⟨0| ⊗ I = |00⟩⟨00| + |01⟩⟨01|          P<sub>1</sub> = |1⟩⟨1| ⊗ I = |10⟩⟨10| + |11⟩⟨11|
+P<sub>0</sub>|Φ<sup>+</sup>⟩ = <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>|00⟩       p<sub>0</sub> = <span class="fr"><span>1</span><span>2</span></span>       state after: |00⟩
+P<sub>1</sub>|Φ<sup>+</sup>⟩ = <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>|11⟩       p<sub>1</sub> = <span class="fr"><span>1</span><span>2</span></span>       state after: |11⟩</div>
+<div class="ans-label">(ii) Hadamard basis</div>
+<p>Use <span class="kt">|Φ<sup>+</sup>⟩</span> = <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(<span class="kt">|+⟩</span><span class="kt">|+⟩</span> + <span class="kt">|−⟩</span><span class="kt">|−⟩</span>), so that the projectors act on one term each.</p>
+<div class="formula-block">P<sub>+</sub> = |+⟩⟨+| ⊗ I          P<sub>−</sub> = |−⟩⟨−| ⊗ I          P<sub>+</sub> + P<sub>−</sub> = I
+P<sub>+</sub>|Φ<sup>+</sup>⟩ = <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>|+⟩|+⟩     p<sub>+</sub> = <span class="fr"><span>1</span><span>2</span></span>       state after: |+⟩|+⟩
+P<sub>−</sub>|Φ<sup>+</sup>⟩ = <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>|−⟩|−⟩     p<sub>−</sub> = <span class="fr"><span>1</span><span>2</span></span>       state after: |−⟩|−⟩</div>
+<p><strong>Conclusion.</strong> In both bases the outcome is random, and the second qubit ends in the same state as the first. The projector method gives the same results as the "keep, add, divide" method of <a href="../unit-2/#u2-measure">section 2.5</a>, and it works for any subspace.</p>
+</div>
+<div class="qbox" id="u3-notes-e8"><div class="qmeta"><span class="qsrc">Notes E8</span><span class="marks">6 marks</span></div><div class="qtext">Construct a Hermitian operator that specifies measurement in the basis {|i⟩, |−i⟩}, and verify its eigenvectors.</div><div class="ans-label">Answer</div>
+<p>Choose distinct real eigenvalues for the two basis vectors, say +1 and −1. Then O = <span class="kt">|i⟩</span>⟨i| − <span class="kt">|−i⟩</span>⟨−i|.</p>
+<div class="ans-label">Construct it</div>
+<div class="formula-block">|i⟩⟨i| = <span class="fr"><span>1</span><span>2</span></span><span class="mx" style="grid-template-columns:repeat(1,auto)"><span>1</span><span>i</span></span><span class="mx" style="grid-template-columns:repeat(2,auto)"><span>1</span><span>−i</span></span> = <span class="fr"><span>1</span><span>2</span></span><span class="mx" style="grid-template-columns:repeat(2,auto)"><span>1</span><span>−i</span><span>i</span><span>1</span></span>
+|−i⟩⟨−i| = <span class="fr"><span>1</span><span>2</span></span><span class="mx" style="grid-template-columns:repeat(1,auto)"><span>1</span><span>−i</span></span><span class="mx" style="grid-template-columns:repeat(2,auto)"><span>1</span><span>i</span></span> = <span class="fr"><span>1</span><span>2</span></span><span class="mx" style="grid-template-columns:repeat(2,auto)"><span>1</span><span>i</span><span>−i</span><span>1</span></span>
+O = <span class="fr"><span>1</span><span>2</span></span><span class="mx" style="grid-template-columns:repeat(2,auto)"><span>0</span><span>−2i</span><span>2i</span><span>0</span></span> = <span class="mx" style="grid-template-columns:repeat(2,auto)"><span>0</span><span>−i</span><span>i</span><span>0</span></span> = σ<sub>y</sub></div>
+<p>It is Hermitian: the diagonal is real, and −i and i are conjugates.</p>
+<div class="ans-label">Verify the eigenvectors</div>
+<div class="formula-block">σ<sub>y</sub><span class="mx" style="grid-template-columns:repeat(1,auto)"><span>1</span><span>i</span></span> = <span class="mx" style="grid-template-columns:repeat(1,auto)"><span>−i·i</span><span>i·1</span></span> = <span class="mx" style="grid-template-columns:repeat(1,auto)"><span>1</span><span>i</span></span>               ⇒   σ<sub>y</sub>|i⟩ = +|i⟩
+σ<sub>y</sub><span class="mx" style="grid-template-columns:repeat(1,auto)"><span>1</span><span>−i</span></span> = <span class="mx" style="grid-template-columns:repeat(1,auto)"><span>−i·(−i)</span><span>i·1</span></span> = <span class="mx" style="grid-template-columns:repeat(1,auto)"><span>−1</span><span>i</span></span> = −<span class="mx" style="grid-template-columns:repeat(1,auto)"><span>1</span><span>−i</span></span>    ⇒   σ<sub>y</sub>|−i⟩ = −|−i⟩</div>
+<p><strong>Remark.</strong> Any two distinct real numbers would do in place of ±1. They only label the outcomes, and the measurement would be the same.</p>
+</div>
+<div class="qbox" id="u3-notes-e9"><div class="qmeta"><span class="qsrc">Notes E9</span><span class="marks">4 marks</span></div><div class="qtext">Measure |01⟩ in the Bell basis. Give the outcomes and probabilities.</div><div class="ans-label">Answer</div>
+<p>Write <span class="kt">|01⟩</span> in the Bell basis. It has opposite bits, so only the Ψ states appear.</p>
+<div class="formula-block">|01⟩ = <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(|Ψ<sup>+</sup>⟩ + |Ψ<sup>−</sup>⟩)
+P(Ψ<sup>+</sup>) = <span class="fr"><span>1</span><span>2</span></span>       P(Ψ<sup>−</sup>) = <span class="fr"><span>1</span><span>2</span></span>       P(Φ<sup>+</sup>) = P(Φ<sup>−</sup>) = 0</div>
+<p>Afterwards the qubits are in <span class="kt">|Ψ<sup>+</sup>⟩</span> or <span class="kt">|Ψ<sup>−</sup>⟩</span>, whichever was found.</p>
+<p><strong>Why this is interesting.</strong> <span class="kt">|01⟩</span> is a product state, and it has been turned into an entangled state with certainty. Measurement does not always destroy entanglement. A joint measurement whose outcomes are entangled states can create it.</p>
+</div>
+<div class="qbox" id="u3-notes-e11"><div class="qmeta"><span class="qsrc">Notes E11</span><span class="marks">4 marks</span></div><div class="qtext">If P<sub>S</sub> and P<sub>T</sub> project onto orthogonal subspaces S and T, show that P<sub>S</sub> + P<sub>T</sub> is the projector onto S ⊕ T.</div><div class="ans-label">Answer</div>
+<p>Let {<span class="kt">|α<sub>i</sub>⟩</span>} be an orthonormal basis of S and {<span class="kt">|β<sub>j</sub>⟩</span>} one of T. Since S and T are orthogonal, every ⟨α<sub>i</sub><span class="kt">|β<sub>j</sub>⟩</span> = 0. So the two sets together are an orthonormal basis of S ⊕ T, and by definition</p>
+<div class="formula-block">P<sub>S⊕T</sub> = Σ<sub>i</sub> |α<sub>i</sub>⟩⟨α<sub>i</sub>| + Σ<sub>j</sub> |β<sub>j</sub>⟩⟨β<sub>j</sub>| = P<sub>S</sub> + P<sub>T</sub>      ∎</div>
+<p><strong>Direct check.</strong> Orthogonality gives P<sub>S</sub>P<sub>T</sub> = P<sub>T</sub>P<sub>S</sub> = 0, so</p>
+<div class="formula-block">(P<sub>S</sub> + P<sub>T</sub>)² = P<sub>S</sub>² + P<sub>S</sub>P<sub>T</sub> + P<sub>T</sub>P<sub>S</sub> + P<sub>T</sub>² = P<sub>S</sub> + P<sub>T</sub></div>
+<p>If S and T were not orthogonal the cross terms would not vanish, and the sum would not be a projector.</p>
+<p><strong>Example.</strong> <span class="kt">|00⟩</span>⟨00| + <span class="kt">|11⟩</span>⟨11| projects onto the "equal bits" subspace.</p>
+</div>
+<div class="qbox" id="u3-notes-e12"><div class="qmeta"><span class="qsrc">Notes E12</span><span class="marks">4 marks</span></div><div class="qtext">Verify by enumeration that the hidden state APP gives agreement 5/9.</div><div class="ans-label">Answer</div>
+<p>APP means: absorb at −60°, pass at 0°, pass at +60°. Both photons of a pair carry the same hidden state. There are 3 × 3 = 9 ordered pairs of settings.</p>
+<div class="tw"><table><tr><th>Alice's setting</th><th>Bob at −60°</th><th>Bob at 0°</th><th>Bob at +60°</th></tr>
+<tr><td>−60°</td><td>A A <strong>agree</strong></td><td>A P</td><td>A P</td></tr>
+<tr><td>0°</td><td>P A</td><td>P P <strong>agree</strong></td><td>P P <strong>agree</strong></td></tr>
+<tr><td>+60°</td><td>P A</td><td>P P <strong>agree</strong></td><td>P P <strong>agree</strong></td></tr>
+</table></div>
+<p>They agree in 1 + 2 + 2 = 5 of the 9 cases, so with random settings P(agree) = <strong>5/9</strong>.</p>
+<p><strong>General pattern.</strong> Any hidden state with two equal responses and one different gives 2² + 1² = 5 agreements. PPP and AAA give 9. So every local hidden-variable theory predicts at least 5/9, while quantum mechanics predicts ½.</p>
+</div>
+<div class="qbox" id="u3-notes-e13"><div class="qmeta"><span class="qsrc">Notes E13</span><span class="marks">4 marks</span></div><div class="qtext">For polaroid settings 0°, 45° and 90°, compute the quantum value of P<sub>ab</sub> + P<sub>bc</sub> + P<sub>ac</sub>. Is Bell's inequality violated?</div><div class="ans-label">Answer</div>
+<p>Two photons of an EPR pair agree with probability cos² of the angle between the settings.</p>
+<div class="formula-block">P<sub>ab</sub> = cos²45° = <span class="fr"><span>1</span><span>2</span></span>       P<sub>bc</sub> = cos²45° = <span class="fr"><span>1</span><span>2</span></span>       P<sub>ac</sub> = cos²90° = 0
+Sum = <span class="fr"><span>1</span><span>2</span></span> + <span class="fr"><span>1</span><span>2</span></span> + 0 = 1</div>
+<p>Bell's inequality requires a sum of at least 1. The sum is exactly 1, so the inequality is <strong>not violated</strong>.</p>
+<p><strong>Lesson.</strong> Quantum mechanics does not violate the inequality at every choice of angles. With −60°, 0° and +60° the sum is ¾, a clear violation. An experiment with badly chosen angles could agree with local hidden variables, so the settings are an important part of the design.</p>
+</div>
+<div class="qbox" id="u3-notes-e14"><div class="qmeta"><span class="qsrc">Notes E14</span><span class="marks">6 marks</span></div><div class="qtext">Why is the experimental fact that matched settings always agree essential to the hidden-variable argument? What happens without it?</div><div class="ans-label">Answer</div>
+<div class="ans-label">What the fact does</div>
+<p>When both polaroids have the same setting, the two photons always respond in the same way. In a local theory each photon must decide using only its own hidden state and its own setting. So the two photons of a pair must carry the <strong>same</strong> list of three responses. If their lists differed at some setting, that setting would sometimes give disagreement. This leaves only 8 cases to check: PPP, PPA, …, AAA. Each gives an agreement of 5/9 or more, which is the bound.</p>
+<div class="ans-label">What happens without it</div>
+<p>The two photons could carry different lists, so there would be 8 × 8 = 64 combinations. Some of them agree rarely or never, for example (PPP, AAA). A suitable mixture could then give any agreement rate, so no bound could be derived.</p>
+<p><strong>Example.</strong> A source that emits (PPP, PPP) half the time and (PPP, AAA) half the time gives 50% agreement, equal to the quantum prediction. But it also disagrees half the time at <em>matched</em> settings, which is never seen in experiments.</p>
+<div class="ans-label">Conclusion</div>
+<p>Perfect agreement at matched settings is an experimental input that reduces the hidden-variable model to a few cases that can be checked by hand. Without it the proof fails.</p>
+</div>
+<div class="qbox" id="u3-notes-e15"><div class="qmeta"><span class="qsrc">Notes E15</span><span class="marks">4 marks</span></div><div class="qtext">Show that ⟨ψ|O|ψ⟩ is real for any Hermitian O, and explain its physical meaning.</div><div class="ans-label">Answer</div>
+<p><strong>Proof.</strong> Taking the conjugate transpose of a number gives its complex conjugate. Using O<sup>†</sup> = O,</p>
+<div class="formula-block">(⟨ψ|O|ψ⟩)* = ⟨ψ|O<sup>†</sup>|ψ⟩ = ⟨ψ|O|ψ⟩</div>
+<p>A number equal to its own conjugate is real. ∎</p>
+<p><strong>Meaning.</strong> Use the spectral decomposition O = Σ λ<sub>j</sub>P<sub>j</sub>:</p>
+<div class="formula-block">⟨ψ|O|ψ⟩ = Σ λ<sub>j</sub>⟨ψ|P<sub>j</sub>|ψ⟩ = Σ λ<sub>j</sub>p<sub>j</sub></div>
+<p>This is each outcome multiplied by its probability, so it is the <strong>expected value</strong>: the average result over many runs on identically prepared systems. For Z on <span class="kt">|+⟩</span> it is ½(+1) + ½(−1) = 0, although no single run ever gives 0. An average of measured values has to be real, which is one reason observables must be Hermitian.</p>
+</div>
+<div class="qbox" id="u3-notes-e16"><div class="qmeta"><span class="qsrc">Notes E16</span><span class="marks">6 marks</span></div><div class="qtext">Let O = |Φ⁺⟩⟨Φ⁺| + 2|Φ⁻⟩⟨Φ⁻| + 3|Ψ⁺⟩⟨Ψ⁺| + 4|Ψ⁻⟩⟨Ψ⁻|. Show that O ≠ A ⊗ B for any single-qubit Hermitian A and B. Show that |11⟩⟨11| does factor, and explain the difference.</div><div class="ans-label">Answer</div>
+<div class="ans-label">O does not factor</div>
+<p>O has four different eigenvalues, 1, 2, 3 and 4, in a four-dimensional space. Each eigenspace is one-dimensional, so the eigenvectors are fixed up to phase. They are the four Bell states, all entangled.</p>
+<p>Suppose O = A ⊗ B. Let A have eigenvectors <span class="kt">|a<sub>1</sub>⟩</span>, <span class="kt">|a<sub>2</sub>⟩</span> and B have <span class="kt">|b<sub>1</sub>⟩</span>, <span class="kt">|b<sub>2</sub>⟩</span>. Then the four products <span class="kt">|a<sub>j</sub>⟩</span> ⊗ <span class="kt">|b<sub>k</sub>⟩</span> are eigenvectors of O. Every one is a product state, so none is a Bell state. This contradicts the uniqueness of the eigenvectors, so no such A and B exist. ∎</p>
+<div class="ans-label">|11⟩⟨11| does factor</div>
+<div class="formula-block">|11⟩⟨11| = |1⟩⟨1| ⊗ |1⟩⟨1|</div>
+<p><strong>Check.</strong> <span class="kt">|1⟩</span>⟨1| has eigenvalue 1 on <span class="kt">|1⟩</span> and 0 on <span class="kt">|0⟩</span>. The product has eigenvalue 1·1 = 1 on <span class="kt">|11⟩</span> and 0 on the other three basis states, as required.</p>
+<div class="ans-label">Why they differ</div>
+<p>The first argument needs all the eigenvalues to be different, which forces an entangled eigenbasis. <span class="kt">|11⟩</span>⟨11| has eigenvalue 0 three times, so there is freedom to choose the eigenvectors, and a product basis is available.</p>
+<p><strong>Caution.</strong> Measuring <span class="kt">|11⟩</span>⟨11| is still not the same as measuring each qubit. It has two outcomes, "both are 1" and "not both 1", while measuring each qubit has four.</p>
+</div>
+<a class="backtotop" href="#index">↑ Back to index</a></section>
+<section class="page section" id="u3-sets" style="--accent:var(--teal);--accent-soft:var(--teal-soft);">
+<div class="section-head"><span class="tag">3.9</span><h1>Unit III set questions</h1></div>
+<p class="section-sub">The parts of Sets A to D in the class notes that are not already solved above. <cite class="src" data-src="N3" data-p="25-30"></cite></p>
+<div class="qbox" id="u3-notes-set-a-b"><div class="qmeta"><span class="qsrc">Notes, Set A(b)</span><span class="marks">6 marks</span></div><div class="qtext">Define a projection operator. Show that PP = P and P† = P, and deduce that |P|v⟩|² = ⟨v|P|v⟩.</div><div class="ans-label">Answer</div>
+<div class="ans-label">Definition</div>
+<p>Let S be a subspace of V, so V = S ⊕ S<sup>⊥</sup>. Every <span class="kt">|v⟩</span> can be written in exactly one way as <span class="kt">|s⟩</span> + <span class="kt">|s<sup>⊥</sup>⟩</span> with <span class="kt">|s⟩</span> in S and <span class="kt">|s<sup>⊥</sup>⟩</span> in S<sup>⊥</sup>. The projection operator P sends <span class="kt">|v⟩</span> to <span class="kt">|s⟩</span>. If {<span class="kt">|α<sub>i</sub>⟩</span>} is an orthonormal basis of S, then P = Σ <span class="kt">|α<sub>i</sub>⟩</span>⟨α<sub>i</sub>|.</p>
+<div class="ans-label">PP = P</div>
+<div class="formula-block">PP = Σ<sub>i</sub> Σ<sub>j</sub> |α<sub>i</sub>⟩⟨α<sub>i</sub>|α<sub>j</sub>⟩⟨α<sub>j</sub>| = Σ<sub>i</sub> |α<sub>i</sub>⟩⟨α<sub>i</sub>| = P   <span class="cm">⟨α<sub>i</sub>|α<sub>j</sub>⟩ = 0 unless i = j</span></div>
+<p>In words: P<span class="kt">|v⟩</span> is already in S, so projecting it again changes nothing.</p>
+<div class="ans-label">P† = P</div>
+<div class="formula-block">P<sup>†</sup> = Σ<sub>i</sub> (|α<sub>i</sub>⟩⟨α<sub>i</sub>|)<sup>†</sup> = Σ<sub>i</sub> |α<sub>i</sub>⟩⟨α<sub>i</sub>| = P   <span class="cm">since (|a⟩⟨b|)<sup>†</sup> = |b⟩⟨a|</span></div>
+<div class="ans-label">Deduction</div>
+<div class="formula-block">|P|v⟩|² = (P|v⟩)<sup>†</sup>(P|v⟩) = ⟨v|P<sup>†</sup>P|v⟩ = ⟨v|PP|v⟩ = ⟨v|P|v⟩      ∎</div>
+<p><strong>Use.</strong> The left side is the probability of the outcome associated with S. The right side is easier to compute, because it needs P only once.</p>
+</div>
+<div class="qbox" id="u3-notes-set-a-c"><div class="qmeta"><span class="qsrc">Notes, Set A(c)</span><span class="marks">6 marks</span></div><div class="qtext">Use projection operators to give a formal treatment of single-qubit measurement in the standard basis.</div><div class="ans-label">Answer</div>
+<div class="ans-label">Set-up</div>
+<p>The device splits the space as V = S ⊕ S′, with S spanned by <span class="kt">|0⟩</span> and S′ by <span class="kt">|1⟩</span>. The projectors are P<sub>0</sub> = <span class="kt">|0⟩</span>⟨0| and P<sub>1</sub> = <span class="kt">|1⟩</span>⟨1|. They satisfy P<sub>0</sub>P<sub>1</sub> = 0 and P<sub>0</sub> + P<sub>1</sub> = I. Let <span class="kt">|ψ⟩</span> = a<span class="kt">|0⟩</span> + b<span class="kt">|1⟩</span>.</p>
+<div class="ans-label">Outcome 0</div>
+<div class="formula-block">P<sub>0</sub>|ψ⟩ = |0⟩⟨0|ψ⟩ = a|0⟩
+probability = ⟨ψ|P<sub>0</sub>|ψ⟩ = ⟨ψ|0⟩⟨0|ψ⟩ = āa = |a|²
+state after = <span class="fr"><span>P<sub>0</sub>|ψ⟩</span><span>|P<sub>0</sub>|ψ⟩|</span></span> = <span class="fr"><span>a</span><span>|a|</span></span>|0⟩, which is the state |0⟩</div>
+<p>The factor a/|a| has modulus 1, so it is a global phase and has no physical meaning.</p>
+<div class="ans-label">Outcome 1</div>
+<p>In the same way, P<sub>1</sub><span class="kt">|ψ⟩</span> = b<span class="kt">|1⟩</span>, the probability is |b|², and the state after is <span class="kt">|1⟩</span>.</p>
+<div class="ans-label">Check and example</div>
+<p>The probabilities add to ⟨ψ|(P<sub>0</sub> + P<sub>1</sub>)<span class="kt">|ψ⟩</span> = ⟨ψ<span class="kt">|ψ⟩</span> = 1. For <span class="kt">|ψ⟩</span> = 0.6<span class="kt">|0⟩</span> + 0.8i<span class="kt">|1⟩</span> they are 0.36 and 0.64.</p>
+<p><strong>Conclusion.</strong> The formal method recovers the simple rule of Unit I. Its advantage is that the same three lines work for any number of qubits and for outcomes that correspond to subspaces of more than one dimension.</p>
+</div>
+<div class="qbox" id="u3-notes-set-b-a"><div class="qmeta"><span class="qsrc">Notes, Set B(a)</span><span class="marks">6 marks</span></div><div class="qtext">Define eigenvalue, eigenvector and eigenspace. Prove that a Hermitian operator has real eigenvalues and that eigenvectors with different eigenvalues are orthogonal.</div><div class="ans-label">Answer</div>
+<div class="ans-label">Definitions</div>
+<p>If O<span class="kt">|v⟩</span> = λ<span class="kt">|v⟩</span> for some non-zero <span class="kt">|v⟩</span>, then λ is an <strong>eigenvalue</strong> of O and <span class="kt">|v⟩</span> is an <strong>eigenvector</strong> for λ. All eigenvectors for λ, together with the zero vector, form a subspace called the <strong>eigenspace</strong> S<sub>λ</sub>.</p>
+<div class="ans-label">Eigenvalues are real</div>
+<p>Let O<sup>†</sup> = O and O<span class="kt">|x⟩</span> = λ<span class="kt">|x⟩</span> with <span class="kt">|x⟩</span> ≠ 0. Work out ⟨x|O<span class="kt">|x⟩</span> in two ways, letting O act to the right and then to the left:</p>
+<div class="formula-block">to the right:   ⟨x|O|x⟩ = λ⟨x|x⟩
+to the left:    ⟨x|O|x⟩ = ⟨x|O<sup>†</sup>|x⟩ = λ̄⟨x|x⟩</div>
+<p>Since ⟨x<span class="kt">|x⟩</span> ≠ 0, λ = λ̄, so λ is real.</p>
+<div class="ans-label">Eigenvectors are orthogonal</div>
+<p>Let O<span class="kt">|v⟩</span> = λ<span class="kt">|v⟩</span> and O<span class="kt">|w⟩</span> = μ<span class="kt">|w⟩</span> with λ ≠ μ. Work out ⟨v|O<span class="kt">|w⟩</span> in two ways:</p>
+<div class="formula-block">to the right:   ⟨v|O|w⟩ = μ⟨v|w⟩
+to the left:    ⟨v|O|w⟩ = λ̄⟨v|w⟩ = λ⟨v|w⟩   <span class="cm">λ is real</span>
+(λ − μ)⟨v|w⟩ = 0    ⇒    ⟨v|w⟩ = 0   <span class="cm">since λ ≠ μ</span></div>
+<p>So eigenvectors with different eigenvalues are orthogonal. ∎</p>
+<p><strong>Why it matters.</strong> The eigenspaces of a Hermitian operator split the space into orthogonal parts labelled by real numbers. That is exactly the information needed to specify a measurement, and it is why observables are Hermitian.</p>
+</div>
+<div class="qbox" id="u3-notes-set-b-b"><div class="qmeta"><span class="qsrc">Notes, Set B(b)</span><span class="marks">6 marks</span></div><div class="qtext">State the measurement postulate in the Hermitian operator formalism. Why are the numerical values of the eigenvalues irrelevant? Why is measurement not modelled by the observable acting on the state?</div><div class="ans-label">Answer</div>
+<div class="ans-label">Postulate</div>
+<ol class="steps">
+<li>Every measurement is specified by a Hermitian operator O = Σ λ<sub>i</sub>P<sub>i</sub>, called an observable.</li>
+<li>The possible outcomes are the eigenvalues λ<sub>i</sub>. For a state <span class="kt">|ψ⟩</span>, outcome λ<sub>i</sub> has probability ⟨ψ|P<sub>i</sub><span class="kt">|ψ⟩</span>, where P<sub>i</sub> projects onto the λ<sub>i</sub> eigenspace.</li>
+<li>After outcome λ<sub>i</sub> the state is P<sub>i</sub><span class="kt">|ψ⟩</span> divided by its length.</li>
+</ol>
+<div class="ans-label">Why the values do not matter</div>
+<p>The probabilities and final states depend only on the projectors P<sub>i</sub>. The eigenvalues are labels that keep the eigenspaces apart, so only their being <em>different</em> matters. <span class="kt">|0⟩</span>⟨0| − <span class="kt">|1⟩</span>⟨1| and 100<span class="kt">|0⟩</span>⟨0| − 100<span class="kt">|1⟩</span>⟨1| describe the same measurement. But 42<span class="kt">|0⟩</span>⟨0| + 42<span class="kt">|1⟩</span>⟨1| has one eigenvalue and one eigenspace, so it gives a single outcome and no information.</p>
+<div class="ans-label">Why O does not act on the state</div>
+<p>It is one of the projectors that acts, chosen at random, and not O itself.</p>
+<div class="formula-block">Measuring Z on a|0⟩ + b|1⟩:   |0⟩ with probability |a|², or |1⟩ with probability |b|²
+Applying Z to a|0⟩ + b|1⟩:    a|0⟩ − b|1⟩, with certainty</div>
+<p>Applying an observable may not even give a legal state: <span class="kt">|1⟩</span>⟨1| applied to <span class="kt">|0⟩</span> gives the zero vector. The observable is a compact way to record the subspaces and their labels.</p>
+</div>
+<div class="qbox" id="u3-notes-set-b-c"><div class="qmeta"><span class="qsrc">Notes, Set B(c)</span><span class="marks">6 marks</span></div><div class="qtext">Construct Hermitian operators for (i) single-qubit measurement in the Hadamard basis and (ii) two-qubit measurement of bit equality.</div><div class="ans-label">Answer</div>
+<p><strong>Method.</strong> Find the projector for each outcome, choose a different real number for each, and add.</p>
+<div class="ans-label">(i) Hadamard basis</div>
+<div class="formula-block">P<sub>+</sub> = |+⟩⟨+| = <span class="fr"><span>1</span><span>2</span></span><span class="mx" style="grid-template-columns:repeat(2,auto)"><span>1</span><span>1</span><span>1</span><span>1</span></span>          P<sub>−</sub> = |−⟩⟨−| = <span class="fr"><span>1</span><span>2</span></span><span class="mx" style="grid-template-columns:repeat(2,auto)"><span>1</span><span>−1</span><span>−1</span><span>1</span></span>
+O = (+1)P<sub>+</sub> + (−1)P<sub>−</sub> = <span class="mx" style="grid-template-columns:repeat(2,auto)"><span>0</span><span>1</span><span>1</span><span>0</span></span> = X</div>
+<p>So measuring in the Hadamard basis is the same as measuring X.</p>
+<div class="ans-label">(ii) Bit equality</div>
+<div class="formula-block">P<sub>eq</sub> = |00⟩⟨00| + |11⟩⟨11|          P<sub>neq</sub> = |01⟩⟨01| + |10⟩⟨10|</div>
+<p>With eigenvalues 2 for equal and 3 for different:</p>
+<div class="formula-block">C = 2P<sub>eq</sub> + 3P<sub>neq</sub> = <span class="mx" style="grid-template-columns:repeat(4,auto)"><span>2</span><span>0</span><span>0</span><span>0</span><span>0</span><span>3</span><span>0</span><span>0</span><span>0</span><span>0</span><span>3</span><span>0</span><span>0</span><span>0</span><span>0</span><span>2</span></span></div>
+<p>With eigenvalues +1 and −1 instead, the operator is</p>
+<div class="formula-block">P<sub>eq</sub> − P<sub>neq</sub> = <span class="mx" style="grid-template-columns:repeat(4,auto)"><span>1</span><span>0</span><span>0</span><span>0</span><span>0</span><span>−1</span><span>0</span><span>0</span><span>0</span><span>0</span><span>−1</span><span>0</span><span>0</span><span>0</span><span>0</span><span>1</span></span> = Z ⊗ Z</div>
+<p>C and Z ⊗ Z have the same eigenspaces, so they specify the same measurement. Each eigenvalue is repeated twice, because each outcome is a two-dimensional subspace. This is why the measurement tells us whether the bits are equal but not what they are.</p>
+</div>
+<div class="qbox" id="u3-notes-set-c-b"><div class="qmeta"><span class="qsrc">Notes, Set C(b)</span><span class="marks">6 marks</span></div><div class="qtext">Explain, with an example, how a measurement can reveal the relationship between qubit values without revealing the values. Why is this important?</div><div class="ans-label">Answer</div>
+<div class="ans-label">How it works</div>
+<p>A measurement sends the state into one of the device's subspaces, not necessarily onto a single basis vector. If the subspace has more than one dimension, any superposition <em>inside</em> it survives. The outcome tells us only which subspace the state is in.</p>
+<div class="ans-label">Example: bit equality</div>
+<div class="formula-block">S<sub>eq</sub> = span{|00⟩, |11⟩}          S<sub>neq</sub> = span{|01⟩, |10⟩}</div>
+<p>"Equal" says that the bits match, but not whether they are 00 or 11. Take <span class="kt">|Φ<sup>+</sup>⟩</span> = <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(<span class="kt">|00⟩</span> + <span class="kt">|11⟩</span>). It lies entirely in S<sub>eq</sub>, so the outcome is "equal" with probability 1 and the state is unchanged. Measuring each qubit separately would give <span class="kt">|00⟩</span> or <span class="kt">|11⟩</span> and destroy the entanglement.</p>
+<div class="ans-label">Why it is important</div>
+<p>This is the basis of <strong>quantum error correction</strong>. Suppose a qubit a<span class="kt">|0⟩</span> + b<span class="kt">|1⟩</span> is encoded as a<span class="kt">|000⟩</span> + b<span class="kt">|111⟩</span> and the first bit flips, giving a<span class="kt">|100⟩</span> + b<span class="kt">|011⟩</span>.</p>
+<div class="tw"><table><tr><th>Parity check</th><th>Result</th><th>Conclusion</th></tr>
+<tr><td>Qubits 1 and 2</td><td>Different</td><td>An error on 1 or 2</td></tr>
+<tr><td>Qubits 2 and 3</td><td>Equal</td><td>2 and 3 are fine, so qubit 1 flipped</td></tr>
+</table></div>
+<p>Applying X to qubit 1 repairs the state. The checks never reveal a or b, so they do not disturb the data. Reading the qubits directly would find the error but destroy the superposition that was being protected.</p>
+</div>
+<div class="qbox" id="u3-notes-set-c-c"><div class="qmeta"><span class="qsrc">Notes, Set C(c)</span><span class="marks">6 marks</span></div><div class="qtext">Distinguish between the tensor product decomposition and the direct sum decomposition of the state space of an n-qubit system.</div><div class="ans-label">Answer</div>
+<div class="tw"><table><tr><th>Point</th><th>Tensor product: V = V<sub>1</sub> ⊗ … ⊗ V<sub>n</sub></th><th>Direct sum: V = S<sub>1</sub> ⊕ … ⊕ S<sub>k</sub></th></tr>
+<tr><td>Describes</td><td>How the system is made of qubits</td><td>How a measuring device separates outcomes</td></tr>
+<tr><td>Fixed by</td><td>The hardware</td><td>The choice of measurement</td></tr>
+<tr><td>Number of parts</td><td>Exactly n</td><td>k ≤ 2<sup>n</sup></td></tr>
+<tr><td>Dimensions</td><td>Multiply: 2 × 2 × … = 2<sup>n</sup></td><td>Add: dim S<sub>1</sub> + … + dim S<sub>k</sub> = 2<sup>n</sup></td></tr>
+<tr><td>Are the parts subspaces of V?</td><td>No</td><td>Yes</td></tr>
+<tr><td>Related idea</td><td>Entanglement</td><td>Outcomes and collapse</td></tr>
+</table></div>
+<p><strong>The key difference.</strong> Each S<sub>i</sub> is a real subspace of V: its vectors are n-qubit states. A tensor factor V<sub>1</sub> is not. It is two-dimensional and contains single-qubit states, so it is not inside the 2<sup>n</sup>-dimensional space V at all.</p>
+<p><strong>Example with two qubits.</strong> The space ℂ⁴ is one qubit ⊗ one qubit, whatever we measure. As a direct sum it can be split in several ways:</p>
+<div class="formula-block">Measure qubit 1:      span{|00⟩, |01⟩} ⊕ span{|10⟩, |11⟩}        4 = 2 + 2
+Measure equality:     span{|00⟩, |11⟩} ⊕ span{|01⟩, |10⟩}        4 = 2 + 2
+Measure both qubits:  four one-dimensional subspaces              4 = 1 + 1 + 1 + 1</div>
+<p>The subspaces for equality do not belong to either qubit; they describe a relation between the two. In short, the tensor product says what the system <em>is</em>, and the direct sum says what a particular device can <em>distinguish</em>.</p>
+</div>
+<div class="qbox" id="u3-notes-set-d-a"><div class="qmeta"><span class="qsrc">Notes, Set D(a)</span><span class="marks">6 marks</span></div><div class="qtext">Describe the EPR paradox. Why do the observed correlations not permit faster-than-light communication?</div><div class="ans-label">Answer</div>
+<div class="ans-label">The set-up</div>
+<p>A source makes pairs in <span class="kt">|Φ<sup>+</sup>⟩</span> = <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(<span class="kt">|00⟩</span> + <span class="kt">|11⟩</span>) and sends one particle to Alice and one to Bob, who may be very far apart. Alice can measure only observables O ⊗ I and Bob only I ⊗ O′.</p>
+<div class="ans-label">What is observed</div>
+<p>If Alice measures in the standard basis and gets 0, the joint state becomes <span class="kt">|00⟩</span>, and Bob is then certain to get 0. The same holds for 1. Each result alone is a fair coin, yet the two results always match.</p>
+<div class="ans-label">The paradox</div>
+<p>Alice's measurement seems to affect Bob's distant particle at once. Einstein, Podolsky and Rosen (1935) found this unacceptable. They argued that the particles must have carried the answers all along, so quantum mechanics must be <strong>incomplete</strong> and there must be hidden variables. Bell's theorem later showed that no <em>local</em> hidden-variable theory can give the quantum predictions.</p>
+<div class="ans-label">Why no signal can be sent</div>
+<ol class="steps">
+<li><strong>Bob's own statistics never change.</strong> He gets 0 or 1 with probability ½ each whether or not Alice has measured, and whichever basis she used.</li>
+<li><strong>Alice cannot choose her outcome.</strong> It is random, so she cannot encode a message in it.</li>
+<li><strong>The correlation is visible only when the records are compared.</strong> That needs an ordinary message, which travels no faster than light.</li>
+<li><strong>The order is not absolute.</strong> In relativity, some observers see Alice measure first and others see Bob first. So neither measurement can be called the cause of the other.</li>
+</ol>
+<p>They see correlated random results, not communication.</p>
+</div>
+<div class="qbox" id="u3-notes-set-d-b"><div class="qmeta"><span class="qsrc">Notes, Set D(b)</span><span class="marks">8 marks</span></div><div class="qtext">State and prove Bell's theorem for polaroid settings −60°, 0° and +60°. Compare the quantum prediction with the bound for local hidden-variable theories.</div><div class="ans-label">Answer</div>
+<div class="ans-label">Statement</div>
+<p>No local hidden-variable theory can reproduce all the predictions of quantum mechanics.</p>
+<div class="ans-label">Set-up</div>
+<p>A source sends photon pairs in <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(<span class="kt">|↑↑⟩</span> + <span class="kt">|→→⟩</span>) to two polaroids. Each polaroid is set at random to −60°, 0° or +60°. We record whether both photons do the same thing (both pass or both are absorbed).</p>
+<div class="ans-label">Quantum prediction</div>
+<p>The photons agree with probability cos²(θ<sub>1</sub> − θ<sub>2</sub>).</p>
+<div class="formula-block">Same setting (probability 1/3):        cos²0° = 1
+Different settings (probability 2/3):  cos²60° = cos²120° = <span class="fr"><span>1</span><span>4</span></span>
+P(agree) = <span class="fr"><span>1</span><span>3</span></span> · 1 + <span class="fr"><span>2</span><span>3</span></span> · <span class="fr"><span>1</span><span>4</span></span> = <span class="fr"><span>1</span><span>3</span></span> + <span class="fr"><span>1</span><span>6</span></span> = <span class="fr"><span>1</span><span>2</span></span></div>
+<div class="ans-label">Local hidden-variable bound</div>
+<p>Each photon must carry a definite response, P or A, for each of the three settings, because it cannot know the distant setting. That gives 2³ = 8 possible lists. Matched settings always agree in experiments, so both photons of a pair carry the <strong>same</strong> list.</p>
+<p>There are 9 ordered pairs of settings. Count how many agree for each list:</p>
+<div class="tw"><table><tr><th>Hidden state</th><th>Agreeing pairs out of 9</th></tr>
+<tr><td>PPP, AAA</td><td>9</td></tr>
+<tr><td>PPA, PAP, APP, AAP, APA, PAA</td><td>2² + 1² = 5</td></tr>
+</table></div>
+<p>The source may use any mixture of the eight lists. The result is then an average of numbers that are all at least 5/9, so</p>
+<div class="formula-block">P(agree) ≥ 5/9 ≈ 0.556</div>
+<div class="ans-label">Comparison</div>
+<div class="tw"><table><tr><th></th><th>P(agree)</th></tr>
+<tr><td>Local hidden variables</td><td>at least 0.556</td></tr>
+<tr><td>Quantum mechanics</td><td>0.500</td></tr>
+</table></div>
+<p>The two cannot both be right. Experiments agree with quantum mechanics, so nature is not described by any local hidden-variable theory. ∎</p>
+<p><strong>Note.</strong> The proof assumed nothing about what the hidden variables are, only that they are local. Non-local hidden-variable theories are not ruled out.</p>
+</div>
+<div class="qbox" id="u3-notes-set-d-c"><div class="qmeta"><span class="qsrc">Notes, Set D(c)</span><span class="marks">6 marks</span></div><div class="qtext">State Bell's inequality in its general form and show that quantum mechanics violates it.</div><div class="ans-label">Answer</div>
+<div class="ans-label">Statement</div>
+<p>Let the polaroids have three possible angles a, b and c, and let P<sub>xy</sub> be the probability that the two photons respond identically at settings x and y. For any local hidden-variable theory,</p>
+<div class="formula-block">P<sub>ab</sub> + P<sub>ac</sub> + P<sub>bc</sub> ≥ 1</div>
+<div class="ans-label">Proof</div>
+<p>Fix one hidden state h, carried by both photons. It gives one of two responses, P or A, at each of the three settings. With three settings and only two responses, at least two settings must have the same response (pigeonhole principle). So at least one of the pairs (a, b), (a, c), (b, c) agrees:</p>
+<div class="formula-block">P<sup>h</sup><sub>ab</sub> + P<sup>h</sup><sub>ac</sub> + P<sup>h</sup><sub>bc</sub> ≥ 1   <span class="cm">each term is 0 or 1</span></div>
+<p>The observed probabilities are weighted averages of these over all h, with weights that add to 1. Averaging numbers that are all at least 1 gives a result that is at least 1. ∎</p>
+<div class="ans-label">Quantum violation</div>
+<p>Take a = −60°, b = 0° and c = +60°. The differences are 60°, 120° and 60°.</p>
+<div class="formula-block">P<sub>ab</sub> = cos²60° = <span class="fr"><span>1</span><span>4</span></span>       P<sub>ac</sub> = cos²120° = <span class="fr"><span>1</span><span>4</span></span>       P<sub>bc</sub> = cos²60° = <span class="fr"><span>1</span><span>4</span></span>
+Sum = <span class="fr"><span>3</span><span>4</span></span> &lt; 1</div>
+<p>The inequality is violated, and experiments confirm the value ¾. So the correlations of entangled photons cannot be explained by instructions that the photons carried from the source.</p>
+</div>
+<a class="backtotop" href="#index">↑ Back to index</a></section>
+<section class="page section" id="revise" style="--accent:var(--ink);--accent-soft:var(--line-soft);">
+<div class="section-head"><span class="tag">R.1</span><h1>Quick revision</h1></div>
+<p class="section-sub">Formula sheet, one-line answers and exam planning for the last evening.</p>
+<h2>How the marks are distributed</h2>
+<div class="tw"><table><tr><th>Paper</th><th>Units it tested</th><th>Heaviest topics</th></tr>
+<tr><td>CIE-1</td><td>Unit I, plus direct sum and tensor product from Unit II</td><td>Four concepts (10), BB84 (6 + 4), measurement (6), polaroids (6)</td></tr>
+<tr><td>CIE-2</td><td>Units II and III, plus Dirac notation</td><td>QKD with Bell states (6 + 6), partial measurement (6), state space (6), Hermitian operator (6)</td></tr>
+<tr><td>CIE-3</td><td>Unit IV and the first half of Unit V</td><td>No-cloning (6), teleportation (6), dense coding (6), HXH = Z (6), reversibility (6)</td></tr>
+</table></div>
+<div class="callout key"><span class="label">What this suggests for the semester exam</span>
+<p>Your notes describe the semester paper as: Part A of short objective questions over the whole syllabus; Unit I compulsory; and one question from a pair for each of Units III, IV and V. That leaves Question 3 for Unit II, which the notes do not state directly. EPR and Bell's theorem, and all of the NISQ, tools, applications and hardware half of Unit V, appear in no CIE paper. They are in the syllabus, so prepare them. This is a reading of past papers, not a prediction.</p>
+</div>
+<h2>Formula sheet</h2>
+<h3>Unit III</h3>
+<div class="formula-block">O = Σ a<sub>ij</sub>|i⟩⟨j|,  a<sub>ij</sub> = ⟨i|O|j⟩      Σ|i⟩⟨i| = I
+Projector:  P² = P = P<sup>†</sup>      p = ⟨ψ|P|ψ⟩,  new state P|ψ⟩/√p
+Observable: O = O<sup>†</sup> = Σ λ<sub>i</sub>P<sub>i</sub>,  outcomes λ<sub>i</sub>,  mean ⟨ψ|O|ψ⟩
+Bell:  agree with probability cos²(θ<sub>1</sub> − θ<sub>2</sub>)
+        hidden variables need P<sub>ab</sub> + P<sub>bc</sub> + P<sub>ac</sub> ≥ 1;  quantum gives <span class="fr"><span>3</span><span>4</span></span></div>
+<h2>Rapid-fire questions for Part A</h2>
+<p>Objective questions from the class notes for this unit.</p>
+<h3>Unit III</h3>
+<div class="tw"><table><tr><th>Question</th><th>Answer</th></tr>
+<tr><td>Eigenvalues of a projector?</td><td>0 and 1 only</td></tr>
+<tr><td>Eigenvalues of a Hermitian operator?</td><td>Always real</td></tr>
+<tr><td>Matrix of <span class="kt">|0⟩</span>⟨1|?</td><td><span class="mx" style="grid-template-columns:repeat(2,auto)"><span>0</span><span>1</span><span>0</span><span>0</span></span></td></tr>
+<tr><td>Which observable measures the Hadamard basis?</td><td>X</td></tr>
+<tr><td>What does Z ⊗ Z measure?</td><td>Parity: whether two bits are equal</td></tr>
+<tr><td>What does Bell's theorem rule out?</td><td>Local hidden variable theories</td></tr>
+<tr><td>Can entanglement send messages faster than light?</td><td>No</td></tr>
+<tr><td>If O<span class="kt">|v⟩</span> = λ<span class="kt">|v⟩</span> with <span class="kt">|v⟩</span> ≠ 0, what is λ called?</td><td>An eigenvalue, with eigenvector <span class="kt">|v⟩</span></td></tr>
+<tr><td>What is an operator with O<sup>†</sup> = O called?</td><td>Hermitian, or self-adjoint</td></tr>
+<tr><td>Are ⟨x<span class="kt">|y⟩</span> and <span class="kt">|x⟩</span>⟨y| scalars or operators?</td><td>⟨x<span class="kt">|y⟩</span> is a scalar and <span class="kt">|x⟩</span>⟨y| is an operator</td></tr>
+<tr><td>Matrix entry O<sub>ij</sub> in Dirac notation?</td><td>⟨i|O<span class="kt">|j⟩</span></td></tr>
+<tr><td>Two defining properties of a projector?</td><td>PP = P and P<sup>†</sup> = P</td></tr>
+<tr><td>|P<span class="kt">|ψ⟩</span>|² in bra-ket form?</td><td>⟨ψ|P<span class="kt">|ψ⟩</span></td></tr>
+<tr><td>Observable with eigenvectors <span class="kt">|0⟩</span> and <span class="kt">|1⟩</span>?</td><td>Z</td></tr>
+<tr><td>True or false: measuring O produces the state O<span class="kt">|ψ⟩</span>.</td><td>False. A projector acts, not O</td></tr>
+<tr><td>Same eigenspaces but different eigenvalues: same measurement?</td><td>Yes, only the labels change</td></tr>
+<tr><td>What does Z ⊗ I measure?</td><td>The first qubit in the standard basis</td></tr>
+<tr><td>Most classical bits from one measurement of n qubits?</td><td>n</td></tr>
+<tr><td>Form of Alice's observables in the EPR experiment?</td><td>O ⊗ I</td></tr>
+<tr><td>Probability that EPR photons agree at angles θ<sub>1</sub>, θ<sub>2</sub>?</td><td>cos²(θ<sub>1</sub> − θ<sub>2</sub>)</td></tr>
+<tr><td>Bell's inequality?</td><td>P<sub>ab</sub> + P<sub>ac</sub> + P<sub>bc</sub> ≥ 1</td></tr>
+<tr><td>Agreement probability with three random settings?</td><td>At least 5/9 for hidden variables, ½ in quantum mechanics</td></tr>
+</table></div>
+<h2>Common mistakes</h2>
+<ul>
+<li>Not naming the basis when quoting a probability.</li>
+<li>Forgetting to renormalise after a partial measurement.</li>
+<li>Forgetting to conjugate the bra: ⟨i| has −i in it.</li>
+<li>Calling a superposition a mixture, or any sum of terms entangled.</li>
+<li>Saying a projector or observable is "applied" by measurement. The state is projected and renormalised.</li>
+<li>Reading UV as U first. V acts first.</li>
+<li>Saying teleportation is instant or copies the state.</li>
+<li>Saying Bell's theorem rules out <em>all</em> hidden variables. It rules out local ones.</li>
+</ul>
+<a class="backtotop" href="#index">↑ Back to index</a></section>
+<section class="page section" id="qbank" style="--accent:var(--ink);--accent-soft:var(--line-soft);">
+<div class="section-head"><span class="tag">R.2</span><h1>Question bank</h1></div>
+<p class="section-sub">CIE questions for this unit, with links to the worked answers.</p>
+<h2>CIE-2 (18 November 2026)</h2>
+<div class="tw"><table><tr><th>No. and marks</th><th>Question</th><th>Answer</th></tr>
+<tr><td>1.b (4)</td><td>Analyze Dirac bra-ket notation using suitable examples and demonstrate the mathematical representation and computation of inner products and outer products of quantum states.</td><td><a href="#cie-2-q1b">Solved in 3.2</a></td></tr>
+<tr><td>2.b (4)</td><td>Differentiate between projection operators and Hermitian operators with examples.</td><td><a href="#cie-2-q2b">Solved in 3.4</a></td></tr>
+<tr><td>5.a (6)</td><td>Given O = [[2,0],[0,−1]], verify that it is Hermitian and determine its eigenvalues and corresponding eigenvectors. For <span class="kt">|+⟩</span>, determine the possible measurement outcomes and their probabilities.</td><td><a href="#cie-2-q5a">Solved in 3.4</a></td></tr>
+<tr><td>5.b (4)</td><td>Explain how a linear operator can be represented using outer products in Dirac notation. Express O = [[2,1],[3,4]] as a sum of outer products.</td><td><a href="#cie-2-q5b">Solved in 3.2</a></td></tr></table></div>
+<a class="backtotop" href="#index">↑ Back to index</a></section>
+<section class="page section" id="nindex" style="--accent:var(--ink);--accent-soft:var(--line-soft);">
+<div class="section-head"><span class="tag">R.3</span><h1>Index of class-notes questions</h1></div>
+<p class="section-sub">Every exercise and set question in the class notes, with a link to its answer.</p>
+<div class="callout"><span class="label">How to use this</span>
+<p>Questions that also appear in a CIE paper are answered once, and both entries link to the same place. The class notes do not give marks for these questions, so the marks shown on their answers are this guide's suggestion, based on the 4 and 6 mark questions in your CIE papers. Use them to judge length.</p>
+</div>
+<h2>Unit III</h2>
+<div class="tw"><table><tr><th>No.</th><th>Question</th><th>Answer</th></tr>
+<tr><td>E1</td><td>Find the eigenvalues, eigenvectors and spectral decomposition of A = [[2,1],[1,2]].</td><td><a href="#u3-notes-e1">Solved here</a></td></tr>
+<tr><td>E2</td><td>Which of these are Hermitian: A = [[1,i],[i,1]], B = [[1,i],[−i,1]], C = [[0,1],[1,2]], D = [[0,1],[0,0]]?</td><td><a href="#u3-notes-e2">Solved here</a></td></tr>
+<tr><td>E3</td><td>Write the operator [[3, −2],[4, 1]] in Dirac notation.</td><td><a href="#u3-notes-e3">Solved here</a></td></tr>
+<tr><td>E4</td><td>Compute <span class="kt">|+⟩</span>⟨+|, show that it is a projector, and find the probability of this outcome for <span class="kt">|0⟩</span>.</td><td><a href="#u3-notes-e4">Solved here</a></td></tr>
+<tr><td>E5</td><td>For <span class="kt">|x⟩</span> = (1, i)ᵀ and <span class="kt">|y⟩</span> = (1, −i)ᵀ, show that ⟨x<span class="kt">|y⟩</span> is a scalar and <span class="kt">|x⟩</span>⟨y| is a matrix.</td><td><a href="#u3-notes-e5">Solved here</a></td></tr>
+<tr><td>E6</td><td>Write the projector onto the subspace where the second qubit is 1, and apply it to ½(<span class="kt">|00⟩</span> + <span class="kt">|01⟩</span> + <span class="kt">|10⟩</span> + <span class="kt">|11⟩</span>). Find the probability and the final state.</td><td><a href="#u3-notes-e6">Solved here</a></td></tr>
+<tr><td>E7</td><td>Use projectors to describe measuring the first qubit of <span class="kt">|Φ⁺⟩</span> in (i) the standard basis and (ii) the Hadamard basis.</td><td><a href="#u3-notes-e7">Solved here</a></td></tr>
+<tr><td>E8</td><td>Construct a Hermitian operator that specifies measurement in the basis {<span class="kt">|i⟩</span>, <span class="kt">|−i⟩</span>}, and verify its eigenvectors.</td><td><a href="#u3-notes-e8">Solved here</a></td></tr>
+<tr><td>E9</td><td>Measure <span class="kt">|01⟩</span> in the Bell basis. Give the outcomes and probabilities.</td><td><a href="#u3-notes-e9">Solved here</a></td></tr>
+<tr><td>E10</td><td>Measure Z ⊗ Z on <span class="kt">|Φ⁺⟩</span> and show that the state is unchanged. What has been learned? Compare with <span class="kt">|+⟩</span><span class="kt">|0⟩</span>.</td><td><a href="#u3-notes-e10">Solved here</a></td></tr>
+<tr><td>E11</td><td>If P<sub>S</sub> and P<sub>T</sub> project onto orthogonal subspaces S and T, show that P<sub>S</sub> + P<sub>T</sub> is the projector onto S ⊕ T.</td><td><a href="#u3-notes-e11">Solved here</a></td></tr>
+<tr><td>E12</td><td>Verify by enumeration that the hidden state APP gives agreement 5/9.</td><td><a href="#u3-notes-e12">Solved here</a></td></tr>
+<tr><td>E13</td><td>For polaroid settings 0°, 45° and 90°, compute the quantum value of P<sub>ab</sub> + P<sub>bc</sub> + P<sub>ac</sub>. Is Bell's inequality violated?</td><td><a href="#u3-notes-e13">Solved here</a></td></tr>
+<tr><td>E14</td><td>Why is the experimental fact that matched settings always agree essential to the hidden-variable argument? What happens without it?</td><td><a href="#u3-notes-e14">Solved here</a></td></tr>
+<tr><td>E15</td><td>Show that ⟨ψ|O<span class="kt">|ψ⟩</span> is real for any Hermitian O, and explain its physical meaning.</td><td><a href="#u3-notes-e15">Solved here</a></td></tr>
+<tr><td>E16</td><td>Let O = <span class="kt">|Φ⁺⟩</span>⟨Φ⁺| + 2<span class="kt">|Φ⁻⟩</span>⟨Φ⁻| + 3<span class="kt">|Ψ⁺⟩</span>⟨Ψ⁺| + 4<span class="kt">|Ψ⁻⟩</span>⟨Ψ⁻|. Show that O ≠ A ⊗ B for any single-qubit Hermitian A and B. Show that <span class="kt">|11⟩</span>⟨11| does factor, and explain the difference.</td><td><a href="#u3-notes-e16">Solved here</a></td></tr>
+<tr><td>Set A(a)</td><td>Explain bra-ket notation and outer products, and express an operator in this form.</td><td><a href="#cie-2-q1b">CIE-2 Q1b</a> and <a href="#cie-2-q5b">CIE-2 Q5b</a></td></tr>
+<tr><td>Set A(b)</td><td>Define a projection operator. Show that PP = P and P† = P, and deduce that |P<span class="kt">|v⟩</span>|² = ⟨v|P<span class="kt">|v⟩</span>.</td><td><a href="#u3-notes-set-a-b">Solved here</a></td></tr>
+<tr><td>Set A(c)</td><td>Use projection operators to give a formal treatment of single-qubit measurement in the standard basis.</td><td><a href="#u3-notes-set-a-c">Solved here</a></td></tr>
+<tr><td>Set B(a)</td><td>Define eigenvalue, eigenvector and eigenspace. Prove that a Hermitian operator has real eigenvalues and that eigenvectors with different eigenvalues are orthogonal.</td><td><a href="#u3-notes-set-b-a">Solved here</a></td></tr>
+<tr><td>Set B(b)</td><td>State the measurement postulate in the Hermitian operator formalism. Why are the numerical values of the eigenvalues irrelevant? Why is measurement not modelled by the observable acting on the state?</td><td><a href="#u3-notes-set-b-b">Solved here</a></td></tr>
+<tr><td>Set B(c)</td><td>Construct Hermitian operators for (i) single-qubit measurement in the Hadamard basis and (ii) two-qubit measurement of bit equality.</td><td><a href="#u3-notes-set-b-c">Solved here</a></td></tr>
+<tr><td>Set C(a)</td><td>Measure <span class="kt">|ψ⟩</span> = ½<span class="kt">|00⟩</span> + ½<span class="kt">|01⟩</span> + (1/√2)<span class="kt">|11⟩</span> for bit equality. Find the outcomes, probabilities and final states.</td><td><a href="#u3-notes-set-c-a">Solved here</a></td></tr>
+<tr><td>Set C(b)</td><td>Explain, with an example, how a measurement can reveal the relationship between qubit values without revealing the values. Why is this important?</td><td><a href="#u3-notes-set-c-b">Solved here</a></td></tr>
+<tr><td>Set C(c)</td><td>Distinguish between the tensor product decomposition and the direct sum decomposition of the state space of an n-qubit system.</td><td><a href="#u3-notes-set-c-c">Solved here</a></td></tr>
+<tr><td>Set D(a)</td><td>Describe the EPR paradox. Why do the observed correlations not permit faster-than-light communication?</td><td><a href="#u3-notes-set-d-a">Solved here</a></td></tr>
+<tr><td>Set D(b)</td><td>State and prove Bell's theorem for polaroid settings −60°, 0° and +60°. Compare the quantum prediction with the bound for local hidden-variable theories.</td><td><a href="#u3-notes-set-d-b">Solved here</a></td></tr>
+<tr><td>Set D(c)</td><td>State Bell's inequality in its general form and show that quantum mechanics violates it.</td><td><a href="#u3-notes-set-d-c">Solved here</a></td></tr>
+</table></div>
+<a class="backtotop" href="#index">↑ Back to index</a></section></div></div>
+<script>
+const sections=document.querySelectorAll('.section[id]'),navLinks=document.querySelectorAll('.navlink');
+const setActive=()=>{let cur='';const y=window.scrollY+140;sections.forEach(s=>{if(s.offsetTop<=y)cur=s.id});
+navLinks.forEach(l=>{l.style.color='';l.style.fontWeight='';if(l.getAttribute('href')==='#'+cur){l.style.color='var(--blue)';l.style.fontWeight='600'}})};
+window.addEventListener('scroll',setActive);setActive();
+(function(){var r=document.documentElement,b=document.getElementById('themeToggle'),i=document.getElementById('themeIco'),l=document.getElementById('themeLbl');
+function paint(){var d=r.getAttribute('data-theme')==='dark';i.textContent=d?'☀️':'🌙';l.textContent=d?'Light':'Dark';b.setAttribute('aria-pressed',d)}
+b.addEventListener('click',function(){r.setAttribute('data-theme',r.getAttribute('data-theme')==='dark'?'light':'dark');paint()});paint()})();
+</script></body></html>

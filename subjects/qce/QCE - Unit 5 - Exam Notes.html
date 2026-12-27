@@ -1,0 +1,1079 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QCE Unit 5 — Reversible Computation &amp; Quantum Platforms — Exam Notes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Newsreader:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../site/guide-base.css" data-guide-base>
+<style>
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.2;font-size:.86em;margin:0 .15em}
+.fr>span:first-child{border-bottom:1px solid currentColor;padding:0 .25em 1px}.fr>span:last-child{padding:1px .25em 0}
+.rt{border-top:1px solid currentColor;padding:0 .1em}
+.mx{display:inline-grid;vertical-align:middle;gap:1px 12px;padding:2px 9px;margin:0 3px;line-height:1.4;text-align:center;border-left:1.5px solid currentColor;border-right:1.5px solid currentColor;border-radius:9px;font-size:.92em}
+sup,sub{font-size:.72em;line-height:0}
+.tw{overflow-x:auto;margin:18px 0}.tw table{margin:0}
+.qbox p:last-child,.callout p:last-child{margin-bottom:0}.callout ul{margin-bottom:0}
+.formula-block sup,.formula-block sub{line-height:0}
+@media(max-width:760px){.svg-wrap svg.wide{min-width:620px}.cover{padding:60px 20px}.cover h1{font-size:34px}}
+@media print{.sidebar,.theme-toggle,.backtotop{display:none}.qbox,.svg-wrap,.callout{break-inside:avoid}}
+
+/* override: keep case-sensitive quantum state labels in table headers */
+th{text-transform:none;font-size:13px;letter-spacing:0}
+/* override: keep formula annotations together */
+.formula-block .cm{display:inline-block}
+.formula-block .fr{margin-top:4px;margin-bottom:4px}
+.formula-block .mx{margin-top:4px;margin-bottom:4px}
+
+/* override: retain the case of symbols in worked answer headings */
+.qbox .ans-label{text-transform:none;letter-spacing:.01em;font-size:13.5px;color:var(--ink-soft)}
+.section .formula-block strong,.section .formula-block em{color:inherit}
+.kt{white-space:nowrap}
+
+</style>
+<meta name="color-scheme" content="light dark">
+<script>(function(){var m=false;try{m=matchMedia('(prefers-color-scheme: dark)').matches}catch(e){}
+document.documentElement.setAttribute('data-theme',m?'dark':'light')})();</script></head>
+<body><button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle light and dark mode"><span class="ico" id="themeIco">🌙</span><span id="themeLbl">Dark</span></button>
+<div class="shell"><nav class="sidebar"><div class="brand"><span class="eyebrow">CS236AT · Semester III</span><span class="title">Quantum Computing Essentials</span><span class="sub">Unit 5 · Reversible Computation &amp; Quantum Platforms</span></div>
+<a class="navlink top-of-part" href="#index"><span class="dot"></span>Index</a><a class="navlink top-of-part" href="#syllabus"><span class="dot"></span>Syllabus map</a><div class="navgroup"><div class="part-label">Topics</div>
+<a class="navlink" href="#u5-rev"><span class="dot"></span>5.1 From reversible classical to quantum computation</a>
+<a class="navlink" href="#u5-gates"><span class="dot"></span>5.2 Reversible and quantum versions of simple gates</a>
+<a class="navlink" href="#u5-circuits"><span class="dot"></span>5.3 Reversible implementations of classical circuits</a>
+<a class="navlink" href="#u5-arith"><span class="dot"></span>5.4 A language for quantum implementations and arithmetic programs</a>
+<a class="navlink" href="#u5-nisq"><span class="dot"></span>5.5 The NISQ era and its limitations</a>
+<a class="navlink" href="#u5-tools"><span class="dot"></span>5.6 Quantum simulators and tools</a>
+<a class="navlink" href="#u5-apps"><span class="dot"></span>5.7 Applications: cryptography, optimisation and AI</a>
+<a class="navlink" href="#u5-hw"><span class="dot"></span>5.8 Quantum hardware: goals and challenges</a>
+</div><div class="navgroup"><div class="part-label">Worked questions</div>
+<a class="navlink" href="#u5-solved"><span class="dot"></span>5.9 Unit V solved questions</a>
+<a class="navlink" href="#u5-ex"><span class="dot"></span>5.10 Unit V notes exercises</a>
+<a class="navlink" href="#u5-sets"><span class="dot"></span>5.11 Unit V set questions</a>
+</div><div class="navgroup"><div class="part-label">Revision</div>
+<a class="navlink" href="#revise"><span class="dot"></span>Quick revision</a>
+<a class="navlink" href="#qbank"><span class="dot"></span>Question bank</a>
+<a class="navlink" href="#nindex"><span class="dot"></span>Index of class-notes questions</a>
+</div></nav>
+<div class="main"><section class="cover section" id="index">
+<div class="kicker">Quantum Computing Essentials · CS236AT · Unit 5</div><h1>Reversible Computation &amp; Quantum Platforms</h1>
+<p class="desc">Reversible gates, arithmetic circuits, simulators, NISQ devices, applications and hardware.</p>
+<div class="meta"><span><b>11</b> topic sections</span><span><b>29</b> solved questions</span><span><b>8</b> diagrams</span></div>
+<div class="part-divider">Topics</div><div class="index-grid">
+<a class="index-card" style="--card-color:var(--amber)" href="#u5-rev"><span class="num">5.1</span><h3>From reversible classical to quantum computation</h3><p>Why quantum gates must be reversible, and how any classical function is made reversible. Covers CIE-3 Q5a.</p></a>
+<a class="index-card" style="--card-color:var(--amber)" href="#u5-gates"><span class="num">5.2</span><h3>Reversible and quantum versions of simple gates</h3><p>NOT, XOR, Toffoli and Fredkin, and why the last two are universal. Covers CIE-3 Q4b and Q5b.</p></a>
+<a class="index-card" style="--card-color:var(--amber)" href="#u5-circuits"><span class="num">5.3</span><h3>Reversible implementations of classical circuits</h3><p>The naive method, uncomputing, and the general efficiency theorem.</p></a>
+<a class="index-card" style="--card-color:var(--amber)" href="#u5-arith"><span class="num">5.4</span><h3>A language for quantum implementations and arithmetic programs</h3><p>The textbook's notation, efficient AND, controlled gates, and modular arithmetic.</p></a>
+<a class="index-card" style="--card-color:var(--amber)" href="#u5-nisq"><span class="num">5.5</span><h3>The NISQ era and its limitations</h3><p>What today's machines can do, the depth budget, and error mitigation against error correction.</p></a>
+<a class="index-card" style="--card-color:var(--amber)" href="#u5-tools"><span class="num">5.6</span><h3>Quantum simulators and tools</h3><p>Why classical simulation hits a wall, and the main software frameworks.</p></a>
+<a class="index-card" style="--card-color:var(--amber)" href="#u5-apps"><span class="num">5.7</span><h3>Applications: cryptography, optimisation and AI</h3><p>What is proven, what is plausible, and what has not been shown.</p></a>
+<a class="index-card" style="--card-color:var(--amber)" href="#u5-hw"><span class="num">5.8</span><h3>Quantum hardware: goals and challenges</h3><p>DiVincenzo's criteria, the main platforms, and the cost of error correction.</p></a>
+</div><div class="part-divider">Worked questions</div><div class="index-grid">
+<a class="index-card" style="--card-color:var(--amber)" href="#u5-solved"><span class="num">5.9</span><h3>Unit V solved questions</h3><p>No CIE paper has tested the NISQ, tools, applications or hardware topics, so practise these for the semester exam.</p></a>
+<a class="index-card" style="--card-color:var(--amber)" href="#u5-ex"><span class="num">5.10</span><h3>Unit V notes exercises</h3><p>The remaining exercises E1 to E16 from the class notes, on reversible circuits, uncomputing and assessing claims.</p></a>
+<a class="index-card" style="--card-color:var(--amber)" href="#u5-sets"><span class="num">5.11</span><h3>Unit V set questions</h3><p>The parts of Sets A to D in the class notes that are not already solved above.</p></a>
+</div><div class="part-divider">Revision</div><div class="index-grid">
+<a class="index-card" style="--card-color:var(--ink)" href="#revise"><span class="num">R.1</span><h3>Quick revision</h3><p>Formula sheet, one-line answers and exam planning for the last evening.</p></a>
+<a class="index-card" style="--card-color:var(--ink)" href="#qbank"><span class="num">R.2</span><h3>Question bank</h3><p>CIE questions for this unit and links to their answers.</p></a>
+<a class="index-card" style="--card-color:var(--ink)" href="#nindex"><span class="num">R.3</span><h3>Index of class-notes questions</h3><p>Every exercise and set question in the class notes, with a link to its answer.</p></a>
+</div></section>
+<section class="page section" id="syllabus" style="--accent:var(--ink);--accent-soft:var(--line-soft);">
+<div class="section-head"><span class="tag">MAP</span><h1>Syllabus map</h1></div>
+<p class="section-sub">Where to find the Unit V syllabus topics in this guide.</p>
+<div class="tw"><table><tr><th>Unit</th><th>Syllabus topic</th><th>Section</th></tr>
+<tr><td rowspan="8"><strong>V</strong> (9 h)<br>Quantum versions of classical computations; Platforms and applications</td><td>Reversible classical computations to quantum computations</td><td><a href="#u5-rev">5.1</a></td></tr>
+<tr><td>Reversible and quantum versions of simple classical gates</td><td><a href="#u5-gates">5.2</a></td></tr>
+<tr><td>Reversible implementations of classical circuits</td><td><a href="#u5-circuits">5.3</a></td></tr>
+<tr><td>Example programs for arithmetic operations</td><td><a href="#u5-arith">5.4</a></td></tr>
+<tr><td>NISQ era of quantum computing and limitations</td><td><a href="#u5-nisq">5.5</a></td></tr>
+<tr><td>Quantum simulators and tools</td><td><a href="#u5-tools">5.6</a></td></tr>
+<tr><td>Applications in optimisation, cryptography and AI</td><td><a href="#u5-apps">5.7</a></td></tr>
+<tr><td>Quantum hardware: goals and challenges</td><td><a href="#u5-hw">5.8</a></td></tr>
+</table></div>
+<div class="callout clarify"><span class="label">How the sources combine, and where this guide fills gaps</span>
+<ul><li>The class notes are the main source for all five units. The slides add material to Units I, III and IV. No slides were supplied for Units II and V.</li>
+<li>Errors found in the notes and slides are corrected in purple boxes next to the topic.</li>
+<li>Questions marked "Extra practice" were written for this guide. Those marked "Notes" come from your class notes. The <a href="#nindex">exercise index</a> links to the solutions for this unit. The marks on "Notes" questions are suggested, because the class notes do not give any.</li></ul></div>
+<a class="backtotop" href="#index">↑ Back to index</a></section>
+<section class="page section" id="u5-rev" style="--accent:var(--amber);--accent-soft:var(--amber-soft);">
+<div class="section-head"><span class="tag">5.1</span><h1>From reversible classical to quantum computation</h1></div>
+<p class="section-sub">Why quantum gates must be reversible, and how any classical function is made reversible. Covers CIE-3 Q5a. <cite class="src" data-src="N5" data-p="5-6"></cite></p>
+<h2>The problem</h2>
+<p>Quantum gates are unitary, so they are reversible. Many classical gates are not. The output 0 of an AND gate could have come from 00, 01 or 10, so the input cannot be recovered and information is lost. NOT is reversible, but AND, OR and NAND are not.</p>
+<p><strong>Question:</strong> can a quantum computer run ordinary classical algorithms? <strong>Answer:</strong> yes, with only a small extra cost in gates and bits. The result is due to Bennett, Fredkin and Toffoli.</p>
+<h2>Reversible computations are permutations</h2>
+<p>A reversible classical computation on n bits is a permutation π of the N = 2<sup>n</sup> bit strings. It defines a quantum transformation</p>
+<div class="formula-block">U<sub>π</sub>:  Σ a<sub>x</sub>|x⟩  →  Σ a<sub>x</sub>|π(x)⟩</div>
+<p>U<sub>π</sub> only reorders an orthonormal basis, so it maps an orthonormal basis to an orthonormal basis and is therefore <strong>unitary</strong>.</p>
+<h2>The standard reversible extension</h2>
+<p>Let f take n input bits to m output bits. Keep the input and XOR the answer into an output register:</p>
+<div class="formula-block">π<sub>f</sub>: (x, y) → (x, y ⊕ f(x))            U<sub>f</sub>: |x, y⟩ → |x, y ⊕ f(x)⟩
+with y = 0:   |x, 0⟩ → |x, f(x)⟩</div>
+<div class="svg-wrap" id="circ-uf"><svg viewBox="0 0 231 118" width="258" role="img">
+<line x1="50.6" y1="34.0" x2="126.6" y2="34.0" stroke="#1C1E21" stroke-width="1.5"/>
+<text x="42.6" y="39.0" text-anchor="end" font-size="14" font-family="JetBrains Mono, monospace" fill="#1C1E21">|x⟩</text>
+<text x="134.6" y="39.0" text-anchor="start" font-size="14" font-family="JetBrains Mono, monospace" fill="#1C1E21">|x⟩</text>
+<line x1="50.6" y1="84.0" x2="126.6" y2="84.0" stroke="#1C1E21" stroke-width="1.5"/>
+<text x="42.6" y="89.0" text-anchor="end" font-size="14" font-family="JetBrains Mono, monospace" fill="#1C1E21">|y⟩</text>
+<text x="134.6" y="89.0" text-anchor="start" font-size="14" font-family="JetBrains Mono, monospace" fill="#1C1E21">|y ⊕ f(x)⟩</text>
+<rect x="70.6" y="18" width="32.0" height="82" rx="4" fill="#F7EEDD" stroke="#A66A0D" stroke-width="1.5"/><text x="86.6" y="64.0" text-anchor="middle" font-size="14" font-family="JetBrains Mono, monospace" fill="#A66A0D">U<tspan dy="4" font-size="11">f</tspan></text>
+</svg><div class="cap">Fig 32. The transformation U<sub>f</sub> on an input register x and an output register y.</div></div>
+<div class="qbox" id="cie-3-q5a"><div class="qmeta"><span class="qsrc">CIE-3 Q5a</span><span class="marks">6 marks</span></div><div class="qtext">Explain why quantum computations are reversible prior to measurement, while classical computations in general are not. For f with n input bits and m output bits, describe the standard reversible extension π<sub>f</sub>(x, y) = (x, y ⊕ f(x)) and show that U<sub>f</sub> is unitary.</div><div class="ans-label">Answer</div><div>
+<div class="ans-label">Quantum: reversible before measurement</div>
+<p>Any sequence of gates is a unitary U with U<sup>−1</sup> = U<sup>†</sup>, and U<sup>†</sup> is itself an allowed transformation. So the input can always be recovered by applying U<sup>†</sup>. Measurement is the exception: it collapses the state and is irreversible.</p>
+<div class="ans-label">Classical: not reversible in general</div>
+<p>AND sends 00, 01 and 10 all to 0. Three inputs give one output, so the input cannot be recovered. OR and NAND are similar.</p>
+<div class="ans-label">The extension</div>
+<p>Use n + m bits: an input register x and an output register y. Define π<sub>f</sub>(x, y) = (x, y ⊕ f(x)), with U<sub>f</sub>|x, y⟩ = |x, y ⊕ f(x)⟩. Setting y = 0 computes f(x) while keeping x. The cost is m extra bits.</p>
+<div class="ans-label">U<sub>f</sub> is unitary</div>
+<div class="formula-block">U<sub>f</sub>U<sub>f</sub>|x, y⟩ = U<sub>f</sub>|x, y ⊕ f(x)⟩ = |x, y ⊕ f(x) ⊕ f(x)⟩ = |x, y⟩   <span class="cm">because a ⊕ a = 0</span></div>
+<p>So U<sub>f</sub> is its own inverse, and hence a bijection on the 2<sup>n+m</sup> standard basis states: it permutes them. A linear map that permutes an orthonormal basis preserves inner products, so U<sub>f</sub> is unitary. ∎</p>
+</div></div>
+<p><strong>Efficiency.</strong> A general unitary on n qubits may need exponentially many gates. U<sub>f</sub> does not: if f has an efficient classical circuit, build an efficient <em>reversible</em> circuit for it, then replace each reversible gate with its quantum version.</p>
+<a class="backtotop" href="#index">↑ Back to index</a></section>
+<section class="page section" id="u5-gates" style="--accent:var(--amber);--accent-soft:var(--amber-soft);">
+<div class="section-head"><span class="tag">5.2</span><h1>Reversible and quantum versions of simple gates</h1></div>
+<p class="section-sub">NOT, XOR, Toffoli and Fredkin, and why the last two are universal. Covers CIE-3 Q4b and Q5b. <cite class="src" data-src="N5" data-p="7-9"></cite></p>
+<p><strong>NOT</strong> is X and is already reversible. <strong>XOR</strong> is CNOT: |a, b⟩ → |a, a ⊕ b⟩.</p>
+<p><strong>AND needs three bits.</strong> A reversible two-bit gate is a permutation of four strings. AND sends three inputs to output 0. A two-bit gate has only two strings with a given output bit equal to 0, so it cannot do this. A third bit is needed.</p>
+<h2>The Toffoli gate T (controlled-controlled-NOT)</h2>
+<div class="formula-block">T|x, y, z⟩ = |x, y, z ⊕ (x ∧ y)⟩        T = (I ⊗ I − |11⟩⟨11|) ⊗ I + |11⟩⟨11| ⊗ X</div>
+<div class="svg-wrap" id="circ-tof"><svg viewBox="0 0 215 168" width="241" role="img">
+<line x1="50.6" y1="34.0" x2="127.6" y2="34.0" stroke="#1C1E21" stroke-width="1.5"/>
+<text x="42.6" y="39.0" text-anchor="end" font-size="14" font-family="JetBrains Mono, monospace" fill="#1C1E21">|x⟩</text>
+<text x="135.6" y="39.0" text-anchor="start" font-size="14" font-family="JetBrains Mono, monospace" fill="#1C1E21">|x⟩</text>
+<line x1="50.6" y1="84.0" x2="127.6" y2="84.0" stroke="#1C1E21" stroke-width="1.5"/>
+<text x="42.6" y="89.0" text-anchor="end" font-size="14" font-family="JetBrains Mono, monospace" fill="#1C1E21">|y⟩</text>
+<text x="135.6" y="89.0" text-anchor="start" font-size="14" font-family="JetBrains Mono, monospace" fill="#1C1E21">|y⟩</text>
+<line x1="50.6" y1="134.0" x2="127.6" y2="134.0" stroke="#1C1E21" stroke-width="1.5"/>
+<text x="42.6" y="139.0" text-anchor="end" font-size="14" font-family="JetBrains Mono, monospace" fill="#1C1E21">|z⟩</text>
+<text x="135.6" y="139.0" text-anchor="start" font-size="14" font-family="JetBrains Mono, monospace" fill="#1C1E21">|z ⊕ xy⟩</text>
+<line x1="87.1" y1="34.0" x2="87.1" y2="134.0" stroke="#1C1E21" stroke-width="1.5"/>
+<circle cx="87.1" cy="34" r="4.5" fill="#1C1E21"/>
+<circle cx="87.1" cy="84" r="4.5" fill="#1C1E21"/>
+<circle cx="87.1" cy="134" r="10" fill="#FFFFFF" stroke="#1C1E21" stroke-width="1.5"/><line x1="77.1" y1="134.0" x2="97.1" y2="134.0" stroke="#1C1E21" stroke-width="1.5"/><line x1="87.1" y1="124.0" x2="87.1" y2="144.0" stroke="#1C1E21" stroke-width="1.5"/>
+</svg><div class="cap">Fig 33. The Toffoli gate. The target flips only when both controls are 1.</div></div>
+<p>It exchanges <span class="kt">|110⟩</span> and <span class="kt">|111⟩</span> and fixes the other six basis states. It is a permutation, so it is unitary, and T² = I.</p>
+<p><strong>T is universal for classical logic.</strong> Fix some inputs to get every connective:</p>
+<div class="tw"><table><tr><th>Gate</th><th>Setting</th><th>Result</th></tr>
+<tr><td>NOT</td><td>T|1, 1, x⟩</td><td>|1, 1, ¬x⟩</td></tr>
+<tr><td>AND</td><td>T|x, y, 0⟩</td><td>|x, y, x ∧ y⟩</td></tr>
+<tr><td>XOR</td><td>T|1, x, y⟩</td><td>|1, x, x ⊕ y⟩</td></tr>
+<tr><td>NAND</td><td>T|x, y, 1⟩</td><td>|x, y, ¬(x ∧ y)⟩</td></tr>
+</table></div>
+<p>{NOT, AND} is a complete set of Boolean connectives, so any Boolean circuit can be built from Toffoli gates alone.</p>
+<div class="qbox" id="cie-3-q4b"><div class="qmeta"><span class="qsrc">CIE-3 Q4b</span><span class="marks">4 marks</span></div><div class="qtext">Define the Toffoli gate T and show that T|x, y, 0⟩ = |x, y, x ∧ y⟩ is a reversible AND. Determine the action of T on |+⟩|+⟩|0⟩ and interpret the result.</div><div class="ans-label">Answer</div>
+<p><strong>Definition.</strong> T|x, y, z⟩ = |x, y, z ⊕ (x ∧ y)⟩: it flips the third qubit exactly when the first two are both 1.</p>
+<p><strong>Reversible AND.</strong> With z = 0 the third qubit becomes 0 ⊕ (x ∧ y) = x ∧ y. The inputs x and y are kept, and T² = I, so applying T again restores |x, y, 0⟩. No information is lost.</p>
+<div class="formula-block">|+⟩|+⟩|0⟩ = <span class="fr"><span>1</span><span>2</span></span>(|000⟩ + |010⟩ + |100⟩ + |110⟩)
+T|+⟩|+⟩|0⟩ = <span class="fr"><span>1</span><span>2</span></span>(|000⟩ + |010⟩ + |100⟩ + |111⟩)</div>
+<p><strong>Interpretation.</strong> One use of T produces the whole truth table of AND in superposition: each term is |x, y, x ∧ y⟩. The output is <strong>entangled</strong>: measuring the third qubit gives 1 with probability ¼, leaving <span class="kt">|11⟩</span> on the first two, or 0 with probability ¾, leaving (<span class="kt">|00⟩</span> + <span class="kt">|01⟩</span> + <span class="kt">|10⟩</span>)/√3. We cannot read all four rows, because one measurement returns only one of them.</p>
+</div>
+<h2>The Fredkin gate F (controlled swap)</h2>
+<div class="formula-block">F|0, x, y⟩ = |0, x, y⟩        F|1, x, y⟩ = |1, y, x⟩</div>
+<div class="svg-wrap" id="circ-fred"><svg viewBox="0 0 215 168" width="241" role="img">
+<line x1="50.6" y1="34.0" x2="127.6" y2="34.0" stroke="#1C1E21" stroke-width="1.5"/>
+<text x="42.6" y="39.0" text-anchor="end" font-size="14" font-family="JetBrains Mono, monospace" fill="#1C1E21">|c⟩</text>
+<text x="135.6" y="39.0" text-anchor="start" font-size="14" font-family="JetBrains Mono, monospace" fill="#1C1E21">|c⟩</text>
+<line x1="50.6" y1="84.0" x2="127.6" y2="84.0" stroke="#1C1E21" stroke-width="1.5"/>
+<text x="42.6" y="89.0" text-anchor="end" font-size="14" font-family="JetBrains Mono, monospace" fill="#1C1E21">|x⟩</text>
+<text x="135.6" y="89.0" text-anchor="start" font-size="14" font-family="JetBrains Mono, monospace" fill="#1C1E21">|x or y⟩</text>
+<line x1="50.6" y1="134.0" x2="127.6" y2="134.0" stroke="#1C1E21" stroke-width="1.5"/>
+<text x="42.6" y="139.0" text-anchor="end" font-size="14" font-family="JetBrains Mono, monospace" fill="#1C1E21">|y⟩</text>
+<text x="135.6" y="139.0" text-anchor="start" font-size="14" font-family="JetBrains Mono, monospace" fill="#1C1E21">|y or x⟩</text>
+<line x1="87.1" y1="34.0" x2="87.1" y2="134.0" stroke="#1C1E21" stroke-width="1.5"/>
+<circle cx="87.1" cy="34" r="4.5" fill="#1C1E21"/>
+<line x1="81.1" y1="78.0" x2="93.1" y2="90.0" stroke="#1C1E21" stroke-width="2"/><line x1="81.1" y1="90.0" x2="93.1" y2="78.0" stroke="#1C1E21" stroke-width="2"/>
+<line x1="81.1" y1="128.0" x2="93.1" y2="140.0" stroke="#1C1E21" stroke-width="2"/><line x1="81.1" y1="140.0" x2="93.1" y2="128.0" stroke="#1C1E21" stroke-width="2"/>
+</svg><div class="cap">Fig 34. The Fredkin gate swaps x and y when c = 1.</div></div>
+<p>It exchanges <span class="kt">|101⟩</span> and <span class="kt">|110⟩</span>, fixes the other six, and F² = I. It is universal too:</p>
+<div class="tw"><table><tr><th>Gate</th><th>Setting</th><th>Result</th></tr>
+<tr><td>NOT and fan-out</td><td>F|x, 0, 1⟩</td><td>|x, x, ¬x⟩</td></tr>
+<tr><td>OR</td><td>F|x, y, 1⟩</td><td>|x, y ∨ x, y ∨ ¬x⟩</td></tr>
+<tr><td>AND</td><td>F|x, 0, y⟩</td><td>|x, y ∧ x, y ∧ ¬x⟩</td></tr>
+</table></div>
+<div class="qbox" id="cie-3-q5b"><div class="qmeta"><span class="qsrc">CIE-3 Q5b</span><span class="marks">4 marks</span></div><div class="qtext">Show that the Fredkin gate F conserves the number of 1s in its input.</div><div class="ans-label">Answer</div>
+<p>Let the input be |c, x, y⟩, with c + x + y ones.</p>
+<ul>
+<li><strong>c = 0:</strong> F does nothing. The output has 0 + x + y ones.</li>
+<li><strong>c = 1:</strong> F swaps the last two, giving |1, y, x⟩ with 1 + y + x ones, the same number.</li>
+</ul>
+<p>The control is never changed, and a swap only reorders bits. So the number of 1s is conserved in every case. ∎</p>
+<div class="tw"><table><tr><th>Input</th><th>Output</th><th>Number of 1s</th></tr>
+<tr><td>000, 001, 010, 011</td><td>unchanged</td><td>0, 1, 1, 2</td></tr>
+<tr><td>100</td><td>100</td><td>1</td></tr>
+<tr><td>101</td><td>110</td><td>2</td></tr>
+<tr><td>110</td><td>101</td><td>2</td></tr>
+<tr><td>111</td><td>111</td><td>3</td></tr>
+</table></div>
+<p><strong>Contrast and use.</strong> Toffoli does not conserve 1s: <span class="kt">|110⟩</span> → <span class="kt">|111⟩</span>. Conservation matters in physical systems where a 1 represents a conserved quantity such as a particle or a unit of energy.</p>
+</div>
+<h2>Worked circuit: one-bit full adder</h2>
+<p>Inputs a, b and carry-in c. Outputs: sum s = a ⊕ b ⊕ c and carry-out c′ = (a ∧ b) ⊕ (c ∧ (a ⊕ b)), the majority of the three bits.</p>
+<div class="svg-wrap" id="circ-add"><svg viewBox="0 0 343 218" width="384" role="img">
+<line x1="34.2" y1="34.0" x2="280.2" y2="34.0" stroke="#1C1E21" stroke-width="1.5"/>
+<text x="26.2" y="39.0" text-anchor="end" font-size="14" font-family="JetBrains Mono, monospace" fill="#1C1E21">c</text>
+<text x="288.2" y="39.0" text-anchor="start" font-size="14" font-family="JetBrains Mono, monospace" fill="#1C1E21">c</text>
+<line x1="34.2" y1="84.0" x2="280.2" y2="84.0" stroke="#1C1E21" stroke-width="1.5"/>
+<text x="26.2" y="89.0" text-anchor="end" font-size="14" font-family="JetBrains Mono, monospace" fill="#1C1E21">a</text>
+<text x="288.2" y="89.0" text-anchor="start" font-size="14" font-family="JetBrains Mono, monospace" fill="#1C1E21">a</text>
+<line x1="34.2" y1="134.0" x2="280.2" y2="134.0" stroke="#1C1E21" stroke-width="1.5"/>
+<text x="26.2" y="139.0" text-anchor="end" font-size="14" font-family="JetBrains Mono, monospace" fill="#1C1E21">b</text>
+<text x="288.2" y="139.0" text-anchor="start" font-size="14" font-family="JetBrains Mono, monospace" fill="#1C1E21">a⊕b⊕c</text>
+<line x1="34.2" y1="184.0" x2="280.2" y2="184.0" stroke="#1C1E21" stroke-width="1.5"/>
+<text x="26.2" y="189.0" text-anchor="end" font-size="14" font-family="JetBrains Mono, monospace" fill="#1C1E21">0</text>
+<text x="288.2" y="189.0" text-anchor="start" font-size="14" font-family="JetBrains Mono, monospace" fill="#1C1E21">c′</text>
+<line x1="70.7" y1="84.0" x2="70.7" y2="184.0" stroke="#1C1E21" stroke-width="1.5"/>
+<circle cx="70.7" cy="84" r="4.5" fill="#1C1E21"/>
+<circle cx="70.7" cy="134" r="4.5" fill="#1C1E21"/>
+<circle cx="70.7" cy="184" r="10" fill="#FFFFFF" stroke="#1C1E21" stroke-width="1.5"/><line x1="60.7" y1="184.0" x2="80.7" y2="184.0" stroke="#1C1E21" stroke-width="1.5"/><line x1="70.7" y1="174.0" x2="70.7" y2="194.0" stroke="#1C1E21" stroke-width="1.5"/>
+<line x1="127.2" y1="84.0" x2="127.2" y2="134.0" stroke="#1C1E21" stroke-width="1.5"/>
+<circle cx="127.2" cy="84" r="4.5" fill="#1C1E21"/>
+<circle cx="127.2" cy="134" r="10" fill="#FFFFFF" stroke="#1C1E21" stroke-width="1.5"/><line x1="117.2" y1="134.0" x2="137.2" y2="134.0" stroke="#1C1E21" stroke-width="1.5"/><line x1="127.2" y1="124.0" x2="127.2" y2="144.0" stroke="#1C1E21" stroke-width="1.5"/>
+<line x1="183.7" y1="34.0" x2="183.7" y2="184.0" stroke="#1C1E21" stroke-width="1.5"/>
+<circle cx="183.7" cy="34" r="4.5" fill="#1C1E21"/>
+<circle cx="183.7" cy="134" r="4.5" fill="#1C1E21"/>
+<circle cx="183.7" cy="184" r="10" fill="#FFFFFF" stroke="#1C1E21" stroke-width="1.5"/><line x1="173.7" y1="184.0" x2="193.7" y2="184.0" stroke="#1C1E21" stroke-width="1.5"/><line x1="183.7" y1="174.0" x2="183.7" y2="194.0" stroke="#1C1E21" stroke-width="1.5"/>
+<line x1="240.2" y1="34.0" x2="240.2" y2="134.0" stroke="#1C1E21" stroke-width="1.5"/>
+<circle cx="240.2" cy="34" r="4.5" fill="#1C1E21"/>
+<circle cx="240.2" cy="134" r="10" fill="#FFFFFF" stroke="#1C1E21" stroke-width="1.5"/><line x1="230.2" y1="134.0" x2="250.2" y2="134.0" stroke="#1C1E21" stroke-width="1.5"/><line x1="240.2" y1="124.0" x2="240.2" y2="144.0" stroke="#1C1E21" stroke-width="1.5"/>
+</svg><div class="cap">Fig 35. Reversible full adder. The first three gates compute the carry; the last completes the sum.</div></div>
+<div class="tw"><table><tr><th>After gate</th><th>Third line</th><th>Fourth line</th></tr>
+<tr><td>1. Toffoli (a, b)</td><td>b</td><td>a ∧ b</td></tr>
+<tr><td>2. CNOT (a → b)</td><td>a ⊕ b</td><td>a ∧ b</td></tr>
+<tr><td>3. Toffoli (c, a⊕b)</td><td>a ⊕ b</td><td>carry-out c′</td></tr>
+<tr><td>4. CNOT (c → b)</td><td>a ⊕ b ⊕ c = s</td><td>carry-out c′</td></tr>
+</table></div>
+<p>The notes describe this as two blocks. <strong>Carry</strong> is gates 1 to 3 (2 Toffoli, 1 CNOT). <strong>Sum</strong> is CNOT(a; b) then CNOT(c; b) and expects the original b. Carry leaves a ⊕ b there, so b must be restored with CNOT(a; b) between the blocks. In a single adder the restoring CNOT and Sum's first CNOT cancel, which leaves the four gates shown.</p>
+<a class="backtotop" href="#index">↑ Back to index</a></section>
+<section class="page section" id="u5-circuits" style="--accent:var(--amber);--accent-soft:var(--amber-soft);">
+<div class="section-head"><span class="tag">5.3</span><h1>Reversible implementations of classical circuits</h1></div>
+<p class="section-sub">The naive method, uncomputing, and the general efficiency theorem. <cite class="src" data-src="N5" data-p="10-12"></cite></p>
+<h2>The naive method and its problem</h2>
+<p>Write every result to a <strong>fresh</strong> bit, using a Toffoli for each AND. This makes any Boolean circuit reversible, but:</p>
+<ol class="steps">
+<li>it needs one extra bit per AND, so t steps need up to t extra bits;</li>
+<li>those bits are left holding junk, so they cannot be reused; and</li>
+<li>they cannot simply be reset to 0, because a reset destroys information and is not reversible.</li>
+</ol>
+<h2>Uncomputing</h2>
+<div class="callout key"><span class="label">Uncomputing</span>
+<p>Return a temporary bit to 0 by running <strong>in reverse</strong> the part of the computation that set it. The pattern is <strong>compute, copy the result, reverse the computation</strong>.</p>
+</div>
+<p><strong>Example: 4-bit AND</strong>, m<sub>0</sub> = n<sub>3</sub> ∧ n<sub>2</sub> ∧ n<sub>1</sub> ∧ n<sub>0</sub></p>
+<ol class="steps">
+<li>Toffoli: t<sub>1</sub> ← n<sub>3</sub> ∧ n<sub>2</sub></li>
+<li>Toffoli: t<sub>2</sub> ← t<sub>1</sub> ∧ n<sub>1</sub></li>
+<li>Toffoli: m<sub>0</sub> ← t<sub>2</sub> ∧ n<sub>0</sub>, the output</li>
+<li>Toffoli: repeat step 2, which resets t<sub>2</sub> to 0</li>
+<li>Toffoli: repeat step 1, which resets t<sub>1</sub> to 0</li>
+</ol>
+<div class="svg-wrap" id="circ-unc"><svg viewBox="0 0 410 368" width="460" role="img">
+<line x1="58.8" y1="34.0" x2="363.8" y2="34.0" stroke="#1C1E21" stroke-width="1.5"/>
+<text x="50.8" y="39.0" text-anchor="end" font-size="14" font-family="JetBrains Mono, monospace" fill="#1C1E21">n₃</text>
+<text x="371.8" y="39.0" text-anchor="start" font-size="14" font-family="JetBrains Mono, monospace" fill="#1C1E21">n₃</text>
+<line x1="58.8" y1="84.0" x2="363.8" y2="84.0" stroke="#1C1E21" stroke-width="1.5"/>
+<text x="50.8" y="89.0" text-anchor="end" font-size="14" font-family="JetBrains Mono, monospace" fill="#1C1E21">n₂</text>
+<text x="371.8" y="89.0" text-anchor="start" font-size="14" font-family="JetBrains Mono, monospace" fill="#1C1E21">n₂</text>
+<line x1="58.8" y1="134.0" x2="363.8" y2="134.0" stroke="#1C1E21" stroke-width="1.5"/>
+<text x="50.8" y="139.0" text-anchor="end" font-size="14" font-family="JetBrains Mono, monospace" fill="#1C1E21">n₁</text>
+<text x="371.8" y="139.0" text-anchor="start" font-size="14" font-family="JetBrains Mono, monospace" fill="#1C1E21">n₁</text>
+<line x1="58.8" y1="184.0" x2="363.8" y2="184.0" stroke="#1C1E21" stroke-width="1.5"/>
+<text x="50.8" y="189.0" text-anchor="end" font-size="14" font-family="JetBrains Mono, monospace" fill="#1C1E21">n₀</text>
+<text x="371.8" y="189.0" text-anchor="start" font-size="14" font-family="JetBrains Mono, monospace" fill="#1C1E21">n₀</text>
+<line x1="58.8" y1="234.0" x2="363.8" y2="234.0" stroke="#1C1E21" stroke-width="1.5"/>
+<text x="50.8" y="239.0" text-anchor="end" font-size="14" font-family="JetBrains Mono, monospace" fill="#1C1E21">t₁=0</text>
+<text x="371.8" y="239.0" text-anchor="start" font-size="14" font-family="JetBrains Mono, monospace" fill="#1C1E21">0</text>
+<line x1="58.8" y1="284.0" x2="363.8" y2="284.0" stroke="#1C1E21" stroke-width="1.5"/>
+<text x="50.8" y="289.0" text-anchor="end" font-size="14" font-family="JetBrains Mono, monospace" fill="#1C1E21">t₂=0</text>
+<text x="371.8" y="289.0" text-anchor="start" font-size="14" font-family="JetBrains Mono, monospace" fill="#1C1E21">0</text>
+<line x1="58.8" y1="334.0" x2="363.8" y2="334.0" stroke="#1C1E21" stroke-width="1.5"/>
+<text x="50.8" y="339.0" text-anchor="end" font-size="14" font-family="JetBrains Mono, monospace" fill="#1C1E21">m₀=0</text>
+<text x="371.8" y="339.0" text-anchor="start" font-size="14" font-family="JetBrains Mono, monospace" fill="#1C1E21">AND</text>
+<line x1="95.3" y1="34.0" x2="95.3" y2="234.0" stroke="#1C1E21" stroke-width="1.5"/>
+<circle cx="95.3" cy="34" r="4.5" fill="#1C1E21"/>
+<circle cx="95.3" cy="84" r="4.5" fill="#1C1E21"/>
+<circle cx="95.3" cy="234" r="10" fill="#FFFFFF" stroke="#1C1E21" stroke-width="1.5"/><line x1="85.3" y1="234.0" x2="105.3" y2="234.0" stroke="#1C1E21" stroke-width="1.5"/><line x1="95.3" y1="224.0" x2="95.3" y2="244.0" stroke="#1C1E21" stroke-width="1.5"/>
+<line x1="152.3" y1="134.0" x2="152.3" y2="284.0" stroke="#1C1E21" stroke-width="1.5"/>
+<circle cx="152.3" cy="234" r="4.5" fill="#1C1E21"/>
+<circle cx="152.3" cy="134" r="4.5" fill="#1C1E21"/>
+<circle cx="152.3" cy="284" r="10" fill="#FFFFFF" stroke="#1C1E21" stroke-width="1.5"/><line x1="142.3" y1="284.0" x2="162.3" y2="284.0" stroke="#1C1E21" stroke-width="1.5"/><line x1="152.3" y1="274.0" x2="152.3" y2="294.0" stroke="#1C1E21" stroke-width="1.5"/>
+<line x1="209.3" y1="184.0" x2="209.3" y2="334.0" stroke="#1C1E21" stroke-width="1.5"/>
+<circle cx="209.3" cy="284" r="4.5" fill="#1C1E21"/>
+<circle cx="209.3" cy="184" r="4.5" fill="#1C1E21"/>
+<circle cx="209.3" cy="334" r="10" fill="#FFFFFF" stroke="#1C1E21" stroke-width="1.5"/><line x1="199.3" y1="334.0" x2="219.3" y2="334.0" stroke="#1C1E21" stroke-width="1.5"/><line x1="209.3" y1="324.0" x2="209.3" y2="344.0" stroke="#1C1E21" stroke-width="1.5"/>
+<line x1="266.3" y1="134.0" x2="266.3" y2="284.0" stroke="#1C1E21" stroke-width="1.5"/>
+<circle cx="266.3" cy="234" r="4.5" fill="#1C1E21"/>
+<circle cx="266.3" cy="134" r="4.5" fill="#1C1E21"/>
+<circle cx="266.3" cy="284" r="10" fill="#FFFFFF" stroke="#1C1E21" stroke-width="1.5"/><line x1="256.3" y1="284.0" x2="276.3" y2="284.0" stroke="#1C1E21" stroke-width="1.5"/><line x1="266.3" y1="274.0" x2="266.3" y2="294.0" stroke="#1C1E21" stroke-width="1.5"/>
+<line x1="323.3" y1="34.0" x2="323.3" y2="234.0" stroke="#1C1E21" stroke-width="1.5"/>
+<circle cx="323.3" cy="34" r="4.5" fill="#1C1E21"/>
+<circle cx="323.3" cy="84" r="4.5" fill="#1C1E21"/>
+<circle cx="323.3" cy="234" r="10" fill="#FFFFFF" stroke="#1C1E21" stroke-width="1.5"/><line x1="313.3" y1="234.0" x2="333.3" y2="234.0" stroke="#1C1E21" stroke-width="1.5"/><line x1="323.3" y1="224.0" x2="323.3" y2="244.0" stroke="#1C1E21" stroke-width="1.5"/>
+</svg><div class="cap">Fig 36. Four-bit AND with uncomputing: five Toffoli gates, and both temporaries return to 0.</div></div>
+<p>Three gates would do if junk were allowed. The two extra gates are the price of clean temporaries: a <strong>time-for-space trade</strong>.</p>
+<p><strong>8-bit AND.</strong> The naive method needs 6 temporaries. Using the 4-bit block four times and reusing its two temporaries each time needs only 4 in total, but takes 21 gates instead of 7, as worked out in <a href="#u5-notes-e7">E7</a>.</p>
+<h2>The general theorem</h2>
+<div class="callout key"><span class="label">Efficiency of reversible computation</span>
+<p>Any classical circuit with <strong>t</strong> gates and <strong>s</strong> bits has a reversible version using <strong>O(t<sup>1+ε</sup>) gates</strong> and <strong>O(s log t) bits</strong>, for any ε > 0.</p>
+</div>
+<p><strong>Outline of the construction</strong></p>
+<ol class="steps">
+<li><strong>Partition</strong> the circuit into r = ⌈t/s⌉ blocks of at most s gates each.</li>
+<li><strong>Make each block reversible</strong> with at most s extra bits and 3s gates: compute, copy the results, uncompute.</li>
+<li><strong>Compose recursively:</strong> do the first half, use it to do the second half, then undo the first half to free its space.</li>
+</ol>
+<p><strong>Counting.</strong> Each doubling adds s bits, so space is at most s(log<sub>2</sub> r + 1). Each doubling triples the number of blocks run, giving r<sup>log₂3</sup> blocks. Splitting into m parts instead of 2 brings the exponent down to 1 + 1/log<sub>2</sub> m, as close to 1 as we like.</p>
+<p><strong>Meaning.</strong> A quantum computer can run any classical algorithm with comparable efficiency, so it is at least as powerful as a classical one.</p>
+<h2>Why uncomputing is essential for qubits</h2>
+<div class="tw"><table><tr><th></th><th>Classical reversible circuit</th><th>Quantum circuit</th></tr>
+<tr><td>Leftover temporary bits</td><td>Waste space</td><td>Are <strong>entangled</strong> with the output</td></tr>
+<tr><td>Is the output still correct?</td><td>Yes</td><td>No: interference is destroyed</td></tr>
+<tr><td>Can we just reset them?</td><td>Not reversibly</td><td>No: measuring them collapses the output</td></tr>
+<tr><td>Role of uncomputing</td><td>Saves space</td><td>Required for a correct result</td></tr>
+</table></div>
+<p><strong>Small example.</strong> Start with <span class="kt">|+⟩</span><span class="kt">|0⟩</span>. If a CNOT leaves a copy of the first qubit in a temporary, the state is <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(<span class="kt">|00⟩</span> + <span class="kt">|11⟩</span>). Applying H to the first qubit now gives 0 or 1 with probability ½ each. If we first uncompute with a second CNOT, the state returns to <span class="kt">|+⟩</span><span class="kt">|0⟩</span> and H gives 0 with certainty. Leftover junk destroyed the interference.</p>
+<a class="backtotop" href="#index">↑ Back to index</a></section>
+<section class="page section" id="u5-arith" style="--accent:var(--amber);--accent-soft:var(--amber-soft);">
+<div class="section-head"><span class="tag">5.4</span><h1>A language for quantum implementations and arithmetic programs</h1></div>
+<p class="section-sub">The textbook's notation, efficient AND, controlled gates, and modular arithmetic. <cite class="src" data-src="N5" data-p="13-18"></cite></p>
+<h2>Rules of the notation</h2>
+<ul>
+<li>Programs may use both classical and quantum variables.</li>
+<li>Classical control (loops, conditionals, recursion) decides which gates are applied and in what order.</li>
+<li>Classical information may control quantum gates. <strong>Quantum information may never be used in classical control.</strong></li>
+<li>A program is therefore a classical recipe for a sequence of gates. Its cost is the number of simple gates (circuit complexity).</li>
+</ul>
+<p>This is the textbook's own pseudocode. Real programs are written in Qiskit, Cirq and similar tools.</p>
+<h2>Efficient m-way AND</h2>
+<div class="tw"><table><tr><th>Routine</th><th>Purpose</th><th>Toffoli gates</th><th>Extra qubits</th></tr>
+<tr><td>Flip</td><td>Negates b<sub>i</sub> when a<sub>0</sub> … a<sub>i+1</sub> are all 1</td><td>2(m − 2) + 1</td><td>none</td></tr>
+<tr><td>AndTemp</td><td>AND of m bits, <strong>borrowing</strong> m − 2 qubits in any state and returning them unchanged</td><td>4m − 8</td><td>m − 2 borrowed</td></tr>
+<tr><td>And</td><td>AND of m bits with one temporary t</td><td>6m − 20 (even m ≥ 6), 6m − 22 (odd m ≥ 7)</td><td>1</td></tr>
+</table></div>
+<p><strong>How And works.</strong> Split the m bits into a high half and a low half.</p>
+<ol class="steps">
+<li>AndTemp puts the AND of the high half into t, borrowing qubits from the low half.</li>
+<li>AndTemp puts (low half AND t) into the output, borrowing qubits from the high half.</li>
+<li>Repeat step 1, which resets t to 0.</li>
+</ol>
+<p>Each half is the other's workspace. For m = 8 the count is 8 + 12 + 8 = 28 gates.</p>
+<div class="callout clarify"><span class="label">Correction already made in your notes, now checked</span>
+<p>The class notes correct the register indices printed in Section 6.4.1 of the textbook for And. A simulation over all inputs confirmed the corrected version and the gate counts above. Use the notes' version if you compare with the book.</p>
+</div>
+<h2>Conditional gates</h2>
+<p><strong>Conditional(z, Q)</strong> applies Q to qubit b exactly when register a holds the bit string z:</p>
+<ol class="steps">
+<li>Apply X wherever z has a 0, so that a matching register becomes all 1s.</li>
+<li>Apply And to put the result into a temporary t.</li>
+<li>Apply Q to b, controlled by t.</li>
+<li>Repeat step 2 to clear t, then repeat step 1 to restore a.</li>
+</ol>
+<p>This needs 2 extra qubits and O(m) gates. The shape is <strong>compute, act, uncompute</strong>.</p>
+<h2>Addition</h2>
+<p><strong>Add:</strong> <span class="kt">|c⟩</span><span class="kt">|a⟩</span><span class="kt">|b⟩</span> → <span class="kt">|c⟩</span><span class="kt">|a⟩</span>|(a + b + c) mod 2<sup>n+1</sup>⟩, with a and c of n qubits and b of n + 1 qubits. The recursive program is: Carry on the low bits, Add the remaining bits, Carry<sup>−1</sup> to clear the carry and restore b<sub>0</sub>, then Sum on the low bits.</p>
+<div class="qbox"><div class="qmeta"><span class="qsrc">Notes, worked example</span><span class="marks">6 marks</span></div><div class="qtext">Trace Add for n = 1 with c = 0, a = 1, b₁b₀ = 01.</div><div class="ans-label">Answer</div>
+<div class="tw"><table><tr><th>Step</th><th>Gate</th><th>b<sub>1</sub></th><th>b<sub>0</sub></th></tr>
+<tr><td>Start</td><td>–</td><td>0</td><td>1</td></tr>
+<tr><td>Carry 1</td><td>T(a, b<sub>0</sub>; b<sub>1</sub>)</td><td>1</td><td>1</td></tr>
+<tr><td>Carry 2</td><td>CNOT(a; b<sub>0</sub>)</td><td>1</td><td>0</td></tr>
+<tr><td>Carry 3</td><td>T(c, b<sub>0</sub>; b<sub>1</sub>)</td><td>1</td><td>0</td></tr>
+<tr><td>Restore</td><td>CNOT(a; b<sub>0</sub>)</td><td>1</td><td>1</td></tr>
+<tr><td>Sum 1</td><td>CNOT(a; b<sub>0</sub>)</td><td>1</td><td>0</td></tr>
+<tr><td>Sum 2</td><td>CNOT(c; b<sub>0</sub>)</td><td>1</td><td>0</td></tr>
+</table></div>
+<p>Result b₁b₀ = 10 = 2, which is 1 + 1. Without the restore step the answer would be 11 = 3.</p>
+</div>
+<h2>Modular arithmetic</h2>
+<p><strong>AddMod:</strong> <span class="kt">|a⟩</span><span class="kt">|b⟩</span><span class="kt">|M⟩</span> → <span class="kt">|a⟩</span>|(b + a) mod M⟩<span class="kt">|M⟩</span>, for 0 ≤ a, b &lt; M. After creating a temporary bit t and a carry register:</p>
+<div class="tw"><table><tr><th>Steps</th><th>Action</th><th>Purpose</th></tr>
+<tr><td>3 to 6</td><td>Add a; subtract M; if this went below 0, set t = 1; if t = 1, add M back</td><td>Computes (a + b) mod M</td></tr>
+<tr><td>7 to 9</td><td>Subtract a; use the sign bit to reset t to 0; add a back</td><td><strong>Uncomputes t</strong> only</td></tr>
+</table></div>
+<p>Steps 7 to 9 do not change the answer. They remove the entanglement between t and the result.</p>
+<p><strong>TimesMod:</strong> <span class="kt">|a⟩</span><span class="kt">|b⟩</span><span class="kt">|M⟩</span><span class="kt">|p⟩</span> → <span class="kt">|a⟩</span><span class="kt">|b⟩</span><span class="kt">|M⟩</span>|(p + ba) mod M⟩. For each bit of b, conditionally add 2<sup>i</sup>a mod M, then run a second loop to clear the temporaries.</p>
+<p><strong>ExpMod:</strong> <span class="kt">|a⟩</span><span class="kt">|b⟩</span><span class="kt">|M⟩</span><span class="kt">|0⟩</span> → <span class="kt">|a⟩</span><span class="kt">|b⟩</span><span class="kt">|M⟩</span>|a<sup>b</sup> mod M⟩, by repeated squaring and conditional multiplication, with O(n²) temporary qubits. This is the most expensive part of <strong>Shor's factoring algorithm</strong>.</p>
+<div class="callout key"><span class="label">Addition can be done in place, multiplication cannot</span>
+<p>|a, b, M⟩ → |a, ab mod M, M⟩ is not reversible. For a = 2 and M = 4, both b = 1 and b = 3 give 2. Two inputs give one output, so it is not a permutation and not unitary. TimesMod therefore needs a separate result register p.</p>
+</div>
+<a class="backtotop" href="#index">↑ Back to index</a></section>
+<section class="page section" id="u5-nisq" style="--accent:var(--amber);--accent-soft:var(--amber-soft);">
+<div class="section-head"><span class="tag">5.5</span><h1>The NISQ era and its limitations</h1></div>
+<p class="section-sub">What today's machines can do, the depth budget, and error mitigation against error correction. <cite class="src" data-src="N5" data-p="19-21"></cite></p>
+<p><strong>NISQ</strong> stands for <strong>Noisy Intermediate-Scale Quantum</strong>, a term introduced by John Preskill in 2018.</p>
+<ul>
+<li><strong>Noisy:</strong> gates are imperfect and qubits decohere. There is no error correction, so errors build up.</li>
+<li><strong>Intermediate-scale:</strong> about 50 to a few hundred qubits. Too many to simulate by brute force, too few for error correction.</li>
+</ul>
+<h2>The depth budget</h2>
+<p>If each gate fails independently with probability p, a circuit of d gates succeeds with probability</p>
+<div class="formula-block">P(success) ≈ (1 − p)<sup>d</sup>        useful only while pd ≪ 1   ⇒   d ≲ 1/p
+p = 10<sup>−2</sup>: about 100 gates        p = 10<sup>−3</sup>: about 1000 gates</div>
+<p>Modular exponentiation on 2048-bit numbers needs about n³ = 2048³ ≈ 8.6 × 10⁹ gates, some seven orders of magnitude too many.</p>
+<div class="svg-wrap" id="fig-depth"><svg viewBox="0 0 660 170" width="660" class="wide" role="img">
+<g font-family="Inter, sans-serif" font-size="13" text-anchor="middle" fill="#1C1E21">
+<line x1="40" y1="90" x2="630" y2="90" stroke="#5B6169" stroke-width="1.6"/>
+<rect x="150" y="76" width="55" height="28" rx="5" fill="#F7EEDD" stroke="#A66A0D" stroke-width="1.6"/><circle cx="586" cy="90" r="8" fill="#93316B"/>
+<g stroke="#5B6169" stroke-width="1.4"><line x1="40" y1="84" x2="40" y2="96"/><line x1="150" y1="104" x2="150" y2="110"/><line x1="260" y1="84" x2="260" y2="96"/><line x1="370" y1="84" x2="370" y2="96"/><line x1="480" y1="84" x2="480" y2="96"/><line x1="590" y1="98" x2="590" y2="110"/></g>
+<g font-size="12" fill="#5B6169"><text x="40" y="126">1</text><text x="150" y="126">10²</text><text x="260" y="126">10⁴</text><text x="370" y="126">10⁶</text><text x="480" y="126">10⁸</text><text x="590" y="126">10¹⁰</text><text x="330" y="156">number of gates</text></g>
+<text x="177" y="40" fill="#A66A0D" font-weight="600">NISQ budget</text><text x="177" y="60" font-size="12">100 to 1000</text><text x="570" y="40" fill="#93316B" font-weight="600">Factoring 2048 bits</text><text x="570" y="60" font-size="12">about 8.6 × 10⁹</text></g>
+</svg><div class="cap">Fig 37. NISQ depth budget compared with what factoring needs (logarithmic scale).</div></div>
+<h2>Principal limitations</h2>
+<ol class="steps">
+<li><strong>Shallow circuits only:</strong> roughly 1/p gates.</li>
+<li><strong>Decoherence:</strong> qubits hold their state for microseconds to milliseconds, and the computation must finish in that time.</li>
+<li><strong>Limited connectivity:</strong> on most superconducting chips only neighbouring qubits can interact. Distant pairs need extra swaps, which use up the depth budget.</li>
+<li><strong>No error correction,</strong> so there is a limit on the size of problem that can be solved reliably.</li>
+</ol>
+<h2>Error mitigation and error correction</h2>
+<div class="tw"><table><tr><th>Point</th><th>Error mitigation</th><th>Error correction</th></tr>
+<tr><td>Idea</td><td>Accept noise and correct the <em>statistics</em> afterwards</td><td>Detect and fix errors <em>during</em> the computation</td></tr>
+<tr><td>Method</td><td>Run at several noise levels and extrapolate to zero noise</td><td>Encode one logical qubit in many physical qubits</td></tr>
+<tr><td>Extra qubits</td><td>None or few</td><td>Many</td></tr>
+<tr><td>Extra runs</td><td>Many, growing rapidly with size</td><td>Not the main cost</td></tr>
+<tr><td>Does it scale?</td><td>No</td><td>Yes, if physical error rates are below a threshold</td></tr>
+<tr><td>Era</td><td>NISQ</td><td>Fault-tolerant</td></tr>
+</table></div>
+<p><strong>How errors are found without destroying the data.</strong> Error correction measures <em>parities</em> between physical qubits, not the qubits themselves. As in <a href="../unit-3/#u3-proj">Unit III</a>, a parity measurement projects onto a multi-dimensional subspace, so a superposition inside it survives. It reveals the error and not the data.</p>
+<h2>Where the field stands (as reported in your notes, mid-2026)</h2>
+<ul>
+<li>Google's Willow chip showed logical error rates that <em>fall</em> as the code gets larger, the behaviour error correction needs.</li>
+<li>Microsoft and Quantinuum reported 12 logical qubits with an error rate near 2 × 10<sup>−3</sup>, below the physical rate.</li>
+<li>IonQ reported 64 algorithmic qubits; QuEra and Atom Computing are scaling neutral atoms; IBM is developing LDPC codes.</li>
+</ul>
+<div class="callout"><span class="label">Judging a claim about "logical qubits"</span>
+<p>The term is not standardised. Ask: (1) How many physical qubits per logical qubit? (2) What is the code distance? (3) Is the full gate set available? (4) Is correction done in real time? Also check that the logical error rate is below the physical one.</p>
+</div>
+<a class="backtotop" href="#index">↑ Back to index</a></section>
+<section class="page section" id="u5-tools" style="--accent:var(--amber);--accent-soft:var(--amber-soft);">
+<div class="section-head"><span class="tag">5.6</span><h1>Quantum simulators and tools</h1></div>
+<p class="section-sub">Why classical simulation hits a wall, and the main software frameworks. <cite class="src" data-src="N5" data-p="22-23"></cite></p>
+<h2>The memory wall</h2>
+<p>A <strong>quantum simulator</strong> is a classical program that stores a quantum state and applies gates to it. A full state vector for n qubits has 2<sup>n</sup> complex amplitudes of 16 bytes each:</p>
+<div class="formula-block">memory = 16 × 2<sup>n</sup> bytes        each extra qubit doubles it</div>
+<div class="tw"><table><tr><th>Qubits</th><th>Amplitudes</th><th>Memory</th><th>Runs on</th></tr>
+<tr><td>10</td><td>1,024</td><td>16 KB</td><td>Anything</td></tr>
+<tr><td>20</td><td>≈ 10⁶</td><td>16 MB</td><td>Any laptop</td></tr>
+<tr><td>30</td><td>≈ 10⁹</td><td>16 GB</td><td>A good workstation</td></tr>
+<tr><td>40</td><td>≈ 10¹²</td><td>16 TB</td><td>A large cluster</td></tr>
+<tr><td>50</td><td>≈ 10¹⁵</td><td>16 PB</td><td>Out of reach</td></tr>
+</table></div>
+<p>So full simulation stops at about 30 qubits on a workstation and in the 40s on a supercomputer. The same 2<sup>n</sup> that makes quantum computers powerful makes them hard to simulate, which was Feynman's original argument for building them.</p>
+<p><strong>Exceptions.</strong> Tensor-network methods handle circuits with little entanglement. By the <strong>Gottesman–Knill theorem</strong>, Clifford circuits (made from H, S and CNOT) can be simulated efficiently on thousands of qubits. So "n qubits simulated" means little unless the type of circuit is stated.</p>
+<h2>Main frameworks</h2>
+<div class="tw"><table><tr><th>Tool</th><th>From</th><th>Character</th></tr>
+<tr><td>Qiskit</td><td>IBM</td><td>Python. Largest community, runs on IBM hardware. Best for learning</td></tr>
+<tr><td>Cirq</td><td>Google</td><td>Python. Close to the hardware, research-oriented</td></tr>
+<tr><td>PennyLane</td><td>Xanadu</td><td>Python. Quantum machine learning; works with PyTorch and TensorFlow</td></tr>
+<tr><td>Q#</td><td>Microsoft</td><td>A separate language, strong on resource estimation</td></tr>
+<tr><td>Amazon Braket</td><td>AWS</td><td>Cloud access to hardware from several vendors</td></tr>
+<tr><td>QuTiP</td><td>Open source</td><td>Simulates noise and open quantum systems, not circuits</td></tr>
+</table></div>
+<p><strong>Why use a simulator?</strong> It is free, it has no noise unless you add it, it lets you inspect the full state (impossible on hardware), and it is good for debugging small circuits. Its limits are size and that it does not show real hardware behaviour.</p>
+<p><strong>Example: a Bell state in Qiskit</strong></p>
+<div class="formula-block">from qiskit import QuantumCircuit
+from qiskit.quantum_info import Statevector
+qc = QuantumCircuit(2)
+qc.h(0)
+qc.cx(0, 1)
+print(Statevector(qc).sample_counts(1000))
+<span class="cm"># about 500 each of '00' and '11', never '01' or '10'</span></div>
+<div class="callout clarify"><span class="label">Not in your materials, added as an illustration</span>
+<p>The notes describe this as a five-line program but do not print it. Run with Qiskit 2.6 for this guide, it gave 505 and 495 counts of 00 and 11. Qiskit orders bits right to left, so qubit 0 is the last character of each string.</p>
+</div>
+<a class="backtotop" href="#index">↑ Back to index</a></section>
+<section class="page section" id="u5-apps" style="--accent:var(--amber);--accent-soft:var(--amber-soft);">
+<div class="section-head"><span class="tag">5.7</span><h1>Applications: cryptography, optimisation and AI</h1></div>
+<p class="section-sub">What is proven, what is plausible, and what has not been shown. <cite class="src" data-src="N5" data-p="24-26"></cite></p>
+<div class="tw"><table><tr><th>Area</th><th>Main approach</th><th>Strength of the case</th></tr>
+<tr><td>Cryptography</td><td>Shor, Grover; QKD</td><td>Algorithm proven, hardware missing</td></tr>
+<tr><td>Chemistry and materials</td><td>Simulation, VQE</td><td>Strongest structural argument</td></tr>
+<tr><td>Optimisation</td><td>QAOA, annealing</td><td>Unproven; classical methods compete well</td></tr>
+<tr><td>Artificial intelligence</td><td>Quantum kernels, variational models</td><td>Weakest; input and output problems</td></tr>
+</table></div>
+<h2>Cryptography</h2>
+<p><strong>The threat</strong></p>
+<ul>
+<li><strong>Shor's algorithm</strong> factors integers and finds discrete logarithms in polynomial time. It would break RSA, Diffie-Hellman and elliptic-curve cryptography.</li>
+<li><strong>Grover's algorithm</strong> gives a quadratic speed-up for search, which halves the effective key length of symmetric ciphers. AES-256 keeps about 128-bit security. The fix is to double the key length.</li>
+</ul>
+<p><strong>How close is it?</strong> The notes estimate about 4,000 logical qubits for RSA-2048, against tens available today, and quote an expert survey giving 17 to 22% for a capable machine within ten years.</p>
+<p><strong>Harvest now, decrypt later.</strong> An attacker can store encrypted data today and decrypt it when a machine exists. Data that must stay secret for ten years or more is already at risk.</p>
+<p><strong>The two responses</strong></p>
+<div class="tw"><table><tr><th>Point</th><th>Post-quantum cryptography (PQC)</th><th>Quantum key distribution (QKD)</th></tr>
+<tr><td>Based on</td><td>Mathematical problems believed hard for quantum computers</td><td>Physics of measurement and entanglement</td></tr>
+<tr><td>Hardware</td><td>Ordinary computers; a software update</td><td>Special optical links, limited distance</td></tr>
+<tr><td>Provides</td><td>Key exchange <strong>and</strong> digital signatures</td><td>Key exchange only</td></tr>
+<tr><td>Authentication</td><td>Built in through signatures</td><td>Must be added</td></tr>
+<tr><td>Status</td><td>Mainstream. NIST standards FIPS 203, 204, 205 (2024)</td><td>Niche, high-security links</td></tr>
+</table></div>
+<h2>Optimisation</h2>
+<ul>
+<li><strong>QAOA</strong> (Quantum Approximate Optimisation Algorithm) turns a combinatorial problem into an energy function and tunes a circuit to lower the energy.</li>
+<li><strong>VQE</strong> (Variational Quantum Eigensolver) uses the same loop to find ground-state energies, mainly in chemistry.</li>
+<li><strong>Quantum annealing</strong> (D-Wave) is a different, non-universal model aimed directly at optimisation.</li>
+</ul>
+<div class="svg-wrap" id="fig-vqa"><svg viewBox="0 0 640 210" width="640" class="wide" role="img">
+<defs><marker id="av" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#5B6169"/></marker></defs>
+<g font-family="Inter, sans-serif" font-size="13.5" text-anchor="middle" fill="#1C1E21">
+<rect x="20" y="40" width="160" height="60" rx="8" fill="#F7EEDD" stroke="#A66A0D" stroke-width="1.6"/><text x="100" y="66">Quantum circuit</text><text x="100" y="86">with parameters θ</text>
+<rect x="240" y="40" width="160" height="60" rx="8" fill="#F7EEDD" stroke="#A66A0D" stroke-width="1.6"/><text x="320" y="66">Measure many</text><text x="320" y="86">times, get energy</text>
+<rect x="460" y="40" width="160" height="60" rx="8" fill="#E8EFF8" stroke="#1D4E89" stroke-width="1.6"/><text x="540" y="66">Classical optimiser</text><text x="540" y="86">chooses new θ</text>
+<g stroke="#5B6169" stroke-width="1.7"><line x1="183" y1="70" x2="236" y2="70" marker-end="url(#av)"/><line x1="403" y1="70" x2="456" y2="70" marker-end="url(#av)"/></g><path d="M 540 103 L 540 150 L 100 150 L 100 104" fill="none" stroke="#5B6169" stroke-width="1.7" marker-end="url(#av)"/><text x="320" y="174" fill="#5B6169">repeat until the energy stops falling</text></g>
+</svg><div class="cap">Fig 38. The hybrid loop used by QAOA and VQE. Short quantum circuits suit NISQ machines.</div></div>
+<p><strong>Two obstacles.</strong> (1) <strong>Barren plateaus:</strong> for large systems the cost landscape becomes almost flat, so the optimiser has no direction to follow. (2) <strong>Classical competition:</strong> good classical methods keep matching the quantum results. As of 2026 no practical quantum advantage on a real optimisation problem is widely accepted.</p>
+<h2>Chemistry and materials</h2>
+<p>This is the original and strongest case. Molecules <em>are</em> quantum systems, so a quantum computer represents them naturally, while a classical one needs exponentially many numbers. Targets are catalysts, nitrogen fixation, batteries and drug binding. Useful problems probably need error-corrected machines.</p>
+<h2>Artificial intelligence</h2>
+<p>Quantum kernels, variational classifiers and quantum neural networks are active research, but there are two structural problems:</p>
+<ul>
+<li><strong>Input problem:</strong> loading a large classical data set into a quantum state can cost more than the computation it replaces.</li>
+<li><strong>Output problem:</strong> a measurement gives at most n bits per run, so large outputs need many repetitions.</li>
+</ul>
+<p>Several claimed speed-ups were later <strong>dequantised</strong>, meaning classical algorithms were found that perform comparably.</p>
+<a class="backtotop" href="#index">↑ Back to index</a></section>
+<section class="page section" id="u5-hw" style="--accent:var(--amber);--accent-soft:var(--amber-soft);">
+<div class="section-head"><span class="tag">5.8</span><h1>Quantum hardware: goals and challenges</h1></div>
+<p class="section-sub">DiVincenzo's criteria, the main platforms, and the cost of error correction. <cite class="src" data-src="N5" data-p="27-29"></cite></p>
+<div class="callout key"><span class="label">DiVincenzo's criteria</span>
+<ol class="steps">
+<li>A <strong>scalable</strong> system with well-characterised qubits.</li>
+<li>The ability to <strong>initialise</strong> to a simple state such as <span class="kt">|00…0⟩</span>.</li>
+<li><strong>Decoherence times</strong> much longer than gate times.</li>
+<li>A <strong>universal set</strong> of quantum gates.</li>
+<li>The ability to <strong>measure</strong> specific qubits.</li>
+</ol>
+<p>For communication, two more: convert between stationary and flying qubits, and transmit flying qubits faithfully.</p>
+</div>
+<p>Criteria 2, 4 and 5 have been shown on several platforms. <strong>1 and 3 are the hard ones, and they conflict.</strong> Qubits must be isolated to stay coherent but coupled to run gates and to scale.</p>
+<h2>Platforms</h2>
+<div class="tw"><table><tr><th>Platform</th><th>Strengths</th><th>Difficulties</th></tr>
+<tr><td>Superconducting (IBM, Google)</td><td>Nanosecond gates, chip-style fabrication, most mature</td><td>Millikelvin cooling, short coherence, neighbour-only links</td></tr>
+<tr><td>Trapped ion (IonQ, Quantinuum)</td><td>Long coherence, all-to-all links, identical qubits</td><td>Gates thousands of times slower, one trap is hard to scale</td></tr>
+<tr><td>Neutral atom (QuEra, Atom Computing)</td><td>Large arrays, movable atoms, scaling fast</td><td>Newer, gate quality still improving</td></tr>
+<tr><td>Photonic (PsiQuantum, Xanadu)</td><td>Room temperature operation, natural for networks</td><td>Photons barely interact, so two-qubit gates are hard and probabilistic</td></tr>
+<tr><td>Spin and topological</td><td>Uses semiconductor methods; topological qubits would be protected</td><td>Least mature; topological qubits largely unrealised</td></tr>
+</table></div>
+<p>No platform leads on every measure. Name the metric before naming a leader.</p>
+<h2>The cost of error correction</h2>
+<p>The surface code uses about 2d² physical qubits per logical qubit, where d is the <strong>code distance</strong>. It corrects up to ⌊(d − 1)/2⌋ errors.</p>
+<div class="svg-wrap" id="fig-qec"><svg viewBox="0 0 660 200" width="660" class="wide" role="img">
+<defs><marker id="aw" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#5B6169"/></marker></defs>
+<g font-family="Inter, sans-serif" font-size="13" text-anchor="middle" fill="#1C1E21">
+<rect x="15" y="60" width="160" height="70" rx="8" fill="#E8EFF8" stroke="#1D4E89" stroke-width="1.6"/><text x="95" y="90" font-weight="600">1 logical qubit</text><text x="95" y="111" font-size="12">distance d = 31</text>
+<rect x="250" y="60" width="160" height="70" rx="8" fill="#F7EEDD" stroke="#A66A0D" stroke-width="1.6"/><text x="330" y="90" font-weight="600">2d² = 1,922</text><text x="330" y="111" font-size="12">physical qubits</text>
+<rect x="485" y="60" width="160" height="70" rx="8" fill="#F6E9F0" stroke="#93316B" stroke-width="1.6"/><text x="565" y="90" font-weight="600">≈ 7.7 million</text><text x="565" y="111" font-size="12">physical qubits</text>
+<g stroke="#5B6169" stroke-width="1.7"><line x1="178" y1="95" x2="246" y2="95" marker-end="url(#aw)"/><line x1="413" y1="95" x2="481" y2="95" marker-end="url(#aw)"/></g><text x="212" y="82" font-size="12">encode</text><text x="447" y="82" font-size="12">× 4,000</text><text x="330" y="168" fill="#5B6169" font-size="12.5">today's machines: hundreds to low thousands of physical qubits</text></g>
+</svg><div class="cap">Fig 39. Error correction encodes one logical qubit in many physical ones. For RSA-2048 the total reaches millions.</div></div>
+<div class="callout clarify"><span class="label">7.6 or 7.7 million?</span>
+<p>The notes round 1,922 down to 1,900 and get 7.6 × 10⁶. Without rounding, 4,000 × 1,922 = 7.69 × 10⁶. Either is correct if you show the working. Estimates like this depend on the assumed algorithm and error rates. <strong>Not in your materials:</strong> newer published estimates (Gidney, 2025) put RSA-2048 below one million noisy qubits, so present the figure as "by the estimate in our notes".</p>
+</div>
+<h2>Open challenges</h2>
+<ul>
+<li><strong>Encoding overhead:</strong> fewer physical qubits per logical qubit, for example with LDPC codes.</li>
+<li><strong>Real-time decoding:</strong> errors must be interpreted within microseconds.</li>
+<li><strong>Magic state distillation:</strong> the expensive step needed for non-Clifford gates such as T.</li>
+<li><strong>Control electronics:</strong> a million qubits need a very large number of control lines, many running into a cryostat.</li>
+<li><strong>Benchmarking:</strong> there is no single agreed measure of performance.</li>
+</ul>
+<p><strong>Goals.</strong> Lower physical error rates, longer coherence, more qubits with better connectivity, and full fault tolerance.</p>
+<div class="callout key"><span class="label">A balanced concluding statement</span>
+<p>Quantum error correction has been shown to work in principle, so the question has moved from "is it possible?" to "how much will it cost?". But no quantum computer has yet solved a commercially valuable problem better than a classical one, and the resource gap is still several orders of magnitude.</p>
+</div>
+<a class="backtotop" href="#index">↑ Back to index</a></section>
+<section class="page section" id="u5-solved" style="--accent:var(--amber);--accent-soft:var(--amber-soft);">
+<div class="section-head"><span class="tag">5.9</span><h1>Unit V solved questions</h1></div>
+<p class="section-sub">No CIE paper has tested the NISQ, tools, applications or hardware topics, so practise these for the semester exam. <cite class="src" data-src="N5" data-p="30-35"></cite></p>
+<div class="qbox" id="u5-notes-set-c-a"><div class="qmeta"><span class="qsrc">Notes, Set C(a)</span><span class="marks">8 marks</span></div><div class="qtext">Explain the NISQ era. Derive the relationship between gate error rate and usable circuit depth, and state the principal limitations.</div><div class="ans-label">Answer</div>
+<div class="ans-label">Meaning</div>
+<p>NISQ stands for <strong>Noisy Intermediate-Scale Quantum</strong>, a term introduced by John Preskill in 2018.</p>
+<ul>
+<li><strong>Noisy:</strong> gates are imperfect and qubits lose coherence, and there is no error correction, so errors accumulate.</li>
+<li><strong>Intermediate-scale:</strong> roughly 50 to a few hundred qubits. This is too many to simulate classically by brute force and too few to support full error correction.</li>
+</ul>
+<div class="ans-label">Derivation of the depth budget</div>
+<p>Let each two-qubit gate fail with probability p, and suppose errors are independent. A circuit of d gates works only if no gate fails:</p>
+<div class="formula-block">P(success) = (1 − p)<sup>d</sup> ≈ e<sup>−pd</sup>
+useful only while pd ≪ 1    ⇒    d ≲ <span class="fr"><span>1</span><span>p</span></span>
+p = 10<sup>−2</sup>: about 100 gates          p = 10<sup>−3</sup>: about 1000 gates</div>
+<p><strong>Comparison.</strong> Modular exponentiation on 2048-bit numbers, the main step in breaking RSA, needs about 10<sup>10</sup> gates. That is about seven orders of magnitude beyond this budget.</p>
+<div class="ans-label">Principal limitations</div>
+<ol class="steps">
+<li><strong>Shallow circuits only.</strong> Beyond about 1/p gates the output is mostly noise.</li>
+<li><strong>Decoherence.</strong> Qubits hold their state for microseconds to milliseconds, and the whole computation must finish in that time.</li>
+<li><strong>Limited connectivity.</strong> On most superconducting chips a two-qubit gate acts only between neighbours. Distant qubits need extra swaps, and each swap costs three CNOTs from the budget.</li>
+<li><strong>No error correction.</strong> Error mitigation can improve averages, but its cost in repeated runs grows quickly, so it does not scale.</li>
+</ol>
+<p><strong>Conclusion.</strong> NISQ devices suit short circuits, such as the hybrid algorithms VQE and QAOA. Shor's algorithm on real key sizes needs fault-tolerant machines.</p>
+</div>
+<div class="qbox" id="u5-notes-e11"><div class="qmeta"><span class="qsrc">Notes E11</span><span class="marks">6 marks</span></div><div class="qtext">A device has error rate 5 × 10⁻³ per two-qubit gate. What is the largest number of gates for a success probability above ½? Compare with a "100-gate" algorithm on 50 qubits.</div><div class="ans-label">Answer</div>
+<div class="ans-label">Maximum number of gates</div>
+<p>With independent errors, a circuit of d gates succeeds with probability (1 − p)<sup>d</sup>. Take logarithms of the condition:</p>
+<div class="formula-block">(1 − p)<sup>d</sup> > <span class="fr"><span>1</span><span>2</span></span>   ⇒   d &lt; <span class="fr"><span>ln 2</span><span>−ln(1 − p)</span></span> = <span class="fr"><span>0.6931</span><span>0.0050125</span></span> = 138.3</div>
+<p>So at most <strong>138 gates</strong>. The quick estimate d &lt; 0.693/p = 138.6 gives the same answer.</p>
+<div class="ans-label">The 100-gate algorithm</div>
+<p>If "100 gates" is the total number, the success probability is 0.995<sup>100</sup> ≈ 0.61, which is acceptable. Usually it means a depth of 100 layers. If each of the 50 qubits takes part in about 100 two-qubit gates, the total is 50 × 100 / 2 = 2,500 gates, because each gate uses two qubits.</p>
+<div class="formula-block">pd = 0.005 × 2500 = 12.5        P(success) = 0.995<sup>2500</sup> ≈ 3.6 × 10<sup>−6</sup></div>
+<p><strong>Conclusion.</strong> The algorithm would almost never succeed. What counts is the <strong>total</strong> number of noisy operations, not the quoted depth, so always check which of the two is being reported.</p>
+</div>
+<div class="qbox" id="u5-notes-e13"><div class="qmeta"><span class="qsrc">Notes E13</span><span class="marks">4 marks</span></div><div class="qtext">Estimate the memory needed to simulate 45 qubits. Could a large cluster do it?</div><div class="ans-label">Answer</div>
+<p>A state of n qubits has 2<sup>n</sup> complex amplitudes. In double precision each one takes 16 bytes (8 for the real part and 8 for the imaginary part).</p>
+<div class="formula-block">16 × 2<sup>45</sup> = 2<sup>49</sup> bytes ≈ 5.63 × 10<sup>14</sup> bytes ≈ 563 TB</div>
+<p><strong>Feasibility.</strong> This is beyond any single ordinary machine but possible on a large supercomputer, where the vector is spread over many nodes. Communication then becomes the main cost, because gates on some qubits need data from every node.</p>
+<p><strong>Scaling.</strong> Each extra qubit doubles the memory. At 50 qubits it is 2⁵⁴ ≈ 1.8 × 10¹⁶ bytes, about 18 PB, which is beyond current full state-vector simulation. This is why about 50 qubits marks the start of the NISQ range.</p>
+</div>
+<div class="qbox" id="u5-notes-e10"><div class="qmeta"><span class="qsrc">Notes E10</span><span class="marks">4 marks</span></div><div class="qtext">A classical circuit has t = 10⁶ gates and s = 100 bits. Compare the space needed by the naive and general reversible constructions.</div><div class="ans-label">Answer</div>
+<p><strong>Naive construction.</strong> Every result goes into a fresh bit, so the space grows with the number of gates. <strong>General construction.</strong> The circuit is cut into blocks and temporaries are uncomputed and reused, so the space is O(s log t).</p>
+<div class="formula-block">Naive:    s + t = 100 + 10<sup>6</sup> ≈ 10<sup>6</sup> bits
+General:  s log₂ t ≈ 100 × 20 = 2,000 bits   <span class="cm">log₂(10<sup>6</sup>) ≈ 19.9</span>
+Saving:   10<sup>6</sup> / 2,000 = 500 times fewer bits</div>
+<p><strong>Cost.</strong> The number of gates rises from t to O(t<sup>1+ε</sup>), a modest increase for small ε. Constant factors are ignored here, so the figures are orders of magnitude.</p>
+<p><strong>Conclusion.</strong> On quantum hardware, qubits are much scarcer than gates. Saving a factor of 500 in space for some extra gates is an excellent trade.</p>
+</div>
+<div class="qbox" id="u5-notes-set-d-a"><div class="qmeta"><span class="qsrc">Notes, Set D(a)</span><span class="marks">8 marks</span></div><div class="qtext">State the DiVincenzo criteria and compare at least three hardware platforms.</div><div class="ans-label">Answer</div>
+<div class="ans-label">The five criteria</div>
+<ol class="steps">
+<li>A <strong>scalable</strong> physical system with well-characterised qubits.</li>
+<li>The ability to <strong>initialise</strong> the qubits to a simple state such as <span class="kt">|00…0⟩</span>.</li>
+<li><strong>Decoherence times</strong> much longer than the gate operation time.</li>
+<li>A <strong>universal set</strong> of quantum gates.</li>
+<li>The ability to <strong>measure</strong> specific qubits.</li>
+</ol>
+<p>For quantum communication there are two more: converting between stationary and flying qubits, and transmitting flying qubits faithfully between locations.</p>
+<p><strong>Where the difficulty lies.</strong> Criteria 2, 4 and 5 have been shown on several platforms. Criteria 1 and 3 are hard because they conflict. Qubits must be isolated to stay coherent, but coupled to each other and to control equipment to run gates and scale up.</p>
+<div class="ans-label">Comparison of platforms</div>
+<div class="tw"><table><tr><th>Platform</th><th>Strengths</th><th>Difficulties</th></tr>
+<tr><td>Superconducting (IBM, Google)</td><td>Nanosecond gates; made with chip-style fabrication; most mature</td><td>Cooling to millikelvin temperatures; short coherence; only neighbours interact</td></tr>
+<tr><td>Trapped ion (IonQ, Quantinuum)</td><td>Long coherence; every qubit can interact with every other; ions are identical</td><td>Gates are thousands of times slower; one trap is hard to scale</td></tr>
+<tr><td>Neutral atom (QuEra, Atom Computing)</td><td>Large arrays held by light; atoms can be moved, so connections can change</td><td>Less mature; gate quality still improving</td></tr>
+<tr><td>Photonic (PsiQuantum, Xanadu)</td><td>Works at room temperature; natural for networks</td><td>Photons hardly interact, so two-qubit gates are hard and probabilistic</td></tr>
+</table></div>
+<div class="ans-label">Judgement</div>
+<p>No platform is best on every measure, so name the metric first. Superconducting qubits lead on gate speed and maturity. Trapped ions lead on coherence and connectivity. Neutral atoms are scaling fastest in number of qubits. Speed and coherence must be compared together, because what matters for criterion 3 is how many gates fit into one coherence time.</p>
+</div>
+<div class="qbox" id="u5-notes-set-d-b"><div class="qmeta"><span class="qsrc">Notes, Set D(b)</span><span class="marks">6 marks</span></div><div class="qtext">Estimate the number of physical qubits needed to break RSA-2048, stating your assumptions, and comment on the implications.</div><div class="ans-label">Answer</div>
+<div class="ans-label">Assumptions</div>
+<ol class="steps">
+<li>Shor's algorithm on a 2048-bit number needs about 4,000 logical qubits.</li>
+<li>A surface code of distance d = 31 gives a low enough logical error rate.</li>
+<li>The surface code uses about 2d² physical qubits for each logical qubit.</li>
+</ol>
+<div class="ans-label">Calculation</div>
+<div class="formula-block">per logical qubit:   2 × 31² = 1,922
+total:               4,000 × 1,922 ≈ 7.7 × 10<sup>6</sup> physical qubits</div>
+<p>The notes round 1,922 to 1,900 and get 7.6 × 10⁶. The estimate leaves out the magic-state factories needed for non-Clifford gates, which can add a large overhead.</p>
+<div class="ans-label">Implications</div>
+<ul>
+<li><strong>Not possible today.</strong> Devices have hundreds to a few thousand physical qubits, so the gap is three to four orders of magnitude.</li>
+<li><strong>The overhead is the target.</strong> Codes with fewer physical qubits per logical qubit, such as LDPC codes, would bring the date closer.</li>
+<li><strong>The threat already exists.</strong> Under <em>harvest now, decrypt later</em>, an attacker stores encrypted data today and decrypts it when a machine is ready. Data that must stay secret for many years is already at risk.</li>
+<li><strong>Response.</strong> Move to post-quantum cryptography, for which NIST published standards in 2024.</li>
+</ul>
+</div>
+<div class="qbox" id="u5-notes-set-b-c"><div class="qmeta"><span class="qsrc">Notes, Set B(c)</span><span class="marks">6 marks</span></div><div class="qtext">Explain why uncomputing is more essential for quantum circuits than for classical reversible circuits.</div><div class="ans-label">Answer</div>
+<div class="ans-label">Classical circuit</div>
+<p>Temporary bits left holding junk only waste space. The answer in the output register is still correct and can be read and used normally. Uncomputing is an <strong>optimisation</strong> that lets the bits be reused.</p>
+<div class="ans-label">Quantum circuit</div>
+<p>Temporary qubits are usually <strong>entangled</strong> with the output. The output then has no definite state of its own, and later steps that rely on interference go wrong. Uncomputing is needed for <strong>correctness</strong>.</p>
+<div class="ans-label">Example</div>
+<p>Start with <span class="kt">|+⟩</span><span class="kt">|0⟩</span> and let a CNOT write a temporary copy of the first qubit.</p>
+<div class="formula-block">With junk:      <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(|00⟩ + |11⟩),  then H on qubit 1:  0 or 1, each with prob <span class="fr"><span>1</span><span>2</span></span>
+Uncomputed:     a second CNOT gives |+⟩|0⟩,  then H:  |0⟩ with certainty</div>
+<p>The leftover copy destroyed the interference that H should have produced.</p>
+<div class="ans-label">Why not just measure and reset the temporaries?</div>
+<p>Measuring a qubit that is entangled with the output collapses the joint state and so changes the output. In the example, measuring the temporary turns <span class="kt">|+⟩</span> into <span class="kt">|0⟩</span> or <span class="kt">|1⟩</span>. Running the computation backwards avoids this: it returns the temporaries to <span class="kt">|0⟩</span>, disentangles them, and leaves the output undisturbed.</p>
+</div>
+<div class="qbox" id="u5-notes-e14"><div class="qmeta"><span class="qsrc">Notes E14</span><span class="marks">4 marks</span></div><div class="qtext">Why is post-quantum cryptography, and not QKD, the main response to the quantum threat?</div><div class="ans-label">Answer</div>
+<p><strong>Background.</strong> Shor's algorithm would break the public-key systems in use today (RSA, Diffie-Hellman, elliptic curves). There are two possible replacements. Post-quantum cryptography (PQC) uses classical algorithms based on problems believed hard for quantum computers. QKD uses quantum physics to share keys.</p>
+<ol class="steps">
+<li><strong>Scope.</strong> PQC replaces both key exchange and digital signatures. QKD provides only key exchange, so it cannot replace the whole public-key system.</li>
+<li><strong>Infrastructure.</strong> PQC is a software update on existing computers and networks. QKD needs special optical hardware, is limited in distance unless trusted relays are used, and cannot run over the ordinary internet.</li>
+<li><strong>Authentication.</strong> QKD alone is open to a man-in-the-middle attack, so it needs an authentication method, which is usually classical cryptography. It does not remove that dependence.</li>
+</ol>
+<p><strong>Conclusion.</strong> NIST standardised PQC algorithms in 2024 and migration has begun. QKD remains useful for short, high-security links, as a complement and not a replacement.</p>
+</div>
+<div class="qbox" id="u5-notes-e15"><div class="qmeta"><span class="qsrc">Notes E15</span><span class="marks">6 marks</span></div><div class="qtext">A student claims that QAOA will beat classical solvers on a scheduling problem. Assess the claim.</div><div class="ans-label">Answer</div>
+<div class="ans-label">What is reasonable</div>
+<ul>
+<li>QAOA is a genuine algorithm for optimisation, and scheduling can be written as a cost function whose minimum is the best schedule.</li>
+<li>Its circuits are shallow, so they fit the limited depth of NISQ machines.</li>
+<li>As a learning project it is sound: it covers formulating the problem, building the circuit and running the hybrid quantum-classical loop.</li>
+</ul>
+<div class="ans-label">What is not justified</div>
+<ul>
+<li><strong>Classical competition.</strong> Scheduling solvers are mature and highly optimised. Instances small enough for today's quantum hardware are solved classically almost at once.</li>
+<li><strong>Barren plateaus.</strong> As the system grows, the cost landscape becomes nearly flat and the classical optimiser has no direction to follow.</li>
+<li><strong>Noise.</strong> Gate errors limit the depth, and so the quality of the answer.</li>
+<li><strong>No evidence.</strong> As of 2026 there is no widely accepted practical quantum advantage on a real optimisation problem.</li>
+</ul>
+<div class="ans-label">Recommendation</div>
+<p>Change the aim from "beat classical solvers" to "compare fairly". Implement QAOA, run a good classical solver on the same instances, and report solution quality, running time and how both change with size. Explain where QAOA falls short and why. That is a stronger project than an advantage claim that cannot be supported.</p>
+</div>
+<a class="backtotop" href="#index">↑ Back to index</a></section>
+<section class="page section" id="u5-ex" style="--accent:var(--amber);--accent-soft:var(--amber-soft);">
+<div class="section-head"><span class="tag">5.10</span><h1>Unit V notes exercises</h1></div>
+<p class="section-sub">The remaining exercises E1 to E16 from the class notes, on reversible circuits, uncomputing and assessing claims. <cite class="src" data-src="N5" data-p="37-41"></cite></p>
+<div class="qbox" id="u5-notes-e1"><div class="qmeta"><span class="qsrc">Notes E1</span><span class="marks">4 marks</span></div><div class="qtext">Write the truth table of the Toffoli gate and verify that it is a permutation of the eight bit strings.</div><div class="ans-label">Answer</div>
+<p>The third bit is flipped exactly when the first two are both 1: |x, y, z⟩ → |x, y, z ⊕ xy⟩.</p>
+<div class="tw"><table><tr><th>Input</th><th>Output</th><th>Input</th><th>Output</th></tr>
+<tr><td>000</td><td>000</td><td>100</td><td>100</td></tr>
+<tr><td>001</td><td>001</td><td>101</td><td>101</td></tr>
+<tr><td>010</td><td>010</td><td><strong>110</strong></td><td><strong>111</strong></td></tr>
+<tr><td>011</td><td>011</td><td><strong>111</strong></td><td><strong>110</strong></td></tr>
+</table></div>
+<p>Only 110 and 111 change places. Every one of the eight strings appears exactly once in the output, so the map is one-to-one and onto: a <strong>permutation</strong>. A permutation can be undone, so the gate is reversible. As it permutes an orthonormal basis, it is also unitary and can be used as a quantum gate. Applying it twice restores the input, so T is its own inverse.</p>
+</div>
+<div class="qbox" id="u5-notes-e2"><div class="qmeta"><span class="qsrc">Notes E2</span><span class="marks">4 marks</span></div><div class="qtext">Show that CNOT computes XOR and that applying it twice gives the identity.</div><div class="ans-label">Answer</div>
+<p>CNOT keeps the first bit and replaces the second with the XOR of the two:</p>
+<div class="formula-block">CNOT|b<sub>1</sub>, b<sub>0</sub>⟩ = |b<sub>1</sub>, b<sub>1</sub> ⊕ b<sub>0</sub>⟩
+00 → 00     01 → 01     10 → 11     11 → 10   <span class="cm">second output bit: 0, 1, 1, 0 = XOR</span></div>
+<p>Apply it again, using b<sub>1</sub> ⊕ b<sub>1</sub> = 0:</p>
+<div class="formula-block">|b<sub>1</sub>, b<sub>1</sub> ⊕ (b<sub>1</sub> ⊕ b<sub>0</sub>)⟩ = |b<sub>1</sub>, (b<sub>1</sub> ⊕ b<sub>1</sub>) ⊕ b<sub>0</sub>⟩ = |b<sub>1</sub>, b<sub>0</sub>⟩</div>
+<p>So CNOT² = I. <strong>Why it is reversible although XOR alone is not:</strong> the output of XOR does not tell us the inputs, but CNOT also keeps b<sub>1</sub>. From b<sub>1</sub> and b<sub>1</sub> ⊕ b<sub>0</sub> we can recover b<sub>0</sub>.</p>
+</div>
+<div class="qbox" id="u5-notes-e4"><div class="qmeta"><span class="qsrc">Notes E4</span><span class="marks">4 marks</span></div><div class="qtext">Using U<sub>f</sub> with f(x) = x ∧ 1, find U<sub>f</sub>|x, 0⟩.</div><div class="ans-label">Answer</div>
+<p>Since 0 ∧ 1 = 0 and 1 ∧ 1 = 1, f(x) = x, the identity function. Then</p>
+<div class="formula-block">U<sub>f</sub>|x, 0⟩ = |x, 0 ⊕ f(x)⟩ = |x, x⟩</div>
+<p>This is <strong>fan-out</strong>: a classical bit is copied into a blank register. In fact U<sub>f</sub>|x, y⟩ = |x, y ⊕ x⟩, so U<sub>f</sub> is the CNOT gate.</p>
+<p><strong>Does it break no-cloning?</strong> No. That principle concerns unknown quantum states. On a superposition the same gate gives</p>
+<div class="formula-block">U<sub>f</sub>(a|0⟩ + b|1⟩)|0⟩ = a|00⟩ + b|11⟩</div>
+<p>which is entangled, and is not two copies of a<span class="kt">|0⟩</span> + b<span class="kt">|1⟩</span>.</p>
+</div>
+<div class="qbox" id="u5-notes-e5"><div class="qmeta"><span class="qsrc">Notes E5</span><span class="marks">4 marks</span></div><div class="qtext">Why is the fan-out operation x → (x, x) reversible on inputs (x, 0) but not in general?</div><div class="ans-label">Answer</div>
+<p><strong>On inputs (x, 0).</strong> The map is (0, 0) → (0, 0) and (1, 0) → (1, 1). Different inputs give different outputs, so x can be recovered from the output. It is one-to-one, hence reversible.</p>
+<p><strong>On all inputs (x, y).</strong> If the rule is (x, y) → (x, x), then</p>
+<div class="formula-block">(0, 0) → (0, 0)          (0, 1) → (0, 0)</div>
+<p>Two inputs give the same output. The old value y has been overwritten and cannot be recovered, so the map is not reversible.</p>
+<p><strong>The correct form</strong> is (x, y) → (x, y ⊕ x), which is CNOT. It is reversible for every y and gives a copy when y = 0. This is why output registers must start at 0, and why the standard construction uses y ⊕ f(x) instead of writing f(x) over y.</p>
+</div>
+<div class="qbox" id="u5-notes-e7"><div class="qmeta"><span class="qsrc">Notes E7</span><span class="marks">6 marks</span></div><div class="qtext">How many temporary bits and roughly how many gates does an eight-way AND need with the "clever" method? Compare with the naive approach.</div><div class="ans-label">Answer</div>
+<div class="ans-label">Naive method</div>
+<p>Chain seven Toffoli gates: AND the first two bits, then AND the result with the third, and so on. The six intermediate results are left as junk. This needs 6 temporaries plus the output bit, and 7 gates.</p>
+<div class="ans-label">Clever method</div>
+<p>Use the 4-bit AND block of <a href="#u5-circuits">section 5.3</a>, which has 5 Toffoli gates and returns its 2 temporaries to 0.</p>
+<ol class="steps">
+<li>Block on the high four bits, result in r<sub>1</sub> (5 gates).</li>
+<li>Block on the low four bits, result in r<sub>2</sub>, reusing the same 2 temporaries (5 gates).</li>
+<li>One Toffoli puts r<sub>1</sub> ∧ r<sub>2</sub> into the output (1 gate).</li>
+<li>Repeat steps 2 and 1 to return r<sub>2</sub> and r<sub>1</sub> to 0 (10 gates).</li>
+</ol>
+<div class="ans-label">Comparison</div>
+<div class="tw"><table><tr><th></th><th>Naive</th><th>Clever</th></tr>
+<tr><td>Temporary bits</td><td>6</td><td>2 + 2 = 4</td></tr>
+<tr><td>Left as junk?</td><td>Yes</td><td>No, all return to 0</td></tr>
+<tr><td>Toffoli gates</td><td>7</td><td>4 × 5 + 1 = 21</td></tr>
+</table></div>
+<p>The clever method uses about three times as many gates to save a third of the space and leave everything clean. On present hardware qubits are scarcer than gates, and quantum circuits need clean temporaries for correct interference, so the clever method is preferred.</p>
+</div>
+<div class="callout clarify"><span class="label">The gate count in the notes is only an estimate</span>
+<p>The notes give "25 to 30 gates" for the clever method. Counting the construction exactly gives 21 Toffoli gates, and a simulation over all 256 inputs confirms the answer and that all four temporaries end at 0. The notes also compare 7 extra bits, which includes the output, with 4, which does not. On the same basis the figures are 7 and 5.</p>
+</div>
+<div class="qbox" id="u5-notes-e8"><div class="qmeta"><span class="qsrc">Notes E8</span><span class="marks">6 marks</span></div><div class="qtext">In AddMod, explain the purpose of steps (7), (8) and (9). What would go wrong without them?</div><div class="ans-label">Answer</div>
+<div class="ans-label">What comes before</div>
+<p>Steps (3) to (6) compute (a + b) mod M: add a, subtract M, set t = 1 if the result went below 0, and add M back if t = 1. The result is already correct. But t now depends on the data, so in a quantum computation it is <strong>entangled</strong> with the result.</p>
+<div class="ans-label">What the steps do</div>
+<ul>
+<li><strong>Step (7)</strong> subtracts a from the result. Now the sign bit shows whether M had been subtracted for good.</li>
+<li><strong>Step (8)</strong> flips t if the sign bit is 0. This returns t to 0 in every case.</li>
+<li><strong>Step (9)</strong> adds a back, which restores the result.</li>
+</ul>
+<div class="ans-label">Check with M = 5</div>
+<div class="tw"><table><tr><th>a, b</th><th>t after (6)</th><th>Result</th><th>Result − a</th><th>Step (8)</th></tr>
+<tr><td>2, 1</td><td>1 (3 &lt; 5)</td><td>3</td><td>1, not negative</td><td>flips t: 1 → 0</td></tr>
+<tr><td>4, 3</td><td>0 (7 ≥ 5)</td><td>2</td><td>−2, negative</td><td>leaves t = 0</td></tr>
+</table></div>
+<p>In both cases t ends at 0.</p>
+<div class="ans-label">If they were left out</div>
+<p>The numerical answer would still be right for a basis state. For a superposition, t would stay entangled with the result. TimesMod calls AddMod many times, so more and more junk qubits would build up. They would destroy the interference that Shor's algorithm depends on, and they could not be reused.</p>
+</div>
+<div class="qbox" id="u5-notes-e9"><div class="qmeta"><span class="qsrc">Notes E9</span><span class="marks">6 marks</span></div><div class="qtext">Verify that the And construction of section 5.4 leaves the temporary qubit t in state |0⟩.</div><div class="ans-label">Answer</div>
+<p>The construction computes the AND of m bits, split into a high half and a low half:</p>
+<ol class="steps">
+<li>AndTemp writes (AND of the high half) into t.</li>
+<li>AndTemp writes (t AND the low half) into the output b.</li>
+<li>AndTemp repeats step 1.</li>
+</ol>
+<div class="ans-label">Follow the value of t</div>
+<p>Let h be the AND of the high half and l the AND of the low half. AndTemp does not overwrite its target; it XORs the result into it.</p>
+<div class="tw"><table><tr><th>After step</th><th>t</th><th>b</th></tr>
+<tr><td>Start</td><td>0</td><td>b</td></tr>
+<tr><td>1</td><td>0 ⊕ h = h</td><td>b</td></tr>
+<tr><td>2</td><td>h</td><td>b ⊕ (h ∧ l)</td></tr>
+<tr><td>3</td><td>h ⊕ h = <strong>0</strong></td><td>b ⊕ (h ∧ l)</td></tr>
+</table></div>
+<div class="ans-label">Why step 3 really is the inverse of step 1</div>
+<p>Step 2 changes only b. The high half and t, which step 3 uses, are unchanged. AndTemp also returns the qubits it borrows to their original values. So step 3 computes the same h as step 1, and h ⊕ h = 0.</p>
+<div class="ans-label">Conclusion</div>
+<p>t ends at 0 for every input, and hence, by linearity, for every superposition, so it is not entangled with the output. The result is safely in b before t is cleared. This is the pattern <strong>compute, use, uncompute</strong>.</p>
+</div>
+<div class="qbox" id="u5-notes-e12"><div class="qmeta"><span class="qsrc">Notes E12</span><span class="marks">6 marks</span></div><div class="qtext">A vendor announces "50 logical qubits". List four questions you would ask before assessing the claim, and explain why each matters.</div><div class="ans-label">Answer</div>
+<ol class="steps">
+<li><strong>How many physical qubits are used per logical qubit?</strong> Fifty logical qubits at 20 : 1 is a very different machine from fifty at 1000 : 1. A low ratio often means a weaker code.</li>
+<li><strong>What is the code distance?</strong> This sets how many errors can be corrected at once. Distance 3 corrects one error. Breaking real cryptography needs a distance of around 31.</li>
+<li><strong>Is a universal gate set available on the logical qubits?</strong> Clifford gates are fairly cheap under error correction. Non-Clifford gates, such as T, need magic-state distillation, which often dominates the cost. A machine with only Clifford gates is not universal, and a classical computer can simulate it.</li>
+<li><strong>Is error correction done in real time?</strong> Errors must be decoded faster than they build up. Correcting the data after the run proves the principle, but it cannot support a long computation.</li>
+</ol>
+<p><strong>A fifth question:</strong> is the logical error rate actually lower than the physical error rate? If not, the encoding costs more than it gives.</p>
+<p><strong>Conclusion.</strong> The number of logical qubits alone says little. A useful claim gives the count, the logical error rate, the gate set and how many operations can be run.</p>
+</div>
+<div class="qbox" id="u5-notes-e16"><div class="qmeta"><span class="qsrc">Notes E16</span><span class="marks">6 marks</span></div><div class="qtext">Why does quantum simulation of chemistry have a stronger claim to eventual quantum advantage than quantum machine learning?</div><div class="ans-label">Answer</div>
+<div class="ans-label">Chemistry: a structural argument</div>
+<p>Molecules are themselves quantum systems. Their state space grows exponentially with the number of particles, the same 2<sup>n</sup> that limits classical simulation to about 30 qubits on a workstation. A quantum computer represents such a state directly with about n qubits. This was Feynman's original argument for building one, and it does not depend on finding a clever algorithm.</p>
+<div class="ans-label">Machine learning: two bottlenecks</div>
+<ul>
+<li><strong>Input problem.</strong> Classical data must be loaded into a quantum state. For a large data set this can cost more than the computation it is meant to speed up.</li>
+<li><strong>Output problem.</strong> One run of n qubits gives at most n classical bits. A model with a large output needs many repetitions.</li>
+</ul>
+<div class="ans-label">Comparison</div>
+<div class="tw"><table><tr><th>Point</th><th>Chemistry</th><th>Machine learning</th></tr>
+<tr><td>Nature of the problem</td><td>Quantum</td><td>Usually classical</td></tr>
+<tr><td>Input</td><td>Short description of a molecule</td><td>Large classical data set</td></tr>
+<tr><td>Output</td><td>Often one number, e.g. ground-state energy</td><td>Often large</td></tr>
+<tr><td>Evidence</td><td>No efficient classical method known in general</td><td>Several claimed speed-ups were "dequantised"</td></tr>
+</table></div>
+<p><em>Dequantised</em> means that a classical algorithm of similar speed was later found.</p>
+<div class="ans-label">Conclusion</div>
+<p>The case for chemistry rests on the structure of the problem, and the case for machine learning rests mainly on hope. Neither has yet shown a practical advantage on useful problems, but chemistry is the more likely to do so.</p>
+</div>
+<a class="backtotop" href="#index">↑ Back to index</a></section>
+<section class="page section" id="u5-sets" style="--accent:var(--amber);--accent-soft:var(--amber-soft);">
+<div class="section-head"><span class="tag">5.11</span><h1>Unit V set questions</h1></div>
+<p class="section-sub">The parts of Sets A to D in the class notes that are not already solved above. <cite class="src" data-src="N5" data-p="30-35"></cite></p>
+<div class="qbox" id="u5-notes-set-a-b"><div class="qmeta"><span class="qsrc">Notes, Set A(b)</span><span class="marks">6 marks</span></div><div class="qtext">Show that the Toffoli gate can implement NOT, AND, XOR and NAND. Why can a reversible AND not be built with only two bits?</div><div class="ans-label">Answer</div>
+<div class="ans-label">The four operations</div>
+<p>T|x, y, z⟩ = |x, y, z ⊕ (x ∧ y)⟩. Fix one or two inputs:</p>
+<div class="formula-block">NOT:    T|1, 1, x⟩ = |1, 1, x ⊕ 1⟩ = |1, 1, ¬x⟩   <span class="cm">both controls are 1, so x flips</span>
+AND:    T|x, y, 0⟩ = |x, y, 0 ⊕ (x ∧ y)⟩ = |x, y, x ∧ y⟩
+XOR:    T|1, x, y⟩ = |1, x, y ⊕ (1 ∧ x)⟩ = |1, x, x ⊕ y⟩
+NAND:   T|x, y, 1⟩ = |x, y, 1 ⊕ (x ∧ y)⟩ = |x, y, ¬(x ∧ y)⟩</div>
+<p>{NOT, AND} is a complete set of connectives, so any Boolean circuit can be built from Toffoli gates alone.</p>
+<div class="ans-label">Why two bits are not enough</div>
+<p>A reversible gate on two bits must be a permutation of the four strings 00, 01, 10 and 11, so each output string comes from exactly one input. Suppose one output bit is x ∧ y. It is 0 for three inputs: 00, 01 and 10. The other output bit has only two values, so at most two different output strings can have the AND bit equal to 0. Three inputs cannot go to two outputs without a repeat, so the gate is not one-to-one.</p>
+<p>A third bit solves the problem: x and y are both kept, and the result is written separately.</p>
+</div>
+<div class="qbox" id="u5-notes-set-a-c"><div class="qmeta"><span class="qsrc">Notes, Set A(c)</span><span class="marks">4 marks</span></div><div class="qtext">Define the Fredkin gate and give one Boolean operation it implements.</div><div class="ans-label">Answer</div>
+<p><strong>Definition.</strong> The Fredkin gate F is a controlled swap on three bits. If the first bit is 1 it exchanges the other two; if it is 0 it does nothing.</p>
+<div class="formula-block">F|0, x, y⟩ = |0, x, y⟩          F|1, x, y⟩ = |1, y, x⟩</div>
+<p><strong>AND.</strong> Put 0 in the second position:</p>
+<div class="formula-block">F|x, 0, y⟩ = |x, y ∧ x, y ∧ ¬x⟩
+x = 0:  |0, 0, y⟩, second bit 0 = y ∧ 0
+x = 1:  |1, y, 0⟩, second bit y = y ∧ 1</div>
+<p>The second output bit is x ∧ y in both cases.</p>
+<p><strong>Other operations.</strong> F|x, y, 1⟩ gives OR, and F|x, 0, 1⟩ = |x, x, ¬x⟩ gives a copy and NOT. So F is universal for Boolean logic. It is its own inverse, and it conserves the number of 1s, which is useful where a 1 represents a particle or a unit of energy.</p>
+</div>
+<div class="qbox" id="u5-notes-set-b-a"><div class="qmeta"><span class="qsrc">Notes, Set B(a)</span><span class="marks">8 marks</span></div><div class="qtext">Describe the naive reversible implementation of a classical circuit and its shortcomings. Define uncomputing and show with an example how it helps.</div><div class="ans-label">Answer</div>
+<div class="ans-label">The naive implementation</div>
+<p>Irreversibility comes from reusing bits: writing a new value over an old one destroys information. The naive cure is never to reuse a bit. Every result goes into a <strong>fresh</strong> bit that starts at 0, with a Toffoli gate for each AND. NOT is already reversible and {NOT, AND} is complete, so any Boolean circuit can be made reversible in this way.</p>
+<div class="ans-label">Shortcomings</div>
+<ol class="steps">
+<li><strong>Space.</strong> One extra bit is needed for each AND, so a computation of t steps may need t extra bits.</li>
+<li><strong>Junk.</strong> The extra bits end up holding intermediate values, so they cannot be reused.</li>
+<li><strong>No simple reset.</strong> Setting a bit to 0 destroys its value, which is not reversible.</li>
+</ol>
+<div class="ans-label">Uncomputing</div>
+<p><strong>Uncomputing</strong> returns a temporary bit to 0 by running in reverse the part of the computation that set it. The pattern is: compute, copy the result to an output register, reverse the computation.</p>
+<div class="ans-label">Example: AND of four bits</div>
+<div class="tw"><table><tr><th>Step</th><th>Gate</th><th>t<sub>1</sub></th><th>t<sub>2</sub></th><th>m<sub>0</sub></th></tr>
+<tr><td>1</td><td>t<sub>1</sub> ← n<sub>3</sub> ∧ n<sub>2</sub></td><td>n<sub>3</sub>n<sub>2</sub></td><td>0</td><td>0</td></tr>
+<tr><td>2</td><td>t<sub>2</sub> ← t<sub>1</sub> ∧ n<sub>1</sub></td><td>n<sub>3</sub>n<sub>2</sub></td><td>n<sub>3</sub>n<sub>2</sub>n<sub>1</sub></td><td>0</td></tr>
+<tr><td>3</td><td>m<sub>0</sub> ← t<sub>2</sub> ∧ n<sub>0</sub></td><td>n<sub>3</sub>n<sub>2</sub></td><td>n<sub>3</sub>n<sub>2</sub>n<sub>1</sub></td><td>n<sub>3</sub>n<sub>2</sub>n<sub>1</sub>n<sub>0</sub></td></tr>
+<tr><td>4</td><td>repeat step 2</td><td>n<sub>3</sub>n<sub>2</sub></td><td><strong>0</strong></td><td>result</td></tr>
+<tr><td>5</td><td>repeat step 1</td><td><strong>0</strong></td><td><strong>0</strong></td><td>result</td></tr>
+</table></div>
+<p>The circuit is <a href="#circ-unc">Fig 36</a>. Each Toffoli is its own inverse, so repeating it cancels it.</p>
+<div class="ans-label">Cost and benefit</div>
+<p>Five gates are needed instead of three. In return, both temporaries are clean and can be used again. This is a time-for-space trade. In quantum circuits it is also needed for correctness, because junk qubits would stay entangled with the output.</p>
+</div>
+<div class="qbox" id="u5-notes-set-b-b"><div class="qmeta"><span class="qsrc">Notes, Set B(b)</span><span class="marks">8 marks</span></div><div class="qtext">State the gate and space bounds of the general construction for reversible circuits, and outline how it achieves them.</div><div class="ans-label">Answer</div>
+<div class="ans-label">Bounds</div>
+<p>Any classical circuit with <strong>t gates and s bits</strong> has a reversible version with <strong>O(t<sup>1+ε</sup>) gates and O(s log t) bits</strong>, for any ε > 0. The naive method needs up to s + t bits. When t is much larger than s, this is a large saving in space for a small increase in time.</p>
+<div class="ans-label">Outline</div>
+<ol class="steps">
+<li><strong>Partition.</strong> Cut the circuit in time into r = ⌈t/s⌉ blocks C<sub>1</sub>, …, C<sub>r</sub> of at most s gates each.</li>
+<li><strong>Make each block reversible.</strong> Each C<sub>i</sub> becomes R<sub>i</sub>, with at most s extra bits and 3s gates: compute (s gates), copy the results (s), uncompute (s).</li>
+<li><strong>Combine recursively.</strong> Do the first half of the blocks, use the result to do the second half, then undo the first half to free its space:</li>
+</ol>
+<div class="formula-block">B(first and second half) = B(first half) · B(second half) · B(first half)<sup>−1</sup></div>
+<div class="ans-label">Counting space</div>
+<p>Each doubling of the number of blocks needs only s more bits to store one intermediate result:</p>
+<div class="formula-block">S(i) ≤ s + S(i − 1),  S(1) ≤ 2s     ⇒     S ≤ s(log₂ r + 1) = O(s log t)</div>
+<div class="ans-label">Counting gates</div>
+<p>Each doubling triples the number of blocks run:</p>
+<div class="formula-block">T(i) = 3T(i − 1)     ⇒     3<sup>log₂ r</sup> = r<sup>log₂ 3</sup> ≈ r<sup>1.58</sup> blocks</div>
+<p>To lower the exponent, split into m parts instead of 2. Each level then runs 2m − 1 blocks in place of m, which gives about r<sup>1 + 1/log₂ m</sup> blocks. A large m makes the exponent as close to 1 as we like, that is 1 + ε.</p>
+<div class="ans-label">Significance</div>
+<p>Any classical algorithm can be run on a quantum computer with almost the same efficiency. So a quantum computer is at least as powerful as a classical one.</p>
+</div>
+<div class="qbox" id="u5-notes-set-c-b"><div class="qmeta"><span class="qsrc">Notes, Set C(b)</span><span class="marks">6 marks</span></div><div class="qtext">Distinguish between quantum error mitigation and quantum error correction. How does error correction detect errors without destroying the data?</div><div class="ans-label">Answer</div>
+<div class="tw"><table><tr><th>Point</th><th>Error mitigation</th><th>Error correction</th></tr>
+<tr><td>Idea</td><td>Accept the noise and estimate the noise-free answer statistically</td><td>Detect and correct errors during the computation</td></tr>
+<tr><td>Method</td><td>e.g. run at several noise levels and extrapolate to zero</td><td>Encode one logical qubit in many physical qubits</td></tr>
+<tr><td>Extra qubits</td><td>None</td><td>Very many</td></tr>
+<tr><td>Cost</td><td>Many more runs, growing rapidly with circuit size</td><td>Large qubit overhead</td></tr>
+<tr><td>Scales?</td><td>No</td><td>Yes, if physical error rates are below a threshold</td></tr>
+<tr><td>Era</td><td>NISQ, used now</td><td>Fault-tolerant machines</td></tr>
+</table></div>
+<div class="ans-label">Detecting errors without reading the data</div>
+<p>Error correction never measures the data qubits one by one. It measures <strong>parity relations</strong> between them, such as "are qubits 1 and 2 equal?". The observable Z ⊗ Z has two-dimensional eigenspaces, so the measurement projects the state into a subspace and not onto a single basis vector.</p>
+<div class="formula-block">Encoded:                      a|000⟩ + b|111⟩
+Bit flip on qubit 1:          a|100⟩ + b|011⟩
+Are qubits 1 and 2 equal?     no, for both terms
+Are qubits 2 and 3 equal?     yes, for both terms
+Conclusion:                   qubit 1 flipped, so apply X to it</div>
+<p>The answers are the same for both terms, so they show which error occurred but reveal nothing about a and b. The superposition survives. Measuring the qubits directly would give 100 or 011 and destroy it.</p>
+</div>
+<div class="qbox" id="u5-notes-set-c-c"><div class="qmeta"><span class="qsrc">Notes, Set C(c)</span><span class="marks">6 marks</span></div><div class="qtext">Explain why classical simulation of quantum circuits becomes infeasible beyond about 30 qubits.</div><div class="ans-label">Answer</div>
+<p>A state of n qubits has 2<sup>n</sup> complex amplitudes, and a full state-vector simulator must store all of them. In double precision each needs 16 bytes, so the memory is <strong>16 × 2<sup>n</sup> bytes</strong>.</p>
+<div class="tw"><table><tr><th>Qubits</th><th>Amplitudes</th><th>Memory</th><th>Needs</th></tr>
+<tr><td>20</td><td>≈ 10⁶</td><td>16 MB</td><td>Any laptop</td></tr>
+<tr><td>30</td><td>≈ 10⁹</td><td>16 GB</td><td>A workstation</td></tr>
+<tr><td>40</td><td>≈ 10¹²</td><td>16 TB</td><td>A large cluster</td></tr>
+<tr><td>50</td><td>≈ 10¹⁵</td><td>16 PB</td><td>Beyond current practice</td></tr>
+</table></div>
+<p><strong>Each extra qubit doubles the memory.</strong> It also doubles the time, because every gate updates all the amplitudes. So faster hardware helps very little: a computer a thousand times larger adds only 10 qubits.</p>
+<p><strong>The same fact seen from two sides.</strong> The 2<sup>n</sup> that makes simulation hard is what makes quantum computers potentially powerful. Feynman used this argument in proposing them.</p>
+<p><strong>Qualification.</strong> The limit is for <em>full state-vector</em> simulation of <em>general</em> circuits. Some special classes are easier:</p>
+<ul>
+<li><strong>Clifford circuits</strong> can be simulated on thousands of qubits in polynomial time (Gottesman–Knill theorem).</li>
+<li><strong>Circuits with little entanglement</strong> can be handled by tensor-network methods.</li>
+</ul>
+<p>So when someone claims to have simulated many qubits, ask which class of circuit it was.</p>
+</div>
+<div class="qbox" id="u5-notes-set-d-c"><div class="qmeta"><span class="qsrc">Notes, Set D(c)</span><span class="marks">8 marks</span></div><div class="qtext">Assess the current state of quantum computing applications in optimisation and artificial intelligence.</div><div class="ans-label">Answer</div>
+<div class="ans-label">Optimisation</div>
+<p>The main approaches are <strong>QAOA</strong> and <strong>VQE</strong>. Both are hybrid: a shallow quantum circuit with adjustable parameters is run, and a classical computer adjusts the parameters to lower the cost. They are attractive because shallow circuits fit the limited depth of NISQ machines. Two problems have slowed progress:</p>
+<ol class="steps">
+<li><strong>Barren plateaus.</strong> As the system grows, the cost landscape becomes exponentially flat, so the classical optimiser finds no direction to move in.</li>
+<li><strong>Classical competition.</strong> Good classical and quantum-inspired methods have repeatedly matched the reported quantum results.</li>
+</ol>
+<p>As of 2026 there is no widely accepted practical quantum advantage on a real optimisation problem.</p>
+<div class="ans-label">Artificial intelligence</div>
+<p>Quantum machine learning is an active research field, but it has the weakest case among the main applications.</p>
+<ol class="steps">
+<li><strong>Input problem.</strong> Loading a large classical data set into a quantum state can cost more than the classical computation it replaces.</li>
+<li><strong>Output problem.</strong> Each run gives at most n classical bits, so large outputs need many runs.</li>
+<li><strong>Dequantisation.</strong> Several early speed-up claims disappeared when comparable classical algorithms were found.</li>
+</ol>
+<div class="ans-label">Compared with other applications</div>
+<div class="tw"><table><tr><th>Application</th><th>Basis of the claim</th><th>Status</th></tr>
+<tr><td>Cryptography (Shor)</td><td>A proven algorithm</td><td>Waiting for fault-tolerant hardware</td></tr>
+<tr><td>Chemistry and materials</td><td>The problem is itself quantum</td><td>Strong argument, still in development</td></tr>
+<tr><td>Optimisation (QAOA, VQE)</td><td>Heuristic</td><td>Unproven</td></tr>
+<tr><td>Machine learning</td><td>Mostly speculative</td><td>Unproven, with known obstacles</td></tr>
+</table></div>
+<div class="ans-label">Judgement</div>
+<p>Both areas are worth researching but should be treated as unproven. A fair test compares the quantum method with the <strong>best</strong> classical method on the same problem, counting all the costs of loading data and reading results.</p>
+</div>
+<a class="backtotop" href="#index">↑ Back to index</a></section>
+<section class="page section" id="revise" style="--accent:var(--ink);--accent-soft:var(--line-soft);">
+<div class="section-head"><span class="tag">R.1</span><h1>Quick revision</h1></div>
+<p class="section-sub">Formula sheet, one-line answers and exam planning for the last evening.</p>
+<h2>How the marks are distributed</h2>
+<div class="tw"><table><tr><th>Paper</th><th>Units it tested</th><th>Heaviest topics</th></tr>
+<tr><td>CIE-1</td><td>Unit I, plus direct sum and tensor product from Unit II</td><td>Four concepts (10), BB84 (6 + 4), measurement (6), polaroids (6)</td></tr>
+<tr><td>CIE-2</td><td>Units II and III, plus Dirac notation</td><td>QKD with Bell states (6 + 6), partial measurement (6), state space (6), Hermitian operator (6)</td></tr>
+<tr><td>CIE-3</td><td>Unit IV and the first half of Unit V</td><td>No-cloning (6), teleportation (6), dense coding (6), HXH = Z (6), reversibility (6)</td></tr>
+</table></div>
+<div class="callout key"><span class="label">What this suggests for the semester exam</span>
+<p>Your notes describe the semester paper as: Part A of short objective questions over the whole syllabus; Unit I compulsory; and one question from a pair for each of Units III, IV and V. That leaves Question 3 for Unit II, which the notes do not state directly. EPR and Bell's theorem, and all of the NISQ, tools, applications and hardware half of Unit V, appear in no CIE paper. They are in the syllabus, so prepare them. This is a reading of past papers, not a prediction.</p>
+</div>
+<h2>Formula sheet</h2>
+<h3>Unit V</h3>
+<div class="formula-block">U<sub>f</sub>|x, y⟩ = |x, y ⊕ f(x)⟩      T|x, y, z⟩ = |x, y, z ⊕ xy⟩
+F: swap x and y if c = 1
+General reversible circuit:  O(t<sup>1+ε</sup>) gates,  O(s log t) bits
+NISQ depth:  d ≲ 1/p      Simulation memory:  16 × 2<sup>n</sup> bytes
+Surface code:  about 2d² physical per logical</div>
+<h2>Rapid-fire questions for Part A</h2>
+<p>Objective questions from the class notes for this unit.</p>
+<h3>Unit V</h3>
+<div class="tw"><table><tr><th>Question</th><th>Answer</th></tr>
+<tr><td>Name two irreversible classical gates.</td><td>AND and OR (also NAND)</td></tr>
+<tr><td>What is T|x, y, 1⟩?</td><td>|x, y, ¬(x ∧ y)⟩, NAND</td></tr>
+<tr><td>What does Fredkin conserve?</td><td>The number of 1s</td></tr>
+<tr><td>Why can a bit not simply be reset?</td><td>It destroys information, so it is not reversible</td></tr>
+<tr><td>Who coined NISQ, and when?</td><td>John Preskill, 2018</td></tr>
+<tr><td>Memory for a 30-qubit state vector?</td><td>About 16 GB</td></tr>
+<tr><td>Which theorem covers simulating Clifford circuits?</td><td>Gottesman–Knill</td></tr>
+<tr><td>Qiskit, Cirq, PennyLane: which companies?</td><td>IBM, Google, Xanadu</td></tr>
+<tr><td>What does Grover do to a symmetric key?</td><td>Halves its effective length</td></tr>
+<tr><td>Physical qubits per logical qubit at d = 31?</td><td>About 1,900</td></tr>
+<tr><td>Why must every quantum gate be reversible?</td><td>It is unitary, and U<sup>†</sup> = U<sup>−1</sup> undoes it</td></tr>
+<tr><td>Standard reversible extension of f?</td><td>U<sub>f</sub>|x, y⟩ = |x, y ⊕ f(x)⟩</td></tr>
+<tr><td>Why is U<sub>f</sub> its own inverse?</td><td>y ⊕ f(x) ⊕ f(x) = y</td></tr>
+<tr><td>Bits needed for a reversible AND, and why not two?</td><td>Three. AND sends three inputs to 0, so two bits cannot stay one-to-one</td></tr>
+<tr><td>Three-bit gate universal for Boolean logic?</td><td>Toffoli (Fredkin also is)</td></tr>
+<tr><td>The Fredkin gate is a controlled … ?</td><td>Swap</td></tr>
+<tr><td>Define uncomputing.</td><td>Returning a temporary bit to 0 by reversing the steps that set it</td></tr>
+<tr><td>Bounds of the general reversible construction?</td><td>O(t<sup>1+ε</sup>) gates and O(s log t) bits</td></tr>
+<tr><td>Why is uncomputing essential for qubits?</td><td>Leftover temporaries are entangled with the output and spoil interference</td></tr>
+<tr><td>Why can modular multiplication not be done in place?</td><td>It is not one-to-one: for a = 2, M = 4, both b = 1 and b = 3 give 2</td></tr>
+<tr><td>What does NISQ stand for?</td><td>Noisy Intermediate-Scale Quantum</td></tr>
+<tr><td>Usable depth for gate error rate p?</td><td>About 1/p</td></tr>
+<tr><td>Mitigation against correction, in one line?</td><td>Mitigation compensates statistically and does not scale; correction encodes logical qubits and does</td></tr>
+<tr><td>The five DiVincenzo criteria?</td><td>Scalable qubits, initialisation, long coherence, universal gates, qubit-specific measurement</td></tr>
+</table></div>
+<h2>Common mistakes</h2>
+<ul>
+<li>Not naming the basis when quoting a probability.</li>
+<li>Forgetting to renormalise after a partial measurement.</li>
+<li>Forgetting to conjugate the bra: ⟨i| has −i in it.</li>
+<li>Calling a superposition a mixture, or any sum of terms entangled.</li>
+<li>Saying a projector or observable is "applied" by measurement. The state is projected and renormalised.</li>
+<li>Reading UV as U first. V acts first.</li>
+<li>Saying teleportation is instant or copies the state.</li>
+<li>Saying Bell's theorem rules out <em>all</em> hidden variables. It rules out local ones.</li>
+</ul>
+<a class="backtotop" href="#index">↑ Back to index</a></section>
+<section class="page section" id="qbank" style="--accent:var(--ink);--accent-soft:var(--line-soft);">
+<div class="section-head"><span class="tag">R.2</span><h1>Question bank</h1></div>
+<p class="section-sub">CIE questions for this unit, with links to the worked answers.</p>
+<h2>CIE-3 (16 December 2026)</h2>
+<div class="tw"><table><tr><th>No. and marks</th><th>Question</th><th>Answer</th></tr>
+<tr><td>4.b (4)</td><td>Define the Toffoli gate T and show that T|x, y, 0⟩ = |x, y, x ∧ y⟩ is a reversible AND. Determine the action of T on <span class="kt">|+⟩</span><span class="kt">|+⟩</span><span class="kt">|0⟩</span> and interpret the result.</td><td><a href="#cie-3-q4b">Solved in 5.2</a></td></tr>
+<tr><td>5.a (6)</td><td>Explain why quantum computations are reversible prior to measurement, while classical computations in general are not. For f with n input bits and m output bits, describe the standard reversible extension π<sub>f</sub>(x, y) = (x, y ⊕ f(x)) and show that U<sub>f</sub> is unitary.</td><td><a href="#cie-3-q5a">Solved in 5.1</a></td></tr>
+<tr><td>5.b (4)</td><td>Show that the Fredkin gate F conserves the number of 1s in its input.</td><td><a href="#cie-3-q5b">Solved in 5.2</a></td></tr></table></div>
+<a class="backtotop" href="#index">↑ Back to index</a></section>
+<section class="page section" id="nindex" style="--accent:var(--ink);--accent-soft:var(--line-soft);">
+<div class="section-head"><span class="tag">R.3</span><h1>Index of class-notes questions</h1></div>
+<p class="section-sub">Every exercise and set question in the class notes, with a link to its answer.</p>
+<div class="callout"><span class="label">How to use this</span>
+<p>Questions that also appear in a CIE paper are answered once, and both entries link to the same place. The class notes do not give marks for these questions, so the marks shown on their answers are this guide's suggestion, based on the 4 and 6 mark questions in your CIE papers. Use them to judge length.</p>
+</div>
+<h2>Unit V</h2>
+<div class="tw"><table><tr><th>No.</th><th>Question</th><th>Answer</th></tr>
+<tr><td>E1</td><td>Write the truth table of the Toffoli gate and verify that it is a permutation of the eight bit strings.</td><td><a href="#u5-notes-e1">Solved here</a></td></tr>
+<tr><td>E2</td><td>Show that CNOT computes XOR and that applying it twice gives the identity.</td><td><a href="#u5-notes-e2">Solved here</a></td></tr>
+<tr><td>E3</td><td>Show that the Fredkin gate conserves the number of 1s.</td><td><a href="#cie-3-q5b">Solved in 5.2</a> (same as CIE-3 Q5b)</td></tr>
+<tr><td>E4</td><td>Using U<sub>f</sub> with f(x) = x ∧ 1, find U<sub>f</sub>|x, 0⟩.</td><td><a href="#u5-notes-e4">Solved here</a></td></tr>
+<tr><td>E5</td><td>Why is the fan-out operation x → (x, x) reversible on inputs (x, 0) but not in general?</td><td><a href="#u5-notes-e5">Solved here</a></td></tr>
+<tr><td>E6</td><td>Draw a reversible circuit for a 4-bit AND that clears both temporaries, and count the gates.</td><td><a href="#u5-circuits">Section 5.3</a> (five Toffoli gates)</td></tr>
+<tr><td>E7</td><td>How many temporary bits and roughly how many gates does an eight-way AND need with the "clever" method? Compare with the naive approach.</td><td><a href="#u5-notes-e7">Solved here</a></td></tr>
+<tr><td>E8</td><td>In AddMod, explain the purpose of steps (7), (8) and (9). What would go wrong without them?</td><td><a href="#u5-notes-e8">Solved here</a></td></tr>
+<tr><td>E9</td><td>Verify that the And construction of section 5.4 leaves the temporary qubit t in state <span class="kt">|0⟩</span>.</td><td><a href="#u5-notes-e9">Solved here</a></td></tr>
+<tr><td>E10</td><td>A classical circuit has t = 10⁶ gates and s = 100 bits. Compare the space needed by the naive and general reversible constructions.</td><td><a href="#u5-notes-e10">Solved here</a></td></tr>
+<tr><td>E11</td><td>A device has error rate 5 × 10⁻³ per two-qubit gate. What is the largest number of gates for a success probability above ½? Compare with a "100-gate" algorithm on 50 qubits.</td><td><a href="#u5-notes-e11">Solved here</a></td></tr>
+<tr><td>E12</td><td>A vendor announces "50 logical qubits". List four questions you would ask before assessing the claim, and explain why each matters.</td><td><a href="#u5-notes-e12">Solved here</a></td></tr>
+<tr><td>E13</td><td>Estimate the memory needed to simulate 45 qubits. Could a large cluster do it?</td><td><a href="#u5-notes-e13">Solved here</a></td></tr>
+<tr><td>E14</td><td>Why is post-quantum cryptography, and not QKD, the main response to the quantum threat?</td><td><a href="#u5-notes-e14">Solved here</a></td></tr>
+<tr><td>E15</td><td>A student claims that QAOA will beat classical solvers on a scheduling problem. Assess the claim.</td><td><a href="#u5-notes-e15">Solved here</a></td></tr>
+<tr><td>E16</td><td>Why does quantum simulation of chemistry have a stronger claim to eventual quantum advantage than quantum machine learning?</td><td><a href="#u5-notes-e16">Solved here</a></td></tr>
+<tr><td>Set A(a)</td><td>Why are quantum computations reversible? Describe the reversible extension of f and show it is unitary.</td><td><a href="#cie-3-q5a">Solved in 5.1</a> (same as CIE-3 Q5a)</td></tr>
+<tr><td>Set A(b)</td><td>Show that the Toffoli gate can implement NOT, AND, XOR and NAND. Why can a reversible AND not be built with only two bits?</td><td><a href="#u5-notes-set-a-b">Solved here</a></td></tr>
+<tr><td>Set A(c)</td><td>Define the Fredkin gate and give one Boolean operation it implements.</td><td><a href="#u5-notes-set-a-c">Solved here</a></td></tr>
+<tr><td>Set B(a)</td><td>Describe the naive reversible implementation of a classical circuit and its shortcomings. Define uncomputing and show with an example how it helps.</td><td><a href="#u5-notes-set-b-a">Solved here</a></td></tr>
+<tr><td>Set B(b)</td><td>State the gate and space bounds of the general construction for reversible circuits, and outline how it achieves them.</td><td><a href="#u5-notes-set-b-b">Solved here</a></td></tr>
+<tr><td>Set B(c)</td><td>Explain why uncomputing is more essential for quantum circuits than for classical reversible circuits.</td><td><a href="#u5-notes-set-b-c">Solved here</a></td></tr>
+<tr><td>Set C(a)</td><td>Explain the NISQ era. Derive the relationship between gate error rate and usable circuit depth, and state the principal limitations.</td><td><a href="#u5-notes-set-c-a">Solved here</a></td></tr>
+<tr><td>Set C(b)</td><td>Distinguish between quantum error mitigation and quantum error correction. How does error correction detect errors without destroying the data?</td><td><a href="#u5-notes-set-c-b">Solved here</a></td></tr>
+<tr><td>Set C(c)</td><td>Explain why classical simulation of quantum circuits becomes infeasible beyond about 30 qubits.</td><td><a href="#u5-notes-set-c-c">Solved here</a></td></tr>
+<tr><td>Set D(a)</td><td>State the DiVincenzo criteria and compare at least three hardware platforms.</td><td><a href="#u5-notes-set-d-a">Solved here</a></td></tr>
+<tr><td>Set D(b)</td><td>Estimate the number of physical qubits needed to break RSA-2048, stating your assumptions, and comment on the implications.</td><td><a href="#u5-notes-set-d-b">Solved here</a></td></tr>
+<tr><td>Set D(c)</td><td>Assess the current state of quantum computing applications in optimisation and artificial intelligence.</td><td><a href="#u5-notes-set-d-c">Solved here</a></td></tr>
+</table></div>
+<a class="backtotop" href="#index">↑ Back to index</a></section></div></div>
+<script>
+const sections=document.querySelectorAll('.section[id]'),navLinks=document.querySelectorAll('.navlink');
+const setActive=()=>{let cur='';const y=window.scrollY+140;sections.forEach(s=>{if(s.offsetTop<=y)cur=s.id});
+navLinks.forEach(l=>{l.style.color='';l.style.fontWeight='';if(l.getAttribute('href')==='#'+cur){l.style.color='var(--blue)';l.style.fontWeight='600'}})};
+window.addEventListener('scroll',setActive);setActive();
+(function(){var r=document.documentElement,b=document.getElementById('themeToggle'),i=document.getElementById('themeIco'),l=document.getElementById('themeLbl');
+function paint(){var d=r.getAttribute('data-theme')==='dark';i.textContent=d?'☀️':'🌙';l.textContent=d?'Light':'Dark';b.setAttribute('aria-pressed',d)}
+b.addEventListener('click',function(){r.setAttribute('data-theme',r.getAttribute('data-theme')==='dark'?'light':'dark');paint()});paint()})();
+</script></body></html>

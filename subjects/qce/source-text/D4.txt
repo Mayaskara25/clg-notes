@@ -1,0 +1,482 @@
+Department of Computer Science and Engineering
+UNIT IV
+Quantum Computing Essentials (CS236AT)
+Quantum State Transformations
+SUPPLEMENTARY STUDY GUIDE
+Note: These slides serve as a supplementary study guide. Students are expected to thoroughly study the concepts
+using the prescribed textbooks.
+QUANTUM COMPUTING ESSENTIALS (CS236AT) | UNIT IV 01AGENDA — UNIT IV
+• Quantum State Transformations: Unitary transformations
+• No-Cloning Principle
+• Some Simple Quantum Gates
+• Pauli Transformations
+• Hadamard Transformations
+• Multiple-Qubit Transformations
+• Controlled-NOT and other singly controlled gates
+• Applications of Simple Gates
+• Dense coding
+• Quantum teleportation
+QUANTUM COMPUTING ESSENTIALS (CS236AT) | UNIT IV 02Before we begin: notation used throughout
+• A qubit is a two-level quantum system. Its computational basis
+states are |0⟩ and |1⟩.
+• A general pure qubit state is a superposition with complex
+amplitudes α and β.
+• Use column vectors throughout: the top entry is the amplitude
+of |0⟩; the bottom entry is the amplitude of |1⟩.
+• Probability is found by taking the squared magnitude of an
+amplitude. The probabilities must add to 1.
+• Global phase does not change measurement outcomes; relative
+phase can affect later interference.
+|ψ⟩ = α|0⟩ + β|1⟩
+|ψ⟩ = [α, β]ᵀ
+|α|² + |β|² = 1
+WORKED EXAMPLE / CHECK YOUR UNDERSTANDING
+Example: |ψ⟩ = (|0⟩ + i|1⟩)/√2.
+P(0)=|1/√2|²=1/2; P(1)=|i/√2|²=1/2.
+The i is a phase factor; it does not change the
+probability.
+QUANTUM COMPUTING ESSENTIALS (CS236AT) | UNIT IV 031. Unitary transformations — meaning
+• A quantum gate transforms a state into another state. A valid
+closed-system operation must preserve total probability.
+• A unitary transformation is represented by a square matrix U
+whose conjugate transpose is its inverse.
+• Conjugate transpose (†): transpose the matrix, then take the
+complex conjugate of each entry.
+• Unitary operations are reversible: applying U† after U returns the
+original state.
+• Unitary operations preserve inner products, lengths and
+normalization.
+U†U = UU† = I
+Equivalently, U† = U⁻¹.
+WORKED EXAMPLE / CHECK YOUR UNDERSTANDING
+If U|ψ⟩ = |φ⟩, then U†|φ⟩ = U†U|ψ⟩ = I|ψ⟩ = |ψ⟩.
+QUANTUM COMPUTING ESSENTIALS (CS236AT) | UNIT IV 04Unitary transformations — checking a matrix
+• To check a proposed gate, calculate U†U. If the result is the
+identity matrix, U is unitary.
+• For a real matrix, conjugation does nothing; U† is simply Uᵀ.
+• Each column of a unitary matrix has length 1, and different
+columns are orthogonal.
+• These conditions ensure that probabilities remain valid after the
+operation.
+U†U = I₂ = [[1,0],[0,1]]
+Identity matrix I₂ leaves every qubit state unchanged.
+WORKED EXAMPLE / CHECK YOUR UNDERSTANDING
+Check X = [[0,1],[1,0]]. Since X†=X and X²=[[1,0],[0,1]]=I,
+X is unitary.
+QUANTUM COMPUTING ESSENTIALS (CS236AT) | UNIT IV 05Unitary transformations — action on a state
+• Matrix multiplication gives the output state: |ψ′⟩ = U|ψ⟩.
+• Take the Pauli-X matrix as an example: it exchanges the two
+amplitudes.
+• Applying X twice restores the input, so X is both unitary and self￾inverse.
+• Many basic quantum gates have this property, making circuit
+reasoning easier.
+X[α,β]ᵀ = [β,α]ᵀ
+The vector is a column vector.
+WORKED EXAMPLE / CHECK YOUR UNDERSTANDING
+Start with |0⟩=[1,0]ᵀ. After X: [0,1]ᵀ=|1⟩. After X again:
+[1,0]ᵀ=|0⟩.
+QUANTUM COMPUTING ESSENTIALS (CS236AT) | UNIT IV 062. No-cloning principle — statement and meaning
+• The no-cloning principle states that no physical operation can
+perfectly copy every possible unknown quantum state.
+• A known basis state can be prepared again, but a universal
+machine cannot take an arbitrary unknown qubit and produce two
+independent identical copies.
+• Quantum states may contain superposition and phase
+information; copying only a classical label would not copy an
+arbitrary state.
+• The principle is important in quantum communication and
+quantum cryptography.
+|ψ⟩|0⟩ ↛ |ψ⟩|ψ⟩
+No universal cloning operation exists for arbitrary |ψ⟩.
+WORKED EXAMPLE / CHECK YOUR UNDERSTANDING
+If |ψ⟩=|0⟩ is already known, one can prepare another |0⟩.
+That is not a universal copier for unknown states.
+QUANTUM COMPUTING ESSENTIALS (CS236AT) | UNIT IV 07No-cloning — why a CNOT is not a universal copier
+• Suppose |ψ⟩=α|0⟩+β|1⟩ and the target starts in |0⟩.
+• CNOT copies the basis value when the input is |0⟩ or |1⟩.
+• By linearity, the superposition input becomes α|00⟩+β|11⟩.
+• This is generally an entangled state, not (α|0⟩+β|1⟩)⊗(α|0⟩+β|1⟩).
+CNOT(|ψ⟩|0⟩)=α|00⟩+β|11⟩
+Not equal to |ψ⟩|ψ⟩ in general.
+WORKED EXAMPLE / CHECK YOUR UNDERSTANDING
+For |+⟩=(|0⟩+|1⟩)/√2, CNOT gives (|00⟩+|11⟩)/√2. The two
+qubits are correlated; neither is an independent copy of
+|+⟩.
+QUANTUM COMPUTING ESSENTIALS (CS236AT) | UNIT IV 083. Some simple quantum gates — overview
+• A single-qubit gate is represented by a 2×2 unitary matrix.
+• Applying a gate means multiplying its matrix by the input column
+vector.
+• X exchanges |0⟩ and |1⟩; Y exchanges them with phase factors; Z
+changes the phase of |1⟩.
+• Hadamard H creates equal superposition from |0⟩ and maps the
+computational basis to the plus/minus basis.
+• These gates are building blocks for multi-qubit circuits.
+|ψ′⟩ = U|ψ⟩
+The gate acts on amplitudes, not directly on measured classical bits.
+WORKED EXAMPLE / CHECK YOUR UNDERSTANDING
+Quick identification: which gate flips |0⟩ to |1⟩? Pauli-X.
+QUANTUM COMPUTING ESSENTIALS (CS236AT) | UNIT IV 09How to apply a gate matrix
+• Write the input in the ordered basis {|0⟩,|1⟩}.
+• Multiply each row of the gate matrix by the input column.
+• Interpret the resulting column as amplitudes of |0⟩ and |1⟩.
+• Square the magnitude of each amplitude to obtain
+measurement probabilities.
+|0⟩=[1,0]ᵀ |1⟩=[0,1]ᵀ
+For example, the first column of U is U|0⟩.
+WORKED EXAMPLE / CHECK YOUR UNDERSTANDING
+For X|0⟩, multiply [[0,1],[1,0]][1,0]ᵀ = [0,1]ᵀ = |1⟩.
+QUANTUM COMPUTING ESSENTIALS (CS236AT) | UNIT IV 104. Pauli-X transformation
+• X is the quantum analogue of NOT on computational basis
+states.
+• It maps |0⟩→|1⟩ and |1⟩→|0⟩.
+• For a general state, X swaps the amplitudes α and β.
+• X is unitary and self-inverse: X²=I.
+X = [[0,1],[1,0]]
+X(α|0⟩+β|1⟩)=β|0⟩+α|1⟩
+WORKED EXAMPLE / CHECK YOUR UNDERSTANDING
+Apply X to (|0⟩+2|1⟩)/√5. Swap the amplitudes:
+(2|0⟩+|1⟩)/√5. Check normalization: 4/5+1/5=1.
+QUANTUM COMPUTING ESSENTIALS (CS236AT) | UNIT IV 11Pauli-Y transformation
+• Y maps |0⟩ to i|1⟩ and |1⟩ to −i|0⟩.
+• The factors i and −i are complex phases; they do not mean a
+probability greater than 1.
+• Y is unitary and self-inverse: Y²=I.
+• Y differs from X because its action includes phase changes.
+Y = [[0,−i],[i,0]]
+Y(α|0⟩+β|1⟩)=−iβ|0⟩+iα|1⟩
+WORKED EXAMPLE / CHECK YOUR UNDERSTANDING
+Y|0⟩ is the first column [0,i]ᵀ = i|1⟩. Measurement gives 1
+with probability 1.
+QUANTUM COMPUTING ESSENTIALS (CS236AT) | UNIT IV 12Pauli-Z transformation
+• Z leaves |0⟩ unchanged and maps |1⟩ to −|1⟩.
+• It changes the relative phase between the basis components.
+• For a basis input, the measurement result is unchanged; for a
+superposition, later gates can reveal the phase difference.
+• Z²=I, so applying Z twice restores the original state.
+Z = [[1,0],[0,−1]]
+Z(α|0⟩+β|1⟩)=α|0⟩−β|1⟩
+WORKED EXAMPLE / CHECK YOUR UNDERSTANDING
+Z|+⟩=(|0⟩−|1⟩)/√2=|−⟩. Both computational-basis
+outcomes still have probability 1/2.
+QUANTUM COMPUTING ESSENTIALS (CS236AT) | UNIT IV 13Pauli gates — compare their effects
+• X: bit flip; exchanges the basis states.
+• Y: bit flip plus phase factors ±i.
+• Z: phase flip; adds a minus sign to the |1⟩ component.
+• All three are unitary and satisfy X²=Y²=Z²=I.
+• Global phase is physically unobservable, but relative phase can
+affect interference.
+X² = Y² = Z² = I
+These are Pauli operators.
+WORKED EXAMPLE / CHECK YOUR UNDERSTANDING
+For input |1⟩: X|1⟩=|0⟩; Y|1⟩=−i|0⟩; Z|1⟩=−|1⟩.
+QUANTUM COMPUTING ESSENTIALS (CS236AT) | UNIT IV 145. Hadamard transformation — definition
+• The Hadamard gate creates equal superposition from
+computational basis states.
+• It maps |0⟩ to |+⟩ and |1⟩ to |−⟩.
+• It is used to create superposition and to change between
+computational and plus/minus bases.
+• H is unitary and self-inverse: H²=I.
+H = 1/√2 [[1,1],[1,−1]]
+|+⟩=(|0⟩+|1⟩)/√2; |−⟩=(|0⟩−|1⟩)/√2
+WORKED EXAMPLE / CHECK YOUR UNDERSTANDING
+H|0⟩ is the first column: [1/√2,1/√2]ᵀ = |+⟩.
+QUANTUM COMPUTING ESSENTIALS (CS236AT) | UNIT IV 15Hadamard — worked matrix multiplication
+• Input |1⟩ is the column vector [0,1]ᵀ.
+• Multiplying H by this vector selects the second column of H.
+• The output has amplitudes +1/√2 and −1/√2.
+• Both measurement probabilities are 1/2; the minus sign is
+relative phase.
+H|1⟩=(|0⟩−|1⟩)/√2
+P(0)=1/2 and P(1)=1/2.
+WORKED EXAMPLE / CHECK YOUR UNDERSTANDING
+Apply H to |1⟩, then H again. Since H²=I, the final state is
+|1⟩.
+QUANTUM COMPUTING ESSENTIALS (CS236AT) | UNIT IV 16Hadamard — interference and measurement
+• Measurement probabilities depend on squared amplitude
+magnitudes.
+• Although |+⟩ and |−⟩ both give 0 and 1 with probability 1/2 in the
+computational basis, they are different states.
+• Applying H again distinguishes them: H|+⟩=|0⟩ and H|−⟩=|1⟩.
+• This demonstrates why relative phase matters in quantum
+circuits.
+H|+⟩=|0⟩ H|−⟩=|1⟩
+Hadamard converts phase information into measurable outcomes.
+WORKED EXAMPLE / CHECK YOUR UNDERSTANDING
+Start with |−⟩. Apply H: the result is |1⟩, so measurement
+gives 1 with certainty.
+QUANTUM COMPUTING ESSENTIALS (CS236AT) | UNIT IV 176. Multiple-qubit transformations — basis and ordering
+• For two qubits, the computational basis has four states: |00⟩,
+|01⟩, |10⟩, |11⟩.
+• The first bit refers to the first qubit; the second bit refers to the
+second qubit.
+• A two-qubit state is a four-entry column vector in this basis
+order.
+• For n qubits, there are 2ⁿ computational basis states.
+|00⟩=[1,0,0,0]ᵀ
+Basis order: |00⟩, |01⟩, |10⟩, |11⟩.
+WORKED EXAMPLE / CHECK YOUR UNDERSTANDING
+Three qubits have 2³=8 basis states. Four qubits have
+2⁴=16.
+QUANTUM COMPUTING ESSENTIALS (CS236AT) | UNIT IV 18Tensor products — combining qubit states
+• The tensor product ⊗ combines the state spaces of separate
+qubits.
+• For basis states, |a⟩⊗|b⟩ is abbreviated as |ab⟩.
+• Tensor products combine amplitudes by multiplication.
+• Two qubits in |+⟩ give four equal amplitudes, each 1/2.
+|+⟩⊗|+⟩ = ½(|00⟩+|01⟩+|10⟩+|11⟩)
+Each basis outcome has probability 1/4.
+WORKED EXAMPLE / CHECK YOUR UNDERSTANDING
+Expand |0⟩⊗|+⟩ = (|00⟩+|01⟩)/√2. Only the second qubit
+is in superposition.
+QUANTUM COMPUTING ESSENTIALS (CS236AT) | UNIT IV 19Multi-qubit gates and entanglement
+• A multi-qubit gate acts on a joint state and may create
+correlations between qubits.
+• Some joint states can be written as products of single-qubit
+states; these are separable.
+• Entangled states cannot be factored into a product of individual
+qubit states.
+• Bell states are standard examples of two-qubit entanglement.
+|Φ⁺⟩=(|00⟩+|11⟩)/√2
+This state cannot be factored as |a⟩⊗|b⟩.
+WORKED EXAMPLE / CHECK YOUR UNDERSTANDING
+Measure |Φ⁺⟩ in the computational basis: outcomes 00
+and 11 each occur with probability 1/2; 01 and 10 never
+occur.
+QUANTUM COMPUTING ESSENTIALS (CS236AT) | UNIT IV 207. Controlled-NOT (CNOT) — rule
+• CNOT has a control qubit and a target qubit.
+• If control=0, the target is unchanged. If control=1, the target is
+flipped.
+• The control qubit itself is never changed.
+• In this slide set, the first qubit is the control and the second is
+the target.
+|c,t⟩ → |c, t⊕c⟩
+⊕ is XOR: equal bits give 0; different bits give 1.
+WORKED EXAMPLE / CHECK YOUR UNDERSTANDING
+CNOT|10⟩=|11⟩ because control=1, so target flips from 0
+to 1.
+QUANTUM COMPUTING ESSENTIALS (CS236AT) | UNIT IV 21CNOT — truth table and matrix
+• 00→00; 01→01; 10→11; 11→10.
+• CNOT is reversible: applying it twice returns the input.
+• It is unitary because it permutes the computational basis states.
+• The target changes only for the rows where the control is 1.
+CNOT²=I₄
+The 4×4 matrix permutes |10⟩ and |11⟩.
+WORKED EXAMPLE / CHECK YOUR UNDERSTANDING
+CNOT|01⟩=|01⟩: control is 0, so target stays 1.
+QUANTUM COMPUTING ESSENTIALS (CS236AT) | UNIT IV 22CNOT — creating a Bell state
+• Start with control in |+⟩ and target in |0⟩.
+• Before CNOT: (|00⟩+|10⟩)/√2.
+• CNOT leaves |00⟩ unchanged and maps |10⟩ to |11⟩.
+• The result is an entangled Bell state with perfectly correlated
+outcomes.
+CNOT(|+⟩|0⟩)=(|00⟩+|11⟩)/√2
+The two qubits are measured as 00 or 11.
+WORKED EXAMPLE / CHECK YOUR UNDERSTANDING
+Track each term: |00⟩→|00⟩; |10⟩→|11⟩. Keep the 1/√2
+amplitudes.
+QUANTUM COMPUTING ESSENTIALS (CS236AT) | UNIT IV 23Other singly controlled gates
+• A controlled-U gate applies U to the target only when the control
+is 1.
+• Controlled-Z (CZ) changes the sign of |11⟩ and leaves |00⟩, |01⟩,
+|10⟩ unchanged.
+• Controlled-Y (CY) applies Y to the target when control=1.
+• Controlled gates let circuits perform conditional operations.
+CZ = diag(1,1,1,−1)
+Basis order: |00⟩, |01⟩, |10⟩, |11⟩.
+WORKED EXAMPLE / CHECK YOUR UNDERSTANDING
+Apply CZ to (|00⟩+|11⟩)/√2. Output: (|00⟩−|11⟩)/√2.
+QUANTUM COMPUTING ESSENTIALS (CS236AT) | UNIT IV 24Controlled gates — interpreting control and target
+• Always identify which wire is control and which is target before
+applying a controlled gate.
+• The control condition determines whether the target operation
+occurs.
+• Controlled-X is CNOT; controlled-Z is often represented by a
+phase mark on the |11⟩ component.
+• Controlled gates are central to entanglement generation and
+quantum algorithms.
+Controlled-U: |0⟩|ψ⟩→|0⟩|ψ⟩
+|1⟩|ψ⟩→|1⟩U|ψ⟩
+Control stays the same.
+WORKED EXAMPLE / CHECK YOUR UNDERSTANDING
+If the control is |0⟩, CY does nothing. If the control is |1⟩
+and target is |0⟩, CY gives i|1⟩ on the target.
+QUANTUM COMPUTING ESSENTIALS (CS236AT) | UNIT IV 258. Applications of simple gates
+• Prepare superposition: H|0⟩=|+⟩.
+• Change a basis bit: X|0⟩=|1⟩.
+• Change relative phase: Z|+⟩=|−⟩.
+• Prepare entanglement: H on the first qubit followed by CNOT
+with the second as target.
+• Combine gates to create circuits for communication, algorithms
+and state preparation.
+|00⟩ —H₁→ (|00⟩+|10⟩)/√2
+—CNOT→ (|00⟩+|11⟩)/√2
+Bell-state preparation circuit.
+WORKED EXAMPLE / CHECK YOUR UNDERSTANDING
+Predict measurement: the Bell state gives 00 and 11
+with probability 1/2 each.
+QUANTUM COMPUTING ESSENTIALS (CS236AT) | UNIT IV 26Application example — phase becomes measurable
+• Begin with |+⟩=(|0⟩+|1⟩)/√2.
+• Apply Z to get |−⟩=(|0⟩−|1⟩)/√2.
+• Apply H: the two amplitudes interfere and the output becomes
+|1⟩.
+• Thus a phase change that did not alter immediate
+computational-basis probabilities can affect a later
+measurement.
+|+⟩ —Z→ |−⟩ —H→ |1⟩
+The final measurement returns 1 with probability 1.
+WORKED EXAMPLE / CHECK YOUR UNDERSTANDING
+Without Z: H|+⟩=|0⟩. With Z: HZ|+⟩=|1⟩. The phase
+changes the result.
+QUANTUM COMPUTING ESSENTIALS (CS236AT) | UNIT IV 279. Dense coding — purpose and resources
+• Dense coding is a quantum communication protocol that uses
+shared entanglement to transmit two classical bits by sending
+one qubit.
+• Alice and Bob first share a Bell pair; Alice holds the first qubit
+and Bob holds the second.
+• Alice encodes one of four two-bit messages by applying I, X, Z,
+or XZ to her qubit.
+• Alice sends her qubit to Bob. Bob now holds both qubits and
+can distinguish the four encoded states.
+|Φ⁺⟩=(|00⟩+|11⟩)/√2
+The shared entangled pair is prepared before Alice sends her qubit.
+WORKED EXAMPLE / CHECK YOUR UNDERSTANDING
+The protocol communicates 2 classical bits using 1
+transmitted qubit, but it requires a pre-shared entangled
+pair.
+QUANTUM COMPUTING ESSENTIALS (CS236AT) | UNIT IV 28Dense coding — encoding table
+• Message 00: Alice applies I; shared state remains |Φ⁺⟩.
+• Message 01: Alice applies X; state becomes |Ψ⁺⟩.
+• Message 10: Alice applies Z; state becomes |Φ⁻⟩.
+• Message 11: Alice applies XZ (apply Z first, then X); state
+becomes |Ψ⁻⟩.
+|Φ⁺⟩=(|00⟩+|11⟩)/√2
+|Ψ⁺⟩=(|01⟩+|10⟩)/√2
+|Φ⁻⟩=(|00⟩−|11⟩)/√2
+|Ψ⁻⟩=(|01⟩−|10⟩)/√2
+Four mutually orthogonal Bell states.
+WORKED EXAMPLE / CHECK YOUR UNDERSTANDING
+For message 10, apply Z to Alice’s qubit: (|00⟩−|11⟩)/√2
+= |Φ⁻⟩.
+QUANTUM COMPUTING ESSENTIALS (CS236AT) | UNIT IV 29Dense coding — decoding and worked message
+• After receiving Alice’s qubit, Bob applies CNOT (Alice’s qubit
+control, Bob’s target).
+• Bob then applies H to Alice’s qubit.
+• Bob measures both qubits; the result identifies Alice’s two-bit
+message.
+• Decoding maps the four Bell states to the four computational
+basis states.
+Bell state → CNOT → H on Alice’s qubit →
+measurement
+Use the same qubit order as the encoding table.
+WORKED EXAMPLE / CHECK YOUR UNDERSTANDING
+Message 10: Alice applies Z, producing |Φ⁻⟩. Bob’s
+CNOT then H decode it to |10⟩; measurement returns
+10.
+QUANTUM COMPUTING ESSENTIALS (CS236AT) | UNIT IV 3010. Quantum teleportation — goal and resources
+• Quantum teleportation transfers an unknown qubit state from
+Alice to Bob.
+• Alice and Bob share an entangled Bell pair in advance.
+• Alice has the unknown state |ψ⟩ and her half of the Bell pair; Bob
+has the other half.
+• Alice performs a circuit and measures two qubits, then sends
+two classical bits to Bob.
+• Bob applies a correction to recover |ψ⟩. The original state is not
+copied.
+|ψ⟩=α|0⟩+β|1⟩
+Teleportation transfers the state, not a physical particle or a faster-than￾light message.
+WORKED EXAMPLE / CHECK YOUR UNDERSTANDING
+Required resources: one unknown qubit, one shared
+Bell pair, two classical bits, and conditional correction
+gates.
+QUANTUM COMPUTING ESSENTIALS (CS236AT) | UNIT IV 31Teleportation — initial state and Alice’s gates
+• Qubit order: (1) Alice’s unknown qubit, (2) Alice’s Bell-pair qubit,
+(3) Bob’s Bell-pair qubit.
+• Initial state: |ψ⟩⊗(|00⟩+|11⟩)/√2.
+• Alice applies CNOT from qubit 1 to qubit 2.
+• Alice then applies H to qubit 1 and measures qubits 1 and 2,
+obtaining classical bits m and n.
+|ψ⟩ ⊗ |Φ⁺⟩
+Alice’s two gates and measurement are performed locally.
+WORKED EXAMPLE / CHECK YOUR UNDERSTANDING
+Remember the order: CNOT first, then H on the
+unknown qubit, then measure both Alice qubits.
+QUANTUM COMPUTING ESSENTIALS (CS236AT) | UNIT IV 32Teleportation — Bob’s correction
+• Alice sends her measurement bits m and n to Bob through a
+classical channel.
+• Bob applies Z if m=1 and X if n=1.
+• With this convention, the combined correction is XⁿZᵐ (apply Z
+first, then X).
+• After correction, Bob’s qubit is exactly |ψ⟩.
+• Classical communication is necessary, so teleportation cannot
+send information faster than light.
+Bob: apply XⁿZᵐ
+m,n are the two classical measurement bits.
+WORKED EXAMPLE / CHECK YOUR UNDERSTANDING
+If m=1,n=0, Bob applies Z only. If m=0,n=1, Bob applies
+X only. If m=n=0, no correction is needed.
+QUANTUM COMPUTING ESSENTIALS (CS236AT) | UNIT IV 33Teleportation — why the original is not copied
+• Alice’s measurement destroys the original local quantum state
+as an available state.
+• Bob’s correction reconstructs the state on his qubit using
+entanglement plus classical information.
+• The protocol respects the no-cloning principle: Alice does not
+retain an identical copy.
+• Teleportation requires shared entanglement and classical
+communication; neither resource alone is sufficient.
+Unknown state at Alice → state at Bob
+The state is transferred, not duplicated.
+WORKED EXAMPLE / CHECK YOUR UNDERSTANDING
+Concept check: Can Bob recover |ψ⟩ before receiving
+Alice’s bits? No. Without the bits, he does not know
+which correction to apply.
+QUANTUM COMPUTING ESSENTIALS (CS236AT) | UNIT IV 34Unit IV practice — single-qubit transformations
+• Problem 1: Apply X to (2|0⟩+|1⟩)/√5.
+• Problem 2: Find Z|+⟩ and state the measurement probabilities.
+• Problem 3: Find H|1⟩, then apply H once more.
+• Problem 4: Is U=[[0,1],[1,0]] unitary? Show the check.
+Practice method: matrix × column state
+Show each intermediate step.
+WORKED EXAMPLE / CHECK YOUR UNDERSTANDING
+Answers:
+1) (|0⟩+2|1⟩)/√5.
+2) |−⟩; P(0)=P(1)=1/2.
+3) |−⟩, then |1⟩.
+4) U†U=I, so yes.
+QUANTUM COMPUTING ESSENTIALS (CS236AT) | UNIT IV 35Unit IV practice — multi-qubit gates and protocols
+• Problem 1: Find CNOT|11⟩.
+• Problem 2: Apply CZ to |10⟩.
+• Problem 3: What state results from H on qubit 1 of |00⟩ followed
+by CNOT?
+• Problem 4: In dense coding, what gate encodes message 01?
+• Problem 5: In teleportation, which corrections correspond to
+m=1,n=1?
+Practice method: follow the stated gate order
+Track control, target, and qubit order.
+WORKED EXAMPLE / CHECK YOUR UNDERSTANDING
+Answers:
+1) |10⟩.
+2) |10⟩.
+3) (|00⟩+|11⟩)/√2.
+4) X.
+5) Apply Z then X (equivalently XZ as the correction
+operator XⁿZᵐ).
+QUANTUM COMPUTING ESSENTIALS (CS236AT) | UNIT IV 36Unit IV
+• Unitary transformations: definition, U†U=I, inverse and a matrix
+check.
+• No-cloning: statement, why unknown superpositions cannot be
+copied, CNOT example.
+• Simple gates: matrices and state action of X, Y, Z and H;
+probabilities and phase.
+• Multi-qubit states: basis ordering, tensor product,
+entanglement.
+• Controlled gates: CNOT truth table, CZ/CY, state tracking.
+• Applications: Bell-state preparation, dense coding
+encoding/decoding, teleportation steps and corrections.
+Key habit: track states gate by gate
+Write basis order, apply one operation at a time, then calculate
+probabilities.
+WORKED EXAMPLE / CHECK YOUR UNDERSTANDING
+For each protocol, be able to state: resources,
+operations in order, measurement, message/correction,
+and final result.
+QUANTUM COMPUTING ESSENTIALS (CS236AT) | UNIT IV 37

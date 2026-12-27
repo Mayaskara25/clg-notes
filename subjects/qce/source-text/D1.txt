@@ -1,0 +1,265 @@
+Unit 1
+Quantum Computing Essentials (CS236AT)
+Note : These slides serve as a supplementary study guide. Students are expected to thoroughly study the concepts using the
+prescribed textbooks.
+Department of Computer Science and Engineering
+Introduction to Quantum Computing and Quantum Building BlocksContents of the unit
+Introduction to Quantum Computing: Basics of quantum mechanics for
+computing, Qubits vs classical bits, Quantum entanglement, Superposition and
+measurement, Bloch sphere representation.
+Quantum Building Blocks: Quantum mechanics of Photon Polarization, Single
+Quantum bits, Single Qubit Measurement, A Quantum key Distribution Protocol,
+State Space of a Single-Qubit System.What is Quantum Computing and its importance ?
+• Quantum computing is an emergent field of computer science and engineering that harnesses the unique qualities of
+quantum mechanics to solve problems beyond the ability of even the most powerful classical computers.
+• It has the potential to address certain problems that become extremely difficult for classical computers as their size
+and complexity increase.
+Applications:
+• Complex Simulation : Can simulate molecules, materials and quantum systems more naturally than classical
+computers.
+• Cryptography & Security: Enables quantum cryptographic techniques and has implications for existing encryption
+methods.
+• Drug Discovery: Potential to model molecular interactions and support new drug-development approaches.
+• Artificial Intelligence : Quantum algorithms may eventually accelerate selected machine-learning tasks.Basics of quantum mechanics for computingAspect Classical Computing Quantum Computing
+Computing Speed Fast for most everyday and general￾purpose tasks
+Can provide significant speedups for certain
+specialized problems
+Processing Processes information using bits (0 or 1) Processes information using qubits and
+quantum states
+Problem Solving and
+Information scaling
+Uses sequential and parallel classical
+processing , n bits represent one of 2^n
+possible bit strings at a time
+Uses sequential and parallel classical
+processing , n qubits can represent a
+superposition over 2^n basis states
+Energy/Hardware Mature, practical and relatively easy to
+deploy
+Mature, practical and relatively easy to deploy
+Reliability Generally stable and highly reliable Qubits are sensitive to noise and require error
+correction
+Applications Everyday computing, databases, AI, web,
+mobile, scientific computing
+Quantum simulation, cryptography,
+optimization, chemistry and selected
+computational problems
+Classical Computing vs Quantum ComputingClassical System hardware Quantum System HardwareQUBITS VS CLASSICAL BITS
+Property Classical bit Qubit
+Information unit 0 or 1 α|0⟩ + β|1⟩ with complex α, β
+State description One definite value Probability amplitudes, |α|² + |β|² = 1
+Reading it out Non-destructive, repeatable Measurement gives 0 or 1 and disturbs the state
+Copying Freely copied No-cloning theorem forbids copying unknown states
+n units together One of 2ⁿ values at a time 2ⁿ amplitudes describe the joint state
+Operations Boolean gates, often irreversible Unitary gates, always reversible
+Physical form Voltage levels in transistors Photon polarization, spin, trapped ions,
+superconducting circuitsRole of Complex Numbers in Quantum Computing
+• Complex numbers are fundamental to quantum computing because the state of a
+qubit is described using complex probability amplitudes.
+• Complex numbers provide the mathematical language for quantum states. In
+quantum computing, complex numbers help represent quantum states,
+probability amplitudes, phase, interference, and quantum gate operations.
+• A complex number is written as z = a + ib. a → real part; b → imaginary
+part; i = √−1.
+• Complex conjugate: z* = a − ib , Example: (3 + 4i)* = 3 − 4i
+• In quantum computing: Probability = |Amplitude|²From Amplitude to Probability
+A single qubit is represented as:
+|ψ⟩ = α|0⟩ + β|1⟩
+α and β can be complex numbers.
+The state must satisfy: |α|² + |β|² = 1
+Example: |ψ⟩ = (1/√2)|0⟩ + (i/√2)|1⟩
+P(0) = |α|²
+P(1) = |β|²
+P(0) = 1/2 and P(1) = 1/2
+Result: 50% probability of 0 and 50% probability of 1Why the Imaginary Part Matters?
+Complex amplitudes also carry phase information.
+|+⟩ = (|0⟩ + |1⟩)/√2
+|−⟩ = (|0⟩ − |1⟩)/√2
+Both give P(0) = P(1) = 50% in the computational basis.
+But they are different quantum states because their relative phases are different.
+Probability tells likelihood; phase affects how amplitudes interfere.Complex Numbers and Phase
+A complex phase can be written as e^(iφ).
+Euler's formula: e^(iφ) = cosφ + i sinφ
+A general single-qubit state:
+|ψ⟩ = cos(θ/2)|0⟩ + e^(iφ) sin(θ/2)|1⟩
+θ → polar position; φ → rotation around the Z-axisComplex Numbers Enable Quantum Interference
+• Quantum amplitudes can combine.
+• Constructive interference: A + A = 2A
+• Destructive interference: A + (−A) = 0
+• Quantum algorithms manipulate amplitudes so unwanted outcomes can be reduced or
+cancelled and desired outcomes can be enhanced.
+• Interference is a key mechanism behind quantum algorithmic advantages.Classical Computing and Quantum Computing
+Classical Computing
+Information is represented using physical states of electronic devices.
+Transistor→Bit→0/1
+Quantum Computing
+Information is represented using quantum states.
+Quantum System→Qubit→∣ψ⟩
+Possible quantum systems
+● Photons
+● Electrons
+● Ions
+● Superconducting circuits
+● AtomsTypes of Qubits
+• Superconducting qubits: Made from superconducting materials operating at low temperatures, these
+qubits are favored for their speed in performing computations and fine-tuned control.
+• Trapped ion qubits: Trapped ion particles can also be used as qubits and are noted for long coherence
+times and high-fidelity measurements, but operate at a slower pace than superconducting qubits.
+• Quantum dots: Quantum dots are small semiconductors that capture a single electron and use it as a
+qubit, offering promising potential for scalability and compatibility with existing semiconductor
+technology.
+• Photons: Photons are individual light particles. They can be used to make qubits and send quantum
+information across long distances through optical fiber cables. They are being used in quantum
+communication and quantum cryptography.Dirac Notation
+Dirac notation, also called bra-ket notation, is a compact mathematical notation used to represent quantum
+states and operations.
+It was introduced by physicist Paul Dirac -
+A vector is a linear combination of vectors
+∣ψ⟩=α∣0⟩+β∣1⟩
+To find the amplitude , we can write:
+⟨0∣ψ⟩=α
+⟨1∣ψ⟩=β
+Therefore:
+P(0)=∣⟨0∣ψ⟩∣^2
+P(1)=∣⟨1∣ψ⟩∣^2Photon Polarization
+Photon polarization in quantum computing uses the orientation of light wave electric fields as physical qubits to store and
+process quantum data . Photon polarization is one physical implementation of a qubit.∣0⟩=∣H⟩ ∣1⟩=∣V⟩|
+where:
+● H = Horizontal polarization
+● V = Vertical polarization
+A photon can therefore be prepared in:
+∣ψ⟩=α∣H⟩+β∣V⟩
+For example:
+This represents a diagonally polarized photon and is a superposition of H and V in the
+H/V basis.Common Polarization States and Their Corresponding Qubit States
+Polarization Symbol Angle Qubit state
+Horizontal |H⟩ 0° |0⟩
+Vertical |V⟩ 90° |1⟩
+Diagonal |D⟩ 45° (|0⟩ + |1⟩)/√2 = |+⟩
+Anti-diagonal |A⟩ 135° (|0⟩ − |1⟩)/√2 = |−⟩
+Right / left circular |R⟩, |L⟩ — (|0⟩ ± i|1⟩)/√2Superposition
+Quantum superposition is the principle that a quantum system can exist in a
+combination of two or more possible basis states simultaneously until it is
+measured.
+1. Coin analogy —
+Imagine a coin:
+● Classical coin lying on a table → Heads OR Tails
+● Spinning coin → can be used as an analogy for a mixture of possibilities
+For a qubit, however:
+means the qubit is in a quantum superposition ..Measurement
+• Quantum measurement is the process of observing a quantum system to obtain a classical outcome.
+• Measurement converts the quantum state into a definite measurable state, with probabilities determined
+by the state's amplitudes. - Born’s rule
+Measurement probabilities are:
+Therefore
+P(0)=80%\ P(1)=20%If we perform 100 measurements on identically prepared qubits, we would expect approximately:
+• 80 results of 0
+• 20 results of 1Measurement collapses the stateBloch Sphere Representation and Measurement
+Then ,
+The Bloch sphere helps us visualize what happens to a
+qubit when quantum gates are applied.
+For example:
+On the Bloch sphere, the qubit moves from the north pole
+to a point on the equator.Relative PhaseGlobal PhaseSingle Quantum bits and State space
+• Any quantum mechanical system that can be modeled by a two-dimensional complex vector space can be viewed as a qubit.
+• Two- state quantum systems, include photon polarization, electron spin, and the ground state together with an excited state of
+an atom.
+• States it has infinitely many but rather that all possible states can be represented as a linear combination, or superposition, of
+just two states.
+• State space S is the mathematical space containing all possible valid states that the system can occupy.
+• The state space of a quantum system is modeled as a complex Hilbert space H (a complex vector space equipped with an
+inner product). Every valid state of the system is represented by a unit vector in this space, written in Dirac notation as
+• Single Qubit (d=2): A two-level quantum system (such as electron spin up/down, photon horizontal/vertical polarization, or an
+atom's ground/excited states) has a 2-dimensional complex state space .
+• Any state can be expressed as a linear combination of two orthonormal basis vectors,
+• N Qubit System (d = 2^n): When multiple quantum systems are combined, their state space grows exponentially. The state
+space of an n-qubit system is the tensor product of the individual state spaces:A Quantum Key Distribution Protocol: BB84
+1. The problem
+Cryptographic security rests on keys. Two general classes exist:
+• Public–private key pairs: a public key known to all, and a private key guarded by its owner.
+• Symmetric keys: a single shared key known to all legitimate parties and nobody else.
+BB84 establishes a symmetric key between two parties, conventionally called Alice and Bob, in the presence of an
+eavesdropper Eve.
+2. The Setup
+Alice and Bob share two public channels:
+• a bidirectional classical channel;
+• a unidirectional quantum channel, allowing Alice to send single qubits (photons) to Bob. Eve can observe both.
+The two agreed encoding bases are:3. The protocol
+• Step 1. Alice generates a random sequence of classical bits.
+• Step 2. For each bit, Alice randomly picks one of the two bases and encodes the bit in that basis. She
+sends the resulting photons to Bob over the quantum channel.
+• Step 3. Bob measures each photon, choosing a basis at random and independently of Alice.
+• Step 4. Over the classical channel, Bob confirms he received a photon for every one sent.
+• Step 5. Only then do Alice and Bob announce, over the classical channel, which bases they used —
+never the bit values.
+• Step 6. They discard every position where their bases differed. On average half the bits survive. This
+is the sifted key.
+• Step 7. They publicly compare a sample of the surviving bits to estimate the error rate. These sampled
+bits are then discarded.
+• Step 8. If the error rate is acceptably low, the remaining bits become the shared private key.Why it works: the two cases
+Bases agree. Bob measures in exactly the basis Alice encoded in, so the
+state he receives is one of his measurement basis states. He gets Alice’s
+bit with probability 1.
+Bases differ. Say Alice sent |↑⟩ (standard, bit 0) and Bob measures in the
+Hadamard basis. Then
+and likewise, for | ⟩. Bob’s result is random — it carries no information
+about Alice’s bit. Hence these positions are discarded.A Run of a ProtocolWorked Example — Deriving the 25% Error Rate
+Consider only the positions where Alice’s and Bob’s bases agree, since the other
+positions are discarded. Without Eve, Bob always gets Alice’s bit correctly.
+Case A: Eve chooses the correct basis
+𝑃(𝐴)=1/2
+• Eve measures in the same basis as Alice.
+• She gets Alice’s bit correctly.
+• The state is unchanged.
+• Bob receives the correct bit.
+P(Bob wrong∣A)=0Case B: Eve chooses the wrong basis
+𝑷 𝑩 =
+𝟏
+𝟐
+Suppose Alice sends ∣↑ۧ, but Eve measures in the Hadamard basis.
+Eve obtains:
+∣ ۧ or ∣ ൿ
+each with probability:
+1
+2
+The photon collapses to the state Eve obtains.
+If Eve forwards
+Bob measures in the standard basis:
+𝑃 ∣↑ ሻ =
+1
+2
+2
+=
+1
+2
+𝑃 ∣→ ሻ =
+1
+2
+Therefore,
+P(Bob wrong∣B)=1/2Combining the two cases:
+𝑃 Bob wrong =
+1
+2
+0 +
+1
+2
+1
+2
+𝑃 Bob wrong =
+1
+4
+= 25%
+Conclusion: Eve’s intercept–resend attack introduces a 25%
+error rate in the sifted key.Why Eve Cannot Simply Copy
+Eve’s idea:
+Eve could try to make a copy of each photon, send the original to Bob, and measure her copy
+after Alice and Bob announce their bases.
+Why does this fail?
+The No-Cloning Principle states:
+An unknown quantum state cannot be perfectly copied.
+Therefore:
+• Eve cannot create a perfect copy of an unknown photon state.
+• If she tries to copy it using the wrong basis, the copying process can disturb the original
+state.
+• This disturbance can introduce errors, allowing Alice and Bob to detect Eve.For the problems, please refer to the prescribed textbook and the
+notes provided in class.THANK YOU

@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QCE Unit 1 — Introduction &amp; Quantum Building Blocks — Exam Notes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Newsreader:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../site/guide-base.css" data-guide-base>
+<style>
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.2;font-size:.86em;margin:0 .15em}
+.fr>span:first-child{border-bottom:1px solid currentColor;padding:0 .25em 1px}.fr>span:last-child{padding:1px .25em 0}
+.rt{border-top:1px solid currentColor;padding:0 .1em}
+.mx{display:inline-grid;vertical-align:middle;gap:1px 12px;padding:2px 9px;margin:0 3px;line-height:1.4;text-align:center;border-left:1.5px solid currentColor;border-right:1.5px solid currentColor;border-radius:9px;font-size:.92em}
+sup,sub{font-size:.72em;line-height:0}
+.tw{overflow-x:auto;margin:18px 0}.tw table{margin:0}
+.qbox p:last-child,.callout p:last-child{margin-bottom:0}.callout ul{margin-bottom:0}
+.formula-block sup,.formula-block sub{line-height:0}
+@media(max-width:760px){.svg-wrap svg.wide{min-width:620px}.cover{padding:60px 20px}.cover h1{font-size:34px}}
+@media print{.sidebar,.theme-toggle,.backtotop{display:none}.qbox,.svg-wrap,.callout{break-inside:avoid}}
+
+/* override: keep case-sensitive quantum state labels in table headers */
+th{text-transform:none;font-size:13px;letter-spacing:0}
+/* override: keep formula annotations together */
+.formula-block .cm{display:inline-block}
+.formula-block .fr{margin-top:4px;margin-bottom:4px}
+.formula-block .mx{margin-top:4px;margin-bottom:4px}
+
+/* override: retain the case of symbols in worked answer headings */
+.qbox .ans-label{text-transform:none;letter-spacing:.01em;font-size:13.5px;color:var(--ink-soft)}
+.section .formula-block strong,.section .formula-block em{color:inherit}
+.kt{white-space:nowrap}
+
+</style>
+<meta name="color-scheme" content="light dark">
+<script>(function(){var m=false;try{m=matchMedia('(prefers-color-scheme: dark)').matches}catch(e){}
+document.documentElement.setAttribute('data-theme',m?'dark':'light')})();</script></head>
+<body><button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle light and dark mode"><span class="ico" id="themeIco">🌙</span><span id="themeLbl">Dark</span></button>
+<div class="shell"><nav class="sidebar"><div class="brand"><span class="eyebrow">CS236AT · Semester III</span><span class="title">Quantum Computing Essentials</span><span class="sub">Unit 1 · Introduction &amp; Quantum Building Blocks</span></div>
+<a class="navlink top-of-part" href="#index"><span class="dot"></span>Index</a><a class="navlink top-of-part" href="#syllabus"><span class="dot"></span>Syllabus map</a><div class="navgroup"><div class="part-label">Topics</div>
+<a class="navlink" href="#u1-intro"><span class="dot"></span>1.1 Basics of quantum mechanics for computing</a>
+<a class="navlink" href="#u1-math"><span class="dot"></span>1.2 Mathematical toolkit and Dirac notation</a>
+<a class="navlink" href="#u1-concepts"><span class="dot"></span>1.3 Superposition, measurement, entanglement, interference</a>
+<a class="navlink" href="#u1-qubit"><span class="dot"></span>1.4 Qubits and classical bits</a>
+<a class="navlink" href="#u1-photon"><span class="dot"></span>1.5 Photon polarization and the three-polaroid experiment</a>
+<a class="navlink" href="#u1-measure"><span class="dot"></span>1.6 Single-qubit measurement</a>
+<a class="navlink" href="#u1-state"><span class="dot"></span>1.7 State space, phase and the Bloch sphere</a>
+<a class="navlink" href="#u1-bb84"><span class="dot"></span>1.8 BB84 quantum key distribution</a>
+</div><div class="navgroup"><div class="part-label">Worked questions</div>
+<a class="navlink" href="#u1-solved"><span class="dot"></span>1.9 Unit I solved numericals</a>
+<a class="navlink" href="#u1-ex"><span class="dot"></span>1.10 Unit I notes exercises</a>
+<a class="navlink" href="#u1-text"><span class="dot"></span>1.11 Unit I textbook exercises</a>
+<a class="navlink" href="#u1-sets"><span class="dot"></span>1.12 Unit I set questions</a>
+</div><div class="navgroup"><div class="part-label">Revision</div>
+<a class="navlink" href="#revise"><span class="dot"></span>Quick revision</a>
+<a class="navlink" href="#qbank"><span class="dot"></span>Question bank</a>
+<a class="navlink" href="#nindex"><span class="dot"></span>Index of class-notes questions</a>
+</div></nav>
+<div class="main"><section class="cover section" id="index">
+<div class="kicker">Quantum Computing Essentials · CS236AT · Unit 1</div><h1>Introduction &amp; Quantum Building Blocks</h1>
+<p class="desc">Qubits, Dirac notation, polarization, the Bloch sphere, measurement and BB84.</p>
+<div class="meta"><span><b>12</b> topic sections</span><span><b>31</b> solved questions</span><span><b>6</b> diagrams</span></div>
+<div class="part-divider">Topics</div><div class="index-grid">
+<a class="index-card" style="--card-color:var(--blue)" href="#u1-intro"><span class="num">1.1</span><h3>Basics of quantum mechanics for computing</h3><p>What quantum computing is, the six physical ideas behind it, and how it compares with classical computing.</p></a>
+<a class="index-card" style="--card-color:var(--blue)" href="#u1-math"><span class="num">1.2</span><h3>Mathematical toolkit and Dirac notation</h3><p>Complex numbers, inner products, bras and kets, and the six named states used in every later unit. Covers CIE-1 Q5b.</p></a>
+<a class="index-card" style="--card-color:var(--blue)" href="#u1-concepts"><span class="num">1.3</span><h3>Superposition, measurement, entanglement, interference</h3><p>The four fundamental concepts with an example and the significance of each. This is the full answer to CIE-1 Q1 (10 marks).</p></a>
+<a class="index-card" style="--card-color:var(--blue)" href="#u1-qubit"><span class="num">1.4</span><h3>Qubits and classical bits</h3><p>Definition of a qubit, the comparison table, and why qubits are more powerful. Covers CIE-1 Q2a.</p></a>
+<a class="index-card" style="--card-color:var(--blue)" href="#u1-photon"><span class="num">1.5</span><h3>Photon polarization and the three-polaroid experiment</h3><p>Why adding a filter lets more light through, and how amplitudes explain it. Covers CIE-1 Q5a.</p></a>
+<a class="index-card" style="--card-color:var(--blue)" href="#u1-measure"><span class="num">1.6</span><h3>Single-qubit measurement</h3><p>The measurement postulate and how to measure in any basis. Covers CIE-1 Q4a.</p></a>
+<a class="index-card" style="--card-color:var(--blue)" href="#u1-state"><span class="num">1.7</span><h3>State space, phase and the Bloch sphere</h3><p>Global and relative phase, and the picture that shows every qubit state as a point. Covers CIE-1 Q2b.</p></a>
+<a class="index-card" style="--card-color:var(--blue)" href="#u1-bb84"><span class="num">1.8</span><h3>BB84 quantum key distribution</h3><p>The protocol, a worked run, the 25% error signature and how many bits to compare. Covers CIE-1 Q3a and Q3b.</p></a>
+</div><div class="part-divider">Worked questions</div><div class="index-grid">
+<a class="index-card" style="--card-color:var(--blue)" href="#u1-solved"><span class="num">1.9</span><h3>Unit I solved numericals</h3><p>Further worked problems on normalisation, bases, polaroids and BB84.</p></a>
+<a class="index-card" style="--card-color:var(--blue)" href="#u1-ex"><span class="num">1.10</span><h3>Unit I notes exercises</h3><p>The remaining exercises from the class notes, on normalisation, phase and measurement.</p></a>
+<a class="index-card" style="--card-color:var(--blue)" href="#u1-text"><span class="num">1.11</span><h3>Unit I textbook exercises</h3><p>Exercises 2.1 to 2.14 from the textbook, as set in the class notes.</p></a>
+<a class="index-card" style="--card-color:var(--blue)" href="#u1-sets"><span class="num">1.12</span><h3>Unit I set questions</h3><p>The parts of Sets A to D in the class notes that are not already solved above.</p></a>
+</div><div class="part-divider">Revision</div><div class="index-grid">
+<a class="index-card" style="--card-color:var(--ink)" href="#revise"><span class="num">R.1</span><h3>Quick revision</h3><p>Formula sheet, one-line answers and exam planning for the last evening.</p></a>
+<a class="index-card" style="--card-color:var(--ink)" href="#qbank"><span class="num">R.2</span><h3>Question bank</h3><p>CIE questions for this unit and links to their answers.</p></a>
+<a class="index-card" style="--card-color:var(--ink)" href="#nindex"><span class="num">R.3</span><h3>Index of class-notes questions</h3><p>Every exercise and set question in the class notes, with a link to its answer.</p></a>
+</div></section>
+<section class="page section" id="syllabus" style="--accent:var(--ink);--accent-soft:var(--line-soft);">
+<div class="section-head"><span class="tag">MAP</span><h1>Syllabus map</h1></div>
+<p class="section-sub">Where to find the Unit I syllabus topics in this guide.</p>
+<div class="tw"><table><tr><th>Unit</th><th>Syllabus topic</th><th>Section</th></tr>
+<tr><td rowspan="8"><strong>I</strong> (9 h)<br>Introduction; Quantum building blocks</td><td>Basics of quantum mechanics for computing</td><td><a href="#u1-intro">1.1</a>, <a href="#u1-math">1.2</a></td></tr>
+<tr><td>Qubits vs classical bits; Single quantum bits</td><td><a href="#u1-qubit">1.4</a></td></tr>
+<tr><td>Quantum entanglement; Superposition and measurement</td><td><a href="#u1-concepts">1.3</a></td></tr>
+<tr><td>Bloch sphere representation</td><td><a href="#u1-state">1.7</a></td></tr>
+<tr><td>Quantum mechanics of photon polarization</td><td><a href="#u1-photon">1.5</a></td></tr>
+<tr><td>Single qubit measurement</td><td><a href="#u1-measure">1.6</a></td></tr>
+<tr><td>A quantum key distribution protocol</td><td><a href="#u1-bb84">1.8</a></td></tr>
+<tr><td>State space of a single-qubit system</td><td><a href="#u1-state">1.7</a></td></tr>
+</table></div>
+<div class="callout clarify"><span class="label">How the sources combine, and where this guide fills gaps</span>
+<ul><li>The class notes are the main source for all five units. The slides add material to Units I, III and IV. No slides were supplied for Units II and V.</li>
+<li><strong>Entanglement</strong> is in the Unit I syllabus and in CIE-1, but the class notes define it only in Unit II. It is introduced in 1.3 and proved in 2.4.</li>
+<li><strong>Interference</strong> is asked in CIE-1 but is brief in the notes, so 1.3 adds a worked example.</li>
+<li>Errors found in the notes and slides are corrected in purple boxes next to the topic.</li>
+<li>Questions marked "Extra practice" were written for this guide. Those marked "Notes" come from your class notes. The <a href="#nindex">exercise index</a> links to the solutions for this unit. The marks on "Notes" questions are suggested, because the class notes do not give any.</li></ul></div>
+<a class="backtotop" href="#index">↑ Back to index</a></section>
+<section class="page section" id="u1-intro" style="--accent:var(--blue);--accent-soft:var(--blue-soft);">
+<div class="section-head"><span class="tag">1.1</span><h1>Basics of quantum mechanics for computing</h1></div>
+<p class="section-sub">What quantum computing is, the six physical ideas behind it, and how it compares with classical computing. <cite class="src" data-src="N1" data-p="4"></cite> <cite class="src" data-src="N1" data-p="15-16"></cite> <cite class="src" data-src="D1" data-p="3-6"></cite> <cite class="src" data-src="D1" data-p="13-14"></cite></p>
+<p>Quantum computing is a field of computer science that uses quantum mechanics to solve certain problems that become impractical for classical computers as they grow. A classical computer stores information in transistors as bits. A quantum computer stores it in the state of a quantum system (a photon, electron, ion, atom or superconducting circuit) called a <strong>qubit</strong>.</p>
+<h2>Six ideas from quantum mechanics</h2>
+<div class="tw"><table><tr><th>Idea</th><th>Meaning</th><th>Why computing cares</th></tr>
+<tr><td>Quantization</td><td>Energy, spin and polarization take discrete values</td><td>Two-level systems make natural bits</td></tr>
+<tr><td>Wave-particle duality</td><td>Photons and electrons behave as waves or particles depending on the experiment</td><td>Amplitudes behave like waves</td></tr>
+<tr><td>Superposition</td><td>A state can be a linear combination of basis states until measured</td><td>n qubits are described by 2<sup>n</sup> amplitudes</td></tr>
+<tr><td>Uncertainty principle</td><td>Some pairs of properties cannot both be known exactly</td><td>Measuring in one basis erases information about another, which is what protects BB84</td></tr>
+<tr><td>Interference</td><td>Amplitudes add and can cancel</td><td>Algorithms cancel wrong answers and reinforce right ones</td></tr>
+<tr><td>Entanglement</td><td>Joint states that cannot be split into independent parts</td><td>Resource for teleportation, dense coding and E91</td></tr>
+</table></div>
+<h2>Classical and quantum computing compared</h2>
+<div class="tw"><table><tr><th>Aspect</th><th>Classical</th><th>Quantum</th></tr>
+<tr><td>Unit</td><td>Bit: 0 or 1</td><td>Qubit: a<span class="kt">|0⟩</span> + b<span class="kt">|1⟩</span></td></tr>
+<tr><td>n units together</td><td>One of 2<sup>n</sup> strings at a time</td><td>A superposition over all 2<sup>n</sup> basis states</td></tr>
+<tr><td>Operations</td><td>Boolean gates, often irreversible</td><td>Unitary gates, always reversible</td></tr>
+<tr><td>Speed</td><td>Fast for everyday tasks</td><td>Large speed-ups for certain specialised problems only</td></tr>
+<tr><td>Reliability</td><td>Stable</td><td>Sensitive to noise, needs error correction</td></tr>
+<tr><td>Hardware</td><td>Mature and easy to deploy</td><td>Experimental, often needs extreme cooling or isolation</td></tr>
+<tr><td>Uses</td><td>Databases, web, general computing</td><td>Quantum simulation, cryptography, optimisation, chemistry</td></tr>
+</table></div>
+<div class="callout clarify"><span class="label">Correction to the slides</span>
+<p>Slide 5 of the Unit I deck repeats the classical entry ("Mature, practical and relatively easy to deploy") in the quantum column for hardware. That is a copy-paste slip. Quantum hardware is still experimental, as Unit V explains.</p>
+</div>
+<h2>Types of physical qubit</h2>
+<ul>
+<li><strong>Superconducting:</strong> fast gates and fine control, but must run near absolute zero.</li>
+<li><strong>Trapped ion:</strong> long coherence time and high-fidelity measurement, but slower gates.</li>
+<li><strong>Quantum dot:</strong> a single electron held in a semiconductor. Promising for scaling with existing chip technology.</li>
+<li><strong>Photon:</strong> travels long distances in optical fibre, so it suits communication and cryptography.</li>
+</ul>
+<p><strong>Applications:</strong> simulating molecules and materials, drug discovery, cryptography and security, and selected machine-learning tasks. Unit V assesses how realistic each one is.</p>
+<a class="backtotop" href="#index">↑ Back to index</a></section>
+<section class="page section" id="u1-math" style="--accent:var(--blue);--accent-soft:var(--blue-soft);">
+<div class="section-head"><span class="tag">1.2</span><h1>Mathematical toolkit and Dirac notation</h1></div>
+<p class="section-sub">Complex numbers, inner products, bras and kets, and the six named states used in every later unit. Covers CIE-1 Q5b. <cite class="src" data-src="N1" data-p="5-11"></cite> <cite class="src" data-src="D1" data-p="8-12"></cite> <cite class="src" data-src="D1" data-p="15"></cite></p>
+<h2>Complex numbers</h2>
+<p>For z = a + ib, the <strong>conjugate</strong> is z̄ = a − ib and the <strong>modulus</strong> is |z| = √<span class="rt">a² + b²</span>, so |z|² = z z̄. This is always real and non-negative, which is how complex amplitudes give real probabilities.</p>
+<div class="formula-block">Euler:   e<sup>iφ</sup> = cos φ + i sin φ        |e<sup>iφ</sup>| = 1 for every real φ
+Values:  e<sup>0</sup> = 1    e<sup>iπ/2</sup> = i    e<sup>iπ</sup> = −1    e<sup>3iπ/2</sup> = −i</div>
+<p>A factor e<sup>iφ</sup> changes only the <em>phase</em> of a number, never its size.</p>
+<h2>Vectors, inner product and Dirac notation</h2>
+<p>A <strong>ket</strong> <span class="kt">|v⟩</span> is a column vector. The <strong>bra</strong> ⟨v| is its conjugate transpose, a row vector. A bra times a ket is the <strong>inner product</strong> (bracket), a single complex number:</p>
+<div class="formula-block">|a⟩ = <span class="mx" style="grid-template-columns:repeat(1,auto)"><span>a<sub>1</sub></span><span>a<sub>2</sub></span></span>     ⟨a| = <span class="mx" style="grid-template-columns:repeat(2,auto)"><span>ā<sub>1</sub></span><span>ā<sub>2</sub></span></span>     ⟨a|b⟩ = ā<sub>1</sub>b<sub>1</sub> + ā<sub>2</sub>b<sub>2</sub>   <span class="cm">conjugate the LEFT vector</span></div>
+<ul>
+<li><strong>Norm:</strong> ‖v‖ = √<span class="rt">⟨v<span class="kt">|v⟩</span></span>. A unit vector has norm 1.</li>
+<li><strong>Orthogonal:</strong> ⟨v<span class="kt">|w⟩</span> = 0.</li>
+<li><strong>Orthonormal basis:</strong> every vector has length 1 and different vectors are orthogonal, written ⟨β<sub>i</sub><span class="kt">|β<sub>j</sub>⟩</span> = δ<sub>ij</sub>. In this subject "basis" always means orthonormal basis.</li>
+<li><strong>Conjugate symmetry:</strong> ⟨b<span class="kt">|a⟩</span> is the conjugate of ⟨a<span class="kt">|b⟩</span>.</li>
+</ul>
+<p>Dirac notation does not depend on a chosen basis or ordering, so it is better for reasoning. Matrices are better for computing specific numbers.</p>
+<h2>The six states to know by name</h2>
+<div class="tw"><table><tr><th>State</th><th>Expansion</th><th>Basis it belongs to</th></tr>
+<tr><td><span class="kt">|0⟩</span>, <span class="kt">|1⟩</span></td><td><span class="mx" style="grid-template-columns:repeat(1,auto)"><span>1</span><span>0</span></span> and <span class="mx" style="grid-template-columns:repeat(1,auto)"><span>0</span><span>1</span></span></td><td>Standard (computational)</td></tr>
+<tr><td><span class="kt">|+⟩</span>, <span class="kt">|−⟩</span></td><td><span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(<span class="kt">|0⟩</span> + <span class="kt">|1⟩</span>) and <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(<span class="kt">|0⟩</span> − <span class="kt">|1⟩</span>)</td><td>Hadamard</td></tr>
+<tr><td><span class="kt">|i⟩</span>, <span class="kt">|−i⟩</span></td><td><span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(<span class="kt">|0⟩</span> + i<span class="kt">|1⟩</span>) and <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(<span class="kt">|0⟩</span> − i<span class="kt">|1⟩</span>)</td><td>Circular (Y basis)</td></tr>
+</table></div>
+<p>Useful inverses: <span class="kt">|0⟩</span> = <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(<span class="kt">|+⟩</span> + <span class="kt">|−⟩</span>) and <span class="kt">|1⟩</span> = <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(<span class="kt">|+⟩</span> − <span class="kt">|−⟩</span>).</p>
+<div class="callout key"><span class="label">The most useful fact in the course</span>
+<p>⟨β<span class="kt">|v⟩</span> is the amplitude of <span class="kt">|v⟩</span> along <span class="kt">|β⟩</span>, so |⟨β<span class="kt">|v⟩</span>|² is the probability of getting outcome β. Almost every measurement question is one bracket, then one squared modulus.</p>
+</div>
+<div class="qbox" id="cie-1-q5b"><div class="qmeta"><span class="qsrc">CIE-1 Q5b</span><span class="marks">4 marks</span></div><div class="qtext">Define the inner product for two qubit states. Using column vectors, evaluate ⟨0|0⟩, ⟨1|1⟩, ⟨0|1⟩ and ⟨1|0⟩.</div><div class="ans-label">Answer</div>
+<p>For <span class="kt">|ψ⟩</span> = a<span class="kt">|0⟩</span> + b<span class="kt">|1⟩</span> and <span class="kt">|φ⟩</span> = c<span class="kt">|0⟩</span> + d<span class="kt">|1⟩</span>, the inner product is the conjugate transpose of the first times the second: ⟨ψ<span class="kt">|φ⟩</span> = āc + b̄d. When both are the same state, ⟨ψ<span class="kt">|ψ⟩</span> = |a|² + |b|² = 1 for any valid qubit.</p>
+<div class="formula-block">⟨0|0⟩ = <span class="mx" style="grid-template-columns:repeat(2,auto)"><span>1</span><span>0</span></span><span class="mx" style="grid-template-columns:repeat(1,auto)"><span>1</span><span>0</span></span> = 1        ⟨1|1⟩ = <span class="mx" style="grid-template-columns:repeat(2,auto)"><span>0</span><span>1</span></span><span class="mx" style="grid-template-columns:repeat(1,auto)"><span>0</span><span>1</span></span> = 1
+⟨0|1⟩ = <span class="mx" style="grid-template-columns:repeat(2,auto)"><span>1</span><span>0</span></span><span class="mx" style="grid-template-columns:repeat(1,auto)"><span>0</span><span>1</span></span> = 0        ⟨1|0⟩ = <span class="mx" style="grid-template-columns:repeat(2,auto)"><span>0</span><span>1</span></span><span class="mx" style="grid-template-columns:repeat(1,auto)"><span>1</span><span>0</span></span> = 0</div>
+<p>Each state has unit length and the two are orthogonal, so {<span class="kt">|0⟩</span>, <span class="kt">|1⟩</span>} is an orthonormal basis: ⟨i<span class="kt">|j⟩</span> = δ<sub>ij</sub>.</p>
+</div>
+<div class="callout"><span class="label">About the wording of this question</span>
+<p>The paper prints ⟨ψ<span class="kt">|ψ⟩</span> "for two qubit states". Give the general form ⟨ψ<span class="kt">|φ⟩</span> first, then state the special case ⟨ψ<span class="kt">|ψ⟩</span> = 1.</p>
+</div>
+<div class="callout"><span class="label">Common mistakes</span>
+<ul>
+<li>Forgetting to conjugate. For <span class="mx" style="grid-template-columns:repeat(1,auto)"><span>1</span><span>i</span></span>, the squared norm is 1·1 + (−i)(i) = 2, not 1 + i² = 0.</li>
+<li>Writing |i|² = −1. Modulus squared is z z̄, so |i|² = 1.</li>
+</ul>
+</div>
+<a class="backtotop" href="#index">↑ Back to index</a></section>
+<section class="page section" id="u1-concepts" style="--accent:var(--blue);--accent-soft:var(--blue-soft);">
+<div class="section-head"><span class="tag">1.3</span><h1>Superposition, measurement, entanglement, interference</h1></div>
+<p class="section-sub">The four fundamental concepts with an example and the significance of each. This is the full answer to CIE-1 Q1 (10 marks). <cite class="src" data-src="N1" data-p="15-17"></cite> <cite class="src" data-src="N1" data-p="35-36"></cite> <cite class="src" data-src="D1" data-p="19-21"></cite></p>
+<h2>1. Superposition</h2>
+<p><strong>Definition.</strong> A quantum system can be in a linear combination of its basis states. For a qubit, <span class="kt">|ψ⟩</span> = a<span class="kt">|0⟩</span> + b<span class="kt">|1⟩</span> with complex amplitudes satisfying |a|² + |b|² = 1.</p>
+<p><strong>Example.</strong> <span class="kt">|+⟩</span> = <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(<span class="kt">|0⟩</span> + <span class="kt">|1⟩</span>) contains both basis states with equal weight. A photon polarized at 45° is in exactly this state.</p>
+<p><strong>Significance.</strong> n qubits can hold a superposition of all 2<sup>n</sup> basis states, so one gate acts on every term at once. Applying H to each of n qubits in <span class="kt">|0…0⟩</span> creates all 2<sup>n</sup> terms with only n gates.</p>
+<div class="callout key"><span class="label">Two points to include</span>
+<p><strong>Superposition is basis-dependent.</strong> <span class="kt">|+⟩</span> is a superposition in the standard basis but a plain basis vector in the Hadamard basis. <strong>Superposition is not a random mixture.</strong> A coin-flip mixture of <span class="kt">|0⟩</span> and <span class="kt">|1⟩</span> gives + with probability ½ in the Hadamard basis. The state <span class="kt">|+⟩</span> gives + with certainty. The two can be told apart by experiment.</p>
+</div>
+<h2>2. Measurement</h2>
+<p><strong>Definition.</strong> Measurement extracts a classical result from a quantum state. Measuring a<span class="kt">|0⟩</span> + b<span class="kt">|1⟩</span> in the standard basis returns 0 with probability |a|² or 1 with probability |b|² (<strong>Born's rule</strong>), and the state <strong>collapses</strong> to the result.</p>
+<p><strong>Example.</strong> For <span class="kt">|ψ⟩</span> = √<span class="rt">0.8</span><span class="kt">|0⟩</span> + √<span class="rt">0.2</span><span class="kt">|1⟩</span>, P(0) = 0.8 and P(1) = 0.2. Out of 100 identically prepared qubits, about 80 give 0 and 20 give 1.</p>
+<p><strong>Significance.</strong> It is the only way to read out an answer, it is irreversible, and it gives at most one classical bit per qubit. Collapse also reveals eavesdroppers in quantum cryptography.</p>
+<h2>3. Entanglement</h2>
+<p><strong>Definition.</strong> A multi-qubit state is entangled if it cannot be written as a tensor product of individual qubit states.</p>
+<p><strong>Example.</strong> The Bell state <span class="kt">|Φ<sup>+</sup>⟩</span> = <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(<span class="kt">|00⟩</span> + <span class="kt">|11⟩</span>). Each qubit alone gives a random bit, but the two results always match. Section <a href="../unit-2/#u2-ent">2.4</a> proves it cannot be factored.</p>
+<p><strong>Significance.</strong> It gives correlations with no classical counterpart and is the resource behind teleportation, dense coding and the E91 protocol. A single qubit cannot be entangled.</p>
+<h2>4. Interference</h2>
+<p><strong>Definition.</strong> Amplitudes, unlike probabilities, can be negative or complex. When two computational paths lead to the same outcome their amplitudes add: with the same sign they reinforce (constructive, A + A = 2A) and with opposite signs they cancel (destructive, A + (−A) = 0).</p>
+<p><strong>Example.</strong> Apply H twice to <span class="kt">|0⟩</span>:</p>
+<div class="formula-block">H|0⟩ = <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(|0⟩ + |1⟩)
+H again = <span class="fr"><span>1</span><span>2</span></span>[(|0⟩ + |1⟩) + (|0⟩ − |1⟩)] = <span class="fr"><span>1</span><span>2</span></span>[2|0⟩ + 0|1⟩] = |0⟩
+<span class="cm">the two |1⟩ paths cancel, the two |0⟩ paths reinforce</span></div>
+<div class="svg-wrap" id="fig-interf"><svg viewBox="0 0 640 250" width="640" class="wide" role="img">
+<defs><marker id="ai" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#5B6169"/></marker></defs>
+<g font-family="JetBrains Mono, monospace" font-size="15" text-anchor="middle">
+<g fill="#E8EFF8" stroke="#1D4E89" stroke-width="1.5"><rect x="30" y="105" width="70" height="40" rx="8"/><rect x="250" y="45" width="70" height="40" rx="8"/><rect x="250" y="165" width="70" height="40" rx="8"/></g>
+<rect x="480" y="45" width="130" height="40" rx="8" fill="#E4F3F0" stroke="#12796F" stroke-width="1.5"/><rect x="480" y="165" width="130" height="40" rx="8" fill="#F6E9F0" stroke="#93316B" stroke-width="1.5"/>
+<g fill="#1C1E21"><text x="65" y="130">|0⟩</text><text x="285" y="70">|0⟩</text><text x="285" y="190">|1⟩</text><text x="545" y="70">|0⟩ : 1</text><text x="545" y="190">|1⟩ : 0</text></g>
+<g stroke="#5B6169" stroke-width="1.6"><line x1="102" y1="118" x2="246" y2="68" marker-end="url(#ai)"/><line x1="102" y1="132" x2="246" y2="182" marker-end="url(#ai)"/><line x1="322" y1="62" x2="476" y2="62" marker-end="url(#ai)"/><line x1="322" y1="72" x2="476" y2="176" marker-end="url(#ai)"/><line x1="322" y1="178" x2="476" y2="74" marker-end="url(#ai)"/><line x1="322" y1="190" x2="476" y2="190" marker-end="url(#ai)"/></g>
+<g font-size="14" font-family="Inter, sans-serif" fill="#5B6169"><text x="165" y="80">1/√2</text><text x="165" y="178">1/√2</text><text x="400" y="52">+½</text><text x="362" y="92">+½</text><text x="362" y="166">+½</text><text x="400" y="210">−½</text></g>
+<g font-size="12" font-family="Inter, sans-serif"><text x="545" y="32" fill="#12796F">½ + ½ (constructive)</text><text x="545" y="228" fill="#93316B">½ − ½ (destructive)</text></g></g>
+</svg><div class="cap">Fig 1. Interference in H followed by H. Two paths lead to each output; the paths into |1⟩ cancel.</div></div>
+<p><strong>Significance.</strong> Measuring a superposition of all answers just returns a random one. Quantum algorithms work by arranging phases so that wrong answers cancel and the right answer is left with high probability.</p>
+<a class="backtotop" href="#index">↑ Back to index</a></section>
+<section class="page section" id="u1-qubit" style="--accent:var(--blue);--accent-soft:var(--blue-soft);">
+<div class="section-head"><span class="tag">1.4</span><h1>Qubits and classical bits</h1></div>
+<p class="section-sub">Definition of a qubit, the comparison table, and why qubits are more powerful. Covers CIE-1 Q2a. <cite class="src" data-src="N1" data-p="15-16"></cite> <cite class="src" data-src="D1" data-p="7"></cite> <cite class="src" data-src="D1" data-p="13-14"></cite></p>
+<p><strong>Definition.</strong> A qubit is a quantum system whose state space is a two-dimensional complex vector space with two distinguished orthonormal states <span class="kt">|0⟩</span> and <span class="kt">|1⟩</span>. Its state is a unit vector <span class="kt">|ψ⟩</span> = a<span class="kt">|0⟩</span> + b<span class="kt">|1⟩</span>, with a, b ∈ ℂ and |a|² + |b|² = 1.</p>
+<div class="tw"><table><tr><th>Property</th><th>Classical bit</th><th>Qubit</th></tr>
+<tr><td>Possible values</td><td>Exactly two: 0, 1</td><td>Infinitely many unit vectors in ℂ²</td></tr>
+<tr><td>State description</td><td>One definite value</td><td>Two complex probability amplitudes</td></tr>
+<tr><td>Reading</td><td>Non-destructive and repeatable</td><td>Collapses the state to the outcome</td></tr>
+<tr><td>Result of reading</td><td>Deterministic</td><td>Probabilistic, unless already a basis state</td></tr>
+<tr><td>Copying</td><td>Free</td><td>Impossible for an unknown state (no-cloning)</td></tr>
+<tr><td>Information obtained</td><td>1 bit</td><td>At most 1 bit</td></tr>
+<tr><td>n units</td><td>One of 2<sup>n</sup> values</td><td>2<sup>n</sup> amplitudes for the joint state</td></tr>
+<tr><td>Operations</td><td>Boolean gates, often irreversible</td><td>Unitary gates, always reversible</td></tr>
+<tr><td>Physical form</td><td>Voltage levels</td><td>Photon polarization, electron spin, ions, superconducting circuits</td></tr>
+</table></div>
+<h2>Why qubits are more powerful</h2>
+<ol class="steps">
+<li><strong>Superposition.</strong> A register of n qubits is described by 2<sup>n</sup> amplitudes at once, and a gate transforms all of them together. Describing 30 qubits classically already takes 2<sup>30</sup> ≈ 10⁹ complex numbers.</li>
+<li><strong>Interference.</strong> Phases let an algorithm cancel wrong answers. A probabilistic classical bit has no phase and cannot do this.</li>
+<li><strong>Entanglement.</strong> Joint states exist that no set of independent bits can reproduce.</li>
+</ol>
+<div class="callout key"><span class="label">State the limit as well</span>
+<p>The power is not in storage. One qubit still yields at most one classical bit, because (1) information comes only from measurement, (2) a measurement has two outcomes, (3) it destroys the state, and (4) no-cloning prevents making copies first. The advantage comes from what is done to the superposition <em>before</em> measuring.</p>
+</div>
+<div class="callout"><span class="label">Common mistake</span>
+<p>"Two-state system" does not mean the qubit has two possible states. It has infinitely many. The name means every state is a combination of two basis states. A system with three basis states is a <strong>qutrit</strong>, and with n, a <strong>qudit</strong>.</p>
+</div>
+<a class="backtotop" href="#index">↑ Back to index</a></section>
+<section class="page section" id="u1-photon" style="--accent:var(--blue);--accent-soft:var(--blue-soft);">
+<div class="section-head"><span class="tag">1.5</span><h1>Photon polarization and the three-polaroid experiment</h1></div>
+<p class="section-sub">Why adding a filter lets more light through, and how amplitudes explain it. Covers CIE-1 Q5a. <cite class="src" data-src="N1" data-p="12-14"></cite> <cite class="src" data-src="D1" data-p="16-18"></cite></p>
+<h2>The experiment</h2>
+<ol class="steps">
+<li><strong>Polaroid A (horizontal).</strong> Randomly polarized light passes through A and the intensity falls to half.</li>
+<li><strong>Add C (vertical).</strong> No light reaches the screen.</li>
+<li><strong>Insert B at 45° between A and C.</strong> Light reaches the screen again, although an extra obstacle was added.</li>
+</ol>
+<div class="svg-wrap" id="fig-polar"><svg viewBox="0 0 680 270" width="680" class="wide" role="img">
+<defs><marker id="ap" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#A66A0D"/></marker></defs>
+<g font-family="Inter, sans-serif" font-size="13" text-anchor="middle">
+<g stroke="#A66A0D" stroke-width="2.4"><line x1="72" y1="70" x2="168" y2="70" marker-end="url(#ap)"/><line x1="192" y1="70" x2="428" y2="70" marker-end="url(#ap)"/><line x1="72" y1="200" x2="168" y2="200" marker-end="url(#ap)"/><line x1="192" y1="200" x2="298" y2="200" marker-end="url(#ap)"/><line x1="322" y1="200" x2="428" y2="200" marker-end="url(#ap)"/><line x1="452" y1="200" x2="566" y2="200" marker-end="url(#ap)"/></g>
+<line x1="452" y1="70" x2="566" y2="70" stroke="#5B6169" stroke-width="1.6" stroke-dasharray="5 5"/>
+<circle cx="50" cy="70" r="17" fill="#F7EEDD" stroke="#A66A0D" stroke-width="2"/><circle cx="50" cy="200" r="17" fill="#F7EEDD" stroke="#A66A0D" stroke-width="2"/>
+<g fill="#E8EFF8" stroke="#1D4E89" stroke-width="1.6"><rect x="170" y="38" width="20" height="64" rx="4"/><rect x="430" y="38" width="20" height="64" rx="4"/><rect x="170" y="168" width="20" height="64" rx="4"/><rect x="430" y="168" width="20" height="64" rx="4"/></g>
+<rect x="300" y="168" width="20" height="64" rx="4" fill="#F6E9F0" stroke="#93316B" stroke-width="1.6"/>
+<rect x="570" y="45" width="90" height="50" rx="8" fill="#E4E0D3" stroke="#5B6169"/><rect x="570" y="175" width="90" height="50" rx="8" fill="#E4F3F0" stroke="#12796F"/>
+<g fill="#1C1E21"><text x="615" y="75">Dark</text><text x="615" y="205" font-weight="600">I₀/8</text><text x="120" y="58">I₀</text><text x="310" y="58">I₀/2</text><text x="508" y="58">0</text><text x="120" y="188">I₀</text><text x="245" y="188">I₀/2</text><text x="375" y="188">I₀/4</text><text x="508" y="188">I₀/8</text></g>
+<g fill="#5B6169" font-size="12"><text x="180" y="122">A: 0°</text><text x="440" y="122">C: 90°</text><text x="180" y="252">A: 0°</text><text x="310" y="252">B: 45°</text><text x="440" y="252">C: 90°</text></g></g>
+</svg><div class="cap">Fig 2. Intensity after each polaroid, starting from unpolarized light of intensity I₀.</div></div>
+<h2>Why the classical "sieve" picture fails</h2>
+<p>If polaroids only selected photons that already had the right property, the photons surviving {A, B, C} would be a subset of those surviving {A, C}. That set is empty, so nothing could get through. Light does get through, so the polaroid must <em>change</em> the photons.</p>
+<h2>The quantum explanation</h2>
+<p><strong>State.</strong> A photon's polarization is a unit vector <span class="kt">|v⟩</span> = a<span class="kt">|↑⟩</span> + b<span class="kt">|→⟩</span> with |a|² + |b|² = 1.</p>
+<p><strong>Interaction.</strong> At a polaroid with axis <span class="kt">|↑⟩</span> the photon passes with probability |a|² and is absorbed with probability |b|². If it passes, its state becomes <span class="kt">|↑⟩</span>. The polaroid does not filter the photon, it <em>re-prepares</em> it.</p>
+<div class="formula-block">After A:            state |→⟩
+A then C:           ⟨↑|→⟩ = 0, so P = 0   <span class="cm">dark</span>
+Rewrite in 45°:     |→⟩ = <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>|↗&#xFE0E;⟩ − <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>|↖&#xFE0E;⟩       P(pass B) = <span class="fr"><span>1</span><span>2</span></span>, state becomes |↗&#xFE0E;⟩
+Rewrite again:      |↗&#xFE0E;⟩ = <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>|↑⟩ + <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>|→⟩       P(pass C) = <span class="fr"><span>1</span><span>2</span></span>
+Total after A:      <span class="fr"><span>1</span><span>2</span></span> × <span class="fr"><span>1</span><span>2</span></span> = <span class="fr"><span>1</span><span>4</span></span>        From the lamp:  <span class="fr"><span>1</span><span>2</span></span> × <span class="fr"><span>1</span><span>4</span></span> = 1/8</div>
+<p><strong>General angle.</strong> With B at angle θ to A, P(pass B) = cos²θ and P(pass C) = sin²θ, so</p>
+<div class="formula-block">fraction of photons leaving A       = cos²θ sin²θ = <span class="fr"><span>1</span><span>4</span></span> sin²2θ   <span class="cm">maximum <span class="fr"><span>1</span><span>4</span></span> at 45°</span>
+fraction of photons from the lamp   = <span class="fr"><span>1</span><span>8</span></span> sin²2θ   <span class="cm">maximum <span class="fr"><span>1</span><span>8</span></span> at 45°</span></div>
+<div class="callout key"><span class="label">State which population you mean</span>
+<p>¼ and ⅛ are both correct. ¼ counts photons that have already passed A. ⅛ counts all photons emitted. Say which one you are using.</p>
+</div>
+<div class="callout clarify"><span class="label">Two labelling conventions in your material</span>
+<p>The class notes and BB84 use <span class="kt">|↑⟩</span> for bit 0 and <span class="kt">|→⟩</span> for bit 1. The slides use <span class="kt">|H⟩</span> = <span class="kt">|0⟩</span> and <span class="kt">|V⟩</span> = <span class="kt">|1⟩</span>, with <span class="kt">|D⟩</span> (45°) = <span class="kt">|+⟩</span>, <span class="kt">|A⟩</span> (135°) = <span class="kt">|−⟩</span> and circular light = (<span class="kt">|0⟩</span> ± i<span class="kt">|1⟩</span>)/√2. The physics is identical. Pick one and define it at the start of your answer.</p>
+</div>
+<a class="backtotop" href="#index">↑ Back to index</a></section>
+<section class="page section" id="u1-measure" style="--accent:var(--blue);--accent-soft:var(--blue-soft);">
+<div class="section-head"><span class="tag">1.6</span><h1>Single-qubit measurement</h1></div>
+<p class="section-sub">The measurement postulate and how to measure in any basis. Covers CIE-1 Q4a. <cite class="src" data-src="N1" data-p="17-21"></cite> <cite class="src" data-src="D1" data-p="20-21"></cite> <cite class="src" data-src="D1" data-p="26"></cite></p>
+<div class="callout key"><span class="label">Measurement postulate for a single qubit</span>
+<p>Every device that measures a qubit has an associated orthonormal basis {<span class="kt">|u⟩</span>, <span class="kt">|u<sup>⊥</sup>⟩</span>}. Given <span class="kt">|ψ⟩</span> = a<span class="kt">|u⟩</span> + b<span class="kt">|u<sup>⊥</sup>⟩</span>, the measurement: (i) returns <span class="kt">|u⟩</span> with probability |a|² or <span class="kt">|u<sup>⊥</sup>⟩</span> with probability |b|², and (ii) leaves the qubit in the state that was returned (collapse).</p>
+</div>
+<div class="svg-wrap" id="fig-meas"><svg viewBox="0 0 660 190" width="660" class="wide" role="img">
+<defs><marker id="am" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#5B6169"/></marker></defs>
+<g font-family="Inter, sans-serif" font-size="13.5" text-anchor="middle" fill="#1C1E21">
+<rect x="15" y="70" width="150" height="50" rx="8" fill="#E8EFF8" stroke="#1D4E89" stroke-width="1.5"/><text x="90" y="100">a|u⟩ + b|u⊥⟩</text>
+<rect x="220" y="70" width="140" height="50" rx="8" fill="#F7EEDD" stroke="#A66A0D" stroke-width="1.5"/><text x="290" y="91">Measure in</text><text x="290" y="109">{|u⟩, |u⊥⟩}</text>
+<rect x="450" y="20" width="195" height="54" rx="8" fill="#FFFFFF" stroke="#1D4E89" stroke-width="1.5"/><text x="547" y="42">Outcome u: P = |a|²</text><text x="547" y="62">state becomes |u⟩</text>
+<rect x="450" y="116" width="195" height="54" rx="8" fill="#FFFFFF" stroke="#1D4E89" stroke-width="1.5"/><text x="547" y="138">Outcome u⊥: P = |b|²</text><text x="547" y="158">state becomes |u⊥⟩</text>
+<g stroke="#5B6169" stroke-width="1.6"><line x1="167" y1="95" x2="216" y2="95" marker-end="url(#am)"/><line x1="362" y1="88" x2="446" y2="50" marker-end="url(#am)"/><line x1="362" y1="102" x2="446" y2="140" marker-end="url(#am)"/></g></g>
+</svg><div class="cap">Fig 3. Measuring a qubit in the basis {|u⟩, |u⊥⟩}.</div></div>
+<ul>
+<li>This is a <strong>postulate</strong>: it is accepted because experiments confirm it, not derived.</li>
+<li>"Measure" means nothing without a basis. If none is stated, use {<span class="kt">|0⟩</span>, <span class="kt">|1⟩</span>}.</li>
+<li><strong>Repeatable:</strong> measuring again in the same basis gives the same result with probability 1.</li>
+<li><strong>Irreversible:</strong> the original amplitudes are lost.</li>
+</ul>
+<p><strong>Method for any basis {<span class="kt">|u⟩</span>, <span class="kt">|w⟩</span>}:</strong> compute ⟨u<span class="kt">|ψ⟩</span> and ⟨w<span class="kt">|ψ⟩</span>, square the moduli, and check that they add to 1. For the Hadamard basis this gives P(±) = ½|a ± b|².</p>
+<div class="qbox" id="cie-1-q4a"><div class="qmeta"><span class="qsrc">CIE-1 Q4a</span><span class="marks">6 marks</span></div><div class="qtext">State the measurement postulate. For |ψ⟩ = ½|0⟩ + (√3/2)|1⟩, find the outcomes and probabilities in (i) the standard basis and (ii) the Hadamard basis.</div><div class="ans-label">Answer</div><div>
+<div class="ans-label">Postulate</div>
+<p>Any device that measures a two-state system has an associated orthonormal basis {<span class="kt">|u⟩</span>, <span class="kt">|u<sup>⊥</sup>⟩</span>}. If the qubit is in <span class="kt">|ψ⟩</span> = a<span class="kt">|u⟩</span> + b<span class="kt">|u<sup>⊥</sup>⟩</span>, the device returns <span class="kt">|u⟩</span> with probability |a|² or <span class="kt">|u<sup>⊥</sup>⟩</span> with probability |b|². The qubit is then left in the state that was returned. The original amplitudes are lost.</p>
+<p>To use it, write the state in the measurement basis and square the moduli of the coefficients. Here |½|² + |√3/2|² = ¼ + ¾ = 1, so the state is valid.</p>
+<div class="ans-label">(i) Standard basis {|0⟩, |1⟩}</div>
+<p>The state is already written in this basis, so the amplitudes can be read off directly.</p>
+<div class="formula-block">P(0) = |<span class="fr"><span>1</span><span>2</span></span>|² = <span class="fr"><span>1</span><span>4</span></span> = 0.25          state after: |0⟩
+P(1) = |√3/2|² = <span class="fr"><span>3</span><span>4</span></span> = 0.75       state after: |1⟩</div>
+<div class="ans-label">(ii) Hadamard basis {|+⟩, |−⟩}</div>
+<p>The state is not written in this basis, so find its component along each basis vector with an inner product.</p>
+<div class="formula-block">⟨+|ψ⟩ = <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(<span class="fr"><span>1</span><span>2</span></span> + <span class="fr"><span>√3</span><span>2</span></span>) = <span class="fr"><span>1 + √3</span><span>2√2</span></span>        ⟨−|ψ⟩ = <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(<span class="fr"><span>1</span><span>2</span></span> − <span class="fr"><span>√3</span><span>2</span></span>) = <span class="fr"><span>1 − √3</span><span>2√2</span></span>
+
+P(+) = <span class="fr"><span>(1 + √3)²</span><span>8</span></span> = <span class="fr"><span>2 + √3</span><span>4</span></span> ≈ 0.933      state after: |+⟩
+P(−) = <span class="fr"><span>(1 − √3)²</span><span>8</span></span> = <span class="fr"><span>2 − √3</span><span>4</span></span> ≈ 0.067      state after: |−⟩
+Check: 0.933 + 0.067 = 1</div>
+<p><strong>Conclusion.</strong> The same state gives a 25/75 split in one basis and about a 93/7 split in the other. A probability therefore means nothing until the measurement basis is stated.</p>
+</div></div>
+<div class="callout key"><span class="label">Mutually unbiased bases</span>
+<p>A basis state of any one of {<span class="kt">|0⟩</span>, <span class="kt">|1⟩</span>}, {<span class="kt">|+⟩</span>, <span class="kt">|−⟩</span>}, {<span class="kt">|i⟩</span>, <span class="kt">|−i⟩</span>} gives ½ and ½ when measured in either of the other two. BB84 relies on this.</p>
+</div>
+<a class="backtotop" href="#index">↑ Back to index</a></section>
+<section class="page section" id="u1-state" style="--accent:var(--blue);--accent-soft:var(--blue-soft);">
+<div class="section-head"><span class="tag">1.7</span><h1>State space, phase and the Bloch sphere</h1></div>
+<p class="section-sub">Global and relative phase, and the picture that shows every qubit state as a point. Covers CIE-1 Q2b. <cite class="src" data-src="N1" data-p="22-30"></cite> <cite class="src" data-src="D1" data-p="22-24"></cite></p>
+<h2>State space</h2>
+<p>The state space of a system is the set of all states it can occupy, modelled as a complex vector space with an inner product (a Hilbert space). For one qubit it is ℂ², restricted to unit vectors, with vectors differing by a global phase treated as the same state.</p>
+<h2>Global and relative phase</h2>
+<div class="tw"><table><tr><th></th><th>Global phase</th><th>Relative phase</th></tr>
+<tr><td>Form</td><td>e<sup>iγ</sup>(a<span class="kt">|0⟩</span> + b<span class="kt">|1⟩</span>): multiplies everything</td><td>a<span class="kt">|0⟩</span> + e<sup>iφ</sup>b<span class="kt">|1⟩</span>: multiplies one term</td></tr>
+<tr><td>Physical effect</td><td>None</td><td>Real: a different state</td></tr>
+<tr><td>Example</td><td>−<span class="kt">|0⟩</span> is the same state as <span class="kt">|0⟩</span></td><td><span class="kt">|+⟩</span> and <span class="kt">|−⟩</span> are orthogonal states</td></tr>
+</table></div>
+<p><strong>Why global phase is invisible.</strong> For any basis state <span class="kt">|β⟩</span>, |⟨β<span class="kt">|e<sup>iγ</sup>ψ⟩</span>|² = |e<sup>iγ</sup>|²|⟨β<span class="kt">|ψ⟩</span>|² = |⟨β<span class="kt">|ψ⟩</span>|².</p>
+<p><strong>Test for "same state?"</strong> Try to find one constant c of modulus 1 that turns the first vector into the second. If the <span class="kt">|0⟩</span> and <span class="kt">|1⟩</span> terms need different constants, the states are different.</p>
+<div class="tw"><table><tr><th>Pair</th><th>Same state?</th><th>Reason</th></tr>
+<tr><td><span class="kt">|1⟩</span> and i<span class="kt">|1⟩</span></td><td>Yes</td><td>c = i</td></tr>
+<tr><td><span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(<span class="kt">|0⟩</span> − <span class="kt">|1⟩</span>) and <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(<span class="kt">|1⟩</span> − <span class="kt">|0⟩</span>)</td><td>Yes</td><td>c = −1, both are <span class="kt">|−⟩</span></td></tr>
+<tr><td><span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(<span class="kt">|0⟩</span> + <span class="kt">|1⟩</span>) and <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(<span class="kt">|0⟩</span> − <span class="kt">|1⟩</span>)</td><td>No</td><td><span class="kt">|+⟩</span> and <span class="kt">|−⟩</span>; separated by the Hadamard basis</td></tr>
+<tr><td><span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(<span class="kt">|0⟩</span> + i<span class="kt">|1⟩</span>) and <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(i<span class="kt">|1⟩</span> − <span class="kt">|0⟩</span>)</td><td>No</td><td><span class="kt">|i⟩</span> and −<span class="kt">|−i⟩</span>; separated by {<span class="kt">|i⟩</span>, <span class="kt">|−i⟩</span>}</td></tr>
+<tr><td><span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(<span class="kt">|0⟩</span> + e<sup>iπ/4</sup><span class="kt">|1⟩</span>) and <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(e<sup>−iπ/4</sup><span class="kt">|0⟩</span> + <span class="kt">|1⟩</span>)</td><td>Yes</td><td>c = e<sup>−iπ/4</sup></td></tr>
+<tr><td><span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(<span class="kt">|i⟩</span> − <span class="kt">|−i⟩</span>) and <span class="kt">|1⟩</span></td><td>Yes</td><td>the first equals i<span class="kt">|1⟩</span></td></tr>
+</table></div>
+<div class="callout clarify"><span class="label">Correction to the class notes</span>
+<p>In the Unit I PDF, Section 5.3, the final answers to Exercise 2.2 are lettered out of step with the questions. The correct result for the eight parts as printed is: (a), (b), (d), (f), (g), (h) are the same state; (c) and (e) are different.</p>
+</div>
+<h2>The Bloch sphere</h2>
+<p>Removing the global phase, every qubit state can be written with two real angles:</p>
+<div class="formula-block">|ψ⟩ = cos<span class="fr"><span>θ</span><span>2</span></span>|0⟩ + e<sup>iφ</sup> sin<span class="fr"><span>θ</span><span>2</span></span>|1⟩        0 ≤ θ ≤ π,   0 ≤ φ &lt; 2π
+point on the unit sphere:  (x, y, z) = (sin θ cos φ, sin θ sin φ, cos θ)
+P(0) = cos²<span class="fr"><span>θ</span><span>2</span></span>        P(1) = sin²<span class="fr"><span>θ</span><span>2</span></span></div>
+<p>θ is measured from the north pole and φ is the angle around the z-axis from the x-axis. φ is the relative phase.</p>
+<div class="svg-wrap" id="fig-bloch"><svg viewBox="0 0 460 420" width="440" role="img">
+<g font-family="JetBrains Mono, monospace" font-size="15" fill="#1C1E21">
+<circle cx="230" cy="210" r="140" fill="#E8EFF8" stroke="#1D4E89" stroke-width="1.6"/>
+<ellipse cx="230" cy="210" rx="140" ry="42" fill="none" stroke="#1D4E89" stroke-width="1.2" stroke-dasharray="5 4"/>
+<g stroke="#5B6169" stroke-width="1.3"><line x1="230" y1="48" x2="230" y2="372"/><line x1="70" y1="210" x2="390" y2="210"/><line x1="306" y1="166" x2="154" y2="254"/></g>
+<g fill="#1D4E89"><circle cx="230" cy="70" r="5"/><circle cx="230" cy="350" r="5"/><circle cx="370" cy="210" r="5"/><circle cx="90" cy="210" r="5"/><circle cx="170" cy="245" r="5"/><circle cx="290" cy="175" r="5"/></g>
+<line x1="230" y1="210" x2="330" y2="122" stroke="#93316B" stroke-width="2.6"/><circle cx="330" cy="122" r="6" fill="#93316B"/>
+<path d="M 230 160 Q 250 158 266 178" fill="none" stroke="#A66A0D" stroke-width="1.8"/>
+<line x1="330" y1="122" x2="330" y2="230" stroke="#A66A0D" stroke-width="1.2" stroke-dasharray="4 4"/><line x1="230" y1="210" x2="330" y2="230" stroke="#A66A0D" stroke-width="1.2" stroke-dasharray="4 4"/>
+<path d="M 205 225 Q 238 240 270 219" fill="none" stroke="#A66A0D" stroke-width="1.8"/>
+<g fill="#A66A0D"><text x="246" y="150">θ</text><text x="244" y="246">φ</text></g>
+<text x="316" y="108" fill="#93316B">|ψ⟩</text>
+<g text-anchor="middle"><text x="230" y="32">|0⟩  (0, 0, 1)</text><text x="230" y="396">|1⟩  (0, 0, −1)</text></g>
+<text x="396" y="205">|i⟩</text><text x="396" y="226" font-size="12" fill="#5B6169">+y</text><text x="66" y="205" text-anchor="end">|−i⟩</text><text x="66" y="226" text-anchor="end" font-size="12" fill="#5B6169">−y</text>
+<text x="172" y="268">|+⟩ <tspan font-size="12" fill="#5B6169">+x</tspan></text><text x="294" y="196">|−⟩</text></g>
+</svg><div class="cap">Fig 4. The Bloch sphere with the six named states and a general state |ψ⟩.</div></div>
+<div class="tw"><table><tr><th>State</th><th>θ</th><th>φ</th><th>Point (x, y, z)</th></tr>
+<tr><td><span class="kt">|0⟩</span></td><td>0</td><td>any</td><td>(0, 0, 1), north pole</td></tr>
+<tr><td><span class="kt">|1⟩</span></td><td>π</td><td>any</td><td>(0, 0, −1), south pole</td></tr>
+<tr><td><span class="kt">|+⟩</span></td><td>π/2</td><td>0</td><td>(1, 0, 0)</td></tr>
+<tr><td><span class="kt">|−⟩</span></td><td>π/2</td><td>π</td><td>(−1, 0, 0)</td></tr>
+<tr><td><span class="kt">|i⟩</span></td><td>π/2</td><td>π/2</td><td>(0, 1, 0)</td></tr>
+<tr><td><span class="kt">|−i⟩</span></td><td>π/2</td><td>3π/2</td><td>(0, −1, 0)</td></tr>
+</table></div>
+<p><strong>Properties worth stating</strong></p>
+<ul>
+<li><strong>One-to-one:</strong> each physical state is exactly one point, so global phase disappears.</li>
+<li><strong>Orthogonal states are antipodal:</strong> every diameter is a measurement basis.</li>
+<li><strong>Angles double:</strong> |⟨ψ<sub>1</sub><span class="kt">|ψ<sub>2</sub>⟩</span>|² = ½(1 + r<sub>1</sub>·r<sub>2</sub>). <span class="kt">|0⟩</span> and <span class="kt">|1⟩</span> are orthogonal (90° in ℂ²) but 180° apart on the sphere.</li>
+<li><strong>Gates are rotations:</strong> H takes <span class="kt">|0⟩</span> at the north pole to <span class="kt">|+⟩</span> on the equator.</li>
+</ul>
+<p><strong>Other representation.</strong> Mapping a<span class="kt">|0⟩</span> + b<span class="kt">|1⟩</span> to α = b/a gives the extended complex plane ℂ ∪ {∞}, with <span class="kt">|0⟩</span> → 0, <span class="kt">|1⟩</span> → ∞, <span class="kt">|±⟩</span> → ±1 and <span class="kt">|±i⟩</span> → ±i. Stereographic projection of this plane gives the sphere.</p>
+<p><strong>Proof that antipodal points are orthogonal.</strong> The antipode of (θ, φ) is (π − θ, φ + π), which is the state sin<span class="fr"><span>θ</span><span>2</span></span><span class="kt">|0⟩</span> − e<sup>iφ</sup>cos<span class="fr"><span>θ</span><span>2</span></span><span class="kt">|1⟩</span>. Its inner product with <span class="kt">|ψ⟩</span> is cos<span class="fr"><span>θ</span><span>2</span></span> sin<span class="fr"><span>θ</span><span>2</span></span> − e<sup>−iφ</sup>e<sup>iφ</sup> sin<span class="fr"><span>θ</span><span>2</span></span> cos<span class="fr"><span>θ</span><span>2</span></span> = 0.</p>
+<a class="backtotop" href="#index">↑ Back to index</a></section>
+<section class="page section" id="u1-bb84" style="--accent:var(--blue);--accent-soft:var(--blue-soft);">
+<div class="section-head"><span class="tag">1.8</span><h1>BB84 quantum key distribution</h1></div>
+<p class="section-sub">The protocol, a worked run, the 25% error signature and how many bits to compare. Covers CIE-1 Q3a and Q3b. <cite class="src" data-src="N1" data-p="31-34"></cite> <cite class="src" data-src="D1" data-p="27-34"></cite></p>
+<h2>What it does</h2>
+<p>BB84 (Bennett and Brassard, 1984) lets Alice and Bob build a <strong>shared secret key</strong> while an eavesdropper, Eve, may watch every channel. Classical key exchange such as Diffie-Hellman relies on a problem being hard to compute. BB84 relies on the physics of measurement.</p>
+<p>They have a two-way public <strong>classical channel</strong> and a one-way <strong>quantum channel</strong> from Alice to Bob. They agree on two encodings:</p>
+<div class="tw"><table><tr><th>Basis</th><th>Bit 0</th><th>Bit 1</th></tr>
+<tr><td>Standard ⊕</td><td><span class="kt">|↑⟩</span></td><td><span class="kt">|→⟩</span></td></tr>
+<tr><td>Hadamard ⊗</td><td><span class="kt">|↗&#xFE0E;⟩</span> = <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(<span class="kt">|↑⟩</span> + <span class="kt">|→⟩</span>)</td><td><span class="kt">|↖&#xFE0E;⟩</span> = <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(<span class="kt">|↑⟩</span> − <span class="kt">|→⟩</span>)</td></tr>
+</table></div>
+<div class="svg-wrap" id="fig-bb84"><svg viewBox="0 0 640 200" width="640" class="wide" role="img">
+<defs><marker id="ab" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 z" fill="#5B6169"/></marker></defs>
+<g font-family="Inter, sans-serif" font-size="14" text-anchor="middle" fill="#1C1E21">
+<rect x="15" y="45" width="130" height="110" rx="10" fill="#E8EFF8" stroke="#1D4E89" stroke-width="1.6"/><text x="80" y="85" font-weight="600">Alice</text><text x="80" y="107" font-size="12">random bits</text><text x="80" y="124" font-size="12">random bases</text>
+<rect x="495" y="45" width="130" height="110" rx="10" fill="#E8EFF8" stroke="#1D4E89" stroke-width="1.6"/><text x="560" y="85" font-weight="600">Bob</text><text x="560" y="107" font-size="12">random bases</text><text x="560" y="124" font-size="12">measures</text>
+<line x1="148" y1="75" x2="491" y2="75" stroke="#93316B" stroke-width="2.4" marker-end="url(#ab)"/><line x1="149" y1="135" x2="491" y2="135" stroke="#5B6169" stroke-width="1.6" stroke-dasharray="6 4" marker-start="url(#ab)" marker-end="url(#ab)"/>
+<rect x="275" y="88" width="90" height="34" rx="8" fill="#F6E9F0" stroke="#93316B" stroke-width="1.5"/><text x="320" y="110">Eve</text>
+<text x="320" y="62" font-size="12.5">quantum channel: single photons</text><text x="320" y="160" font-size="12.5">classical channel: bases only, never bit values</text></g>
+</svg><div class="cap">Fig 5. BB84 set-up. Eve can observe both channels.</div></div>
+<h2>The protocol</h2>
+<ol class="steps">
+<li>Alice generates a random string of bits.</li>
+<li>For each bit she picks one of the two bases at random, encodes the bit, and sends the photon.</li>
+<li>Bob measures each photon in a basis chosen at random, independently of Alice.</li>
+<li>Over the classical channel Bob confirms he has received the photons.</li>
+<li><strong>Only then</strong> do they announce which bases they used, never the bit values.</li>
+<li>They discard every position where the bases differ. About half survive. This is the <strong>sifted key</strong>.</li>
+<li>They publicly compare a sample of the sifted bits to estimate the error rate, then discard the sample.</li>
+<li>If the error rate is low, the remaining bits are the shared key. In practice error correction and privacy amplification follow.</li>
+</ol>
+<p><strong>Why it works.</strong> If the bases match, Bob measures in a basis containing the exact state sent, so he gets Alice's bit with certainty. If they differ, each outcome has probability |⟨↗&#xFE0E;<span class="kt">|↑⟩</span>|² = ½, so the result is useless and is thrown away.</p>
+<div class="tw"><table><tr><th>Position</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th></tr>
+<tr><td>Alice's bit</td><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td></tr>
+<tr><td>Alice's basis</td><td>⊕</td><td>⊕</td><td>⊗</td><td>⊗</td><td>⊕</td><td>⊗</td><td>⊕</td><td>⊗</td></tr>
+<tr><td>Photon sent</td><td>→</td><td>↑</td><td>↖&#xFE0E;</td><td>↖&#xFE0E;</td><td>↑</td><td>↗&#xFE0E;</td><td>→</td><td>↗&#xFE0E;</td></tr>
+<tr><td>Bob's basis</td><td>⊕</td><td>⊗</td><td>⊗</td><td>⊕</td><td>⊕</td><td>⊗</td><td>⊗</td><td>⊗</td></tr>
+<tr><td>Match?</td><td>yes</td><td>no</td><td>yes</td><td>no</td><td>yes</td><td>yes</td><td>no</td><td>yes</td></tr>
+<tr><td><strong>Sifted key</strong></td><td><strong>1</strong></td><td>–</td><td><strong>1</strong></td><td>–</td><td><strong>0</strong></td><td><strong>0</strong></td><td>–</td><td><strong>0</strong></td></tr>
+</table></div>
+<h2>How eavesdropping is detected</h2>
+<p>Eve must forward each photon before the bases are announced, so she has to guess a basis. In the <strong>intercept-resend attack</strong> she measures and sends on what she found. Look only at positions where Alice and Bob used the same basis:</p>
+<div class="svg-wrap" id="fig-eve"><svg viewBox="0 0 680 210" width="680" class="wide" role="img">
+<defs><marker id="ae" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#5B6169"/></marker></defs>
+<g font-family="Inter, sans-serif" font-size="13" text-anchor="middle" fill="#1C1E21">
+<rect x="10" y="80" width="130" height="50" rx="8" fill="#E8EFF8" stroke="#1D4E89" stroke-width="1.5"/><text x="75" y="101">Alice sends |↑⟩</text><text x="75" y="119">Eve intercepts</text>
+<rect x="230" y="25" width="170" height="50" rx="8" fill="#E4F3F0" stroke="#12796F" stroke-width="1.5"/><text x="315" y="46">Right basis</text><text x="315" y="64">state unchanged</text>
+<rect x="230" y="135" width="170" height="50" rx="8" fill="#F6E9F0" stroke="#93316B" stroke-width="1.5"/><text x="315" y="156">Wrong basis</text><text x="315" y="174">sends diagonal photon</text>
+<rect x="500" y="25" width="165" height="50" rx="8" fill="#FFFFFF" stroke="#12796F" stroke-width="1.5"/><text x="582" y="55">Bob wrong: 0</text>
+<rect x="500" y="135" width="165" height="50" rx="8" fill="#FFFFFF" stroke="#93316B" stroke-width="1.5"/><text x="582" y="165">Bob wrong: ½</text>
+<g stroke="#5B6169" stroke-width="1.6"><line x1="142" y1="96" x2="226" y2="56" marker-end="url(#ae)"/><line x1="142" y1="114" x2="226" y2="154" marker-end="url(#ae)"/><line x1="402" y1="50" x2="496" y2="50" marker-end="url(#ae)"/><line x1="402" y1="160" x2="496" y2="160" marker-end="url(#ae)"/></g>
+<text x="172" y="64" fill="#5B6169">½</text><text x="172" y="152" fill="#5B6169">½</text></g>
+</svg><div class="cap">Fig 6. Error introduced by Eve on a matching-basis position.</div></div>
+<div class="formula-block">P(Bob wrong) = <span class="fr"><span>1</span><span>2</span></span> × 0 + <span class="fr"><span>1</span><span>2</span></span> × <span class="fr"><span>1</span><span>2</span></span> = <span class="fr"><span>1</span><span>4</span></span> = 25%</div>
+<p><strong>Example.</strong> Alice sends <span class="kt">|↑⟩</span> (bit 0, basis ⊕). Eve measures in ⊗ and gets, say, <span class="kt">|↗&#xFE0E;⟩</span>, which she forwards. Bob measures in ⊕ and finds <span class="kt">|→⟩</span> with probability ½. He records 1 where Alice sent 0. When they compare samples, about one bit in four disagrees, so they abandon the key.</p>
+<p><strong>Why Eve cannot copy the photon and wait</strong> for the bases: the <a href="../unit-4/#u4-noclone">no-cloning principle</a> forbids copying an unknown state.</p>
+<div class="qbox" id="cie-1-q3b"><div class="qmeta"><span class="qsrc">CIE-1 Q3b</span><span class="marks">4 marks</span></div><div class="qtext">How many bits must Alice and Bob compare for a 90% probability of detecting Eve? State assumptions and justify.</div><div class="ans-label">Answer</div><div>
+<div class="ans-label">Assumptions</div>
+<p>Eve uses intercept-resend on <strong>every</strong> photon and picks her basis at random. The channel is noise-free, so every mismatch is due to Eve. The bits compared are from matching-basis positions and are independent.</p>
+<div class="ans-label">Calculation</div>
+<p>Each compared bit exposes Eve with probability ¼, so it misses her with probability ¾. For n bits:</p>
+<div class="formula-block">P(detected) = 1 − (<span class="fr"><span>3</span><span>4</span></span>)<sup>n</sup> ≥ 0.9
+(<span class="fr"><span>3</span><span>4</span></span>)<sup>n</sup> ≤ 0.1
+n ≥ <span class="fr"><span>ln 0.1</span><span>ln 0.75</span></span> = 8.004   <span class="cm">so n = 9</span>
+Check:  n = 8 gives 0.8999      n = 9 gives 0.9249</div>
+<p><strong>They must compare at least 9 sifted bits</strong>, which means sending about 18 photons for the check since half are lost in sifting. For 99% the same method gives n = 17.</p>
+</div></div>
+<div class="callout key"><span class="label">Why the answer is 9 and not 8</span>
+<p>8 bits gives 89.99%, just under 90%. Always round <strong>up</strong> and show the check. If you quote 8, say "approximately 90%".</p>
+</div>
+<h2>What BB84 relies on, and its limits</h2>
+<p><strong>Relies on:</strong> (1) measuring in the wrong basis gives a random result, (2) measurement disturbs the state, (3) unknown states cannot be cloned.</p>
+<p><strong>Limits:</strong> it does not stop a <strong>man-in-the-middle attack</strong>, where Eve impersonates each party to the other, so it needs authentication. Eve can also block key creation altogether. BB84 sends no message. It makes a random key, which is then used as a <strong>one-time pad</strong>: Alice sends c = m ⊕ k and Bob recovers m = c ⊕ k.</p>
+<a class="backtotop" href="#index">↑ Back to index</a></section>
+<section class="page section" id="u1-solved" style="--accent:var(--blue);--accent-soft:var(--blue-soft);">
+<div class="section-head"><span class="tag">1.9</span><h1>Unit I solved numericals</h1></div>
+<p class="section-sub">Further worked problems on normalisation, bases, polaroids and BB84. <cite class="src" data-src="N1" data-p="35-39"></cite></p>
+<div class="qbox" id="u1-notes-e2-and-e3"><div class="qmeta"><span class="qsrc">Notes E2 and E3</span><span class="marks">4 marks</span></div><div class="qtext">Normalise 2|0⟩ + i|1⟩, and compute ⟨i|+⟩.</div><div class="ans-label">Answer</div>
+<div class="ans-label">Normalising</div>
+<p>A qubit state must have length 1, so find the length and divide by it. Use |i|² = 1, not i² = −1.</p>
+<div class="formula-block">‖v‖² = |2|² + |i|² = 4 + 1 = 5       normalised: <span class="fr"><span>2</span><span>√<span class="rt">5</span></span></span>|0⟩ + <span class="fr"><span>i</span><span>√<span class="rt">5</span></span></span>|1⟩
+Check:  4/5 + 1/5 = 1</div>
+<div class="ans-label">Inner product</div>
+<p>Turn the first vector into a bra. This <strong>conjugates</strong> its coefficients, so +i becomes −i.</p>
+<div class="formula-block">|i⟩ = <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(|0⟩ + i|1⟩)   ⇒   ⟨i| = <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(⟨0| − i⟨1|)
+⟨i|+⟩ = <span class="fr"><span>1</span><span>2</span></span>(⟨0| − i⟨1|)(|0⟩ + |1⟩) = <span class="fr"><span>1</span><span>2</span></span>(1 − i)       |⟨i|+⟩|² = <span class="fr"><span>1</span><span>4</span></span>(1 + 1) = <span class="fr"><span>1</span><span>2</span></span></div>
+<p><strong>Meaning.</strong> The squared modulus is a probability. If <span class="kt">|+⟩</span> is measured in the basis {<span class="kt">|i⟩</span>, <span class="kt">|−i⟩</span>}, the result <span class="kt">|i⟩</span> has probability ½, a fair coin flip.</p>
+</div>
+<div class="qbox" id="u1-notes-e6"><div class="qmeta"><span class="qsrc">Notes E6</span><span class="marks">4 marks</span></div><div class="qtext">For |ψ⟩ = (|0⟩ + 2|1⟩)/√5, find the probabilities in the standard and Hadamard bases.</div><div class="ans-label">Answer</div>
+<p><strong>Standard basis.</strong> The amplitudes are 1/√5 and 2/√5, so square them. <strong>Hadamard basis.</strong> Project onto <span class="kt">|+⟩</span> and <span class="kt">|−⟩</span> first, which gives P(±) = ½|a ± b|².</p>
+<div class="formula-block">P(0) = 1/5 = 0.2      P(1) = 4/5 = 0.8   <span class="cm">sum = 1</span>
+⟨+|ψ⟩ = <span class="fr"><span>1 + 2</span><span>√<span class="rt">10</span></span></span> = <span class="fr"><span>3</span><span>√<span class="rt">10</span></span></span>        ⟨−|ψ⟩ = <span class="fr"><span>1 − 2</span><span>√<span class="rt">10</span></span></span> = −<span class="fr"><span>1</span><span>√<span class="rt">10</span></span></span>
+P(+) = 9/10 = 0.9     P(−) = 1/10 = 0.1   <span class="cm">sum = 1</span></div>
+<p>The amplitude for <span class="kt">|−⟩</span> is negative but its probability is positive, because we square the modulus. After the measurement the qubit is in whichever basis state was found.</p>
+</div>
+<div class="qbox" id="u1-notes-set-a-b"><div class="qmeta"><span class="qsrc">Notes, Set A(b)</span><span class="marks">6 marks</span></div><div class="qtext">A photon leaves A horizontally polarized. B is at 60° and C is vertical. What fraction reaches the screen?</div><div class="ans-label">Answer</div>
+<p><strong>Method.</strong> At each polaroid, find the amplitude of the photon's state along the polaroid's axis and square it. A photon that passes is re-prepared along that axis, so the next step starts from the new state.</p>
+<div class="ans-label">Step 1: passing B</div>
+<p>The photon is in <span class="kt">|→⟩</span>. The axis of B is <span class="kt">|v⟩</span> = cos 60°<span class="kt">|→⟩</span> + sin 60°<span class="kt">|↑⟩</span>.</p>
+<div class="formula-block">⟨v|→⟩ = cos 60° = <span class="fr"><span>1</span><span>2</span></span>        P(pass B) = (<span class="fr"><span>1</span><span>2</span></span>)² = <span class="fr"><span>1</span><span>4</span></span>        state after: |v⟩</div>
+<div class="ans-label">Step 2: passing C</div>
+<p>C is vertical, so take the component of <span class="kt">|v⟩</span> along <span class="kt">|↑⟩</span>.</p>
+<div class="formula-block">⟨↑|v⟩ = sin 60° = <span class="fr"><span>√3</span><span>2</span></span>      P(pass C) = <span class="fr"><span>3</span><span>4</span></span>        state after: |↑⟩</div>
+<div class="ans-label">Step 3: combine</div>
+<p>The state is known exactly after each stage, so the two probabilities multiply.</p>
+<div class="formula-block">P = <span class="fr"><span>1</span><span>4</span></span> × <span class="fr"><span>3</span><span>4</span></span> = 3/16 = 0.1875
+Check with <span class="fr"><span>1</span><span>4</span></span> sin²2θ at θ = 60°:   <span class="fr"><span>1</span><span>4</span></span> sin²120° = <span class="fr"><span>1</span><span>4</span></span> × <span class="fr"><span>3</span><span>4</span></span> = 3/16</div>
+<p><strong>Conclusion.</strong> About 19% of the photons leaving A reach the screen. Without B the answer is 0, since ⟨↑<span class="kt">|→⟩</span> = 0. It is less than the 25% obtained at 45°, the best angle. Counted from an unpolarized lamp the fraction is half as large, 3/32, because A itself removes half the light.</p>
+</div>
+<div class="qbox" id="u1-notes-e11-and-e12"><div class="qmeta"><span class="qsrc">Notes E11 and E12</span><span class="marks">6 marks</span></div><div class="qtext">Two polaroids at 30° and 60° are placed between horizontal A and vertical C. What fraction of light leaving A gets through? What happens with n of them?</div><div class="ans-label">Answer</div>
+<p><strong>Two polaroids.</strong> The photon goes from 0° to 30°, then to 60°, then to 90°. Each stage turns the polarization by 30°, and at each stage the probability of passing is cos²30° = ¾.</p>
+<div class="formula-block">P = (cos²30°)³ = (<span class="fr"><span>3</span><span>4</span></span>)³ = 27/64 ≈ 0.422
+One polaroid at 45°:  (cos²45°)² = <span class="fr"><span>1</span><span>4</span></span> = 0.25</div>
+<p>So two intermediate polaroids let through <strong>more</strong> light than one.</p>
+<p><strong>n polaroids.</strong> They divide 90° into n + 1 equal steps of π/(2(n + 1)), so</p>
+<div class="formula-block">P(n) = [cos²(<span class="fr"><span>π</span><span>2(n + 1)</span></span>)]<sup>n+1</sup></div>
+<p><strong>Limit.</strong> Put m = n + 1 and θ = π/(2m). For small θ, cos²θ ≈ 1 − θ², so</p>
+<div class="formula-block">ln P ≈ m ln(1 − <span class="fr"><span>π²</span><span>4m²</span></span>) ≈ −<span class="fr"><span>π²</span><span>4m</span></span> → 0        so P(n) → 1 as n → ∞</div>
+<p><strong>Comment.</strong> With enough intermediate polaroids almost all the light gets through, although A and C alone block everything. Many small measurements steer the state from horizontal to vertical. This is the optical form of the quantum Zeno effect, and it contradicts the sieve model, in which extra filters can only remove light.</p>
+</div>
+<div class="qbox" id="u1-notes-e9"><div class="qmeta"><span class="qsrc">Notes E9</span><span class="marks">4 marks</span></div><div class="qtext">Find a basis in which (3/5)|0⟩ + (4/5)|1⟩ is not a superposition.</div><div class="ans-label">Answer</div>
+<p><strong>Idea.</strong> A state is not a superposition in any basis that contains the state itself. So take <span class="kt">|ψ⟩</span> as the first basis vector and find a unit vector orthogonal to it.</p>
+<p>For a<span class="kt">|0⟩</span> + b<span class="kt">|1⟩</span> an orthogonal partner is b̄<span class="kt">|0⟩</span> − ā<span class="kt">|1⟩</span>. With a = 3/5 and b = 4/5:</p>
+<div class="formula-block">|ψ⟩ = <span class="fr"><span>3</span><span>5</span></span>|0⟩ + <span class="fr"><span>4</span><span>5</span></span>|1⟩         |ψ<sup>⊥</sup>⟩ = <span class="fr"><span>4</span><span>5</span></span>|0⟩ − <span class="fr"><span>3</span><span>5</span></span>|1⟩
+⟨ψ|ψ<sup>⊥</sup>⟩ = 12/25 − 12/25 = 0        lengths: 9/25 + 16/25 = 1 for both</div>
+<p>In the basis {<span class="kt">|ψ⟩</span>, <span class="kt">|ψ<sup>⊥</sup>⟩</span>} the state is 1·<span class="kt">|ψ⟩</span> + 0·<span class="kt">|ψ<sup>⊥</sup>⟩</span>. Only one amplitude is non-zero, so it is not a superposition there, and measuring in this basis gives <span class="kt">|ψ⟩</span> with certainty. This shows that superposition depends on the basis.</p>
+</div>
+<div class="qbox" id="u1-notes-e13-and-e14"><div class="qmeta"><span class="qsrc">Notes E13 and E14</span><span class="marks">6 marks</span></div><div class="qtext">Alice sends 1 0 1 1 0 1 in bases ⊕⊗⊗⊕⊕⊗ and Bob uses ⊕⊗⊕⊕⊗⊗. Find the sifted key. If 20 sifted bits are compared with no errors, how likely was that with Eve present?</div><div class="ans-label">Answer</div>
+<div class="ans-label">Sifting</div>
+<div class="tw"><table><tr><th>Position</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th></tr>
+<tr><td>Alice's bit</td><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td></tr>
+<tr><td>Alice's basis</td><td>⊕</td><td>⊗</td><td>⊗</td><td>⊕</td><td>⊕</td><td>⊗</td></tr>
+<tr><td>Bob's basis</td><td>⊕</td><td>⊗</td><td>⊕</td><td>⊕</td><td>⊗</td><td>⊗</td></tr>
+<tr><td>Match?</td><td>yes</td><td>yes</td><td>no</td><td>yes</td><td>no</td><td>yes</td></tr>
+<tr><td>Kept bit</td><td><strong>1</strong></td><td><strong>0</strong></td><td>–</td><td><strong>1</strong></td><td>–</td><td><strong>1</strong></td></tr>
+</table></div>
+<p>Positions 1, 2, 4 and 6 survive, so the sifted key is <strong>1011</strong>. Here 4 of 6 survive. The long-run average is one half.</p>
+<div class="ans-label">Probability that Eve is missed</div>
+<p>If Eve measures and resends every photon, each compared bit agrees with probability ¾. If she attacks only half of them, the error rate falls to ½ × ¼ = ⅛, and each bit agrees with probability ⅞.</p>
+<div class="formula-block">Eve attacks every photon:   (<span class="fr"><span>3</span><span>4</span></span>)<sup>20</sup> ≈ 3.17 × 10<sup>−3</sup>   <span class="cm">about 1 in 315</span>
+Eve attacks half of them:   (<span class="fr"><span>7</span><span>8</span></span>)<sup>20</sup> ≈ 0.069   <span class="cm">about 1 in 14</span></div>
+<p><strong>Conclusion.</strong> A full attack is almost certainly detected with 20 bits. A partial attack is harder to see, so real systems compare many more bits and then use privacy amplification to remove what Eve may have learned.</p>
+</div>
+<div class="callout clarify"><span class="label">Small numerical correction to the class notes</span>
+<p>The notes say Eve's chance of escaping falls "below 10⁻⁵" when n = 40. In fact (¾)⁴⁰ = 1.006 × 10⁻⁵, very slightly above. It first drops below 10⁻⁵ at n = 41. Writing "about 10⁻⁵ for n = 40" is correct.</p>
+</div>
+<div class="qbox" id="u1-notes-e15"><div class="qmeta"><span class="qsrc">Notes E15</span><span class="marks">4 marks</span></div><div class="qtext">Why must Bob confirm receipt before the bases are announced?</div><div class="ans-label">Answer</div>
+<p><strong>Reason.</strong> Eve can read the public classical channel. The order of the steps makes sure that every photon has left her hands before she learns which basis it was prepared in.</p>
+<p><strong>If the order were reversed:</strong></p>
+<ol class="steps">
+<li>Alice announces the basis of each photon while Eve still holds it.</li>
+<li>Eve measures each photon in the correct basis. The photon is already a basis state of that measurement, so she reads the bit with certainty and does not change the state.</li>
+<li>She forwards the unchanged photon. Bob's results are the same as with no eavesdropper, and the error rate is 0%.</li>
+</ol>
+<p><strong>Example.</strong> Alice sends <span class="kt">|↗&#xFE0E;⟩</span>. If Eve knows the basis is ⊗, she finds <span class="kt">|↗&#xFE0E;⟩</span> with probability 1, records bit 0 and sends <span class="kt">|↗&#xFE0E;⟩</span> on. If she has to guess and picks ⊕, she forwards <span class="kt">|↑⟩</span> or <span class="kt">|→⟩</span>, and Bob is wrong half the time.</p>
+<p>So the security of BB84 depends on Eve being forced to guess the basis. Announcing the bases early removes the guess, and she obtains the whole key undetected.</p>
+</div>
+<a class="backtotop" href="#index">↑ Back to index</a></section>
+<section class="page section" id="u1-ex" style="--accent:var(--blue);--accent-soft:var(--blue-soft);">
+<div class="section-head"><span class="tag">1.10</span><h1>Unit I notes exercises</h1></div>
+<p class="section-sub">The remaining exercises from the class notes, on normalisation, phase and measurement. <cite class="src" data-src="N1" data-p="41-44"></cite></p>
+<div class="qbox" id="u1-notes-e1"><div class="qmeta"><span class="qsrc">Notes E1</span><span class="marks">2 marks</span></div><div class="qtext">Verify that (3/5)|0⟩ + (4i/5)|1⟩ is a valid qubit state.</div><div class="ans-label">Answer</div>
+<p>A state is valid if the squared moduli of its amplitudes add to 1. For a complex amplitude, multiply by the conjugate; do not square i.</p>
+<div class="formula-block">|3/5|² = 9/25          |4i/5|² = (4i/5)(−4i/5) = 16/25
+9/25 + 16/25 = 1   <span class="cm">valid</span></div>
+<p>A standard measurement gives 0 with probability 0.36 and 1 with probability 0.64. The i does not affect these numbers, but it does matter in other bases.</p>
+</div>
+<div class="qbox" id="u1-notes-e4"><div class="qmeta"><span class="qsrc">Notes E4</span><span class="marks">4 marks</span></div><div class="qtext">Express |0⟩ and |1⟩ in terms of |+⟩ and |−⟩.</div><div class="ans-label">Answer</div>
+<p>Start from the definitions <span class="kt">|±⟩</span> = <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(<span class="kt">|0⟩</span> ± <span class="kt">|1⟩</span>). Adding them removes <span class="kt">|1⟩</span>, and subtracting them removes <span class="kt">|0⟩</span>.</p>
+<div class="formula-block">|+⟩ + |−⟩ = <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(2|0⟩) = √2 |0⟩      ⇒   |0⟩ = <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(|+⟩ + |−⟩)
+|+⟩ − |−⟩ = <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(2|1⟩) = √2 |1⟩      ⇒   |1⟩ = <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(|+⟩ − |−⟩)</div>
+<p><strong>Meaning.</strong> Both amplitudes have squared modulus ½. So <span class="kt">|0⟩</span> and <span class="kt">|1⟩</span> each give + or − with probability ½ when measured in the Hadamard basis. The two states differ only in the sign of the <span class="kt">|−⟩</span> term, which is a relative phase. This is why a bit encoded in one BB84 basis looks random in the other.</p>
+</div>
+<div class="qbox" id="u1-notes-e5"><div class="qmeta"><span class="qsrc">Notes E5</span><span class="marks">4 marks</span></div><div class="qtext">Show that {|i⟩, |−i⟩} is an orthonormal basis.</div><div class="ans-label">Answer</div>
+<p>Three things are needed: unit length, orthogonality, and enough vectors to span the space. Use <span class="kt">|±i⟩</span> = <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(<span class="kt">|0⟩</span> ± i<span class="kt">|1⟩</span>), and conjugate the coefficients when forming a bra.</p>
+<div class="formula-block">⟨i|i⟩ = <span class="fr"><span>1</span><span>2</span></span>[1·1 + (−i)(i)] = <span class="fr"><span>1</span><span>2</span></span>(1 + 1) = 1
+⟨−i|−i⟩ = <span class="fr"><span>1</span><span>2</span></span>[1·1 + (i)(−i)] = <span class="fr"><span>1</span><span>2</span></span>(1 + 1) = 1
+⟨i|−i⟩ = <span class="fr"><span>1</span><span>2</span></span>[1·1 + (−i)(−i)] = <span class="fr"><span>1</span><span>2</span></span>(1 + i²) = <span class="fr"><span>1</span><span>2</span></span>(1 − 1) = 0</div>
+<p>Both vectors have unit length and they are orthogonal. Orthogonal non-zero vectors are linearly independent, and two independent vectors span a two-dimensional space. So {<span class="kt">|i⟩</span>, <span class="kt">|−i⟩</span>} is an orthonormal basis.</p>
+<p><strong>Common mistake.</strong> Without the conjugate, ⟨i<span class="kt">|i⟩</span> would come out as ½(1 + i²) = 0, which is impossible for a unit vector.</p>
+</div>
+<div class="qbox" id="u1-notes-e7"><div class="qmeta"><span class="qsrc">Notes E7</span><span class="marks">6 marks</span></div><div class="qtext">Which pairs are the same state? (a) (|0⟩ − |1⟩)/√2 and (|1⟩ − |0⟩)/√2; (b) (|0⟩ + i|1⟩)/√2 and (|0⟩ − i|1⟩)/√2; (c) (|0⟩ + e<sup>iπ/3</sup>|1⟩)/√2 and (e<sup>−iπ/3</sup>|0⟩ + |1⟩)/√2.</div><div class="ans-label">Answer</div>
+<p><strong>Test.</strong> Two vectors are the same state if one constant c with |c| = 1 multiplies <em>every</em> amplitude of the first to give the second. That constant is a global phase, and no measurement can detect it.</p>
+<div class="ans-label">(a) Same state</div>
+<div class="formula-block"><span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(|1⟩ − |0⟩) = (−1) · <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(|0⟩ − |1⟩)          c = −1 = e<sup>iπ</sup></div>
+<p>Both are <span class="kt">|−⟩</span>.</p>
+<div class="ans-label">(b) Different states</div>
+<p>The <span class="kt">|0⟩</span> amplitudes need c = 1, but the <span class="kt">|1⟩</span> amplitudes need c = −1. No single constant works. The states are <span class="kt">|i⟩</span> and <span class="kt">|−i⟩</span>, which are orthogonal. Measuring in {<span class="kt">|i⟩</span>, <span class="kt">|−i⟩</span>} tells them apart with certainty, although in the standard basis both give 50/50.</p>
+<div class="ans-label">(c) Same state</div>
+<div class="formula-block">e<sup>iπ/3</sup> · <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(e<sup>−iπ/3</sup>|0⟩ + |1⟩) = <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(|0⟩ + e<sup>iπ/3</sup>|1⟩)          c = e<sup>iπ/3</sup></div>
+<p>The relative phase between <span class="kt">|0⟩</span> and <span class="kt">|1⟩</span> is π/3 in both expressions, and that is what identifies the state.</p>
+</div>
+<div class="qbox" id="u1-notes-e8"><div class="qmeta"><span class="qsrc">Notes E8</span><span class="marks">4 marks</span></div><div class="qtext">A photon in state |↗&#xFE0E;⟩ meets a vertical polaroid. What is the probability that it passes, and what is its state afterwards?</div><div class="ans-label">Answer</div>
+<p>Write the state in the basis set by the polaroid, <span class="kt">|↑⟩</span> (passes) and <span class="kt">|→⟩</span> (absorbed).</p>
+<div class="formula-block">|↗&#xFE0E;⟩ = <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(|↑⟩ + |→⟩)          P(pass) = |⟨↑|↗&#xFE0E;⟩|² = |<span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>|² = <span class="fr"><span>1</span><span>2</span></span></div>
+<p>If it passes, its state is <strong><span class="kt">|↑⟩</span></strong>, not <span class="kt">|↗&#xFE0E;⟩</span>. The polaroid does not simply let the photon through; it re-prepares it along its own axis. A second vertical polaroid would therefore pass it with probability 1, while a horizontal one would now block it completely. The original 45° polarization cannot be recovered.</p>
+</div>
+<div class="qbox" id="u1-notes-e10"><div class="qmeta"><span class="qsrc">Notes E10</span><span class="marks">4 marks</span></div><div class="qtext">Show that measuring a state in a basis and then measuring the result again in the same basis always gives the same outcome.</div><div class="ans-label">Answer</div>
+<p>Let the basis be {<span class="kt">|u⟩</span>, <span class="kt">|u<sup>⊥</sup>⟩</span>} and the initial state a<span class="kt">|u⟩</span> + b<span class="kt">|u<sup>⊥</sup>⟩</span>. Suppose the first measurement returns <span class="kt">|u⟩</span>, which happens with probability |a|². By the measurement postulate the state is now exactly <span class="kt">|u⟩</span>. In the measurement basis this is</p>
+<div class="formula-block">|u⟩ = 1·|u⟩ + 0·|u<sup>⊥</sup>⟩        so   P(u) = |1|² = 1     P(u<sup>⊥</sup>) = |0|² = 0</div>
+<p>The second measurement returns <span class="kt">|u⟩</span> with certainty. The same argument holds if the first result was <span class="kt">|u<sup>⊥</sup>⟩</span>. ∎</p>
+<p><strong>Remark.</strong> This property is called repeatability. It shows that the randomness is in the first measurement only. It fails if the second measurement uses a different basis: after <span class="kt">|0⟩</span>, a Hadamard measurement is again a 50/50 choice.</p>
+</div>
+<div class="qbox" id="u1-notes-e16"><div class="qmeta"><span class="qsrc">Notes E16</span><span class="marks">4 marks</span></div><div class="qtext">Alice wrongly uses only the standard basis in BB84. Show that Eve can obtain the entire key undetected.</div><div class="ans-label">Answer</div>
+<p>Every photon Alice sends is <span class="kt">|↑⟩</span> or <span class="kt">|→⟩</span>. Eve knows this, so she measures every photon in the standard basis.</p>
+<ol class="steps">
+<li><strong>She learns every bit.</strong> Each photon is already a basis vector of her measurement, so her result is certain and equals Alice's bit.</li>
+<li><strong>She changes nothing.</strong> After the measurement the photon is in the state she found, which is the state Alice sent. She forwards it.</li>
+<li><strong>Bob sees nothing unusual.</strong> His results are exactly what they would be without Eve, so the error rate is 0%, not 25%.</li>
+</ol>
+<p><strong>Conclusion.</strong> Random bit values are not enough. Security comes from the random choice between two <strong>non-orthogonal</strong> bases, which forces Eve to guess and to disturb the photon when she guesses wrongly.</p>
+</div>
+<a class="backtotop" href="#index">↑ Back to index</a></section>
+<section class="page section" id="u1-text" style="--accent:var(--blue);--accent-soft:var(--blue-soft);">
+<div class="section-head"><span class="tag">1.11</span><h1>Unit I textbook exercises</h1></div>
+<p class="section-sub">Exercises 2.1 to 2.14 from the textbook, as set in the class notes. <cite class="src" data-src="N1" data-p="17-21"></cite> <cite class="src" data-src="N1" data-p="41-44"></cite></p>
+<div class="qbox" id="u1-notes-textbook-2-1"><div class="qmeta"><span class="qsrc">Notes, textbook 2.1</span><span class="marks">6 marks</span></div><div class="qtext">Polaroid B has axis cos θ|→⟩ + sin θ|↑⟩, with A horizontal and C vertical. Each photon from the source has random polarization. What fraction reaches the screen?</div><div class="ans-label">Answer</div>
+<p>Follow one photon through the three polaroids. After each one its state is known exactly, so the probabilities multiply.</p>
+<ol class="steps">
+<li><strong>A (horizontal).</strong> A randomly polarized photon passes with probability ½ and leaves in state <span class="kt">|→⟩</span>.</li>
+<li><strong>B (axis <span class="kt">|v⟩</span>).</strong> The amplitude along <span class="kt">|v⟩</span> is ⟨v<span class="kt">|→⟩</span> = cos θ, so it passes with probability cos²θ and leaves in state <span class="kt">|v⟩</span>.</li>
+<li><strong>C (vertical).</strong> The amplitude is ⟨↑<span class="kt">|v⟩</span> = sin θ, so it passes with probability sin²θ.</li>
+</ol>
+<div class="formula-block">P = <span class="fr"><span>1</span><span>2</span></span> cos²θ sin²θ = <span class="fr"><span>1</span><span>2</span></span>(<span class="fr"><span>1</span><span>2</span></span> sin 2θ)² = <span class="fr"><span>1</span><span>8</span></span> sin²2θ</div>
+<div class="tw"><table><tr><th>θ</th><th>0°</th><th>30°</th><th>45°</th><th>60°</th><th>90°</th></tr>
+<tr><td>Fraction</td><td>0</td><td>3/32</td><td><strong>1/8</strong></td><td>3/32</td><td>0</td></tr>
+</table></div>
+<p><strong>Interpretation.</strong> The fraction is zero when B is parallel to A or to C, since B then adds nothing, and greatest at 45°. If the question asks for the fraction of photons <em>leaving A</em>, leave out the first factor ½ and the answer is ¼ sin²2θ. Check which one is wanted before you calculate.</p>
+</div>
+<div class="qbox" id="u1-notes-textbook-2-2"><div class="qmeta"><span class="qsrc">Notes, textbook 2.2</span><span class="marks">6 marks</span></div><div class="qtext">For each pair, decide whether the two expressions are the same state. If not, give a measurement that distinguishes them.</div><div class="ans-label">Answer</div>
+<p><strong>Method.</strong> Try to take one constant of modulus 1 out of the whole vector. If one constant serves both amplitudes, the states are the same. An equivalent test is to compare the ratio b/a, which a global phase does not change.</p>
+<div class="tw"><table><tr><th>Pair</th><th>Verdict</th><th>Reason</th></tr>
+<tr><td><span class="kt">|0⟩</span> and −<span class="kt">|0⟩</span></td><td>Same</td><td>c = −1</td></tr>
+<tr><td><span class="kt">|1⟩</span> and i<span class="kt">|1⟩</span></td><td>Same</td><td>c = i</td></tr>
+<tr><td><span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(<span class="kt">|0⟩</span> + <span class="kt">|1⟩</span>) and <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(<span class="kt">|0⟩</span> − <span class="kt">|1⟩</span>)</td><td><strong>Different</strong></td><td><span class="kt">|+⟩</span> and <span class="kt">|−⟩</span>. Hadamard basis: + with probability 1 for the first, 0 for the second</td></tr>
+<tr><td><span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(<span class="kt">|0⟩</span> − <span class="kt">|1⟩</span>) and <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(<span class="kt">|1⟩</span> − <span class="kt">|0⟩</span>)</td><td>Same</td><td>c = −1, both <span class="kt">|−⟩</span></td></tr>
+<tr><td><span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(<span class="kt">|0⟩</span> + i<span class="kt">|1⟩</span>) and <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(i<span class="kt">|1⟩</span> − <span class="kt">|0⟩</span>)</td><td><strong>Different</strong></td><td><span class="kt">|i⟩</span> and −<span class="kt">|−i⟩</span>. Basis {<span class="kt">|i⟩</span>, <span class="kt">|−i⟩</span>}: i with probability 1 for the first, 0 for the second</td></tr>
+<tr><td><span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(<span class="kt">|+⟩</span> + <span class="kt">|−⟩</span>) and <span class="kt">|0⟩</span></td><td>Same</td><td>Expanding gives <span class="kt">|0⟩</span></td></tr>
+<tr><td><span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(<span class="kt">|i⟩</span> − <span class="kt">|−i⟩</span>) and <span class="kt">|1⟩</span></td><td>Same</td><td>Expanding gives i<span class="kt">|1⟩</span>, so c = i</td></tr>
+<tr><td><span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(<span class="kt">|i⟩</span> + <span class="kt">|−i⟩</span>) and <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(<span class="kt">|−⟩</span> + <span class="kt">|+⟩</span>)</td><td>Same</td><td>Both are <span class="kt">|0⟩</span></td></tr>
+<tr><td><span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(<span class="kt">|0⟩</span> + <span class="kt">|1⟩</span>) and <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(−<span class="kt">|0⟩</span> + i<span class="kt">|1⟩</span>)</td><td><strong>Different</strong></td><td>Worked below</td></tr>
+<tr><td><span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(<span class="kt">|0⟩</span> + e<sup>iπ/4</sup><span class="kt">|1⟩</span>) and <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(e<sup>−iπ/4</sup><span class="kt">|0⟩</span> + <span class="kt">|1⟩</span>)</td><td>Same</td><td>c = e<sup>iπ/4</sup> multiplies the second into the first</td></tr>
+</table></div>
+<div class="ans-label">Worked: |+⟩ and (−|0⟩ + i|1⟩)/√2</div>
+<p>The second is −<span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(<span class="kt">|0⟩</span> − i<span class="kt">|1⟩</span>) = −<span class="kt">|−i⟩</span>. The ratios b/a are 1 and −i, so the states differ. The standard basis cannot separate them, because both give 50/50. The Hadamard basis can:</p>
+<div class="formula-block">First state:    P(+) = 1        P(−) = 0
+Second state:   ⟨+|−i⟩ = <span class="fr"><span>1</span><span>2</span></span>(1 − i)   ⇒   P(+) = P(−) = <span class="fr"><span>1</span><span>2</span></span></div>
+<p>If the result is −, the state was certainly the second one.</p>
+</div>
+<div class="callout clarify"><span class="label">The answer key in the notes is mislabelled</span>
+<p>In textbook Exercise 2.2 the notes list the practice pairs as (a) to (h), but the final answers use a different set of letters. The key calls (d) and (f) different. In the list as printed, the two different pairs are <strong>(c)</strong> and <strong>(e)</strong>. The table above matches each verdict to its pair.</p>
+</div>
+<div class="qbox" id="u1-notes-textbook-2-3-and-2-4"><div class="qmeta"><span class="qsrc">Notes, textbook 2.3 and 2.4</span><span class="marks">6 marks</span></div><div class="qtext">Which of these are superpositions in the standard basis, and which in the Hadamard basis? (a) |+⟩; (b) (|+⟩ + |−⟩)/√2; (c) (|+⟩ − |−⟩)/√2; (d) (√3/2)|+⟩ − ½|−⟩; (e) (|i⟩ − |−i⟩)/√2; (f) (|0⟩ − |1⟩)/√2.</div><div class="ans-label">Answer</div>
+<p><strong>Rule.</strong> Expand the state in the named basis. It is a superposition in that basis if both amplitudes are non-zero.</p>
+<div class="tw"><table><tr><th>State</th><th>Simplifies to</th><th>Standard basis</th><th>Hadamard basis</th></tr>
+<tr><td>(a)</td><td><span class="kt">|+⟩</span></td><td>Superposition</td><td>Not</td></tr>
+<tr><td>(b)</td><td><span class="kt">|0⟩</span></td><td>Not</td><td>Superposition</td></tr>
+<tr><td>(c)</td><td><span class="kt">|1⟩</span></td><td>Not</td><td>Superposition</td></tr>
+<tr><td>(d)</td><td>see below</td><td>Superposition</td><td>Superposition</td></tr>
+<tr><td>(e)</td><td>i<span class="kt">|1⟩</span>, the state <span class="kt">|1⟩</span></td><td>Not</td><td>Superposition</td></tr>
+<tr><td>(f)</td><td><span class="kt">|−⟩</span></td><td>Superposition</td><td>Not</td></tr>
+</table></div>
+<div class="ans-label">Working for (d)</div>
+<div class="formula-block"><span class="fr"><span>√3</span><span>2</span></span>|+⟩ − <span class="fr"><span>1</span><span>2</span></span>|−⟩ = <span class="fr"><span>√3 − 1</span><span>2√2</span></span>|0⟩ + <span class="fr"><span>√3 + 1</span><span>2√2</span></span>|1⟩   <span class="cm">both non-zero</span></div>
+<p>It is not a superposition in the basis containing the state itself and its orthogonal partner:</p>
+<div class="formula-block">|b<sub>1</sub>⟩ = <span class="fr"><span>√3</span><span>2</span></span>|+⟩ − <span class="fr"><span>1</span><span>2</span></span>|−⟩       |b<sub>2</sub>⟩ = <span class="fr"><span>1</span><span>2</span></span>|+⟩ + <span class="fr"><span>√3</span><span>2</span></span>|−⟩       ⟨b<sub>1</sub>|b<sub>2</sub>⟩ = <span class="fr"><span>√3</span><span>4</span></span> − <span class="fr"><span>√3</span><span>4</span></span> = 0</div>
+<div class="ans-label">Working for (e)</div>
+<div class="formula-block"><span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(|i⟩ − |−i⟩) = <span class="fr"><span>1</span><span>2</span></span>[(|0⟩ + i|1⟩) − (|0⟩ − i|1⟩)] = <span class="fr"><span>1</span><span>2</span></span>(2i|1⟩) = i|1⟩</div>
+<p><strong>Conclusion.</strong> For (a) and (f), the basis in which the state is not a superposition is {<span class="kt">|+⟩</span>, <span class="kt">|−⟩</span>}. Every state is a superposition in some bases and not in others, and the way it is written tells you nothing until you expand it.</p>
+</div>
+<div class="qbox" id="u1-notes-textbook-2-5"><div class="qmeta"><span class="qsrc">Notes, textbook 2.5</span><span class="marks">6 marks</span></div><div class="qtext">Find all θ for which the pairs are equivalent: (a) |1⟩ and (|+⟩ + e<sup>iθ</sup>|−⟩)/√2; (b) (|i⟩ + e<sup>iθ</sup>|−i⟩)/√2 and (|−i⟩ + e<sup>−iθ</sup>|i⟩)/√2; (c) ½|0⟩ − (√3/2)|1⟩ and e<sup>iθ</sup>(½|0⟩ − (√3/2)|1⟩).</div><div class="ans-label">Answer</div>
+<div class="ans-label">(a)</div>
+<p>Expand in the standard basis.</p>
+<div class="formula-block"><span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(|+⟩ + e<sup>iθ</sup>|−⟩) = <span class="fr"><span>1</span><span>2</span></span>(1 + e<sup>iθ</sup>)|0⟩ + <span class="fr"><span>1</span><span>2</span></span>(1 − e<sup>iθ</sup>)|1⟩</div>
+<p>This is the state <span class="kt">|1⟩</span> exactly when the <span class="kt">|0⟩</span> amplitude is zero:</p>
+<div class="formula-block">1 + e<sup>iθ</sup> = 0   ⇒   e<sup>iθ</sup> = −1   ⇒   θ = π + 2kπ,  k any integer</div>
+<p>For these θ the <span class="kt">|1⟩</span> amplitude is ½(1 + 1) = 1.</p>
+<div class="ans-label">(b)</div>
+<p>Take e<sup>−iθ</sup> out of the second expression:</p>
+<div class="formula-block"><span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(|−i⟩ + e<sup>−iθ</sup>|i⟩) = e<sup>−iθ</sup> · <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(|i⟩ + e<sup>iθ</sup>|−i⟩)</div>
+<p>The factor has modulus 1, so it is a global phase. The two are equivalent for <strong>every real θ</strong>. The argument uses no special property of this basis, so it works in any basis.</p>
+<div class="ans-label">(c)</div>
+<p>The second vector is the first times e<sup>iθ</sup>, a global phase. They are equivalent for <strong>every real θ</strong>.</p>
+<p><strong>Compare.</strong> In (a) the phase sits on only one term, so it is a relative phase and θ matters. In (c) it multiplies the whole vector, so θ does not matter.</p>
+</div>
+<div class="qbox" id="u1-notes-textbook-2-6"><div class="qmeta"><span class="qsrc">Notes, textbook 2.6</span><span class="marks">6 marks</span></div><div class="qtext">Give the outcomes and probabilities for each state measured in the given basis.</div><div class="ans-label">Answer</div>
+<p><strong>Method.</strong> For a basis {<span class="kt">|u⟩</span>, <span class="kt">|w⟩</span>}, compute P(u) = |⟨u<span class="kt">|ψ⟩</span>|² and P(w) = |⟨w<span class="kt">|ψ⟩</span>|², and check that they add to 1. The state afterwards is the basis vector obtained.</p>
+<div class="tw"><table><tr><th>Part</th><th>State</th><th>Basis</th><th>Probabilities</th></tr>
+<tr><td>(a)</td><td>(√3/2)<span class="kt">|0⟩</span> − ½<span class="kt">|1⟩</span></td><td>{<span class="kt">|0⟩</span>, <span class="kt">|1⟩</span>}</td><td>P(0) = ¾, P(1) = ¼</td></tr>
+<tr><td>(b)</td><td>(√3/2)<span class="kt">|1⟩</span> − ½<span class="kt">|0⟩</span></td><td>{<span class="kt">|0⟩</span>, <span class="kt">|1⟩</span>}</td><td>P(0) = ¼, P(1) = ¾</td></tr>
+<tr><td>(c)</td><td><span class="kt">|−i⟩</span></td><td>{<span class="kt">|0⟩</span>, <span class="kt">|1⟩</span>}</td><td>½, ½</td></tr>
+<tr><td>(d)</td><td><span class="kt">|0⟩</span></td><td>{<span class="kt">|+⟩</span>, <span class="kt">|−⟩</span>}</td><td>½, ½</td></tr>
+<tr><td>(e)</td><td><span class="kt">|−⟩</span></td><td>{<span class="kt">|i⟩</span>, <span class="kt">|−i⟩</span>}</td><td>½, ½</td></tr>
+<tr><td>(f)</td><td><span class="kt">|1⟩</span></td><td>{<span class="kt">|i⟩</span>, <span class="kt">|−i⟩</span>}</td><td>½, ½</td></tr>
+<tr><td>(g)</td><td><span class="kt">|+⟩</span></td><td>{<span class="kt">|u⟩</span>, <span class="kt">|w⟩</span>} below</td><td>(2 ± √3)/4 ≈ 0.933, 0.067</td></tr>
+</table></div>
+<div class="ans-label">Working for (e)</div>
+<div class="formula-block">⟨i|−⟩ = <span class="fr"><span>1</span><span>2</span></span>(⟨0| − i⟨1|)(|0⟩ − |1⟩) = <span class="fr"><span>1</span><span>2</span></span>(1 + i)          |<span class="fr"><span>1</span><span>2</span></span>(1 + i)|² = <span class="fr"><span>1</span><span>4</span></span>(1 + 1) = <span class="fr"><span>1</span><span>2</span></span></div>
+<div class="ans-label">Working for (g)</div>
+<p>Here <span class="kt">|u⟩</span> = ½<span class="kt">|0⟩</span> + (√3/2)<span class="kt">|1⟩</span> and <span class="kt">|w⟩</span> = (√3/2)<span class="kt">|0⟩</span> − ½<span class="kt">|1⟩</span>. First, ⟨u<span class="kt">|w⟩</span> = √3/4 − √3/4 = 0, so this is a basis.</p>
+<div class="formula-block">⟨u|+⟩ = <span class="fr"><span>1 + √3</span><span>2√2</span></span>       P(u) = <span class="fr"><span>4 + 2√3</span><span>8</span></span> = <span class="fr"><span>2 + √3</span><span>4</span></span>
+⟨w|+⟩ = <span class="fr"><span>√3 − 1</span><span>2√2</span></span>       P(w) = <span class="fr"><span>4 − 2√3</span><span>8</span></span> = <span class="fr"><span>2 − √3</span><span>4</span></span></div>
+<p><strong>Pattern.</strong> In (c) to (f) a basis state of one basis is measured in another, and every answer is ½. The three bases {<span class="kt">|0⟩</span>, <span class="kt">|1⟩</span>}, {<span class="kt">|+⟩</span>, <span class="kt">|−⟩</span>} and {<span class="kt">|i⟩</span>, <span class="kt">|−i⟩</span>} are <strong>mutually unbiased</strong>. BB84 relies on this property of the first two.</p>
+</div>
+<div class="qbox" id="u1-notes-textbook-2-7"><div class="qmeta"><span class="qsrc">Notes, textbook 2.7</span><span class="marks">6 marks</span></div><div class="qtext">Describe all orthonormal bases that contain (a) (|0⟩ + i|1⟩)/√2; (b) ((1 + i)/2)|0⟩ − ((1 − i)/2)|1⟩; (c) (|0⟩ + e<sup>iπ/6</sup>|1⟩)/√2; (d) ½|+⟩ − (i√3/2)|−⟩.</div><div class="ans-label">Answer</div>
+<p><strong>General fact.</strong> In two dimensions the vectors orthogonal to <span class="kt">|ψ⟩</span> = a<span class="kt">|0⟩</span> + b<span class="kt">|1⟩</span> form a single line, spanned by <span class="kt">|ψ<sup>⊥</sup>⟩</span> = b̄<span class="kt">|0⟩</span> − ā<span class="kt">|1⟩</span>. So the bases are {<span class="kt">|ψ⟩</span>, e<sup>iφ</sup><span class="kt">|ψ<sup>⊥</sup>⟩</span>} for any φ. As states there is only <strong>one</strong> basis, because e<sup>iφ</sup> is a global phase. On the Bloch sphere it is the diameter through <span class="kt">|ψ⟩</span>.</p>
+<div class="ans-label">(a)</div>
+<p>The recipe gives −<span class="fr"><span>i</span><span>√<span class="rt">2</span></span></span><span class="kt">|0⟩</span> − <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span><span class="kt">|1⟩</span> = −i<span class="kt">|−i⟩</span>. The basis is <strong>{<span class="kt">|i⟩</span>, <span class="kt">|−i⟩</span>}</strong>.</p>
+<div class="ans-label">(b)</div>
+<p>Use 1 + i = √2 e<sup>iπ/4</sup> and 1 − i = √2 e<sup>−iπ/4</sup>.</p>
+<div class="formula-block"><span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(e<sup>iπ/4</sup>|0⟩ − e<sup>−iπ/4</sup>|1⟩) = e<sup>iπ/4</sup> · <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(|0⟩ − e<sup>−iπ/2</sup>|1⟩) = e<sup>iπ/4</sup> · <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(|0⟩ + i|1⟩) = e<sup>iπ/4</sup>|i⟩</div>
+<p>This is <span class="kt">|i⟩</span> with a global phase, so the basis is again {<span class="kt">|i⟩</span>, <span class="kt">|−i⟩</span>}.</p>
+<div class="ans-label">(c)</div>
+<p>Flip the sign of the <span class="kt">|1⟩</span> term. The partner is <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(<span class="kt">|0⟩</span> − e<sup>iπ/6</sup><span class="kt">|1⟩</span>).</p>
+<div class="formula-block">⟨ψ|ψ<sup>⊥</sup>⟩ = <span class="fr"><span>1</span><span>2</span></span>(1 − e<sup>−iπ/6</sup>e<sup>iπ/6</sup>) = <span class="fr"><span>1</span><span>2</span></span>(1 − 1) = 0</div>
+<p>The same sign flip works for every state on the equator of the Bloch sphere.</p>
+<div class="ans-label">(d)</div>
+<p>Work in {<span class="kt">|+⟩</span>, <span class="kt">|−⟩</span>} with a = ½ and b = −i√3/2. The partner is <strong>(√3/2)<span class="kt">|+⟩</span> + (i/2)<span class="kt">|−⟩</span></strong>.</p>
+<div class="formula-block">⟨ψ|ψ<sup>⊥</sup>⟩ = <span class="fr"><span>1</span><span>2</span></span> · <span class="fr"><span>√3</span><span>2</span></span> + (<span class="fr"><span>i√3</span><span>2</span></span>)(<span class="fr"><span>i</span><span>2</span></span>) = <span class="fr"><span>√3</span><span>4</span></span> − <span class="fr"><span>√3</span><span>4</span></span> = 0</div>
+<p>In the standard basis these are, up to phase, <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(<span class="kt">|0⟩</span> ± e<sup>2πi/3</sup><span class="kt">|1⟩</span>), another pair on the equator.</p>
+</div>
+<div class="qbox" id="u1-notes-textbook-2-12"><div class="qmeta"><span class="qsrc">Notes, textbook 2.12</span><span class="marks">6 marks</span></div><div class="qtext">(a) Show that the angles θ ∈ [0, π] and φ ∈ [0, 2π) parametrise single-qubit states, one-to-one except at |0⟩ and |1⟩. (b) Find θ and φ for |+⟩, |−⟩, |i⟩ and |−i⟩.</div><div class="ans-label">Answer</div>
+<div class="ans-label">(a) Every state has the standard form</div>
+<p>Take any state a<span class="kt">|0⟩</span> + b<span class="kt">|1⟩</span>. A global phase is not physical, so choose it to make a real and non-negative. Since a² + |b|² = 1 with 0 ≤ a ≤ 1, there is exactly one θ in [0, π] with a = cos(θ/2). Then |b| = sin(θ/2), and writing b in polar form gives</p>
+<div class="formula-block">|ψ⟩ = cos<span class="fr"><span>θ</span><span>2</span></span>|0⟩ + e<sup>iφ</sup> sin<span class="fr"><span>θ</span><span>2</span></span>|1⟩</div>
+<div class="ans-label">These are the angles on the sphere</div>
+<p>With α = b/a = e<sup>iφ</sup> tan(θ/2), the stereographic formulas of <a href="#u1-state">section 1.7</a> become</p>
+<div class="formula-block">x = <span class="fr"><span>2 tan(θ/2) cos φ</span><span>1 + tan²(θ/2)</span></span> = 2 sin<span class="fr"><span>θ</span><span>2</span></span> cos<span class="fr"><span>θ</span><span>2</span></span> cos φ = sin θ cos φ
+y = sin θ sin φ
+z = <span class="fr"><span>1 − tan²(θ/2)</span><span>1 + tan²(θ/2)</span></span> = cos²<span class="fr"><span>θ</span><span>2</span></span> − sin²<span class="fr"><span>θ</span><span>2</span></span> = cos θ</div>
+<p>This is the point with polar angle θ and azimuth φ.</p>
+<div class="ans-label">One-to-one, and the exceptions</div>
+<p>For 0 &lt; θ &lt; π we have sin θ ≠ 0, so θ = arccos z, and φ is fixed by (cos φ, sin φ) = (x, y)/sin θ. At θ = 0 every φ gives <span class="kt">|0⟩</span>. At θ = π every φ gives e<sup>iφ</sup><span class="kt">|1⟩</span>, the state <span class="kt">|1⟩</span>. So φ is undefined at the two poles only.</p>
+<div class="ans-label">(b) The four equatorial states</div>
+<p>All four have |a| = |b| = 1/√2, so cos(θ/2) = 1/√2 and <strong>θ = π/2</strong>. The phase of b gives φ.</p>
+<div class="tw"><table><tr><th>State</th><th>|+⟩</th><th>|i⟩</th><th>|−⟩</th><th>|−i⟩</th></tr>
+<tr><td>φ</td><td>0</td><td>π/2</td><td>π</td><td>3π/2</td></tr>
+<tr><td>Bloch point</td><td>(1, 0, 0)</td><td>(0, 1, 0)</td><td>(−1, 0, 0)</td><td>(0, −1, 0)</td></tr>
+</table></div>
+</div>
+<div class="qbox" id="u1-notes-textbook-2-13"><div class="qmeta"><span class="qsrc">Notes, textbook 2.13</span><span class="marks">6 marks</span></div><div class="qtext">Given Bloch coordinates (x, y, z) with x² + y² + z² = 1, express the state (a) as a ket, (b) as a point of the extended complex plane, (c) by the angles θ and φ.</div><div class="ans-label">Answer</div>
+<p>Start from x = sin θ cos φ, y = sin θ sin φ and z = cos θ, and use the half-angle formulas.</p>
+<div class="ans-label">(a) Ket</div>
+<div class="formula-block">a = cos<span class="fr"><span>θ</span><span>2</span></span> = √[(1 + cos θ)/2] = √[(1 + z)/2]
+b = e<sup>iφ</sup> sin<span class="fr"><span>θ</span><span>2</span></span> = <span class="fr"><span>e<sup>iφ</sup> sin θ</span><span>2 cos(θ/2)</span></span> = <span class="fr"><span>x + iy</span><span>√[2(1 + z)]</span></span>
+|ψ⟩ = √[(1 + z)/2] |0⟩ + <span class="fr"><span>x + iy</span><span>√[2(1 + z)]</span></span>|1⟩        for z ≠ −1</div>
+<p>At z = −1 the state is <span class="kt">|1⟩</span>. The ket is fixed only up to a global phase.</p>
+<div class="ans-label">(b) Extended complex plane</div>
+<div class="formula-block">α = <span class="fr"><span>b</span><span>a</span></span> = <span class="fr"><span>x + iy</span><span>1 + z</span></span>      for z ≠ −1          α = ∞ at (0, 0, −1)</div>
+<div class="ans-label">(c) Angles</div>
+<div class="formula-block">θ = arccos z          cos φ = <span class="fr"><span>x</span><span>√(x² + y²)</span></span>     sin φ = <span class="fr"><span>y</span><span>√(x² + y²)</span></span></div>
+<p>φ is undefined at the poles, where x = y = 0. Give both cos φ and sin φ, because tan φ = y/x alone cannot tell opposite directions apart.</p>
+<p><strong>Check with <span class="kt">|i⟩</span>.</strong> At (0, 1, 0): the ket is <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(<span class="kt">|0⟩</span> + i<span class="kt">|1⟩</span>), α = i, θ = π/2 and φ = π/2.</p>
+</div>
+<div class="qbox" id="u1-notes-textbook-2-14"><div class="qmeta"><span class="qsrc">Notes, textbook 2.14</span><span class="marks">6 marks</span></div><div class="qtext">Show that (a) antipodal points of the Bloch sphere are orthogonal states, and (b) any two orthogonal states are antipodal.</div><div class="ans-label">Answer</div>
+<div class="ans-label">(a) Antipodal implies orthogonal</div>
+<p>Let <span class="kt">|ψ⟩</span> = cos(θ/2)<span class="kt">|0⟩</span> + e<sup>iφ</sup>sin(θ/2)<span class="kt">|1⟩</span>. The opposite point has angles (π − θ, φ + π). Since cos((π − θ)/2) = sin(θ/2), sin((π − θ)/2) = cos(θ/2) and e<sup>iπ</sup> = −1,</p>
+<div class="formula-block">|ψ′⟩ = sin<span class="fr"><span>θ</span><span>2</span></span>|0⟩ − e<sup>iφ</sup> cos<span class="fr"><span>θ</span><span>2</span></span>|1⟩
+⟨ψ|ψ′⟩ = cos<span class="fr"><span>θ</span><span>2</span></span> sin<span class="fr"><span>θ</span><span>2</span></span> − e<sup>−iφ</sup>e<sup>iφ</sup> sin<span class="fr"><span>θ</span><span>2</span></span> cos<span class="fr"><span>θ</span><span>2</span></span> = 0</div>
+<p>The phases cancel because the bra is conjugated.</p>
+<div class="ans-label">(b) Orthogonal implies antipodal</div>
+<p>For states with angles (θ<sub>1</sub>, φ<sub>1</sub>) and (θ<sub>2</sub>, φ<sub>2</sub>), with δ = φ<sub>2</sub> − φ<sub>1</sub>:</p>
+<div class="formula-block">|⟨ψ<sub>1</sub>|ψ<sub>2</sub>⟩|² = |cos<span class="fr"><span>θ₁</span><span>2</span></span> cos<span class="fr"><span>θ₂</span><span>2</span></span> + e<sup>iδ</sup> sin<span class="fr"><span>θ₁</span><span>2</span></span> sin<span class="fr"><span>θ₂</span><span>2</span></span>|²
+           = <span class="fr"><span>1</span><span>2</span></span>(1 + cos θ<sub>1</sub> cos θ<sub>2</sub> + sin θ<sub>1</sub> sin θ<sub>2</sub> cos δ)
+           = <span class="fr"><span>1</span><span>2</span></span>(1 + <strong>r</strong><sub>1</sub> · <strong>r</strong><sub>2</sub>)</div>
+<p>Here <strong>r</strong><sub>1</sub> and <strong>r</strong><sub>2</sub> are the two Bloch vectors. If the states are orthogonal the left side is 0, so <strong>r</strong><sub>1</sub> · <strong>r</strong><sub>2</sub> = −1. For unit vectors this happens only when <strong>r</strong><sub>2</sub> = −<strong>r</strong><sub>1</sub>, so the points are antipodal. ∎</p>
+<p><strong>Use.</strong> The identity gives any measurement probability from the picture. States 90° apart on the sphere, such as <span class="kt">|0⟩</span> and <span class="kt">|+⟩</span>, give ½(1 + 0) = ½.</p>
+</div>
+<a class="backtotop" href="#index">↑ Back to index</a></section>
+<section class="page section" id="u1-sets" style="--accent:var(--blue);--accent-soft:var(--blue-soft);">
+<div class="section-head"><span class="tag">1.12</span><h1>Unit I set questions</h1></div>
+<p class="section-sub">The parts of Sets A to D in the class notes that are not already solved above. <cite class="src" data-src="N1" data-p="35-39"></cite></p>
+<div class="qbox" id="u1-notes-set-a-c"><div class="qmeta"><span class="qsrc">Notes, Set A(c)</span><span class="marks">4 marks</span></div><div class="qtext">State the two components of the quantum-mechanical model of polarization.</div><div class="ans-label">Answer</div>
+<ol class="steps">
+<li><strong>A model of the photon's state.</strong> Polarization is a unit vector a<span class="kt">|↑⟩</span> + b<span class="kt">|→⟩</span> in a two-dimensional complex vector space, with |a|² + |b|² = 1. The complex numbers a and b are called amplitudes.</li>
+<li><strong>A model of the interaction with a polaroid.</strong> A photon that meets a polaroid with axis <span class="kt">|↑⟩</span> passes with probability |a|² and is absorbed with probability |b|². A photon that passes leaves polarized along the axis of the polaroid, whatever its state was before.</li>
+</ol>
+<p><strong>How they work together.</strong> The first part says what the photon is, and the second says what a measurement does to it. For a polaroid at another angle, rewrite the state in the basis given by its axis and apply the same rule. The re-preparation in part 2 is what explains why a third polaroid lets light through. It is the measurement postulate in its simplest form.</p>
+</div>
+<div class="qbox" id="u1-notes-set-b-c"><div class="qmeta"><span class="qsrc">Notes, Set B(c)</span><span class="marks">6 marks</span></div><div class="qtext">Justify the claim that although a qubit has infinitely many possible states, only one classical bit can be extracted from it.</div><div class="ans-label">Answer</div>
+<p>A qubit a<span class="kt">|0⟩</span> + b<span class="kt">|1⟩</span> is described by continuous numbers, so it might seem able to store unlimited information. Four facts together rule this out.</p>
+<ol class="steps">
+<li><strong>Only measurement gives information.</strong> The amplitudes cannot be read directly.</li>
+<li><strong>A measurement has two outcomes.</strong> Any device that measures one qubit has two basis states, so one measurement gives at most one classical bit.</li>
+<li><strong>Measurement destroys the original state.</strong> The qubit collapses to the outcome found. A second measurement examines the collapsed state, so it says nothing new about a and b.</li>
+<li><strong>The qubit cannot be copied first.</strong> Making many copies and measuring each in a different basis would reveal the amplitudes, but the <a href="../unit-4/#u4-noclone">no-cloning principle</a> forbids copying an unknown state.</li>
+</ol>
+<p><strong>Example.</strong> For ½<span class="kt">|0⟩</span> + (√3/2)<span class="kt">|1⟩</span>, a standard measurement might return 1. This does not reveal the probability ¾. It would need many identically prepared qubits to estimate that.</p>
+<p><strong>Conclusion.</strong> Each possible way round the limit is closed by one of these facts, so at most one bit can be extracted. The continuous amplitudes are still useful <em>during</em> a computation, where they allow superposition and interference.</p>
+</div>
+<div class="qbox" id="u1-notes-set-c-a"><div class="qmeta"><span class="qsrc">Notes, Set C(a)</span><span class="marks">6 marks</span></div><div class="qtext">Distinguish between global phase and relative phase. Are these pairs the same state: (i) |0⟩ and −|0⟩; (ii) (|0⟩ + |1⟩)/√2 and (|0⟩ − |1⟩)/√2; (iii) (|0⟩ + i|1⟩)/√2 and (i|1⟩ − |0⟩)/√2? If they differ, give a measurement that distinguishes them.</div><div class="ans-label">Answer</div>
+<div class="tw"><table><tr><th>Point</th><th>Global phase</th><th>Relative phase</th></tr>
+<tr><td>Definition</td><td>A factor e<sup>iφ</sup> multiplying the whole state</td><td>The phase between the amplitudes of a superposition</td></tr>
+<tr><td>Effect on probabilities</td><td>None, in any basis</td><td>Changes them in some bases</td></tr>
+<tr><td>Physical meaning</td><td>None: same state</td><td>Real: different states</td></tr>
+<tr><td>Example</td><td><span class="kt">|0⟩</span> and −<span class="kt">|0⟩</span></td><td><span class="kt">|+⟩</span> and <span class="kt">|−⟩</span></td></tr>
+</table></div>
+<p><strong>Why a global phase is invisible.</strong> For any basis vector <span class="kt">|β⟩</span>, |⟨β<span class="kt">|e<sup>iφ</sup>ψ⟩</span>|² = |e<sup>iφ</sup>|² |⟨β<span class="kt">|ψ⟩</span>|² = |⟨β<span class="kt">|ψ⟩</span>|².</p>
+<div class="ans-label">(i) Same state</div>
+<p>−<span class="kt">|0⟩</span> = e<sup>iπ</sup><span class="kt">|0⟩</span>, which is a global phase.</p>
+<div class="ans-label">(ii) Different states</div>
+<p>A common constant would have to be 1 for <span class="kt">|0⟩</span> and −1 for <span class="kt">|1⟩</span>, which is impossible. Measure in the <strong>Hadamard basis</strong>: the first state gives + with probability 1, the second with probability 0.</p>
+<div class="ans-label">(iii) Different states</div>
+<div class="formula-block"><span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(i|1⟩ − |0⟩) = −<span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(|0⟩ − i|1⟩) = −|−i⟩   <span class="cm">while the first state is |i⟩</span></div>
+<p>Measure in <strong>{<span class="kt">|i⟩</span>, <span class="kt">|−i⟩</span>}</strong>: the first state gives i with probability 1, the second with probability 0. The standard basis would not help, because both states give 50/50.</p>
+</div>
+<div class="qbox" id="u1-notes-set-c-c"><div class="qmeta"><span class="qsrc">Notes, Set C(c)</span><span class="marks">4 marks</span></div><div class="qtext">Explain why superposition is basis-dependent, with an example.</div><div class="ans-label">Answer</div>
+<p>A state is a superposition <em>with respect to a basis</em> {<span class="kt">|β<sub>1</sub>⟩</span>, <span class="kt">|β<sub>2</sub>⟩</span>} if both coefficients in a<sub>1</sub><span class="kt">|β<sub>1</sub>⟩</span> + a<sub>2</sub><span class="kt">|β<sub>2</sub>⟩</span> are non-zero. Changing the basis changes the coefficients, so it can change the answer.</p>
+<p><strong>Example.</strong></p>
+<div class="formula-block">Standard basis:   |+⟩ = <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>|0⟩ + <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>|1⟩   <span class="cm">superposition</span>
+Hadamard basis:   |+⟩ = 1·|+⟩ + 0·|−⟩   <span class="cm">not a superposition</span></div>
+<p><strong>Consequences.</strong> There is no such thing as a state that is "in superposition" without naming a basis. Every state a<span class="kt">|0⟩</span> + b<span class="kt">|1⟩</span> is a plain basis vector in the basis {a<span class="kt">|0⟩</span> + b<span class="kt">|1⟩</span>, b̄<span class="kt">|0⟩</span> − ā<span class="kt">|1⟩</span>}. This is also why measuring <span class="kt">|+⟩</span> is random in the standard basis but certain in the Hadamard basis.</p>
+</div>
+<div class="qbox" id="u1-notes-set-d-c"><div class="qmeta"><span class="qsrc">Notes, Set D(c)</span><span class="marks">6 marks</span></div><div class="qtext">Identify the quantum-mechanical properties on which the security of BB84 depends, and state one attack against which it offers no protection.</div><div class="ans-label">Answer</div>
+<div class="ans-label">Properties</div>
+<ol class="steps">
+<li><strong>A measurement in the wrong basis gives a random result.</strong> The two bases are mutually unbiased: |⟨↑<span class="kt">|↗&#xFE0E;⟩</span>|² = ½. If Eve guesses the wrong basis she learns nothing about the bit.</li>
+<li><strong>Measurement disturbs the state.</strong> After a wrong-basis measurement the photon is left in one of Eve's basis states, so Bob's result is wrong half the time. This gives the 25% error rate that reveals her.</li>
+<li><strong>No-cloning.</strong> Eve cannot copy an unknown photon, keep the copy, and measure it after the bases are announced.</li>
+</ol>
+<p>Together these mean that gaining information causes errors that Alice and Bob can detect by comparing a sample.</p>
+<div class="ans-label">An attack it does not stop</div>
+<p><strong>Man-in-the-middle.</strong> Eve cuts both channels. She runs BB84 with Alice while pretending to be Bob, and separately with Bob while pretending to be Alice. She then shares one key with each of them and can decrypt, read and re-encrypt every message. Neither run shows any errors, because each is a perfectly normal BB84 session.</p>
+<p><strong>Remedy.</strong> The classical channel must be <strong>authenticated</strong>, for example with a short secret shared in advance. BB84 therefore extends a shared secret into a longer key; it does not create trust from nothing. Eve can also simply block the channel, which stops the key being made but reveals nothing.</p>
+</div>
+<a class="backtotop" href="#index">↑ Back to index</a></section>
+<section class="page section" id="revise" style="--accent:var(--ink);--accent-soft:var(--line-soft);">
+<div class="section-head"><span class="tag">R.1</span><h1>Quick revision</h1></div>
+<p class="section-sub">Formula sheet, one-line answers and exam planning for the last evening.</p>
+<h2>How the marks are distributed</h2>
+<div class="tw"><table><tr><th>Paper</th><th>Units it tested</th><th>Heaviest topics</th></tr>
+<tr><td>CIE-1</td><td>Unit I, plus direct sum and tensor product from Unit II</td><td>Four concepts (10), BB84 (6 + 4), measurement (6), polaroids (6)</td></tr>
+<tr><td>CIE-2</td><td>Units II and III, plus Dirac notation</td><td>QKD with Bell states (6 + 6), partial measurement (6), state space (6), Hermitian operator (6)</td></tr>
+<tr><td>CIE-3</td><td>Unit IV and the first half of Unit V</td><td>No-cloning (6), teleportation (6), dense coding (6), HXH = Z (6), reversibility (6)</td></tr>
+</table></div>
+<div class="callout key"><span class="label">What this suggests for the semester exam</span>
+<p>Your notes describe the semester paper as: Part A of short objective questions over the whole syllabus; Unit I compulsory; and one question from a pair for each of Units III, IV and V. That leaves Question 3 for Unit II, which the notes do not state directly. EPR and Bell's theorem, and all of the NISQ, tools, applications and hardware half of Unit V, appear in no CIE paper. They are in the syllabus, so prepare them. This is a reading of past papers, not a prediction.</p>
+</div>
+<h2>Formula sheet</h2>
+<h3>Unit I</h3>
+<div class="formula-block">|ψ⟩ = a|0⟩ + b|1⟩,  |a|² + |b|² = 1        P(β) = |⟨β|ψ⟩|²        P(±) = <span class="fr"><span>1</span><span>2</span></span>|a ± b|²
+|±⟩ = <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(|0⟩ ± |1⟩)    |±i⟩ = <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(|0⟩ ± i|1⟩)
+Bloch:  |ψ⟩ = cos<span class="fr"><span>θ</span><span>2</span></span>|0⟩ + e<sup>iφ</sup>sin<span class="fr"><span>θ</span><span>2</span></span>|1⟩
+        (x, y, z) = (sin θ cos φ, sin θ sin φ, cos θ)
+Polaroid at θ between crossed pair:  <span class="fr"><span>1</span><span>4</span></span> sin²2θ of light leaving A,
+        <span class="fr"><span>1</span><span>8</span></span> sin²2θ of light from the lamp
+BB84:  sifting keeps <span class="fr"><span>1</span><span>2</span></span>,  Eve causes 25% error,  P(detect) = 1 − (<span class="fr"><span>3</span><span>4</span></span>)<sup>n</sup>
+        90% detection needs n = 9</div>
+<h2>Rapid-fire questions for Part A</h2>
+<p>Objective questions from the class notes for this unit.</p>
+<h3>Unit I</h3>
+<div class="tw"><table><tr><th>Question</th><th>Answer</th></tr>
+<tr><td>What condition must the amplitudes satisfy?</td><td>|a|² + |b|² = 1</td></tr>
+<tr><td>How many classical bits can one qubit yield?</td><td>At most one</td></tr>
+<tr><td>Is superposition basis-dependent?</td><td>Yes</td></tr>
+<tr><td>Do <span class="kt">|ψ⟩</span> and −<span class="kt">|ψ⟩</span> differ physically?</td><td>No, only by a global phase</td></tr>
+<tr><td>Where are orthogonal states on the Bloch sphere?</td><td>At opposite ends of a diameter</td></tr>
+<tr><td>Bloch coordinates of <span class="kt">|i⟩</span>?</td><td>(0, 1, 0)</td></tr>
+<tr><td>Error rate from intercept-resend in BB84?</td><td>25%</td></tr>
+<tr><td>What attack does BB84 not prevent alone?</td><td>Man-in-the-middle</td></tr>
+<tr><td>True or false: a two-state system has exactly two possible states.</td><td>False. It has infinitely many; "two" is the dimension of the space</td></tr>
+<tr><td>Probability of finding a<span class="kt">|0⟩</span> + b<span class="kt">|1⟩</span> as <span class="kt">|0⟩</span>?</td><td>|a|², not a or |a|</td></tr>
+<tr><td>Conjugate transpose of the column (1, i)ᵀ?</td><td>The row (1, −i)</td></tr>
+<tr><td>⟨+<span class="kt">|0⟩</span> = ?</td><td>1/√2</td></tr>
+<tr><td>Do i<span class="kt">|0⟩</span> and e<sup>iπ/3</sup><span class="kt">|0⟩</span> differ physically from <span class="kt">|0⟩</span>?</td><td>No, only by a global phase</td></tr>
+<tr><td>Bloch coordinates of <span class="kt">|+⟩</span>?</td><td>(1, 0, 0)</td></tr>
+<tr><td>In BB84, what is announced publicly and what is not?</td><td>Bases are announced, bit values never (except the test sample)</td></tr>
+<tr><td>Fraction of bits kept after sifting?</td><td>About 50%</td></tr>
+<tr><td>Name of the basis {<span class="kt">|+⟩</span>, <span class="kt">|−⟩</span>}?</td><td>Hadamard basis</td></tr>
+<tr><td>|e<sup>iθ</sup>| for real θ?</td><td>1</td></tr>
+<tr><td>Probability of − when <span class="kt">|−⟩</span> is measured in the Hadamard basis?</td><td>1</td></tr>
+<tr><td>Name of a three-dimensional quantum unit of information?</td><td>Qutrit</td></tr>
+<tr><td>Shorthand for (<span class="kt">|0⟩</span> + i<span class="kt">|1⟩</span>)/√2?</td><td><span class="kt">|i⟩</span></td></tr>
+<tr><td>After getting <span class="kt">|0⟩</span>, can an immediate second standard measurement give <span class="kt">|1⟩</span>?</td><td>No. The state has collapsed to <span class="kt">|0⟩</span></td></tr>
+</table></div>
+<h2>Common mistakes</h2>
+<ul>
+<li>Not naming the basis when quoting a probability.</li>
+<li>Forgetting to renormalise after a partial measurement.</li>
+<li>Forgetting to conjugate the bra: ⟨i| has −i in it.</li>
+<li>Calling a superposition a mixture, or any sum of terms entangled.</li>
+<li>Saying a projector or observable is "applied" by measurement. The state is projected and renormalised.</li>
+<li>Reading UV as U first. V acts first.</li>
+<li>Saying teleportation is instant or copies the state.</li>
+<li>Saying Bell's theorem rules out <em>all</em> hidden variables. It rules out local ones.</li>
+</ul>
+<a class="backtotop" href="#index">↑ Back to index</a></section>
+<section class="page section" id="qbank" style="--accent:var(--ink);--accent-soft:var(--line-soft);">
+<div class="section-head"><span class="tag">R.2</span><h1>Question bank</h1></div>
+<p class="section-sub">CIE questions for this unit, with links to the worked answers.</p>
+<h2>CIE-1 (13 October 2026)</h2>
+<div class="tw"><table><tr><th>No. and marks</th><th>Question</th><th>Answer</th></tr>
+<tr><td>1 (10)</td><td>Define the following fundamental concepts in quantum computing: I. Superposition II. Measurement III. Entanglement IV. Interference. Illustrate your answer with suitable examples and explain the significance of each concept in quantum computing.</td><td><a href="#u1-concepts">Section 1.3</a></td></tr>
+<tr><td>2.a (6)</td><td>Distinguish between classical bits and qubits. Explain why qubits are more powerful.</td><td><a href="#u1-qubit">Section 1.4</a></td></tr>
+<tr><td>2.b (4)</td><td>Describe the Bloch sphere representation of a single qubit state. Mark the positions of <span class="kt">|0⟩</span>, <span class="kt">|1⟩</span>, <span class="kt">|+⟩</span>, <span class="kt">|−⟩</span>, <span class="kt">|i⟩</span>, <span class="kt">|−i⟩</span>.</td><td><a href="#u1-state">Section 1.7</a></td></tr>
+<tr><td>3.a (6)</td><td>Describe the BB84 protocol in detail and explain with an example how eavesdropping is detected.</td><td><a href="#u1-bb84">Section 1.8</a></td></tr>
+<tr><td>3.b (4)</td><td>In the BB84 protocol, how many bits must Alice and Bob compare to achieve a 90% probability of detecting Eve's presence? Make suitable assumptions and justify your answer.</td><td><a href="#cie-1-q3b">Solved in 1.8</a></td></tr>
+<tr><td>4.a (6)</td><td>State the measurement postulate for a single qubit. Given <span class="kt">|ψ⟩</span> = ½<span class="kt">|0⟩</span> + (√3/2)<span class="kt">|1⟩</span>, determine the measurement outcomes and their probabilities in (i) the standard basis and (ii) the Hadamard basis.</td><td><a href="#cie-1-q4a">Solved in 1.6</a></td></tr>
+<tr><td>5.a (6)</td><td>Apply the principles of quantum polarization to explain the photon polarization experiment involving multiple polaroids and demonstrate how quantum mechanics accounts for the surprising transmission results.</td><td><a href="#u1-photon">Section 1.5</a></td></tr>
+<tr><td>5.b (4)</td><td>The computational basis states are <span class="kt">|0⟩</span> = [1, 0]ᵀ, <span class="kt">|1⟩</span> = [0, 1]ᵀ. Define the inner product ⟨ψ<span class="kt">|ψ⟩</span> for two qubit states. Using the column-vector forms above, evaluate ⟨0<span class="kt">|0⟩</span>, ⟨1<span class="kt">|1⟩</span>, ⟨0<span class="kt">|1⟩</span> and ⟨1<span class="kt">|0⟩</span>.</td><td><a href="#cie-1-q5b">Solved in 1.2</a></td></tr></table></div>
+<a class="backtotop" href="#index">↑ Back to index</a></section>
+<section class="page section" id="nindex" style="--accent:var(--ink);--accent-soft:var(--line-soft);">
+<div class="section-head"><span class="tag">R.3</span><h1>Index of class-notes questions</h1></div>
+<p class="section-sub">Every exercise and set question in the class notes, with a link to its answer.</p>
+<div class="callout"><span class="label">How to use this</span>
+<p>Questions that also appear in a CIE paper are answered once, and both entries link to the same place. The class notes do not give marks for these questions, so the marks shown on their answers are this guide's suggestion, based on the 4 and 6 mark questions in your CIE papers. Use them to judge length.</p>
+</div>
+<h2>Unit I</h2>
+<div class="tw"><table><tr><th>No.</th><th>Question</th><th>Answer</th></tr>
+<tr><td>E1</td><td>Verify that (3/5)<span class="kt">|0⟩</span> + (4i/5)<span class="kt">|1⟩</span> is a valid qubit state.</td><td><a href="#u1-notes-e1">Solved here</a></td></tr>
+<tr><td>E2</td><td>Normalise 2<span class="kt">|0⟩</span> + i<span class="kt">|1⟩</span>, and compute ⟨i<span class="kt">|+⟩</span>.</td><td><a href="#u1-notes-e2-and-e3">Solved here</a></td></tr>
+<tr><td>E3</td><td>Normalise 2<span class="kt">|0⟩</span> + i<span class="kt">|1⟩</span>, and compute ⟨i<span class="kt">|+⟩</span>.</td><td><a href="#u1-notes-e2-and-e3">Solved here</a></td></tr>
+<tr><td>E4</td><td>Express <span class="kt">|0⟩</span> and <span class="kt">|1⟩</span> in terms of <span class="kt">|+⟩</span> and <span class="kt">|−⟩</span>.</td><td><a href="#u1-notes-e4">Solved here</a></td></tr>
+<tr><td>E5</td><td>Show that {<span class="kt">|i⟩</span>, <span class="kt">|−i⟩</span>} is an orthonormal basis.</td><td><a href="#u1-notes-e5">Solved here</a></td></tr>
+<tr><td>E6</td><td>For <span class="kt">|ψ⟩</span> = (<span class="kt">|0⟩</span> + 2<span class="kt">|1⟩</span>)/√5, find the probabilities in the standard and Hadamard bases.</td><td><a href="#u1-notes-e6">Solved here</a></td></tr>
+<tr><td>E7</td><td>Which pairs are the same state? (a) (<span class="kt">|0⟩</span> − <span class="kt">|1⟩</span>)/√2 and (<span class="kt">|1⟩</span> − <span class="kt">|0⟩</span>)/√2; (b) (<span class="kt">|0⟩</span> + i<span class="kt">|1⟩</span>)/√2 and (<span class="kt">|0⟩</span> − i<span class="kt">|1⟩</span>)/√2; (c) (<span class="kt">|0⟩</span> + e<sup>iπ/3</sup><span class="kt">|1⟩</span>)/√2 and (e<sup>−iπ/3</sup><span class="kt">|0⟩</span> + <span class="kt">|1⟩</span>)/√2.</td><td><a href="#u1-notes-e7">Solved here</a></td></tr>
+<tr><td>E8</td><td>A photon in state <span class="kt">|↗&#xFE0E;⟩</span> meets a vertical polaroid. What is the probability that it passes, and what is its state afterwards?</td><td><a href="#u1-notes-e8">Solved here</a></td></tr>
+<tr><td>E9</td><td>Find a basis in which (3/5)<span class="kt">|0⟩</span> + (4/5)<span class="kt">|1⟩</span> is not a superposition.</td><td><a href="#u1-notes-e9">Solved here</a></td></tr>
+<tr><td>E10</td><td>Show that measuring a state in a basis and then measuring the result again in the same basis always gives the same outcome.</td><td><a href="#u1-notes-e10">Solved here</a></td></tr>
+<tr><td>E11</td><td>Two polaroids at 30° and 60° are placed between horizontal A and vertical C. What fraction of light leaving A gets through? What happens with n of them?</td><td><a href="#u1-notes-e11-and-e12">Solved here</a></td></tr>
+<tr><td>E12</td><td>Two polaroids at 30° and 60° are placed between horizontal A and vertical C. What fraction of light leaving A gets through? What happens with n of them?</td><td><a href="#u1-notes-e11-and-e12">Solved here</a></td></tr>
+<tr><td>E13</td><td>Alice sends 1 0 1 1 0 1 in bases ⊕⊗⊗⊕⊕⊗ and Bob uses ⊕⊗⊕⊕⊗⊗. Find the sifted key. If 20 sifted bits are compared with no errors, how likely was that with Eve present?</td><td><a href="#u1-notes-e13-and-e14">Solved here</a></td></tr>
+<tr><td>E14</td><td>Alice sends 1 0 1 1 0 1 in bases ⊕⊗⊗⊕⊕⊗ and Bob uses ⊕⊗⊕⊕⊗⊗. Find the sifted key. If 20 sifted bits are compared with no errors, how likely was that with Eve present?</td><td><a href="#u1-notes-e13-and-e14">Solved here</a></td></tr>
+<tr><td>E15</td><td>Why must Bob confirm receipt before the bases are announced?</td><td><a href="#u1-notes-e15">Solved here</a></td></tr>
+<tr><td>E16</td><td>Alice wrongly uses only the standard basis in BB84. Show that Eve can obtain the entire key undetected.</td><td><a href="#u1-notes-e16">Solved here</a></td></tr>
+<tr><td>Textbook 2.1</td><td>Polaroid B has axis cos θ<span class="kt">|→⟩</span> + sin θ<span class="kt">|↑⟩</span>, with A horizontal and C vertical. Each photon from the source has random polarization. What fraction reaches the screen?</td><td><a href="#u1-notes-textbook-2-1">Solved here</a></td></tr>
+<tr><td>Textbook 2.2</td><td>For each pair, decide whether the two expressions are the same state. If not, give a measurement that distinguishes them.</td><td><a href="#u1-notes-textbook-2-2">Solved here</a></td></tr>
+<tr><td>Textbook 2.3</td><td>Which of these are superpositions in the standard basis, and which in the Hadamard basis? (a) <span class="kt">|+⟩</span>; (b) (<span class="kt">|+⟩</span> + <span class="kt">|−⟩</span>)/√2; (c) (<span class="kt">|+⟩</span> − <span class="kt">|−⟩</span>)/√2; (d) (√3/2)<span class="kt">|+⟩</span> − ½<span class="kt">|−⟩</span>; (e) (<span class="kt">|i⟩</span> − <span class="kt">|−i⟩</span>)/√2; (f) (<span class="kt">|0⟩</span> − <span class="kt">|1⟩</span>)/√2.</td><td><a href="#u1-notes-textbook-2-3-and-2-4">Solved here</a></td></tr>
+<tr><td>Textbook 2.4</td><td>Which of these are superpositions in the standard basis, and which in the Hadamard basis? (a) <span class="kt">|+⟩</span>; (b) (<span class="kt">|+⟩</span> + <span class="kt">|−⟩</span>)/√2; (c) (<span class="kt">|+⟩</span> − <span class="kt">|−⟩</span>)/√2; (d) (√3/2)<span class="kt">|+⟩</span> − ½<span class="kt">|−⟩</span>; (e) (<span class="kt">|i⟩</span> − <span class="kt">|−i⟩</span>)/√2; (f) (<span class="kt">|0⟩</span> − <span class="kt">|1⟩</span>)/√2.</td><td><a href="#u1-notes-textbook-2-3-and-2-4">Solved here</a></td></tr>
+<tr><td>Textbook 2.5</td><td>Find all θ for which the pairs are equivalent: (a) <span class="kt">|1⟩</span> and (<span class="kt">|+⟩</span> + e<sup>iθ</sup><span class="kt">|−⟩</span>)/√2; (b) (<span class="kt">|i⟩</span> + e<sup>iθ</sup><span class="kt">|−i⟩</span>)/√2 and (<span class="kt">|−i⟩</span> + e<sup>−iθ</sup><span class="kt">|i⟩</span>)/√2; (c) ½<span class="kt">|0⟩</span> − (√3/2)<span class="kt">|1⟩</span> and e<sup>iθ</sup>(½<span class="kt">|0⟩</span> − (√3/2)<span class="kt">|1⟩</span>).</td><td><a href="#u1-notes-textbook-2-5">Solved here</a></td></tr>
+<tr><td>Textbook 2.6</td><td>Give the outcomes and probabilities for each state measured in the given basis.</td><td><a href="#u1-notes-textbook-2-6">Solved here</a></td></tr>
+<tr><td>Textbook 2.7</td><td>Describe all orthonormal bases that contain (a) (<span class="kt">|0⟩</span> + i<span class="kt">|1⟩</span>)/√2; (b) ((1 + i)/2)<span class="kt">|0⟩</span> − ((1 − i)/2)<span class="kt">|1⟩</span>; (c) (<span class="kt">|0⟩</span> + e<sup>iπ/6</sup><span class="kt">|1⟩</span>)/√2; (d) ½<span class="kt">|+⟩</span> − (i√3/2)<span class="kt">|−⟩</span>.</td><td><a href="#u1-notes-textbook-2-7">Solved here</a></td></tr>
+<tr><td>Textbook 2.12</td><td>(a) Show that the angles θ ∈ [0, π] and φ ∈ [0, 2π) parametrise single-qubit states, one-to-one except at <span class="kt">|0⟩</span> and <span class="kt">|1⟩</span>. (b) Find θ and φ for <span class="kt">|+⟩</span>, <span class="kt">|−⟩</span>, <span class="kt">|i⟩</span> and <span class="kt">|−i⟩</span>.</td><td><a href="#u1-notes-textbook-2-12">Solved here</a></td></tr>
+<tr><td>Textbook 2.13</td><td>Given Bloch coordinates (x, y, z) with x² + y² + z² = 1, express the state (a) as a ket, (b) as a point of the extended complex plane, (c) by the angles θ and φ.</td><td><a href="#u1-notes-textbook-2-13">Solved here</a></td></tr>
+<tr><td>Textbook 2.14</td><td>Show that (a) antipodal points of the Bloch sphere are orthogonal states, and (b) any two orthogonal states are antipodal.</td><td><a href="#u1-notes-textbook-2-14">Solved here</a></td></tr>
+<tr><td>Set A(a)</td><td>Explain the three-polaroid experiment and why the sieve model fails.</td><td><a href="#u1-photon">Section 1.5</a> (same as CIE-1 Q5a)</td></tr>
+<tr><td>Set A(b)</td><td>A photon leaves A horizontally polarized. B is at 60° and C is vertical. What fraction reaches the screen?</td><td><a href="#u1-notes-set-a-b">Solved here</a></td></tr>
+<tr><td>Set A(c)</td><td>State the two components of the quantum-mechanical model of polarization.</td><td><a href="#u1-notes-set-a-c">Solved here</a></td></tr>
+<tr><td>Set B(a)</td><td>Define a qubit and distinguish it from a classical bit.</td><td><a href="#u1-qubit">Section 1.4</a> (same as CIE-1 Q2a)</td></tr>
+<tr><td>Set B(b)</td><td>State the measurement postulate; measure ½<span class="kt">|0⟩</span> + (√3/2)<span class="kt">|1⟩</span> in two bases.</td><td><a href="#cie-1-q4a">Solved in 1.6</a> (same as CIE-1 Q4a)</td></tr>
+<tr><td>Set B(c)</td><td>Justify the claim that although a qubit has infinitely many possible states, only one classical bit can be extracted from it.</td><td><a href="#u1-notes-set-b-c">Solved here</a></td></tr>
+<tr><td>Set C(a)</td><td>Distinguish between global phase and relative phase. Are these pairs the same state: (i) <span class="kt">|0⟩</span> and −<span class="kt">|0⟩</span>; (ii) (<span class="kt">|0⟩</span> + <span class="kt">|1⟩</span>)/√2 and (<span class="kt">|0⟩</span> − <span class="kt">|1⟩</span>)/√2; (iii) (<span class="kt">|0⟩</span> + i<span class="kt">|1⟩</span>)/√2 and (i<span class="kt">|1⟩</span> − <span class="kt">|0⟩</span>)/√2? If they differ, give a measurement that distinguishes them.</td><td><a href="#u1-notes-set-c-a">Solved here</a></td></tr>
+<tr><td>Set C(b)</td><td>Describe the Bloch sphere, mark six states and state two useful properties.</td><td><a href="#u1-state">Section 1.7</a> (same as CIE-1 Q2b)</td></tr>
+<tr><td>Set C(c)</td><td>Explain why superposition is basis-dependent, with an example.</td><td><a href="#u1-notes-set-c-c">Solved here</a></td></tr>
+<tr><td>Set D(a)</td><td>Describe the BB84 protocol in detail.</td><td><a href="#u1-bb84">Section 1.8</a> (same as CIE-1 Q3a)</td></tr>
+<tr><td>Set D(b)</td><td>Derive the error rate caused by an intercept-resend attack.</td><td><a href="#u1-bb84">Section 1.8</a> (same as CIE-1 Q3a)</td></tr>
+<tr><td>Set D(c)</td><td>Identify the quantum-mechanical properties on which the security of BB84 depends, and state one attack against which it offers no protection.</td><td><a href="#u1-notes-set-d-c">Solved here</a></td></tr>
+</table></div>
+<a class="backtotop" href="#index">↑ Back to index</a></section></div></div>
+<script>
+const sections=document.querySelectorAll('.section[id]'),navLinks=document.querySelectorAll('.navlink');
+const setActive=()=>{let cur='';const y=window.scrollY+140;sections.forEach(s=>{if(s.offsetTop<=y)cur=s.id});
+navLinks.forEach(l=>{l.style.color='';l.style.fontWeight='';if(l.getAttribute('href')==='#'+cur){l.style.color='var(--blue)';l.style.fontWeight='600'}})};
+window.addEventListener('scroll',setActive);setActive();
+(function(){var r=document.documentElement,b=document.getElementById('themeToggle'),i=document.getElementById('themeIco'),l=document.getElementById('themeLbl');
+function paint(){var d=r.getAttribute('data-theme')==='dark';i.textContent=d?'☀️':'🌙';l.textContent=d?'Light':'Dark';b.setAttribute('aria-pressed',d)}
+b.addEventListener('click',function(){r.setAttribute('data-theme',r.getAttribute('data-theme')==='dark'?'light':'dark');paint()});paint()})();
+</script></body></html>

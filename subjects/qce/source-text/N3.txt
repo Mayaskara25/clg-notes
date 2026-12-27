@@ -1,0 +1,2298 @@
+Quantum Computing Essentials
+Course Code: CS236AT · Semester III
+UNIT III
+Measurement of Multiple-Qubit States
+Dr. Venugopal K.
+Assistant Professor
+Department of Mathematics
+RV College of Engineering
+Aligned to: Rieffel & Polak, Quantum Computing: A Gentle IntroductionQuantum Computing Essentials (CS236AT) Unit III
+Contents
+Before you begin 3
+1 Mathematical Preliminaries 4
+1.1 Linear operators . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+1.2 Eigenvalues and eigenvectors . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+1.3 Finding eigenvalues and eigenvectors . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+1.4 The adjoint . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5
+1.5 Hermitian operators . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+1.6 Drill exercises for Section 1 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+2 Dirac Notation for Linear Transformations 8
+2.1 The outer product . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+2.2 Every operator as a sum of outer products . . . . . . . . . . . . . . . . . . . . . . . 8
+2.3 Why bother with this notation . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 10
+3 Projection Operators for Measurement 11
+3.1 Orthogonal complements and projections . . . . . . . . . . . . . . . . . . . . . . . 11
+3.2 Two identities you will use constantly . . . . . . . . . . . . . . . . . . . . . . . . . 11
+3.3 The measurement rule in projector form . . . . . . . . . . . . . . . . . . . . . . . . 11
+3.4 Measurements that reveal relations, not values . . . . . . . . . . . . . . . . . . . . 12
+4 The Hermitian Operator Formalism 14
+4.1 The idea . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 14
+4.2 The measurement postulate . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 14
+4.3 The eigenvalues are only labels . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 14
+4.4 The operator does not act on the state . . . . . . . . . . . . . . . . . . . . . . . . . 15
+4.5 Building observables — worked examples . . . . . . . . . . . . . . . . . . . . . . . 15
+4.6 Tensor products of observables . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 16
+4.7 Two decompositions that must not be confused . . . . . . . . . . . . . . . . . . . . 18
+4.8 How much information can be extracted? . . . . . . . . . . . . . . . . . . . . . . . 18
+5 EPR Paradox and Bell’s Theorem 20
+5.1 The EPR thought experiment . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 20
+5.2 Why this is not faster-than-light signalling . . . . . . . . . . . . . . . . . . . . . . . 20
+5.3 The hidden-variable proposal . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 20
+5.4 The setup . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 21
+5.5 What quantum mechanics predicts . . . . . . . . . . . . . . . . . . . . . . . . . . . 21
+5.6 What any local hidden-variable theory predicts . . . . . . . . . . . . . . . . . . . . 21
+5.7 Bell’s inequality in general form . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 23
+6 Solved Examination Questions 24
+7 Objective Questions (Part A Practice) 30
+8 Exercises 31
+8.1 Level 1 — Operators and eigenvalues . . . . . . . . . . . . . . . . . . . . . . . . . . 31
+8.2 Level 2 — Projectors and measurement . . . . . . . . . . . . . . . . . . . . . . . . 31
+8.3 Level 3 — Bell’s theorem and analysis . . . . . . . . . . . . . . . . . . . . . . . . . 31
+9 Solutions to Exercises 32
+1Quantum Computing Essentials (CS236AT) Unit III
+10 Summary of Unit III 35
+2Quantum Computing Essentials (CS236AT) Unit III
+Before you begin
+This is the most mathematically demanding unit of the course, and the one where students most of￾ten lose their footing. The reason is a prerequisite gap: Unit III needs eigenvalues, eigenvectors
+and eigenspaces, and the mathematics sequence does not supply them.
+Section 1 therefore builds that material from the ground up before any quantum content ap￾pears. Do not skip it. If you attempt Section 4 without it, the notation will look like an arbitrary
+ritual instead of the compact shorthand it actually is.
+What this unit is really doing. Unit I gave a measurement rule for one qubit in terms of a
+basis. Unit II generalised it to n qubits in terms of a direct sum decomposition into subspaces.
+Both work, but writing out a subspace decomposition explicitly — listing generating sets for
+every subspace — is cumbersome.
+Unit III replaces that bookkeeping with a single object: a Hermitian operator. The eigenspaces
+of that operator are the subspace decomposition. Nothing physical changes. What changes is
+that measurements become as easy to write down as matrices.
+The payoff at the end of the unit
+Once measurement is expressed properly, we can state and prove Bell’s theorem: no the￾ory in which particles carry predetermined values — however cleverly constructed — can
+reproduce the correlations that entangled pairs actually exhibit in the laboratory.
+This is not a philosophical remark. It is a counting argument you will be able to carry out
+yourself by the end of Section 5, and it is the test on which the Ekert protocol of Unit II
+depends.
+Relationship to Unit II
+Section 5 of Unit II gave the working rules for multi-qubit measurement. Nothing there is
+wrong or superseded. This unit re-expresses those same rules in the standard notation of the
+physics literature, and then goes further. If you find yourself thinking “but we already did
+this,” you are reading correctly — check that you can move between the two descriptions in
+both directions.
+3Quantum Computing Essentials (CS236AT) Unit III
+1 Mathematical Preliminaries
+Everything in this unit is built on eigenvalues and eigenvectors. This section assumes you have
+seen matrices and matrix multiplication, and nothing more.
+1.1 Linear operators
+Linear operator
+A linear operator on a vector space V is a map O : V → V satisfying
+O(|v⟩ + |w⟩) = O |v⟩ + O |w⟩, O(a |v⟩) = a O |v⟩.
+Once a basis is fixed, O is represented by a square matrix, and applying O is matrix multi￾plication.
+For a single qubit the matrices are 2 × 2; for n qubits they are 2n × 2
+n
+.
+1.2 Eigenvalues and eigenvectors
+Most vectors change direction when an operator is applied. A few do not.
+Eigenvalue, eigenvector, eigenspace
+Let O be a linear operator on V . If
+O |v⟩ = λ |v⟩
+for some non-zero |v⟩ ∈ V and some scalar λ, then λ is an eigenvalue of O and |v⟩ is a
+λ-eigenvector.
+If |v⟩ and |w⟩ are both λ-eigenvectors then so is |v⟩ + |w⟩, since
+O(|v⟩ + |w⟩) = λ |v⟩ + λ |w⟩ = λ(|v⟩ + |w⟩).
+Hence the set of all λ-eigenvectors, together with the zero vector, forms a subspace of V called
+the λ-eigenspace, written Sλ.
+The picture
+An eigenvector is a direction the operator leaves alone — it may stretch, shrink, or flip the
+vector, but it does not rotate it off its own line. The eigenvalue records the amount of
+stretching.
+For a diagonal matrix, the eigenvalues are simply the diagonal entries, and the standard basis
+vectors are the eigenvectors. This is the easy case, and much of what follows is about reducing
+the general case to it.
+1.3 Finding eigenvalues and eigenvectors
+Rewrite O |v⟩ = λ |v⟩ as (O − λI)|v⟩ = 0 where I is the identity. A non-zero solution |v⟩ exists
+precisely when O − λI is singular, i.e.
+Characteristic equation
+det(O − λI) = 0.
+4Quantum Computing Essentials (CS236AT) Unit III
+Solve for λ to get the eigenvalues; substitute each back into (O − λI)|v⟩ = 0 and solve for |v⟩
+to get the eigenvectors.
+Worked Example 1.1 — eigenvalues of Z
+Let Z =
+
+1 0
+0 −1
+
+.
+Characteristic equation.
+det
+1 − λ 0
+0 −1 − λ
+
+= (1 − λ)(−1 − λ) = 0 =⇒ λ = 1, −1.
+Eigenvector for λ = 1. Solve
+0 0
+0 −2
+
+
+a
+b
+
+= 0, giving b = 0. So |v⟩ =
+
+1
+0
+
+= |0⟩.
+Eigenvector for λ = −1. Solve
+2 0
+0 0
+
+a
+b
+
+= 0, giving a = 0. So |v⟩ =
+
+0
+1
+
+= |1⟩.
+Result. Z has eigenvalues ±1 with eigenvectors |0⟩ and |1⟩ — the standard basis. This is
+why Z will turn out to specify measurement in the standard basis.
+Worked Example 1.2 — eigenvalues of X
+Let X =
+
+0 1
+1 0
+.
+Characteristic equation.
+det
+−λ 1
+1 −λ
+
+= λ
+2 − 1 = 0 =⇒ λ = 1, −1.
+Eigenvector for λ = 1.
+
+−1 1
+1 −1
+
+
+a
+b
+
+= 0 gives a = b, so |v⟩ ∝
+1
+1
+
+. Normalised: √
+1
+2
+
+1
+1
+
+= |+⟩.
+Eigenvector for λ = −1.
+
+1 1
+1 1
+
+a
+b
+
+= 0 gives a = −b, so |v⟩ ∝
+1
+−1
+
+. Normalised: |−⟩.
+Result. X has eigenvalues ±1 with eigenvectors |+⟩ and |−⟩ — the Hadamard basis. So X
+will specify measurement in the Hadamard basis.
+Common error 1 — eigenvectors are directions, not specific vectors
+If |v⟩ is a λ-eigenvector then so is c |v⟩ for any non-zero c. Eigenvectors are determined only
+up to scale, which is why we normalise them to unit length when using them as quantum
+states — and why the leftover phase is physically meaningless, exactly as in Unit I.
+1.4 The adjoint
+Adjoint (conjugate transpose)
+The adjoint O† of an operator O is defined by the inner-product relation
+⟨O
+†
+v | w⟩ = ⟨v | Ow⟩ for all |v⟩, |w⟩.
+In matrix terms, O†
+is obtained by transposing O and conjugating every entry.
+5Quantum Computing Essentials (CS236AT) Unit III
+In bra/ket notation the defining relation is invisible, which is the point of the notation:
+(⟨x| O)|w⟩ = ⟨x|(O |w⟩) = ⟨x| O |w⟩.
+Brackets may be dropped; the expression means the same thing however it is grouped. A useful
+identity, worth verifying once:
+(A |x⟩)
+† = ⟨x| A
+†
+.
+1.5 Hermitian operators
+Hermitian operator
+An operator is Hermitian (or self-adjoint) if
+O
+† = O.
+In matrix terms: transposing and conjugating leaves the matrix unchanged. Equivalently,
+Oij = Oji — diagonal entries are real, and entries reflected across the diagonal are complex
+conjugates.
+Worked Example 1.3 — which of these are Hermitian?
+A =
+
+1 0
+0 −1
+
+, B =
+
+0 i
+−i 0
+
+, C =
+
+0 i
+i 0
+
+, D =
+
+2 1 + i
+1 − i 5
+
+A: real, symmetric, so A† = A. Hermitian.
+B: transpose gives
+0 −i
+i 0
+
+; conjugating gives
+0 i
+−i 0
+
+= B. Hermitian.
+C: transpose gives
+0 i
+i 0
+
+; conjugating gives
+0 −i
+−i 0
+
+̸= C. Not Hermitian.
+D: diagonal entries 2, 5 are real; off-diagonal entries 1+i and 1−i are conjugates. Hermitian.
+Hermitian operators have three properties that make them exactly the right tool for describing
+measurement. Each is proved below in two or three lines.
+Property 1 — eigenvalues are real
+If O is Hermitian with eigenvalue λ and eigenvector |x⟩, then λ ∈ R.
+Proof. Compute ⟨x| O |x⟩ in two ways. Acting to the right, O |x⟩ = λ |x⟩, so ⟨x| O |x⟩ = λ ⟨x|x⟩.
+Acting to the left and using O† = O, ⟨x| O = ⟨x| O† = λ ⟨x|, so ⟨x| O |x⟩ = λ ⟨x|x⟩. Since ⟨x|x⟩ ̸= 0,
+we get λ = λ, hence λ is real. □
+Property 2 — eigenvectors for distinct eigenvalues are orthogonal
+If O is Hermitian, O |v⟩ = λ |v⟩ and O |w⟩ = µ |w⟩ with λ ̸= µ, then ⟨v|w⟩ = 0.
+Proof. Compute ⟨v| O |w⟩ two ways. Acting right: ⟨v| O |w⟩ = µ ⟨v|w⟩. Acting left, using
+O† = O and the reality of λ: ⟨v| O |w⟩ = λ ⟨v|w⟩. Hence (λ − µ)⟨v|w⟩ = 0, and since λ ̸= µ,
+⟨v|w⟩ = 0. □
+Property 3 — the eigenspaces fill the space
+For a Hermitian O on V with distinct eigenvalues λ1, . . . , λk,
+V = Sλ1 ⊕ Sλ2 ⊕ · · · ⊕ Sλk
+.
+6Quantum Computing Essentials (CS236AT) Unit III
+This is the eigenspace decomposition of V for O. (Property 2 guarantees the summands
+are mutually orthogonal.)
+Why this matters — read this before Section 4
+Put the three properties together. A Hermitian operator on V automatically produces:
+ a decomposition of V into mutually orthogonal subspaces (its eigenspaces), and
+ a set of distinct real numbers labelling them (its eigenvalues).
+That is precisely the data a measuring device needs, as defined in Unit II. The connection runs
+the other way too: given any orthogonal decomposition V = S1 ⊕ · · · ⊕ Sk, pick distinct reals
+λi and set O =
+P
+i
+λiPi
+, where Pi projects onto Si
+. This O is Hermitian and its eigenspace
+decomposition is the one you started with.
+So Hermitian operators and measurements are two descriptions of one thing.
+1.6 Drill exercises for Section 1
+D1. Find the eigenvalues and normalised eigenvectors of Y =
+
+0 −i
+i 0
+
+.
+D2. Determine whether
+3 2i
+−2i 1
+
+is Hermitian.
+D3. Find the eigenvalues of
+2 0
+0 2
+and describe the eigenspaces.
+D4. Show that if O is Hermitian then ⟨ψ| O |ψ⟩ is real for every |ψ⟩.
+Answers.
+D1. det
+−λ −i
+i −λ
+
+= λ
+2 − (−i)(i) = λ
+2 − 1 = 0, so λ = ±1. For λ = 1: −a − ib = 0
+gives a = −ib; taking b = i gives a = 1, so |v⟩ ∝
+1
+i
+
+, normalised √
+1
+2
+
+1
+i
+
+= |i⟩. For λ = −1:
+|v⟩ ∝
+1
+−i
+
+, normalised |−i⟩. So Y corresponds to measurement in the {|i⟩, |−i⟩} basis.
+D2. Diagonal entries 3, 1 are real; off-diagonals 2i and −2i are conjugates. Hermitian.
+D3. (2−λ)
+2 = 0, so λ = 2 is the only eigenvalue. Every non-zero vector satisfies O |v⟩ = 2 |v⟩,
+so the 2-eigenspace is all of V — a single two-dimensional eigenspace. There is only one
+subspace in the decomposition, hence only one possible outcome: this operator describes a
+trivial measurement that yields no information.
+D4. ⟨ψ| O |ψ⟩ = ⟨ψ| O†
+|ψ⟩ = ⟨ψ| O |ψ⟩, so the quantity equals its own conjugate and is
+therefore real. (This is why probabilities computed as ⟨ψ| P |ψ⟩ come out real.)
+7Quantum Computing Essentials (CS236AT) Unit III
+2 Dirac Notation for Linear Transformations
+Unit I introduced kets (column vectors), bras (row vectors) and brackets (inner products, giving
+scalars). One combination remains: bra and ket the other way round.
+2.1 The outer product
+Outer product
+For vectors |x⟩ and |y⟩, the outer product |x⟩ ⟨y| is the linear operator obtained by multi￾plying a column by a row:
+|x⟩ ⟨y| =
+
+
+x1
+.
+.
+.
+xn
+
+
+
+y1 · · · yn
+
+= an n × n matrix.
+Expression Shape Result is a
+⟨x|y⟩ (row)(column) scalar
+|x⟩ ⟨y| (column)(row) matrix, i.e. an operator
+Because matrix multiplication is associative and scalars commute with everything, expressions
+can be regrouped freely:
+
+|a⟩ ⟨b|
+
+|c⟩ = |a⟩
+
+⟨b|c⟩
+
+= ⟨b|c⟩ |a⟩.
+Reading the outer product
+|a⟩ ⟨b| is the operator that “takes anything parallel to |b⟩ and turns it into |a⟩, and
+annihilates anything orthogonal to |b⟩.” The notation says this out loud: feed it |c⟩, and the
+⟨b| meets |c⟩ to give the number ⟨b|c⟩, which then scales |a⟩.
+Worked Example 2.1 — the four elementary operators
+|0⟩ ⟨0| =
+
+1
+0
+
+
+1 0
+=
+
+1 0
+0 0
+, |0⟩ ⟨1| =
+
+1
+0
+
+
+0 1
+=
+
+0 1
+0 0
+,
+|1⟩ ⟨0| =
+
+0 0
+1 0
+, |1⟩ ⟨1| =
+
+0 0
+0 1
+.
+Check the reading rule on |0⟩ ⟨1|: it should send |1⟩ to |0⟩ and kill |0⟩.
+(|0⟩ ⟨1|)|1⟩ = |0⟩ ⟨1|1⟩ = |0⟩ · 1 = |0⟩, (|0⟩ ⟨1|)|0⟩ = |0⟩ ⟨1|0⟩ = |0⟩ · 0 = 0.
+Both as predicted.
+2.2 Every operator as a sum of outer products
+The four matrices above span all 2 × 2 matrices, so every single-qubit operator can be written in
+Dirac notation:
+
+a b
+c d
+= a |0⟩ ⟨0| + b |0⟩ ⟨1| + c |1⟩ ⟨0| + d |1⟩ ⟨1| .
+8Quantum Computing Essentials (CS236AT) Unit III
+General operator in Dirac notation
+For an n-qubit system with standard basis {|j⟩}, any operator O with matrix entries aij can
+be written
+O =
+X
+i
+X
+j
+aij |i⟩ ⟨j| ,
+and conversely the matrix entries are recovered by
+Oij = ⟨i| O |j⟩
+The same holds with respect to any basis {|βi⟩}: O =
+P
+i,j bij |βi⟩ ⟨βj |.
+Worked Example 2.2 — the operator X
+The transformation that exchanges |0⟩ and |1⟩ is
+X = |0⟩ ⟨1| + |1⟩ ⟨0| =
+
+0 1
+1 0
+.
+An alternative notation specifies an operator by its action on basis vectors:
+X : |0⟩ 7→ |1⟩, |1⟩ 7→ |0⟩.
+Verify: X |0⟩ = (|0⟩ ⟨1| + |1⟩ ⟨0|)|0⟩ = |0⟩ ⟨1|0⟩ + |1⟩ ⟨0|0⟩ = 0 + |1⟩ = |1⟩.
+Worked Example 2.3 — a two-qubit operator
+Write the operator that exchanges |00⟩ and |10⟩ and leaves |01⟩, |11⟩ alone.
+O = |10⟩ ⟨00| + |00⟩ ⟨10| + |01⟩ ⟨01| + |11⟩ ⟨11| .
+Its matrix, in the standard order {|00⟩, |01⟩, |10⟩, |11⟩}, is
+
+
+0 0 1 0
+0 1 0 0
+1 0 0 0
+0 0 0 1
+
+ .
+Each term |i⟩ ⟨j| contributes a 1 in row i, column j — read the kets as rows and the bras as
+columns.
+Worked Example 2.4 — applying an operator, in notation
+Let O =
+P
+i,j aij |i⟩ ⟨j| and |ψ⟩ =
+P
+k
+bk |k⟩. Then
+O |ψ⟩ =
+X
+i,j,k
+aij bk |i⟩ ⟨j|k⟩ =
+X
+i,j,k
+aij bk δjk |i⟩ =
+X
+i,j
+aij bj |i⟩.
+The middle step is the whole trick: ⟨j|k⟩ = δjk collapses the sum over k. The result is ordinary
+matrix–vector multiplication, derived rather than assumed.
+9Quantum Computing Essentials (CS236AT) Unit III
+Common error 2 — confusing ⟨x|y⟩ with |x⟩ ⟨y|
+One is a number, the other is a matrix. They cannot be substituted for each other. Read the
+shape before doing anything else: bra-then-ket is a scalar; ket-then-bra is an operator.
+2.3 Why bother with this notation
+Matrix notation requires a basis and an ordering of it before anything can be written. Dirac
+notation does not: |a⟩ ⟨b| means the same thing in every basis, it is more compact, and — as
+Worked Example 2.4 shows — it suggests the correct manipulations on its own. Use matrices to
+compute specific numbers; use Dirac notation to reason.
+10Quantum Computing Essentials (CS236AT) Unit III
+3 Projection Operators for Measurement
+3.1 Orthogonal complements and projections
+Orthogonal complement
+For a subspace S ⊆ V , the orthogonal complement S
+⊥ is the set of all vectors orthogonal
+to every vector in S. Then
+V = S ⊕ S
+⊥,
+so every |v⟩ ∈ V splits uniquely as |v⟩ = ⃗s1 + ⃗s2 with ⃗s1 ∈ S and ⃗s2 ∈ S
+⊥.
+Projection operator
+The projection operator (or projector ) PS : V → S sends |v⟩ 7→ ⃗s1, the component of |v⟩
+lying in S.
+For a subspace S with orthonormal basis {|α0⟩, . . . , |αs−1⟩},
+PS =
+Xs−1
+i=0
+|αi⟩ ⟨αi
+|
+In particular |ψ⟩ ⟨ψ| projects onto the one-dimensional subspace spanned by |ψ⟩.
+Note that ⃗s1 is written with a vector arrow rather than as a ket: it is generally not a unit
+vector, so it is not a quantum state until renormalised.
+3.2 Two identities you will use constantly
+Properties of projectors
+For any projection operator P:
+(i) P P = P (projecting twice is the same as projecting once)
+(ii) P
+† = P (every projector is Hermitian)
+Combining them gives the identity that turns lengths into expectation values:
+
+ P |v⟩
+
+
+2 = (⟨v| P
+†
+)(P |v⟩) = ⟨v| P P |v⟩ = ⟨v| P |v⟩
+That last identity is why measurement probabilities are written ⟨ψ| P |ψ⟩ throughout the lit￾erature.
+3.3 The measurement rule in projector form
+11Quantum Computing Essentials (CS236AT) Unit III
+Measurement, restated
+A measuring device with associated decomposition V = S1⊕· · ·⊕Sk has projectors P1, . . . , Pk.
+Measuring a state |ψ⟩ gives outcome i — leaving the system in the state
+|ϕ⟩ =
+Pi
+|ψ⟩
+
+ Pi
+|ψ⟩
+
+
+— with probability
+pi =
+
+ Pi
+|ψ⟩
+
+
+2 = ⟨ψ| Pi
+|ψ⟩.
+This is the Unit II rule with the grouping-and-renormalising written as an operator. The
+division by |Pi
+|ψ⟩ | is exactly the renormalisation step.
+Worked Example 3.1 — single-qubit measurement in the standard basis
+Decomposition: V = S ⊕ S
+′ with S generated by |0⟩ and S
+′ by |1⟩. Projectors: P = |0⟩ ⟨0|
+and P
+′ = |1⟩ ⟨1|.
+Let |ψ⟩ = a |0⟩ + b |1⟩.
+P |ψ⟩ = |0⟩ ⟨0|ψ⟩ = a |0⟩.
+p0 = ⟨ψ| P |ψ⟩ = ⟨ψ|0⟩ ⟨0|ψ⟩ = ¯aa = |a|
+2
+.
+Post-measurement state:
+P |ψ⟩
+|P |ψ⟩ | =
+a |0⟩
+|a|
+=
+a
+|a|
+|0⟩ ∼ |0⟩,
+since a/|a| has modulus one and is therefore a global phase.
+So we recover exactly the Unit I result — outcome |0⟩ with probability |a|
+2 — but now derived
+from the general formalism rather than postulated.
+Worked Example 3.2 — a two-qubit projector
+Let |ϕ⟩ = a00 |00⟩ + a01 |01⟩ + a10 |10⟩ + a11 |11⟩.
+The projector |10⟩ ⟨10| picks out a single component:
+
+|10⟩ ⟨10|
+
+|ϕ⟩ = a10 |10⟩.
+The projector onto the subspace spanned by {|00⟩, |01⟩} — that is, onto “first qubit is 0” —
+is
+P = |00⟩ ⟨00| + |01⟩ ⟨01| , P |ϕ⟩ = a00 |00⟩ + a01 |01⟩,
+with ⟨ϕ| P |ϕ⟩ = |a00|
+2 + |a01|
+2
+. This reproduces the Unit II “group by the first qubit” rule as
+a single operator.
+3.4 Measurements that reveal relations, not values
+Here is where the new formalism earns its keep. Some measurements extract information about
+how qubits relate without revealing their values at all. These are the backbone of quantum error
+correction.
+Worked Example 3.3 — parity (bit-equality) measurement
+Take the decomposition V = Seq ⊕ Sneq, where
+Seq = span{|00⟩, |11⟩}, Sneq = span{|01⟩, |10⟩},
+12Quantum Computing Essentials (CS236AT) Unit III
+with projectors
+P1 = |00⟩ ⟨00| + |11⟩ ⟨11| , P2 = |01⟩ ⟨01| + |10⟩ ⟨10| .
+For |ψ⟩ = a00 |00⟩ + a01 |01⟩ + a10 |10⟩ + a11 |11⟩:
+p1 = ⟨ψ| P1 |ψ⟩ = |a00|
+2 + |a11|
+2
+, p2 = |a01|
+2 + |a10|
+2
+,
+with post-measurement states
+1
+√p1
+
+a00 |00⟩ + a11 |11⟩
+
+or
+1
+√p2
+
+a01 |01⟩ + a10 |10⟩
+
+.
+What has been learned. Outcome 1 tells you the two bits are equal — but not whether
+they are both 0 or both 1. Outcome 2 tells you they differ — but not which is which. The
+measurement extracts one bit of relational information and no information at all about the
+individual values.
+What has been preserved. If the state was √
+1
+2
+(|00⟩ + |11⟩), outcome 1 occurs with prob￾ability 1 and the state is unchanged. A superposition has survived a measurement intact.
+Contrast this with measuring both qubits individually, which would destroy it.
+Why Worked Example 3.3 is the important one
+It shows that “measurement destroys superposition” is too crude. Measurement collapses a
+state into one subspace of the device’s decomposition. If that subspace is more than one￾dimensional, superposition within it survives.
+Quantum error correction depends entirely on this: one detects an error by measuring parity,
+learning that something went wrong without learning — and therefore without destroying —
+the encoded data.
+Worked Example 3.4 — measuring in the Bell basis
+Take the decomposition into the four one-dimensional subspaces spanned by the Bell states,
+with projectors |Φ
++⟩ ⟨Φ
++|, and so on.
+Measure the state |00⟩. Using |00⟩ = √
+1
+2
+(|Φ
++⟩ + |Φ
+−⟩) from Unit II:
+pΦ+ =
+
+
+  √
+1
+2
+
+
+
+2
+=
+1
+2
+, pΦ− =
+1
+2
+, pΨ± = 0.
+Note what has happened: a separable state has been measured into an entangled one. Mea￾surement can create entanglement as well as destroy it — another reason to be wary of
+slogans.
+13Quantum Computing Essentials (CS236AT) Unit III
+4 The Hermitian Operator Formalism
+4.1 The idea
+Writing out a subspace decomposition in full — naming each subspace and listing its generators
+— is tedious. Section 1 showed that a Hermitian operator carries exactly the same information,
+packaged as a single matrix. The literature uses that shorthand universally.
+Observable
+A Hermitian operator used to specify a measurement is called an observable.
+The name comes from the fact that quantum states themselves are not directly observable
+— as Unit I established, an unknown state cannot be determined from a single copy. Only
+measurement outcomes are observable, and the Hermitian operators are what specify mea￾surements.
+4.2 The measurement postulate
+Measurement postulate (final form)
+(i) Any quantum measurement is specified by a Hermitian operator O, called an observable.
+(ii) The possible outcomes of measuring |ψ⟩ are labelled by the eigenvalues λi of O. The
+outcome labelled λi occurs with probability
+pi =
+
+ Pi
+|ψ⟩
+
+
+2 = ⟨ψ| Pi
+|ψ⟩,
+where Pi
+is the projector onto the λi-eigenspace.
+(iii) (Projection) The state after measurement is
+Pi
+|ψ⟩
+
+ Pi
+|ψ⟩
+
+
+,
+a unit eigenvector of O with eigenvalue λi
+.
+Any Hermitian operator O decomposes as
+O =
+X
+j
+λjPj
+where the Pj project onto its eigenspaces. This is the spectral decomposition, and it is the
+bridge between the operator and the measurement it describes.
+4.3 The eigenvalues are only labels
+A point students consistently get wrong
+The numerical values of the eigenvalues carry no physical content. All that matters is which
+ones are distinct, because distinctness is what separates the eigenspaces.
+Measuring with |0⟩ ⟨0| − |1⟩ ⟨1| gives exactly the same outcomes with exactly the same prob￾abilities as measuring with 100 |0⟩ ⟨0| − 100 |1⟩ ⟨1|, or with 2 |0⟩ ⟨0| − 3 |1⟩ ⟨1|.
+But 42 |0⟩ ⟨0| + 42 |1⟩ ⟨1| is a completely different measurement: its two eigenvalues coincide,
+so there is only one eigenspace (all of V ), only one possible outcome, and the measurement
+yields no information whatsoever.
+14Quantum Computing Essentials (CS236AT) Unit III
+In physics the eigenvalues often carry meaning — energy, position, spin — because the observ￾able corresponds to a physical quantity. For our purposes they are arbitrary tags.
+4.4 The operator does not act on the state
+Common error 3 — the single most damaging misconception in Unit III
+Quantum measurement is not modelled by applying the Hermitian operator to the state.
+The operator is bookkeeping. It is the projectors Pj that act, and which one acts is decided
+probabilistically.
+Concretely: measuring |ψ⟩ = a |0⟩+b |1⟩ with Z = |0⟩ ⟨0|−|1⟩ ⟨1| does not produce a |0⟩−b |1⟩,
+even though
+
+1 0
+0 −1
+   a
+b
+
+=
+
+a
+−b
+
+.
+It produces |0⟩ with probability |a|
+2 or |1⟩ with probability |b|
+2
+.
+Worse, applying an observable need not even give a legal state:
+
+0 0
+0 1
+|0⟩ =
+
+0 0
+0 1   1
+0
+
+=
+
+0
+0
+
+,
+the zero vector, which is not a quantum state at all.
+4.5 Building observables — worked examples
+Worked Example 4.1 — standard-basis measurement of one qubit
+Decomposition: S generated by |0⟩, S
+′ by |1⟩. Projectors P = |0⟩ ⟨0|, P
+′ = |1⟩ ⟨1|. Choose
+any two distinct reals, say 2 and −3:
+O = 2 |0⟩ ⟨0| − 3 |1⟩ ⟨1| =
+
+2 0
+0 −3
+
+.
+This is a valid observable for standard-basis measurement. The conventional choices are
+|1⟩ ⟨1| =
+
+0 0
+0 1
+or Z = |0⟩ ⟨0| − |1⟩ ⟨1| =
+
+1 0
+0 −1
+
+.
+Worked Example 1.1 confirmed that Z has eigenvectors |0⟩ and |1⟩, as required.
+Worked Example 4.2 — Hadamard-basis measurement of one qubit
+Projectors:
+P+ = |+⟩ ⟨+| =
+1
+2
+
+|0⟩ ⟨0| + |0⟩ ⟨1| + |1⟩ ⟨0| + |1⟩ ⟨1|
+
+=
+1
+2
+
+1 1
+1 1
+,
+P− = |−⟩ ⟨−| =
+1
+2
+
+|0⟩ ⟨0| − |0⟩ ⟨1| − |1⟩ ⟨0| + |1⟩ ⟨1|
+
+=
+1
+2
+
+1 −1
+−1 1
+.
+Choosing λ+ = 1 and λ− = −1:
+O = P+ − P− =
+
+0 1
+1 0
+= X.
+Worked Example 1.2 confirmed that X has eigenvectors |+⟩ and |−⟩.
+15Quantum Computing Essentials (CS236AT) Unit III
+Three observables worth memorising
+Z =
+
+1 0
+0 −1
+
+→ {|0⟩, |1⟩}, X =
+
+0 1
+1 0
+→ {|+⟩, |−⟩},
+Y =
+
+0 −i
+i 0
+
+→ {|i⟩, |−i⟩}.
+Each has eigenvalues ±1; the eigenvectors are the three mutually unbiased single-qubit bases.
+These reappear as the Pauli operators in Unit IV, where they act as transformations rather
+than observables — the same matrices doing a different job.
+Worked Example 4.3 — observables for two-qubit measurements
+(a) Full standard-basis measurement (four outcomes). Any four distinct reals will do:
+A = |01⟩ ⟨01| + 2 |10⟩ ⟨10| + 3 |11⟩ ⟨11| =
+
+
+0 0 0 0
+0 1 0 0
+0 0 2 0
+0 0 0 3
+
+ .
+(The eigenvalue of |00⟩ is 0, which is distinct from 1, 2, 3, so all four subspaces are sepa￾rated.) The operator A′ = 73 |00⟩ ⟨00| + 50 |01⟩ ⟨01| − 3 |10⟩ ⟨10| + 23 |11⟩ ⟨11| specifies the
+same measurement.
+(b) Measuring the first qubit only (two outcomes). Two eigenvalues, each with a two￾dimensional eigenspace:
+B =
+
+|00⟩ ⟨00| + |01⟩ ⟨01|
+
++ π
+
+|10⟩ ⟨10| + |11⟩ ⟨11|
+
+=
+
+
+1 0 0 0
+0 1 0 0
+0 0 π 0
+0 0 0 π
+
+ .
+Equivalently and more usefully, Z ⊗ I.
+(c) Bit-equality (parity) measurement.
+C = 2
+|00⟩ ⟨00| + |11⟩ ⟨11|
+
++ 3
+|01⟩ ⟨01| + |10⟩ ⟨10|
+
+,
+or equivalently
+Z ⊗ Z = |00⟩ ⟨00| − |01⟩ ⟨01| − |10⟩ ⟨10| + |11⟩ ⟨11| .
+The +1-eigenspace is spanned by {|00⟩, |11⟩} and the −1-eigenspace by {|01⟩, |10⟩} — pre￾cisely Worked Example 3.3.
+4.6 Tensor products of observables
+Tensor product of operators
+For operators A on V and B on W,
+(A ⊗ B)(|v⟩ ⊗ |w⟩) = A |v⟩ ⊗ B |w⟩,
+from which (A ⊗ B)(C ⊗ D) = AC ⊗ BD.
+16Quantum Computing Essentials (CS236AT) Unit III
+If A and B are Hermitian with eigenvalues λj and µk, then A⊗B is Hermitian with eigenvalues
+λjµk.
+Naming convention
+ Q1 ⊗ Q2 is a measurement composed of single-qubit measurements.
+ Q ⊗ I or I ⊗ Q is a measurement on a single qubit of the system.
+ More generally I ⊗ · · · ⊗ Q ⊗ · · · ⊗ I is a single-qubit measurement of an n-qubit system.
+These matter in Section 5: Alice can only use observables of the form O ⊗ I, and Bob only
+I ⊗ O′
+, because each holds only one particle.
+Common error 4 — assuming every observable factors
+Most Hermitian operators on V0 ⊗V1 cannot be written as A⊗B. A dimension count settles
+it: a Hermitian operator on the four-dimensional space carries 16 real parameters, whereas
+the operators of the form A ⊗ B form a family of only 7 — four for A, four for B, less one for
+the scalar they share.
+But beware the tempting test. It is not true that a factorisation exists only if every
+eigenspace is itself a tensor product S0 ⊗ S1. When two of the products λjµk coincide, an
+eigenspace of A ⊗ B is a direct sum of several tensor products and need not be a tensor
+product itself. Worked Example 4.4 is exactly such a case, and Worked Example 4.5 gives an
+observable that genuinely does not factor.
+Worked Example 4.4 — two measurements with the same classical answer
+Consider
+M = |11⟩ ⟨11| =
+
+
+0 0 0 0
+0 0 0 0
+0 0 0 0
+0 0 0 1
+
+ ,
+which determines whether both bits are 1. Its eigenspaces are S1 = span{|11⟩} and S0 =
+span{|00⟩, |01⟩, |10⟩}.
+This is not the same as measuring both qubits and computing AND. Take |ψ⟩ =
+√
+1
+2
+(|01⟩ + |10⟩).
+ Measured with M: |ψ⟩ lies entirely in S0, so the outcome is 0 with probability 1 and
+the state is unchanged.
+ Measured qubit by qubit: the state collapses to |01⟩ or |10⟩, each with probability 1
+2
+.
+The superposition is destroyed.
+Same classical answer, different quantum consequence.
+A point worth being precise about. As an operator M does factor:
+M = |11⟩ ⟨11| =
+
+|1⟩ ⟨1|
+
+⊗
+
+|1⟩ ⟨1|
+
+.
+What does not agree is the measurement. M has two outcomes and the qubit-by-qubit device
+has four, because the eigenvalue 0 of M is threefold degenerate and collapses three of the four
+product eigenspaces into one. An operator identity between observables does not imply that
+the measurements they specify are the same.
+17Quantum Computing Essentials (CS236AT) Unit III
+Worked Example 4.5 — an observable that genuinely does not factor
+Let
+O = |Φ
++⟩ ⟨Φ
++| + 2 |Φ
+−⟩ ⟨Φ
+−| + 3 |Ψ
++⟩ ⟨Ψ
++| + 4 |Ψ
+−⟩ ⟨Ψ
+−| ,
+the observable specifying a Bell-basis measurement. We show O ̸= A ⊗ B for any single-qubit
+Hermitian A, B.
+Step 1. O has four distinct eigenvalues, so every eigenspace is one-dimensional and the
+eigenbasis is unique up to phase: it is the Bell basis, every element of which is entangled.
+Step 2. Suppose O = A ⊗ B. Let {|a1⟩, |a2⟩} be an eigenbasis of A and {|b1⟩, |b2⟩} one of
+B. Then the four products |aj ⟩ ⊗ |bk⟩ form an eigenbasis of A ⊗ B, and every one of them is
+a product state.
+Step 3. O would then have an eigenbasis of product states and an eigenbasis of entangled
+states. With four distinct eigenvalues the eigenbasis is unique, so this is impossible. Hence O
+does not factor.
+Where distinctness is used. If eigenvalues repeat, the eigenbasis is not unique and the
+argument fails — which is precisely why Worked Example 4.4’s M, with a threefold repeated
+eigenvalue, does factor.
+4.7 Two decompositions that must not be confused
+Common error 5 — mixing up the two decompositions
+Two entirely different decompositions of the same space V are in play throughout this unit.
+Tensor decomposition Direct sum decomposi￾tion
+Written V = V1 ⊗ · · · ⊗ Vn V = S1 ⊕ · · · ⊕ Sk
+Determined by the physical division into
+qubits
+the measuring device
+Number of parts n k ≤ 2
+n
+Is a part a subspace of V ? no yes
+Relevant to entanglement measurement outcomes
+The critical line is the fourth. A tensor factor Vi
+is not a subspace of V — V1 is two-dimensional
+while V is 2n
+-dimensional, and V1 does not sit inside V at all. Measurement subspaces, by
+contrast, genuinely are subspaces of V , and they do not correspond to individual qubits.
+4.8 How much information can be extracted?
+Unit I established that one qubit yields at most one classical bit. The formalism now gives the
+general statement.
+Information bound
+An observable on an n-qubit system has at most 2n distinct eigenvalues, hence at most 2n
+possible outcomes. A single measurement therefore reveals at most
+log2
+(2n
+) = n classical bits.
+18Quantum Computing Essentials (CS236AT) Unit III
+Because measurement changes the state, subsequent measurements report on the new state,
+not the original. If the observable has the full 2n distinct eigenvalues, the state is sent to an
+eigenvector and no further information about the original state can ever be recovered.
+So n qubits, despite living in a 2n
+-dimensional space, yield only n bits per measurement. The
+exponential size of the state space is not a storage advantage.
+19Quantum Computing Essentials (CS236AT) Unit III
+5 EPR Paradox and Bell’s Theorem
+We now use the formalism to establish the most important negative result in the foundations of
+quantum mechanics.
+5.1 The EPR thought experiment
+In 1935 Einstein, Podolsky and Rosen published a paper asking whether the quantum-mechanical
+description of reality could be considered complete. The version below is due to David Bohm and
+is the one universally used today.
+A source emits pairs in the state |Φ
++⟩ = √
+1
+2
+(|00⟩ + |11⟩), sending the first particle to Alice and
+the second to Bob. They may be arbitrarily far apart. Each can measure only their own particle:
+Alice is restricted to observables O ⊗ I, Bob to I ⊗ O′
+.
+Alice EPR source Bob
+qubit 1 qubit 2
+What happens. If Alice measures in the standard basis and obtains |0⟩, the joint state
+projects to |00⟩, and Bob will certainly obtain |0⟩. If she obtains |1⟩, so will he. Each individual
+result is a fair coin, yet the two are perfectly correlated.
+The magic coins
+Over many pairs, Alice’s record looks like a random bit string and so does Bob’s. But laid
+side by side, the two strings are identical. It is as though they held a pair of coins that always
+land the same way up, though which way is random each time.
+5.2 Why this is not faster-than-light signalling
+Relativity permits observers to disagree about which of two spacelike-separated events happened
+first. One observer sees Alice measure first, another sees Bob measure first. Both must be given
+equally valid descriptions.
+The causal language — “Alice’s measurement affected Bob’s particle” — cannot be right for
+both observers, so it cannot be part of the physics. What is observer-independent is the exper￾imental data, and the data can be explained equally well with either party measuring first. As
+established in Unit II, neither party’s local statistics change, so no signal is transmitted. All that
+can be said is that Alice and Bob observe correlated random behaviour.
+5.3 The hidden-variable proposal
+Correlated random behaviour is not, by itself, mysterious. Here is a perfectly classical explanation:
+Local hidden-variable theory. Each particle carries an internal hidden state that prede￾termines the result of every measurement that might be performed on it. Pairs produced
+together carry identical hidden states, which vary randomly from pair to pair. Results look
+random only because we cannot yet read the hidden state.
+The word local means the hidden variables are internal to each particle: they do not depend
+on distant particles or on the settings of distant measuring devices.
+This is the position EPR advocated: quantum mechanics is not wrong, merely incomplete. It
+was widely regarded as untestable philosophy until 1964, when John Bell showed that it makes
+different experimental predictions from quantum mechanics.
+20Quantum Computing Essentials (CS236AT) Unit III
+5.4 The setup
+An EPR source sends photons in the state √
+1
+2
+(|↑↑⟩ + |→→⟩) in opposite directions towards two
+polaroids. Each polaroid can be set to one of three angles: −60◦
+, vertical (0◦
+), and +60◦
+.
+Each measurement has two outcomes: the photon passes (P) or is absorbed (A).
+5.5 What quantum mechanics predicts
+The angle rule
+Let Oθ be the single-qubit observable with +1-eigenspace generated by |v⟩ = cos θ |0⟩+sin θ |1⟩
+and −1-eigenspace by |v
+⊥⟩ = − sin θ |0⟩ + cos θ |1⟩.
+Measuring |Φ
++⟩ with Oθ1 ⊗ Oθ2
+yields the +1 outcome — the two results agreeing — with
+probability
+cos2
+(θ1 − θ2)
+Apply this to the three settings.
+Worked Example 5.1 — the quantum prediction
+Same angle. θ1 = θ2, so agreement probability = cos2 0 = 1. The two photons always
+behave identically when the polaroids match. This is an experimentally confirmed fact
+and it is the hinge of the whole argument.
+Different angles. With settings drawn from {−60◦
+, 0
+◦
+, +60◦}, any two distinct settings differ
+by 60◦ or 120◦
+:
+cos2
+60◦ =
+
+1
+2
+ 2 =
+1
+4
+, cos2
+120◦ =
+
+−
+1
+2
+ 2 =
+1
+4
+.
+Either way, agreement probability = 1
+4
+.
+Random settings. Each polaroid is set independently and uniformly among three angles, so
+P(same setting) = 1
+3
+, P(different setting) = 2
+3
+.
+Total agreement probability:
+1
+3 × 1 + 2
+3 ×
+1
+4 =
+1
+3 +
+1
+6 =
+1
+2
+Quantum mechanics predicts agreement exactly half the time. When the experiment
+is performed, this is what is observed.
+5.6 What any local hidden-variable theory predicts
+Now suppose each photon carries a hidden state that predetermines its response to all three
+settings. Whatever the hidden state is made of, its observable consequence is a triple of responses
+— one for each setting — and each response is P or A. There are only 23 = 8 possibilities.
+21Quantum Computing Essentials (CS236AT) Unit III
+−60◦ 0
+◦ +60◦ Agreements out of 9
+h0 P P P 9
+h1 P P A 5
+h2 P A P 5
+h3 P A A 5
+h4 A P P 5
+h5 A P A 5
+h6 A A P 5
+h7 A A A 9
+Why both photons must share the same hidden state
+Experiment shows that matched polaroids always give matched results. A local hidden￾variable theory can reproduce this only if both photons of a pair carry the same triple of
+responses. If the right-hand photon responds P AP, so must the left-hand one — otherwise
+matched settings would sometimes disagree.
+This is the step that makes the counting argument possible, and it is forced on the hidden￾variable theorist by the data.
+Worked Example 5.2 — counting agreements
+The two polaroids are set independently, so there are 3 × 3 = 9 ordered pairs of settings. For
+a given hidden state, the results agree exactly when the two chosen settings have the same
+response letter.
+h0 = P P P. All three responses are identical, so every one of the 9 setting-pairs agrees. 9/9.
+Same for h7 = AAA.
+h1 = P P A, i.e. −60◦ → P, 0◦ → P, +60◦ → A. Enumerate the 9 pairs:
+(−, −) (−, 0) (−, +) (0, −) (0, 0) (0, +) (+, −) (+, 0) (+, +)
+PP PP PA PP PP PA AP AP AA
+agree agree no agree agree no no no agree
+5/9. The same count holds for h2 through h6: whenever the triple contains two of one letter
+and one of the other, five pairs agree.
+The bound. Whatever probability distribution the source uses over the eight hidden states,
+the expected agreement is a weighted average of values that are all ≥
+5
+9
+. Therefore
+P(agree) ≥
+5
+9 ≈ 0.556.
+Bell’s theorem
+Local hidden variables: P(agree) ≥
+5
+9 ≈ 0.556
+Quantum mechanics: P(agree) = 1
+2 = 0.500
+These are incompatible. Experiments have been performed, and they agree with the quantum
+prediction.
+Therefore no local hidden-variable theory whatsoever can describe nature. This
+is not a statement about our present ignorance; it rules out an entire class of theories perma￾nently, without needing to know anything about how the hidden variables might work.
+22Quantum Computing Essentials (CS236AT) Unit III
+5.7 Bell’s inequality in general form
+The counting argument generalises. Let the three settings be any distinct angles a, b, c, and let
+Pxy denote the observed probability that the two photons respond identically when one polaroid
+is at x and the other at y (counting both orders).
+Since matched settings always agree, Pxx = 1 for every setting x.
+Bell’s inequality
+For any local hidden-variable theory and any three settings a, b, c:
+Pab + Pac + Pbc ≥ 1
+Proof. Fix a hidden state h; both photons carry it. It assigns one of two responses to each of
+a, b, c — three items, two possible values. By the pigeonhole principle at least two of the three
+responses coincide, so at least one of the pairs (a, b), (a, c), (b, c) agrees. Writing P
+h
+xy ∈ {0, 1} for
+whether the pair agrees under h,
+P
+h
+ab + P
+h
+ac + P
+h
+bc ≥ 1.
+The observed probabilities are weighted averages Pxy =
+P
+h whP
+h
+xy with P
+h wh = 1. Averaging an
+inequality that holds for every h preserves it, so Pab + Pac + Pbc ≥ 1. □
+Worked Example 5.3 — quantum mechanics violates the inequality
+Take a = −60◦
+, b = 0◦
+, c = +60◦
+. The angle differences are
+|a − b| = 60◦
+, |a − c| = 120◦
+, |b − c| = 60◦
+,
+so by the angle rule
+Pab = cos2
+60◦ =
+1
+4
+, Pac = cos2
+120◦ =
+1
+4
+, Pbc =
+1
+4
+.
+Hence
+Pab + Pac + Pbc =
+3
+4 < 1.
+Bell’s inequality is violated. Since the inequality is a theorem about local hidden-variable
+theories, and experiment confirms the quantum value, no such theory can be correct.
+Common error 6 — what Bell’s theorem does and does not say
+It does not say that quantum mechanics permits faster-than-light signalling. It does not.
+It does not say that hidden variables are impossible — only that local ones are. Non-local
+hidden-variable theories exist (Bohmian mechanics is one) and are not excluded.
+It does say that no theory in which each particle carries predetermined answers, independent
+of the distant apparatus, can reproduce the observed correlations.
+Connecting back to Unit II
+Ekert’s protocol requires Alice and Bob to verify that they really hold EPR pairs and not
+something Eve substituted. Bell’s inequality is the test: measure a sample at randomly
+chosen angles and check whether the correlations violate the bound. A fake source built on
+predetermined values cannot violate it. Section 5 of Unit II left this test unspecified — it is
+specified now.
+23Quantum Computing Essentials (CS236AT) Unit III
+6 Solved Examination Questions
+In the Semester End Examination, Unit III is examined as a choice between two alternative
+questions, each with at most three sub-divisions. Four model questions follow, with full solutions
+and Bloom’s levels indicated.
+Question 4 (Set A)
+(a) Explain Dirac’s bra/ket notation for linear transformations. Define the outer product and
+show how any operator on a qubit system can be expressed in this notation. [Understanding]
+(b) Define a projection operator. Show that P P = P and P
+† = P, and deduce that |P |v⟩ |2 =
+⟨v| P |v⟩. [Applying]
+(c) Using projection operators, give a formal treatment of single-qubit measurement in the
+standard basis. [Applying]
+Solution
+(a) A ket |x⟩ is a column vector; a bra ⟨y| is its conjugate transpose, a row vector. Their product
+taken one way, ⟨y|x⟩, is a scalar — the inner product. Taken the other way, the outer product
+|x⟩ ⟨y| =
+
+
+x1
+.
+.
+.
+xn
+
+
+
+y1 · · · yn
+
+is an n × n matrix, i.e. a linear operator.
+Because matrix multiplication is associative, expressions regroup freely:
+(|a⟩ ⟨b|)|c⟩ = |a⟩(⟨b|c⟩) = ⟨b|c⟩ |a⟩.
+So |a⟩ ⟨b| maps anything parallel to |b⟩ onto |a⟩, and annihilates anything orthogonal to |b⟩.
+For a single qubit the four elementary operators are
+|0⟩ ⟨0| =
+
+1 0
+0 0
+, |0⟩ ⟨1| =
+
+0 1
+0 0
+, |1⟩ ⟨0| =
+
+0 0
+1 0
+, |1⟩ ⟨1| =
+
+0 0
+0 1
+,
+and these span all 2 × 2 matrices:
+
+a b
+c d
+= a |0⟩ ⟨0| + b |0⟩ ⟨1| + c |1⟩ ⟨0| + d |1⟩ ⟨1| .
+In general, for an n-qubit system with standard basis {|j⟩}, any operator is O =
+P
+i,j aij |i⟩ ⟨j|,
+and its matrix entries are recovered by Oij = ⟨i| O |j⟩.
+Advantage. Matrix notation requires a fixed basis and ordering; bra/ket notation is independent
+of both, is more compact, and suggests the correct manipulations.
+(b) Definition. For a subspace S ⊆ V we have V = S ⊕ S
+⊥, so every |v⟩ splits uniquely as
+⃗s1 + ⃗s2 with ⃗s1 ∈ S, ⃗s2 ∈ S
+⊥. The projection operator PS sends |v⟩ 7→ ⃗s1. If S has orthonormal
+basis {|αi⟩} then PS =
+P
+i
+|αi⟩ ⟨αi
+|.
+P P = P. Applying P to |v⟩ gives ⃗s1 ∈ S. Applying P again to a vector already in S returns
+it unchanged, since its S
+⊥ component is zero. Hence P P |v⟩ = P |v⟩ for all |v⟩.
+P
+† = P. Using P =
+P
+i
+|αi⟩ ⟨αi
+| and (|a⟩ ⟨b|)
+† = |b⟩ ⟨a|,
+P
+† =
+X
+i
+
+|αi⟩ ⟨αi
+|
+ † =
+X
+i
+|αi⟩ ⟨αi
+| = P.
+24Quantum Computing Essentials (CS236AT) Unit III
+Deduction.
+
+ P |v⟩
+
+
+2 =
+
+P |v⟩
+ †
+
+P |v⟩
+
+= ⟨v| P
+†P |v⟩ = ⟨v| P P |v⟩ = ⟨v| P |v⟩.
+(c) The decomposition associated with standard-basis measurement is V = S ⊕ S
+′
+, where S is
+generated by |0⟩ and S
+′ by |1⟩. The projectors are P = |0⟩ ⟨0| and P
+′ = |1⟩ ⟨1|.
+Let |ψ⟩ = a |0⟩ + b |1⟩. Then
+P |ψ⟩ = |0⟩ ⟨0|ψ⟩ = a |0⟩,
+
+ P |ψ⟩
+
+
+2 = ⟨ψ| P |ψ⟩ = ⟨ψ|0⟩ ⟨0|ψ⟩ = ¯aa = |a|
+2
+.
+The post-measurement state is
+P |ψ⟩
+|P |ψ⟩ | =
+a |0⟩
+|a|
+=
+a
+|a|
+|0⟩ ∼ |0⟩,
+since a/|a| has modulus one and is therefore a physically meaningless global phase. So outcome
+|0⟩ occurs with probability |a|
+2
+, and symmetrically |1⟩ with probability |b|
+2 — recovering the Unit
+I rule from the general formalism.
+Question 5 (Set B)
+(a) Define eigenvalue, eigenvector and eigenspace. Prove that the eigenvalues of a Hermitian
+operator are real and that eigenvectors corresponding to distinct eigenvalues are orthogonal.
+[Understanding / Applying]
+(b) State the measurement postulate in the Hermitian operator formalism. Explain why
+the numerical values of the eigenvalues are irrelevant, and why quantum measurement is not
+modelled by the action of the observable on the state. [Evaluating]
+(c) Construct Hermitian operators specifying (i) single-qubit measurement in the Hadamard
+basis and (ii) two-qubit measurement for bit equality. [Applying]
+Solution
+(a) Definitions. If O |v⟩ = λ |v⟩ for some non-zero |v⟩, then λ is an eigenvalue and |v⟩ a λ￾eigenvector. Since a sum of λ-eigenvectors is again one, the set of all λ-eigenvectors together with
+0 forms a subspace, the λ-eigenspace Sλ.
+Eigenvalues are real. Let O be Hermitian, O |x⟩ = λ |x⟩ with |x⟩ ̸= 0. Evaluate ⟨x| O |x⟩ two
+ways:
+right: ⟨x| O |x⟩ = λ ⟨x|x⟩, left: ⟨x| O |x⟩ = ⟨x| O
+†
+|x⟩ = λ ⟨x|x⟩.
+Since ⟨x|x⟩ ̸= 0, λ = λ, so λ ∈ R.
+Orthogonality. Let O |v⟩ = λ |v⟩ and O |w⟩ = µ |w⟩ with λ ̸= µ. Evaluate ⟨v| O |w⟩ two ways:
+right: µ ⟨v|w⟩, left: ⟨v| O
+†
+|w⟩ = λ ⟨v|w⟩,
+using O† = O and the reality of λ just established. Hence (λ − µ)⟨v|w⟩ = 0, and as λ ̸= µ we get
+⟨v|w⟩ = 0.
+Consequence. Together with the fact that the eigenspaces span V , this gives V = Sλ1 ⊕· · ·⊕Sλk
+— an orthogonal direct sum decomposition labelled by distinct real numbers, which is exactly the
+data specifying a measurement.
+(b) Postulate. (i) Every quantum measurement is specified by a Hermitian operator O, called
+an observable. (ii) The outcomes are labelled by the eigenvalues λi of O; measuring |ψ⟩ gives
+25Quantum Computing Essentials (CS236AT) Unit III
+outcome λi with probability |Pi
+|ψ⟩ |2 = ⟨ψ| Pi
+|ψ⟩, where Pi projects onto the λi-eigenspace. (iii)
+The state after measurement is Pi
+|ψ⟩ /|Pi
+|ψ⟩ |, a unit eigenvector with eigenvalue λi
+.
+Why the values are irrelevant. The eigenvalues serve only to separate the eigenspaces; only
+their distinctness matters. Measuring with |0⟩ ⟨0| − |1⟩ ⟨1| produces the same outcomes with the
+same probabilities as measuring with 100 |0⟩ ⟨0| − 100 |1⟩ ⟨1| or 2 |0⟩ ⟨0| − 3 |1⟩ ⟨1|, since all three
+have the same eigenspaces. By contrast, 42 |0⟩ ⟨0| + 42 |1⟩ ⟨1| has a single repeated eigenvalue,
+hence one eigenspace equal to all of V , hence one possible outcome and no information gained.
+In physics the eigenvalues often carry meaning (energy, spin); for quantum information they are
+arbitrary labels.
+Why the operator does not act on the state. It is the projectors Pj , not O, that act, and
+which one acts is determined probabilistically. Measuring |ψ⟩ = a |0⟩ + b |1⟩ with Z does not yield
+a |0⟩ −b |1⟩, even though Z
+
+a
+b
+
+=
+
+a
+−b
+
+; it yields |0⟩ with probability |a|
+2 or |1⟩ with probability |b|
+2
+.
+Indeed applying an observable need not give a legal state at all:
+|1⟩ ⟨1|
+
+|0⟩ is the zero vector,
+which is not a quantum state. The Hermitian operator is a bookkeeping device — a compact way
+of specifying the subspace decomposition.
+(c) (i) Hadamard basis. Subspaces S+ generated by |+⟩ and S− by |−⟩, with projectors
+P+ = |+⟩ ⟨+| =
+1
+2
+
+1 1
+1 1
+, P− = |−⟩ ⟨−| =
+1
+2
+
+1 −1
+−1 1
+.
+Choosing λ+ = 1, λ− = −1:
+O = P+ − P− =
+
+0 1
+1 0
+= X = |0⟩ ⟨1| + |1⟩ ⟨0| .
+(ii) Bit equality. Subspaces Seq = span{|00⟩, |11⟩} and Sneq = span{|01⟩, |10⟩}. Choosing
+eigenvalues 2 and 3:
+C = 2
+|00⟩ ⟨00| + |11⟩ ⟨11|
+
++ 3
+|01⟩ ⟨01| + |10⟩ ⟨10|
+
+=
+
+
+2 0 0 0
+0 3 0 0
+0 0 3 0
+0 0 0 2
+
+ .
+Equivalently, with eigenvalues ±1, the operator Z ⊗ Z = |00⟩ ⟨00| − |01⟩ ⟨01| − |10⟩ ⟨10| + |11⟩ ⟨11|
+specifies the same measurement.
+Question 4 (Set C)
+(a) A two-qubit system is in the state |ψ⟩ =
+1
+2
+|00⟩ +
+1
+2
+|01⟩ + √
+1
+2
+|11⟩. Using projection opera￾tors, determine the outcomes, probabilities and post-measurement states when the system is
+measured for bit equality. [Applying]
+(b) Explain, with an example, how a measurement can yield information about the rela￾tionship between qubit values without revealing the values themselves, and state why this is
+important. [Analysing]
+(c) Distinguish carefully between the tensor product decomposition and the direct sum de￾composition of the state space of an n-qubit system. [Analysing]
+26Quantum Computing Essentials (CS236AT) Unit III
+Solution
+(a) Check normalisation: 1
+4 +
+1
+4 +
+1
+2 = 1.
+The projectors for bit-equality measurement are
+P1 = |00⟩ ⟨00| + |11⟩ ⟨11| , P2 = |01⟩ ⟨01| + |10⟩ ⟨10| .
+Outcome “equal”.
+P1 |ψ⟩ =
+1
+2
+|00⟩ + √
+1
+2
+|11⟩, p1 = ⟨ψ| P1 |ψ⟩ =
+1
+4 +
+1
+2 =
+3
+4
+.
+Post-measurement state, normalised by dividing by √
+3/2:
+2
+√
+3
+
+1
+2
+|00⟩ + √
+1
+2
+|11⟩
+
+= √
+1
+3
+|00⟩ +
+q
+2
+3
+|11⟩.
+Outcome “not equal”.
+P2 |ψ⟩ =
+1
+2
+|01⟩, p2 =
+1
+4
+.
+Post-measurement state: 1
+1/2
+·
+1
+2
+|01⟩ = |01⟩.
+Check: p1 + p2 =
+3
+4 +
+1
+4 = 1.
+Comment. The “equal” outcome leaves the system in a superposition — indeed an entangled
+one — because the corresponding eigenspace is two-dimensional. The “not equal” outcome happens
+to collapse to a single basis state only because the |10⟩ amplitude was zero.
+(b) The mechanism. Measurement collapses a state into one subspace of the device’s decom￾position, not necessarily onto a single basis vector. When a subspace has dimension greater than
+one, superposition within it survives, and the measurement reveals only which subspace the state
+fell into.
+Example. Bit-equality measurement, with Seq = span{|00⟩, |11⟩} and Sneq = span{|01⟩, |10⟩}.
+Outcome 1 establishes that the two bits are equal, without revealing whether both are 0 or both
+are 1; outcome 2 establishes that they differ, without revealing which is which.
+Most strikingly, if the state is |Φ
++⟩ = √
+1
+2
+(|00⟩ + |11⟩), then |Φ
++⟩ lies entirely within Seq:
+outcome 1 occurs with probability 1 and the state is left completely unchanged. Contrast
+this with measuring both qubits individually, which would collapse the state to |00⟩ or |11⟩ and
+destroy the entanglement.
+Why it matters. This is the foundation of quantum error correction. An error is detected
+by measuring parity relations among the qubits, which reveals that something has gone wrong
+without revealing — and therefore without destroying — the encoded quantum data. Without it,
+error correction would be impossible, since any measurement that read out the data would ruin it.
+(c) Two decompositions of the same space V are in play, and they are entirely different in
+kind.
+Tensor product decomposition V = V1 ⊗ · · · ⊗ Vn. This reflects the physical division of the
+system into n qubits. It is fixed by the hardware, has exactly n parts, and is what entanglement
+is defined relative to.
+Direct sum decomposition V = S1 ⊕ · · · ⊕ Sk with k ≤ 2
+n
+. This is determined by the choice
+of measuring device, changes when a different measurement is made, and is what measurement
+outcomes correspond to.
+The critical difference. The subspaces Si genuinely are subspaces of V . A tensor factor Vi
+is not — V1 is two-dimensional whereas V is 2n
+-dimensional, and V1 does not sit inside V as a
+subspace at all. Correspondingly, the subspaces associated with a measurement do not in general
+correspond to individual qubits or to any subsystem.
+Summary. Dimensions multiply across a tensor product and add across a direct sum; the first
+describes what the system is, the second describes what a particular device can distinguish.
+27Quantum Computing Essentials (CS236AT) Unit III
+Question 5 (Set D)
+(a) Describe the EPR paradox. Explain why the observed correlations do not permit faster￾than-light communication. [Understanding]
+(b) State and prove Bell’s theorem for the special case of three polaroid settings at −60◦
+, 0◦
+and +60◦
+. Compare the prediction of quantum mechanics with the bound obtained for local
+hidden-variable theories. [Analysing / Evaluating]
+(c) State Bell’s inequality in its general form and show that quantum mechanics violates it.
+[Applying]
+Solution
+(a) The setup. A source emits pairs in the entangled state |Φ
++⟩ = √
+1
+2
+(|00⟩ + |11⟩), sending one
+particle to Alice and one to Bob, who may be arbitrarily far apart. Alice can use only observables
+of the form O ⊗ I and Bob only I ⊗ O′
+, since each holds a single particle.
+What is observed. If Alice measures in the standard basis and obtains |0⟩, the joint state
+projects to |00⟩, and Bob’s subsequent measurement gives |0⟩ with certainty; similarly for |1⟩.
+Each individual outcome is a fair coin, yet the two records are perfectly correlated — like a pair
+of coins that always land the same way up, though which way is random.
+The apparent paradox. It appears that Alice’s measurement has affected Bob’s distant particle,
+seemingly instantaneously. Einstein, Podolsky and Rosen argued in 1935 that this showed quantum
+mechanics to be an incomplete description of reality.
+Why there is no signalling. Under special relativity, two spacelike-separated measurements have
+no observer-independent order: one observer sees Alice measure first, another sees Bob measure
+first. Since physics must describe both observers equally well, the causal language cannot be part
+of the physics. What is invariant is the experimental data, and the data are explained equally well
+either way round.
+Concretely, Bob’s local statistics are unaffected by anything Alice does: he obtains 0 and 1
+with probability 1
+2
+each whether or not Alice has measured, and in any basis. No local experiment
+on his particle can reveal whether, when or how she measured. The correlation becomes visible
+only when the two records are compared, and that comparison requires a classical channel limited
+by the speed of light. Alice and Bob observe correlated random behaviour, not communication.
+(b) Setup. An EPR source sends photons in the state √
+1
+2
+(|↑↑⟩+|→→⟩) towards two polaroids,
+each settable to −60◦
+, 0◦ or +60◦
+. Each measurement gives pass (P) or absorb (A).
+Quantum prediction. For observables Oθ1 ⊗Oθ2
+, the two results agree with probability cos2
+(θ1−
+θ2).
+ Same setting: cos2 0 = 1 — always agree. (This is confirmed experimentally.)
+ Different settings: the difference is 60◦ or 120◦
+, and cos2 60◦ = cos2 120◦ =
+1
+4
+.
+With settings chosen at random, P(same) = 1
+3
+and P(different) = 2
+3
+, so
+P(agree) = 1
+3
+· 1 + 2
+3
+·
+1
+4 =
+1
+3 +
+1
+6 =
+1
+2
+.
+Local hidden-variable prediction. Suppose each photon carries a hidden state predetermining
+its response to all three settings. Whatever its nature, its observable content is a triple of responses
+from {P, A}, giving 23 = 8 equivalence classes h0, . . . , h7.
+Because matched settings always agree experimentally, both photons of a pair must carry the
+same triple — otherwise matched settings would sometimes disagree.
+There are 3×3 = 9 ordered pairs of settings. For h0 = P P P and h7 = AAA, all three responses
+coincide, so all 9 pairs agree: 9/9. For each of the other six triples, two responses share one letter
+28Quantum Computing Essentials (CS236AT) Unit III
+and the third differs; enumerating gives 5/9 agreement. For example h1 = P P A agrees on the
+pairs (−, −),(−, 0),(0, −),(0, 0),(+, +) and disagrees on the other four.
+Whatever distribution the source uses over the eight classes, the expected agreement is a
+weighted average of numbers all at least 5
+9
+. Hence
+P(agree) ≥
+5
+9 ≈ 0.556.
+Comparison.
+LHV: ≥
+5
+9 = 0.556, QM: 1
+2 = 0.500.
+The predictions are incompatible. Experiments have been performed and agree with quantum
+mechanics. Therefore no local hidden-variable theory can describe nature — a conclusion reached
+without any assumption about how the hidden variables might work.
+(c) Statement. For polaroids settable to any three distinct angles a, b, c, let Pxy be the observed
+probability that the two photons respond identically with settings x and y. Then for any local
+hidden-variable theory,
+Pab + Pac + Pbc ≥ 1.
+Proof. Fix a hidden state h, carried by both photons. It assigns one of two responses to each of
+the three settings. Three items with two possible values means, by the pigeonhole principle, that
+at least two responses coincide — so at least one of the pairs (a, b),(a, c),(b, c) agrees. Writing
+P
+h
+xy ∈ {0, 1} for agreement under h,
+P
+h
+ab + P
+h
+ac + P
+h
+bc ≥ 1.
+The observed probabilities are the weighted averages Pxy =
+P
+h whP
+h
+xy with P
+h wh = 1, and
+averaging preserves the inequality.
+Violation by quantum mechanics. Take a = −60◦
+, b = 0◦
+, c = +60◦
+. Then |a − b| = 60◦
+,
+|a − c| = 120◦
+, |b − c| = 60◦
+, so
+Pab = Pac = Pbc =
+1
+4
+, Pab + Pac + Pbc =
+3
+4 < 1.
+The inequality fails, and experiment confirms the quantum value.
+29Quantum Computing Essentials (CS236AT) Unit III
+7 Objective Questions (Part A Practice)
+O1. If O |v⟩ = λ |v⟩ with |v⟩ ̸= 0, then λ is called the .
+O2. An operator satisfying O† = O is called .
+O3. The eigenvalues of a Hermitian operator are always .
+O4. Write |0⟩ ⟨1| as a 2 × 2 matrix.
+O5. Is ⟨x|y⟩ a scalar or an operator? What about |x⟩ ⟨y|?
+O6. The matrix entry Oij of an operator in the standard basis equals .
+O7. State the two defining properties of a projection operator.
+O8. |P |ψ⟩ |2
+equals in bra/ket notation.
+O9. Name the observable whose eigenvectors are |+⟩ and |−⟩.
+O10. Name the observable whose eigenvectors are |0⟩ and |1⟩.
+O11. True or false: measuring |ψ⟩ with observable O produces the state O |ψ⟩.
+O12. Two observables with the same eigenspaces but different
+eigenvalues specify measurements.
+O13. What measurement does Z ⊗ Z specify on a two-qubit system?
+O14. What measurement does Z ⊗ I specify?
+O15. A single measurement of an n-qubit system reveals at most classical bits.
+O16. In the EPR experiment, Alice is restricted to observables of the form .
+O17. Quantum mechanics predicts that two photons of an EPR pair, measured at polaroid angles
+θ1 and θ2, agree with probability .
+O18. State Bell’s inequality.
+O19. Under any local hidden-variable theory with three settings, the agreement probability is at
+least ; quantum mechanics predicts .
+O20. True or false: Bell’s theorem rules out all hidden-variable theories.
+Answers. O1. Eigenvalue (and |v⟩ a λ-eigenvector). O2. Hermitian (self-adjoint). O3.
+Real. O4. (
+0 1
+0 0 ). O5. ⟨x|y⟩ is a scalar; |x⟩ ⟨y| is an operator (matrix). O6. ⟨i| O |j⟩.
+O7. P P = P and P
+† = P. O8. ⟨ψ| P |ψ⟩. O9. X. O10. Z. O11. False —
+the projectors act, not the observable. O12. The same. O13. Bit equality (parity) —
+whether the two bits are equal, without revealing their values. O14. Measurement of the
+first qubit in the standard basis. O15. n. O16. O ⊗ I. O17. cos2
+(θ1 − θ2). O18.
+Pab + Pac + Pbc ≥ 1. O19. 5/9; 1/2. O20. False — it rules out local hidden-variable
+theories only.
+30Quantum Computing Essentials (CS236AT) Unit III
+8 Exercises
+8.1 Level 1 — Operators and eigenvalues
+E1. Find the eigenvalues and normalised eigenvectors of
+2 1
+1 2
+.
+E2. Determine which of the following are Hermitian:
+1 i
+i 1
+
+,
+
+1 i
+−i 1
+
+,
+
+0 1
+1 2
+.
+E3. Write the operator
+3 −2
+4 1
+in Dirac notation.
+E4. Compute |+⟩ ⟨+| and verify that it satisfies P P = P.
+E5. Verify that ⟨x|y⟩ is a scalar and |x⟩ ⟨y| a matrix for |x⟩ =
+
+1
+i
+
+, |y⟩ =
+
+1
+−i
+
+.
+8.2 Level 2 — Projectors and measurement
+E6. Write the projector onto the subspace spanned by {|01⟩, |11⟩} (“second qubit is 1”) and apply
+it to |ψ⟩ =
+1
+2
+(|00⟩ + |01⟩ + |10⟩ + |11⟩). Find the outcome probability and post-measurement
+state.
+E7. Rewrite Worked Examples 4.1 and 4.2 of Unit II in projector notation.
+E8. Construct a Hermitian operator that specifies measurement of a single qubit in the basis
+{|i⟩, |−i⟩}. Verify its eigenvectors.
+E9. Measure |01⟩ in the Bell basis. Give the outcomes and their probabilities.
+E10. Show that measuring |Φ
++⟩ with the parity observable Z ⊗Z leaves the state unchanged, and
+state what has been learned.
+E11. Show that if PS and PT are projectors onto orthogonal subspaces S and T, then PS + PT is
+the projector onto S ⊕ T.
+8.3 Level 3 — Bell’s theorem and analysis
+E12. Verify by direct enumeration that the hidden state h4 = AP P gives 5/9 agreement.
+E13. Suppose the three polaroid settings were 0◦
+, 45◦ and 90◦
+. Compute the quantum prediction
+for Pab + Pac + Pbc and determine whether Bell’s inequality is violated.
+E14. Explain why the experimental fact that matched settings always agree is essential to the
+hidden-variable argument. What would the argument look like without it?
+E15. Show that ⟨ψ| O |ψ⟩ is real for any Hermitian O, and explain the physical significance of this
+quantity.
+E16. Let O = |Φ
++⟩ ⟨Φ
++| + 2 |Φ
+−⟩ ⟨Φ
+−| + 3 |Ψ+⟩ ⟨Ψ+| + 4 |Ψ−⟩ ⟨Ψ−|. Show that O cannot be
+written as A ⊗ B for single-qubit Hermitian A and B. Then show that M = |11⟩ ⟨11| can
+be, and explain why the two cases differ.
+31Quantum Computing Essentials (CS236AT) Unit III
+9 Solutions to Exercises
+E1. det
+2 − λ 1
+1 2 − λ
+
+= (2 − λ)
+2 − 1 = 0, so 2 − λ = ±1 and λ = 3, 1.
+For λ = 3:
+−1 1
+1 −1
+
+
+a
+b
+
+= 0 gives a = b; normalised eigenvector √
+1
+2
+
+1
+1
+
+= |+⟩.
+For λ = 1:
+1 1
+1 1
+
+a
+b
+
+= 0 gives a = −b; normalised eigenvector |−⟩.
+(The matrix is 2I + X, so it shares its eigenvectors with X — adding a multiple of the identity
+shifts eigenvalues but leaves eigenvectors alone.)
+E2.
+1 i
+i 1
+
+: transpose is itself; conjugating gives
+1 −i
+−i 1
+
+̸= original. Not Hermitian.
+
+1 i
+−i 1
+
+: diagonal real, off-diagonals conjugate. Hermitian.
+(
+0 1
+1 2 ): real and symmetric. Hermitian.
+E3. 3 |0⟩ ⟨0| − 2 |0⟩ ⟨1| + 4 |1⟩ ⟨0| + |1⟩ ⟨1|. (Note this operator is not Hermitian, since −2 ̸= 4
+— Dirac notation applies to all operators, not only Hermitian ones.)
+E4. |+⟩ ⟨+| =
+1
+2
+
+1
+1
+  1 1
+=
+1
+2
+
+1 1
+1 1
+.
+P P =
+1
+4
+
+1 1
+1 1   1 1
+1 1
+=
+1
+4
+
+2 2
+2 2
+=
+1
+2
+
+1 1
+1 1
+= P.
+E5. ⟨x| =
+
+1 −i
+
+, so
+⟨x|y⟩ =
+
+1 −i
+
+
+1
+−i
+
+= 1 + (−i)(−i) = 1 + i
+2 = 0,
+a scalar (and the vectors are orthogonal). Meanwhile
+|x⟩ ⟨y| =
+
+1
+i
+
+
+1 i
+
+=
+
+1 i
+i −1
+
+,
+a matrix. Note ⟨y| =
+
+1 i
+
+because conjugating −i gives +i.
+E6. P = |01⟩ ⟨01| + |11⟩ ⟨11|. Applying it to |ψ⟩ =
+1
+2
+(|00⟩ + |01⟩ + |10⟩ + |11⟩) keeps only the
+matching terms:
+P |ψ⟩ =
+1
+2
+(|01⟩ + |11⟩), p = ⟨ψ| P |ψ⟩ =
+1
+4 +
+1
+4 =
+1
+2
+.
+Post-measurement state: divide by p
+1/2:
+√
+2 ·
+1
+2
+(|01⟩ + |11⟩) = √
+1
+2
+(|01⟩ + |11⟩) = |+⟩ ⊗ |1⟩.
+As expected: |ψ⟩ = |+⟩ ⊗ |+⟩, and measuring the second qubit leaves the first untouched.
+E7. Unit II Worked Example 4.1 (measuring the first qubit of |Φ
++⟩). Projectors P0 = |00⟩ ⟨00|+
+|01⟩ ⟨01| and P1 = |10⟩ ⟨10| + |11⟩ ⟨11|.
+P0 |Φ
++⟩ = √
+1
+2
+|00⟩, p0 = ⟨Φ
++| P0 |Φ
++⟩ =
+1
+2
+,
+with post-measurement state
+√
+1
+2
+|00⟩
+√
+1
+2
+= |00⟩. Similarly p1 =
+1
+2 with state |11⟩.
+Unit II Worked Example 4.3 (Hadamard basis). Projectors P+ = |+⟩ ⟨+|⊗I and P− = |−⟩ ⟨−|⊗
+I. Using |Φ
++⟩ = √
+1
+2
+(|+⟩ |+⟩ + |−⟩ |−⟩), we get P+ |Φ
++⟩ = √
+1
+2
+|+⟩ |+⟩, so p+ =
+1
+2 with post￾measurement state |+⟩ |+⟩; similarly for P−.
+32Quantum Computing Essentials (CS236AT) Unit III
+E8. Projectors Pi = |i⟩ ⟨i| and P−i = |−i⟩ ⟨−i|, where |±i⟩ = √
+1
+2
+(|0⟩ ± i|1⟩). Choosing
+eigenvalues ±1:
+O = |i⟩ ⟨i| − |−i⟩ ⟨−i| .
+Computing: |i⟩ ⟨i| =
+1
+2
+
+1
+i
+  1 −i
+
+=
+1
+2
+
+1 −i
+i 1
+
+and |−i⟩ ⟨−i| =
+1
+2
+
+1 i
+−i 1
+
+, so
+O =
+
+0 −i
+i 0
+
+= Y.
+Drill exercise D1 verified that Y has eigenvectors |i⟩ and |−i⟩ with eigenvalues ±1.
+E9. From Unit II, |01⟩ = √
+1
+2
+(|Ψ+⟩ + |Ψ−⟩). Hence
+pΨ+ =
+
+
+  √
+1
+2
+
+
+
+2
+=
+1
+2
+, pΨ− =
+1
+2
+, pΦ± = 0.
+A separable state has been measured into an entangled one, with certainty.
+E10. |Φ
++⟩ = √
+1
+2
+(|00⟩ + |11⟩) lies entirely in the +1-eigenspace of Z ⊗ Z, which is spanned by
+{|00⟩, |11⟩}. Therefore
+P+1 |Φ
++⟩ = |Φ
++⟩, p+1 = ⟨Φ
++| P+1 |Φ
++⟩ = 1, p−1 = 0,
+and the post-measurement state is |Φ
++⟩ /1 = |Φ
++⟩ — unchanged.
+What has been learned: that the two bits are equal. What has not: whether they are both 0 or
+both 1. The superposition, and the entanglement, survive intact. This is the mechanism behind
+quantum error correction.
+E11. Let {|αi⟩} be an orthonormal basis of S and {|βj ⟩} one of T. Since S ⊥ T, the union is
+an orthonormal basis of S ⊕ T. Then
+PS + PT =
+X
+i
+|αi⟩ ⟨αi
+| +
+X
+j
+|βj ⟩ ⟨βj | ,
+which is exactly the standard form P
+k
+|γk⟩ ⟨γk| for the projector onto S ⊕ T with basis {|γk⟩} =
+{|αi⟩} ∪ {|βj ⟩}.
+E12. h4 = AP P means −60◦ → A, 0◦ → P, +60◦ → P. The nine ordered pairs:
+Pair (−, −) (−, 0) (−, +) (0, −) (0, 0) (0, +) (+, −) (+, 0) (+, +)
+Responses AA AP AP PA PP PP PA PP PP
+Agree? yes no no no yes yes no yes yes
+Five agreements out of nine, as claimed.
+E13. With a = 0◦
+, b = 45◦
+, c = 90◦
+:
+|a − b| = 45◦
+, |a − c| = 90◦
+, |b − c| = 45◦
+.
+Pab = cos2
+45◦ =
+1
+2
+, Pac = cos2
+90◦ = 0, Pbc =
+1
+2
+.
+Pab + Pac + Pbc =
+1
+2 + 0 + 1
+2 = 1.
+The sum equals exactly 1, so Bell’s inequality is satisfied (not violated) at these angles.
+Moral. Not every choice of settings exposes the conflict. The ±60◦
+configuration is chosen pre￾cisely because it maximises the violation. A poorly designed experiment can be entirely consistent
+with local hidden variables while the underlying physics is not — which is why the choice of angles
+in a Bell test is a substantive design decision, not a detail.
+33Quantum Computing Essentials (CS236AT) Unit III
+E14. The perfect-agreement fact is what forces both photons of a pair to carry the same
+hidden triple. Without it, the two photons could carry different triples, and the counting would
+have to range over all 8 × 8 = 64 ordered pairs of hidden states rather than the 8 diagonal ones.
+That larger space contains distributions reproducing any agreement rate at all — including 1
+2
+— so no bound could be derived and no contradiction obtained. For instance, a source emitting
+(P P P, AAA) half the time and (P P P, P P P) half the time would give 50% agreement, but it would
+also produce disagreement at matched settings, which is contrary to experiment.
+The perfect-agreement observation is thus doing real work: it is an experimental input that
+collapses the hidden-variable model down to a space small enough to be exhausted by hand.
+E15. Reality. Since O† = O,
+⟨ψ| O |ψ⟩ =
+
+⟨ψ| O |ψ⟩
+ † = ⟨ψ| O
+†
+|ψ⟩ = ⟨ψ| O |ψ⟩,
+so the quantity equals its own complex conjugate and is therefore real.
+Significance. Writing O =
+P
+j
+λjPj ,
+⟨ψ| O |ψ⟩ =
+X
+j
+λj ⟨ψ| Pj |ψ⟩ =
+X
+j
+λj pj ,
+which is the expected value of the measurement outcome — the average of the eigenvalue labels
+weighted by their probabilities. Reality of the eigenvalues is what makes this a sensible average,
+and it is why observables must be Hermitian rather than merely linear.
+E16. First part. O has four distinct eigenvalues, so each eigenspace is one-dimensional and the
+eigenbasis is unique up to phase — namely the Bell basis, all four of whose elements are entangled.
+If O = A ⊗ B, take eigenbases {|a1⟩, |a2⟩} of A and {|b1⟩, |b2⟩} of B. The four products
+|aj ⟩⊗|bk⟩ are then an eigenbasis of A⊗B, and every one is a product state. So O would have both
+an eigenbasis of product states and an eigenbasis of entangled states, contradicting uniqueness.
+Hence no factorisation exists.
+Second part. M does factor:
+M = |11⟩ ⟨11| =
+
+|1⟩ ⟨1|
+
+⊗
+
+|1⟩ ⟨1|
+
+.
+Check on the basis: |1⟩ ⟨1| has eigenvalue 1 on |1⟩ and 0 on |0⟩, so A ⊗ B has eigenvalue 1 · 1 = 1
+on |11⟩ and 0 on each of |00⟩, |01⟩, |10⟩ — which is M.
+Why the cases differ. The argument above needs the eigenvalues to be distinct, so that the
+eigenbasis is forced. M has the eigenvalue 0 three times over, so its zero-eigenspace is a direct
+sum of three tensor products rather than a single one, and the argument has nothing to bite on.
+Degeneracy is what separates the two cases.
+A caution carried over from Worked Example 4.4. That M factors as an operator does not
+make the measurement it specifies the same as measuring both qubits: M has two outcomes, the
+qubit-by-qubit device has four.
+34Quantum Computing Essentials (CS236AT) Unit III
+10 Summary of Unit III
+Linear algebra
+ O |v⟩ = λ |v⟩: eigenvalue, eigenvector, eigenspace Sλ. Found via det(O − λI) = 0.
+ Hermitian: O† = O. Eigenvalues real; eigenvectors for distinct eigenvalues orthogonal;
+eigenspaces decompose V .
+ Spectral decomposition: O =
+P
+j
+λjPj .
+Dirac notation for operators
+ ⟨x|y⟩ is a scalar; |x⟩ ⟨y| is an operator.
+ |a⟩ ⟨b| maps |b⟩ to |a⟩ and kills anything orthogonal to |b⟩.
+ O =
+P
+i,j aij |i⟩ ⟨j| and Oij = ⟨i| O |j⟩.
+Projectors
+ PS =
+P
+i
+|αi⟩ ⟨αi
+|; P P = P; P
+† = P; |P |v⟩ |2 = ⟨v| P |v⟩.
+ Measurement: outcome i with probability ⟨ψ| Pi
+|ψ⟩, leaving Pi
+|ψ⟩ /|Pi
+|ψ⟩ |.
+ Multi-dimensional eigenspaces let superposition survive measurement — the basis of
+error correction.
+Observables
+ A measurement is specified by a Hermitian operator; outcomes are labelled by its eigen￾values.
+ Only the distinctness of eigenvalues matters, not their values.
+ The observable does not act on the state. The projectors do.
+ Z → {|0⟩, |1⟩}, X → {|+⟩, |−⟩}, Y → {|i⟩, |−i⟩}; Z ⊗ I measures the first qubit; Z ⊗ Z
+measures parity.
+ Tensor decomposition (into qubits) and direct sum decomposition (into measurement
+subspaces) are entirely different; a tensor factor is not a subspace of V .
+ A single measurement of n qubits yields at most n classical bits.
+EPR and Bell
+ EPR pairs give perfectly correlated but individually random outcomes, with no sig￾nalling.
+ Local hidden-variable theories predict P(agree) ≥ 5/9; quantum mechanics predicts 1/2;
+experiment confirms 1/2.
+ Bell’s inequality: Pab + Pac + Pbc ≥ 1 for any local hidden-variable theory. At
+−60◦
+, 0
+◦
+, +60◦ quantum mechanics gives 3/4, violating it.
+ Conclusion: no local hidden-variable theory can describe nature. Non-local ones are not
+excluded, and no faster-than-light signalling follows.
+Looking ahead
+Units I to III have been about what quantum states are and what happens when you look at them.
+Unit IV is about what you can do to them.
+The same matrices reappear in a different role. X, Y and Z have served here as observables
+35Quantum Computing Essentials (CS236AT) Unit III
+specifying measurements; in Unit IV they become the Pauli transformations, unitary operations
+that actively change the state. Watch for this shift — a Hermitian operator used as an observable
+is bookkeeping, while a unitary operator applied to a state is a physical operation.
+Unit IV also proves the no-cloning principle, which Units I and II have twice invoked on
+credit: BB84’s security against a copying eavesdropper, and Ekert’s against the same. The debt
+is settled there.
+Reference. These notes follow E. Rieffel and W. Polak, Quantum Computing: A Gentle Introduction,
+MIT Press, 2011, Chapter 4. Students are encouraged to attempt the exercises at the end of that
+chapter in addition to those given here.
+36

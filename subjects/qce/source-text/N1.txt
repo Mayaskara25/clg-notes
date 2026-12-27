@@ -1,0 +1,3654 @@
+Quantum Computing Essentials
+Course Code: CS236AT · Semester III
+RV College of Engineering, Bengaluru
+UNIT I
+Introduction to Quantum Computing
+& Quantum Building Blocks
+Dr. Venugopal K.
+Assistant Professor
+Department of Mathematics
+RV College of Engineering
+Aligned to: Rieffel & Polak, Quantum Computing: A Gentle IntroductionQuantum Computing Essentials (CS236AT) Unit I
+Contents
+How to use these notes 3
+1 The Mathematical Toolkit 4
+1.1 Complex numbers . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+1.2 Complex vector spaces . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5
+1.3 The inner product . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5
+1.4 Matrix notation and the conjugate transpose . . . . . . . . . . . . . . . . . . . . . 6
+1.5 Dirac notation: kets and bras . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+1.6 The standard basis . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+1.7 Why bra/ket rather than matrices? . . . . . . . . . . . . . . . . . . . . . . . . . . . 9
+1.8 Drill exercises for Section 1 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9
+2 The Quantum Mechanics of Photon Polarization 11
+2.1 The three-polaroid experiment . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 11
+2.2 The quantum explanation . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 11
+2.3 Explaining the experiment . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 12
+2.4 Textbook exercises: transmission through polaroids . . . . . . . . . . . . . . . . . . 13
+3 The Qubit 14
+3.1 Definition . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 14
+3.2 Qubits versus classical bits . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 14
+3.3 Qutrits and qudits . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 15
+3.4 A preview: entanglement (deferred to Unit II) . . . . . . . . . . . . . . . . . . . . . 15
+4 Single-Qubit Measurement 16
+4.1 The measurement postulate . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 16
+4.2 Measurement changes the state . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 16
+4.3 Textbook exercises: measurement outcomes . . . . . . . . . . . . . . . . . . . . . . 17
+4.4 Superposition is basis-dependent . . . . . . . . . . . . . . . . . . . . . . . . . . . . 18
+4.5 Textbook exercises: superposition relative to a basis . . . . . . . . . . . . . . . . . 18
+4.6 A superposition is not a probabilistic mixture . . . . . . . . . . . . . . . . . . . . . 19
+4.7 How much information is in a qubit? . . . . . . . . . . . . . . . . . . . . . . . . . . 20
+5 The State Space of a Single-Qubit System 21
+5.1 Global phase carries no physical meaning . . . . . . . . . . . . . . . . . . . . . . . 21
+5.2 Relative phase does carry physical meaning . . . . . . . . . . . . . . . . . . . . . . 21
+5.3 Textbook exercises: do two expressions give the same state? . . . . . . . . . . . . . 22
+5.4 Textbook exercises: for which θ are the states equivalent? . . . . . . . . . . . . . . 23
+5.5 Named single-qubit states: a recap . . . . . . . . . . . . . . . . . . . . . . . . . . . 24
+5.6 Geometric picture: the Bloch sphere . . . . . . . . . . . . . . . . . . . . . . . . . . 24
+5.7 Textbook exercises: which bases contain a given state? . . . . . . . . . . . . . . . . 25
+5.8 Textbook exercises: the Bloch sphere . . . . . . . . . . . . . . . . . . . . . . . . . . 27
+6 A Quantum Key Distribution Protocol: BB84 30
+6.1 The problem . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 30
+6.2 Setup . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 30
+6.3 The protocol . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 30
+6.4 Why it works: the two cases . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 31
+6.5 Eve’s intercept–resend attack, and the 25% signature . . . . . . . . . . . . . . . . . 32
+6.6 Why Eve cannot simply copy . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 33
+1Quantum Computing Essentials (CS236AT) Unit I
+7 Solved Examination Questions 34
+8 Objective Questions (Part A Practice) 39
+9 Exercises 40
+9.1 Level 1 — Foundations . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 40
+9.2 Level 2 — Measurement and phase . . . . . . . . . . . . . . . . . . . . . . . . . . . 40
+9.3 Level 3 — Analysis and protocol . . . . . . . . . . . . . . . . . . . . . . . . . . . . 40
+10 Solutions to Exercises 41
+11 Summary of Unit I 44
+2Quantum Computing Essentials (CS236AT) Unit I
+How to use these notes
+These notes assume you have no prior exposure to quantum physics. They do not assume
+you are fluent in linear algebra either — Section 1 builds every mathematical tool you need from
+the ground up, and you should not skip it even if you have seen vectors before. The linear algebra
+used here is over the complex numbers, which is probably new to you.
+The material is arranged so that each idea is motivated before it is defined:
+ Section 1 — the mathematical toolkit. Complex numbers, complex vector spaces, inner
+products, orthonormal bases, matrices, and Dirac notation.
+ Section 2 — a physical experiment you could run yourself with a laser pointer and three
+polarising filters. Its result is impossible to explain classically. This is our motivation.
+ Section 3 — the qubit, defined precisely.
+ Section 4 — measurement, and why it is unlike anything in classical computing.
+ Section 5 — the state space of a single qubit, global and relative phase, the Bloch sphere.
+ Section 6 — BB84, our first real application: quantum key distribution.
+ Sections 8–11 — solved exam questions, objective questions, and graded exercises with full
+solutions.
+Exercises from the prescribed textbook are placed in the section whose material they test,
+rather than collected at the end. In each group of textbook exercises, two are worked in full
+and the rest are left for you, with final answers given so that you can check yourself. Do the
+unworked ones with a pen before looking at the answer; an answer you have not derived teaches
+nothing.
+Box types used in these notes
+Blue Definitions and formal statements. Learn these precisely.
+Amber
+Key ideas and intuition. These are what you should be able to explain in your own
+words.
+Green Worked examples. Follow the algebra with a pen.
+Red Common errors. Every one of these is a mistake students actually make in examina￾tions.
+A note on the syllabus ordering
+The prescribed syllabus lists quantum entanglement under Unit I. Entanglement cannot be
+defined without the tensor product of vector spaces, which is Unit II material. Defining it here
+would only be sloganeering. These notes therefore introduce entanglement properly in Unit
+II and give only a one-paragraph preview in Section 3.4, so that you know what is coming
+and why it must wait.
+3Quantum Computing Essentials (CS236AT) Unit I
+1 The Mathematical Toolkit
+Everything in quantum computing is written in the language of complex vector spaces. This section
+builds that language. Work through it slowly; the rest of the course will feel easy or impossible
+depending on how well you know this section.
+1.1 Complex numbers
+A complex number is a quantity z = a + ib where a, b ∈ R and i is a symbol satisfying i
+2 = −1.
+We call a = Re(z) the real part and b = Im(z) the imaginary part.
+Conjugate, modulus
+The complex conjugate of z = a + ib is
+z¯ = a − ib.
+The modulus (or magnitude, or absolute value) of z is the non-negative real number
+|z| =
+p
+a
+2 + b
+2, equivalently |z|
+2 = zz. ¯
+The identity |z|
+2 = zz¯ is worth verifying once by hand, because you will use it constantly:
+zz¯ = (a + ib)(a − ib) = a
+2 − iab + iab − i
+2
+b
+2 = a
+2 + b
+2
+.
+Notice that |z|
+2
+is always real and non-negative, even though z itself is not a real number. This
+is exactly why quantum mechanics can produce real probabilities out of complex amplitudes.
+Worked Example 1.1
+Let z = 3 − 4i. Find ¯z and |z|.
+z¯ = 3 + 4i.
+|z|
+2 = zz¯ = (3 − 4i)(3 + 4i) = 9 + 12i − 12i − 16i
+2 = 9 + 16 = 25, so |z| = 5.
+Polar form and the phase
+Any complex number can be written in polar form:
+z = reiϕ, r = |z| ≥ 0, ϕ ∈ [0, 2π).
+Here ϕ is called the phase or argument of z. The link to the rectangular form is Euler’s formula:
+Euler’s formula
+e
+iϕ = cos ϕ + isin ϕ.
+Consequently |e
+iϕ| =
+p
+cos2 ϕ + sin2 ϕ = 1 for every real ϕ.
+The last line deserves emphasis. A number of the form e
+iϕ always has modulus one. Such
+numbers are called unit modulus or modulus one complex numbers, and they sit on the unit
+circle in the complex plane. They will turn out to be exactly the factors that make no physical
+difference to a quantum state (Section 5.1).
+Useful special values:
+e
+i0 = 1, eiπ/2 = i, eiπ = −1, ei3π/2 = −i, e2πi = 1.
+4Quantum Computing Essentials (CS236AT) Unit I
+Worked Example 1.2
+Write z = −1 + i in polar form.
+|z| =
+p
+(−1)2 + 12 =
+√
+2.
+The point (−1, 1) lies in the second quadrant, at angle 3π/4 from the positive real axis.
+Therefore z =
+√
+2 e
+i3π/4
+.
+Check: √
+2(cos 3π
+4 + isin 3π
+4
+) = √
+2
+
+− √
+1
+2
++ i √
+1
+2
+
+= −1 + i, as required.
+Common error 1
+|−1 + i| ̸= −1 + 1. The modulus is not obtained by adding parts, and it is never negative. It
+is always √
+a
+2 + b
+2.
+1.2 Complex vector spaces
+You already know the real plane R
+2
+, whose elements are pairs (x, y) of real numbers. Replace
+“real” by “complex” everywhere and you get C
+2
+.
+The space C
+n
+C
+n
+is the set of all column vectors of n complex numbers,
+v =
+
+
+a1
+a2
+.
+.
+.
+an
+
+
+, aj ∈ C,
+with addition defined componentwise and scalar multiplication allowed by any complex scalar.
+The whole of Unit I lives in C
+2 — the two-dimensional complex vector space. Do not let its
+small size fool you: C
+2 has two complex dimensions, hence four real parameters, and it is rich
+enough to contain everything a single qubit can do.
+Linear combination, span, basis
+A vector v is a linear combination of s1, . . . , sn if there exist complex numbers a1, . . . , an
+with
+v = a1s1 + a2s2 + · · · + ansn.
+The span of a set S, written span(S), is the set of all linear combinations of members of S.
+A set B is a basis for V if every element of V can be written uniquely as a linear combination
+of members of B.
+In a two-dimensional space, any two vectors that are not scalar multiples of one another form a
+basis. So C
+2 has infinitely many bases — a fact that will become physically important in Section 4.
+1.3 The inner product
+The inner product is the tool that lets us talk about lengths and angles. In a complex space it
+needs one modification compared to the familiar real dot product: a conjugate.
+5Quantum Computing Essentials (CS236AT) Unit I
+Standard inner product on C
+n
+For a = (a1, . . . , an)
+T and b = (b1, . . . , bn)
+T
+, the inner product is
+⟨a, b⟩ =
+Xn
+j=1
+aj bj .
+The conjugate on the first argument is not decoration. Without it, ⟨a, a⟩ could be negative or
+complex and we could not define a length. With it:
+⟨a, a⟩ =
+X
+j
+ajaj =
+X
+j
+|aj |
+2 ≥ 0,
+which is real and non-negative, as a squared length must be.
+Properties of the inner product
+An inner product on a complex vector space satisfies:
+(i) ⟨v, v⟩ is a non-negative real number;
+(ii) ⟨v2, v1⟩ = ⟨v1, v2⟩ (conjugate symmetry);
+(iii) it is linear in the second argument.
+Norm, orthogonality, orthonormality
+The norm (length) of v is ∥v∥ =
+p
+⟨v, v⟩. A vector with ∥v∥ = 1 is a unit vector.
+Two vectors are orthogonal if ⟨v1, v2⟩ = 0.
+A set {β1, . . . , βn} is orthonormal if
+⟨βi
+, βj ⟩ = δij =
+(
+1 i = j
+0 i ̸= j.
+That is: every vector has length one, and distinct vectors are orthogonal.
+Convention
+In quantum mechanics, “basis” always means orthonormal basis unless stated otherwise. From
+here on we adopt that convention silently.
+1.4 Matrix notation and the conjugate transpose
+Once a basis is fixed and ordered, every vector becomes a column of numbers and every linear map
+becomes a matrix.
+Conjugate transpose
+The conjugate transpose (or Hermitian adjoint) of a column vector
+v =
+
+
+a1
+.
+.
+.
+an
+
+
+is the row vector v
+† =
+
+a1 · · · an
+
+.
+For a matrix M, M†
+is obtained by transposing and conjugating every entry.
+6Quantum Computing Essentials (CS236AT) Unit I
+With this notation the inner product is just a matrix product:
+⟨a, b⟩ = a
+†
+b =
+
+a1 · · · an
+
+
+
+b1
+.
+.
+.
+bn
+
+ =
+X
+j
+aj bj .
+Worked Example 1.3
+Let a =
+
+1
+i
+
+and b =
+
+2i
+3
+
+. Compute ⟨a, b⟩, ∥a∥, and check whether a and b are orthogonal.
+a
+† =
+
+1 −i
+
+(transpose, then conjugate each entry: ¯i = −i).
+⟨a, b⟩ =
+
+1 −i
+
+
+2i
+3
+
+= (1)(2i) + (−i)(3) = 2i − 3i = −i.
+⟨a, a⟩ = (1)(1) + (−i)(i) = 1 − i
+2 = 1 + 1 = 2, so ∥a∥ =
+√
+2.
+Since ⟨a, b⟩ = −i ̸= 0, the vectors are not orthogonal.
+Common error 2
+Forgetting to conjugate. Students routinely compute ⟨a, b⟩ for a =
+
+1
+i
+
+, b =
+
+1
+i
+
+as 1 + i
+2 = 0
+and conclude a non-zero vector has zero length. The correct computation is ¯1 · 1 + ¯i · i =
+1 + (−i)(i) = 2. Always conjugate the left vector.
+1.5 Dirac notation: kets and bras
+The notation introduced here is due to Dirac, and it is universal in quantum computing. Every￾thing from Section 2 onwards is written in it, so fluency here saves enormous effort later. It is
+nothing more than a compact way of writing the vectors and inner products of the previous three
+subsections.
+Ket and bra
+A ket |v⟩ denotes a vector representing a quantum state. The label v inside is arbitrary — a
+name, nothing more.
+A bra ⟨v| denotes the conjugate transpose of |v⟩. If |v⟩ is a column vector, ⟨v| is the corre￾sponding row vector with conjugated entries:
+|v⟩ =
+
+
+a1
+.
+.
+.
+an
+
+ , ⟨v| =
+
+a1 · · · an
+
+.
+Bracket (inner product)
+The inner product of |a⟩ and |b⟩ is written
+⟨a|b⟩ = ⟨a| |b⟩ =
+X
+j
+aj bj .
+Dirac’s names are a pun: a bra-ket makes a bracket.
+7Quantum Computing Essentials (CS236AT) Unit I
+1.6 The standard basis
+We fix two orthonormal states and call them |0⟩ and |1⟩. In matrix form, in this order:
+|0⟩ =
+
+1
+0
+
+, |1⟩ =
+
+0
+1
+
+, a |0⟩ + b |1⟩ =
+
+a
+b
+
+.
+The following relations should become automatic:
+⟨0|0⟩ = 1, ⟨1|1⟩ = 1, ⟨0|1⟩ = ⟨1|0⟩ = 0.
+And for |v⟩ = a |0⟩ + b |1⟩:
+⟨0|v⟩ = a, ⟨1|v⟩ = b.
+The Hadamard basis. The pair √
+1
+2
+
+1
+1
+
+, √
+1
+2
+
+1
+−1
+
+is orthonormal (drill D6 below asks you to
+check), and it gets a name of its own:
+|+⟩ = √
+1
+2
+
+|0⟩ + |1⟩
+
+, |−⟩ = √
+1
+2
+
+|0⟩ − |1⟩
+
+.
+After the standard basis, it is the basis used most often in this course.
+A third named pair. Two more combinations recur often enough to deserve names, and
+they differ from |+⟩, |−⟩ only in carrying an i:
+|i⟩ = √
+1
+2
+
+|0⟩ + i|1⟩
+
+, |−i⟩ = √
+1
+2
+
+|0⟩ − i|1⟩
+
+.
+These two are orthonormal as well. Each has norm 1, and
+⟨i| − i⟩ =
+1
+2
+
+1 + (−i)(−i)
+
+=
+1
+2
+
+1 + i
+2
+
+= 0,
+where the conjugation in the bra turns the +i of |i⟩ into −i. Note the label: |i⟩ is a name, not the
+number i multiplying something.
+The six states to know by name
+|0⟩, |1⟩, |+⟩, |−⟩, |i⟩, |−i⟩
+They form three orthonormal bases of C
+2
+: {|0⟩, |1⟩}, {|+⟩, |−⟩} and {|i⟩, |−i⟩}. Every one
+of the three appears repeatedly from Section 4 onwards, and Section 5.6 shows that they are
+the six points where the three coordinate axes meet the Bloch sphere.
+The single most useful fact in this course
+⟨β|v⟩ = the amplitude of |v⟩ along |β⟩
+and therefore | ⟨β|v⟩ |2 will turn out to be the probability of measuring |v⟩ and getting outcome
+|β⟩. Section 2 uses this in the special case of polaroid filters, and Section 4 states it as
+the measurement postulate. Almost every measurement question in this course reduces to
+computing one bracket and squaring its modulus.
+Worked Example 1.4
+Let |v⟩ =
+1
+2
+|0⟩ +
+√
+3
+2
+|1⟩. Compute ⟨0|v⟩, ⟨1|v⟩, and verify |v⟩ is a unit vector.
+⟨0|v⟩ =
+1
+2
+and ⟨1|v⟩ =
+√
+3
+2
+(just read off the coefficients).
+8Quantum Computing Essentials (CS236AT) Unit I
+⟨v|v⟩ =
+
+
+1
+2
+
+
+2 +
+
+
+
+√
+3
+2
+
+
+
+2
+=
+1
+4 +
+3
+4 = 1, so it is a unit vector.
+Worked Example 1.5 — a complex amplitude
+Let |v⟩ = √
+1
+3
+|0⟩ +
+i
+√
+√
+2
+3
+|1⟩. Is this a unit vector?
+⟨v|v⟩ =
+
+
+  √
+1
+3
+
+
+
+2
++
+
+
+
+i
+√
+√
+2
+3
+
+
+
+2
+=
+1
+3 +
+2
+3 = 1.
+Note
+
+
+
+i
+√
+√
+2
+3
+
+
+
+2
+=
+i
+√
+√
+2
+3
+·
+
+i
+√
+√
+2
+3
+
+=
+i
+√
+√
+2
+3
+·
+−i
+√
+√
+2
+3
+=
+−i
+2
+·2
+3 =
+2
+3
+.
+Yes — it is a unit vector. (Section 3 will call such a vector a legal qubit state.)
+Common error 3
+Treating |i|
+2 as −1. Modulus squared is zz¯, never z
+2
+. Here |i|
+2 = i ·(−i) = 1. If a probability
+comes out negative, you have made this mistake.
+1.7 Why bra/ket rather than matrices?
+Matrix notation requires you to fix a basis and an ordering of that basis before you can write
+anything down. Dirac notation does not: ⟨a|b⟩ means the same thing in every basis. It is also
+more compact, and it suggests correct manipulations. Use matrices when you need to compute a
+specific number; use bra/ket when you are reasoning.
+1.8 Drill exercises for Section 1
+Do these before continuing. Answers follow immediately.
+D1. Compute |3 + 4i|, |−2i|, |e
+iπ/7
+|.
+D2. Write i, −1, and 1 + i in the form reiϕ
+.
+D3. For a =
+
+1
+2i
+
+, compute a
+† and ∥a∥.
+D4. Normalise the vector
+1
+1
+
+, i.e. scale it to unit length.
+D5. Are
+1
+i
+
+and
+1
+i
+
+· √
+1
+2
+orthogonal to
+i
+1
+
+?
+D6. Show that n
+√
+1
+2
+
+1
+1
+
+, √
+1
+2
+
+1
+−1
+ o
+is an orthonormal set.
+D7. For |v⟩ =
+3
+5
+|0⟩ +
+4i
+5
+|1⟩, compute ⟨0|v⟩, ⟨1|v⟩ and ⟨v|v⟩.
+D8. Let |a⟩ = √
+1
+2
+(|0⟩ + i|1⟩) and |b⟩ = √
+1
+2
+(|0⟩ + |1⟩). Write ⟨a| as a row vector, then compute
+⟨a|b⟩ and | ⟨a|b⟩ |2
+.
+Answers.
+D1. 5; | − 2i| =
+p
+0
+2 + (−2)2 = 2; |e
+iπ/7
+| = 1 (every e
+iϕ has modulus 1).
+D2. i = 1 · e
+iπ/2
+; −1 = 1 · e
+iπ; 1 + i =
+√
+2 e
+iπ/4
+.
+D3. a
+† = (1 − 2i). ⟨a, a⟩ = 1 + (−2i)(2i) = 1 + 4 = 5, so ∥a∥ =
+√
+5.
+D4. Its norm is √
+2, so the normalised vector is √
+1
+2
+
+1
+1
+
+.
+D5. ⟨
+
+1
+i
+
+,
+
+i
+1
+
+⟩ = ¯1 · i + ¯i · 1 = i + (−i) = 0. Yes, orthogonal. Scaling by a non-zero constant
+does not change orthogonality, so the second pair is orthogonal too.
+9Quantum Computing Essentials (CS236AT) Unit I
+D6. Each has norm √
+1
+2
+√
+1 + 1 = 1. Their inner product is 1
+2
+(¯1 · 1 + ¯1 · (−1)) = 1
+2
+(1 − 1) = 0.
+Both conditions hold, so the set is orthonormal.
+D7. ⟨0|v⟩ =
+3
+5
+and ⟨1|v⟩ =
+4i
+5 — read straight off the coefficients. ⟨v|v⟩ =
+9
+25 +
+16
+25 = 1, so |v⟩
+is a legal state. Note
+
+
+4i
+5
+
+
+2
+=
+16
+25 , not −
+16
+25 .
+D8. Conjugating the coefficients, ⟨a| = √
+1
+2
+
+1 −i
+
+. Then
+⟨a|b⟩ =
+1
+2
+
+1 + (−i)(1)
+=
+1−i
+2
+, | ⟨a|b⟩ |2 =
+1+1
+4 =
+1
+2
+.
+10Quantum Computing Essentials (CS236AT) Unit I
+2 The Quantum Mechanics of Photon Polarization
+We begin with an experiment, not a formula. The experiment can be performed with a laser
+pointer and three polarising filters from a camera shop, and its outcome cannot be explained by
+any classical picture of particles.
+2.1 The three-polaroid experiment
+A polaroid (polarising filter) has a preferred axis. Light passing through it emerges polarised
+along that axis.
+Stage 1. Shine light at a screen through a single polaroid A, with its axis horizontal. The
+intensity reaching the screen drops to about half. Nothing surprising: the source emits randomly
+polarised photons and roughly half get through.
+Stage 2. Insert a second polaroid C, oriented vertically — orthogonal to A. Now no light
+reaches the screen at all.
+Stage 3. Now insert a third polaroid B between A and C, at 45◦
+to both.
+Stage 2: A then C
+light
+A C screen
+none
+Stage 3: A, then B at 45◦
+, then C
+A B C
+light!
+screen
+Light now reaches the screen. Adding an extra obstacle increased the amount of light getting
+through.
+Why this rules out the sieve picture
+If polaroids acted as sieves — letting through photons that already have the right property,
+blocking the rest — then inserting B could only remove more photons. A sieve cannot
+increase throughput. Since throughput increased, the polaroid must be doing something to
+the photons, not merely filtering them.
+2.2 The quantum explanation
+The quantum model has two parts: a model of the photon’s state, and a model of the interaction.
+Part 1: the state. A photon’s polarisation state is modelled by a unit vector in a two￾dimensional complex vector space. Write |↑⟩ and |→⟩ for vertical and horizontal polarisation. Any
+polarisation is
+|v⟩ = a |↑⟩ + b |→⟩, |a|
+2 + |b|
+2 = 1.
+The numbers a and b are called amplitudes. When both are non-zero, |v⟩ is a superposition of
+|↑⟩ and |→⟩.
+For instance, polarisation at 45◦
+is
+|↗⟩ = √
+1
+2
+|↑⟩ + √
+1
+2
+|→⟩.
+Part 2: the interaction. When a photon in state |v⟩ = a |↑⟩ + b |→⟩ meets a polaroid with
+preferred axis |↑⟩:
+ it passes through with probability |a|
+2
+;
+11Quantum Computing Essentials (CS236AT) Unit I
+ it is absorbed with probability |b|
+2
+;
+ if it passes, its state becomes |↑⟩ — it is now polarised along the polaroid’s axis, whatever
+it was before.
+That third point is the crucial one. The polaroid does not filter; it re-prepares.
+2.3 Explaining the experiment
+Now the experiment resolves cleanly.
+After A (horizontal). Every surviving photon is in state |→⟩, regardless of what it was
+before.
+At C (vertical), with no B. The state |→⟩ has amplitude 0 in the direction |↑⟩. Probability
+of passing = |0|
+2 = 0. No light, matching the observation.
+With B at 45◦
+inserted. Here is the key algebraic step. Rewrite the horizontal state in the
+45◦ basis {|↗⟩, |↖⟩}:
+|→⟩ = √
+1
+2
+|↗⟩ − √
+1
+2
+|↖⟩.
+The amplitude of |→⟩ along |↗⟩ is √
+1
+2
+, so the photon passes B with probability
+
+
+  √
+1
+2
+
+
+
+2
+=
+1
+2
+.
+Any photon that passes B is now in state |↗⟩. Rewriting that in the original basis:
+|↗⟩ = √
+1
+2
+|↑⟩ + √
+1
+2
+|→⟩,
+so it has amplitude √
+1
+2
+along |↑⟩, and passes the vertical polaroid C with probability 1
+2
+.
+Worked Example 2.1 — total transmission
+What fraction of the photons leaving A reach the screen in Stage 3?
+P(pass B) = 1
+2
+, and given that, P(pass C) = 1
+2
+.
+P(reach screen) = 1
+2 ×
+1
+2 =
+1
+4
+.
+So one quarter of the light surviving A arrives — compared with zero when B was absent.
+Worked Example 2.2 — general angle (Exercise 2.1 of the text)
+Let B’s axis be |v⟩ = cos θ |→⟩ + sin θ |↑⟩, with A horizontal and C vertical. What fraction of
+photons leaving A reach the screen?
+Step 1. A photon leaving A is in state |→⟩. Its amplitude along |v⟩ is
+⟨v| →⟩ = cos θ.
+So P(pass B) = cos2
+θ, and it emerges in state |v⟩.
+Step 2. C is vertical, so we need the amplitude of |v⟩ along |↑⟩, which is sin θ. Hence
+P(pass C) = sin2
+θ.
+Step 3.
+P(total) = cos2
+θ sin2
+θ =
+
+1
+2
+sin 2θ
+ 2 =
+1
+4
+sin2
+2θ.
+Check. This is maximised at θ = 45◦
+, giving 1
+4
+, matching Worked Example 2.1. It is zero at
+θ = 0 and θ = 90◦
+, matching Stage 2.
+12Quantum Computing Essentials (CS236AT) Unit I
+Common error 4
+Writing P(pass) = a instead of |a|
+2
+. The amplitude is not a probability. Amplitudes can be
+negative or complex; probabilities cannot. Always square the modulus.
+2.4 Textbook exercises: transmission through polaroids
+Textbook Exercise 2.1 — worked
+Polaroid B has preferred axis |v⟩ = cos θ |→⟩ + sin θ |↑⟩, with A horizontal and C vertical.
+Each photon from the laser has random polarisation. What fraction of the photons reach the
+screen?
+Step 1 — passing A. A randomly polarised photon passes the horizontal polaroid with
+probability 1
+2
+, and leaves in state |→⟩.
+Step 2 — passing B. P = | ⟨v| →⟩ |2 = cos2
+θ, and the photon leaves in state |v⟩.
+Step 3 — passing C. C is vertical, so P = | ⟨↑ |v⟩ |2 = sin2
+θ.
+Combine. The three events are successive, and after each stage the photon’s state is known
+exactly, so the probabilities multiply:
+1
+2
+cos2
+θ sin2
+θ =
+1
+8
+sin2
+2θ .
+This vanishes at θ = 0 and θ = π/2, where B is parallel to A or to C, and is maximal at
+θ = π/4, where it equals 1
+8
+.
+Compare with Worked Example 2.2, which gave 1
+4
+sin2
+2θ. The factor of two is not an
+error in either. Worked Example 2.2 asks for the fraction of photons leaving A; this exercise
+asks for the fraction emitted by the laser, and only half of those survive A at all.
+Before computing, decide which population the fraction is taken over. This is the commonest
+source of a stray factor of two in this topic.
+13Quantum Computing Essentials (CS236AT) Unit I
+3 The Qubit
+3.1 Definition
+Qubit
+A qubit is a quantum system whose state space is a two-dimensional complex vector space
+in which two orthonormal states, labelled |0⟩ and |1⟩, have been distinguished.
+A qubit state is a unit vector
+|ψ⟩ = a |0⟩ + b |1⟩, a, b ∈ C, |a|
+2 + |b|
+2 = 1.
+The condition |a|
+2 + |b|
+2 = 1 is called the normalisation condition.
+Any physical system modelled by a two-dimensional complex vector space can serve as a qubit.
+Such systems are called two-state quantum systems, and they include:
+ photon polarisation (our running example),
+ electron spin (spin-up / spin-down),
+ the ground state and one excited state of an atom.
+Common error 5 — “two-state” does not mean two states
+The name “two-state system” is badly chosen. Such a system has infinitely many states. The
+name means only that every state can be written as a superposition of two chosen basis states.
+Do not write in an examination that a qubit has two possible states.
+3.2 Qubits versus classical bits
+Classical bit Qubit
+Possible values exactly two: 0, 1 a continuum: all a |0⟩ + b |1⟩
+with |a|
+2 + |b|
+2 = 1
+Mathematical object element of {0, 1} unit vector in C
+2
+Reading its value non-destructive; can read re￾peatedly
+destructive; the state changes
+to the measured outcome
+Information extractable 1 bit 1 bit (despite the continuum of
+states)
+Copying free impossible in general (no￾cloning, Unit IV)
+Result of reading deterministic probabilistic in general
+The central tension
+A qubit can be in any of infinitely many states, but a measurement yields only one of two
+outcomes and destroys the state in the process. So you cannot store lots of classical data in
+one qubit. The power of quantum computing does not come from storage — it comes from
+what happens to superpositions before you measure.
+14Quantum Computing Essentials (CS236AT) Unit I
+3.3 Qutrits and qudits
+A system with a three-dimensional state space is a qutrit; with n dimensions, a qudit. Qudits
+can be simulated by collections of qubits and have the same computational power, so — exactly
+as classical computing settled on bits rather than trits — we use qubits throughout.
+3.4 A preview: entanglement (deferred to Unit II)
+You will hear that entanglement is central to quantum computing. It is. But entanglement is
+a property of a multi-qubit state: it says that the joint state cannot be written as a product of
+individual qubit states. Both “joint state” and “product” require the tensor product construction,
+which is Unit II.
+For now, note only this: a single qubit cannot be entangled. Entanglement needs at least two.
+We will define it properly once we have the machinery.
+15Quantum Computing Essentials (CS236AT) Unit I
+4 Single-Qubit Measurement
+Measurement is where quantum computing departs most sharply from classical computing. This
+section is short but it is the conceptual heart of Unit I.
+4.1 The measurement postulate
+Measurement of a single qubit
+Every device that measures a two-state quantum system has an associated orthonormal
+basis {|u⟩, |u
+⊥⟩}, its two preferred states.
+Given a state |v⟩ = a |u⟩ + b |u
+⊥⟩, measurement with this device:
+(i) returns outcome |u⟩ with probability |a|
+2
+, and outcome |u
+⊥⟩ with probability |b|
+2
+;
+(ii) leaves the system in the state that was returned.
+Point (ii) is called collapse or state reduction.
+Two things must be stressed.
+First: this is a postulate. It is not derived from anything more basic. It is an axiom of
+quantum mechanics, adopted because experiment demands it.
+Second: “measure a qubit” is meaningless without a basis. Whenever anyone says
+“measure,” they must say with respect to which basis. By convention, if no basis is stated we mean
+the standard basis {|0⟩, |1⟩}.
+4.2 Measurement changes the state
+If |v⟩ = a |u⟩ + b |u
+⊥⟩ is measured and gives |u⟩, the state is now |u⟩. Measuring again in the same
+basis returns |u⟩ with probability 1.
+The consequence is severe: unless the state was already a basis state, the original state is
+destroyed by the first measurement. No sequence of measurements can recover it. And by
+the no-cloning principle (Unit IV) you cannot dodge this by copying first.
+Worked Example 4.1 — measuring |+⟩ in two bases
+Recall |+⟩ = √
+1
+2
+(|0⟩ + |1⟩) from Section 1.6.
+(a) Measured in the standard basis {|0⟩, |1⟩}:
+P(0) =
+
+
+  √
+1
+2
+
+
+
+2
+=
+1
+2
+, P(1) =
+
+
+  √
+1
+2
+
+
+
+2
+=
+1
+2
+.
+Completely random. After measurement the state is |0⟩ or |1⟩ accordingly.
+(b) Measured in the Hadamard basis {|+⟩, |−⟩}:
+P(+) = | ⟨+|+⟩ |2 = 1, P(−) = | ⟨−|+⟩ |2 = 0.
+Completely deterministic, and the state is unchanged.
+Conclusion. The same state behaves randomly in one basis and deterministically in another.
+Randomness is not a property of the state; it is a property of the state together with the
+measurement basis.
+16Quantum Computing Essentials (CS236AT) Unit I
+4.3 Textbook exercises: measurement outcomes
+In each part, describe the possible outcomes of measuring the given state in the given basis, and
+give the probability of each.
+Textbook Exercise 2.6(c) — worked
+Measure |−i⟩ in the standard basis {|0⟩, |1⟩}.
+Step 1 — write the state in the measurement basis. It already is:
+|−i⟩ = √
+1
+2
+|0⟩ − √
+i
+2
+|1⟩.
+Step 2 — square the moduli.
+P(0) =
+
+
+  √
+1
+2
+
+
+
+2
+=
+1
+2
+, P(1) =
+
+
+ − √
+i
+2
+
+
+
+2
+=
+| − i|
+2
+2
+=
+1
+2
+,
+since | − i| = 1. The minus sign and the i both disappear on taking the modulus.
+Step 3 — post-measurement state. |0⟩ or |1⟩ respectively.
+The probabilities sum to 1, as they must. Note that |i⟩ gives exactly the same two probabilities:
+the standard basis cannot tell |i⟩ from |−i⟩, even though the two are orthogonal. A basis must
+be chosen to suit the question.
+Textbook Exercise 2.6(g) — worked
+Measure |+⟩ in the basis {|u⟩, |w⟩}, where
+|u⟩ =
+1
+2
+|0⟩ +
+√
+3
+2
+|1⟩, |w⟩ =
+√
+3
+2
+|0⟩ − 1
+2
+|1⟩.
+Step 0 — confirm it is a basis. ⟨u|w⟩ =
+1
+2
+·
+√
+3
+2 +
+√
+3
+2
+·
+
+−
+1
+2
+
+= 0, and ⟨u|u⟩ =
+1
+4 +
+3
+4 = 1,
+similarly for |w⟩. Orthonormal.
+Step 1 — compute the two brackets.
+⟨u|+⟩ = √
+1
+2
+
+1
+2 +
+√
+3
+2
+
+=
+1 + √
+3
+2
+√
+2
+, ⟨w|+⟩ = √
+1
+2
+  √
+3
+2 −
+1
+2
+
+=
+√
+3 − 1
+2
+√
+2
+.
+Step 2 — square the moduli.
+P(u) = (1 + √
+3)2
+8
+=
+4 + 2√
+3
+8
+=
+2 + √
+3
+4
+≈ 0.933,
+P(w) = (
+√
+3 − 1)2
+8
+=
+4 − 2
+√
+3
+8
+=
+2 −
+√
+3
+4
+≈ 0.067.
+Step 3 — check. 2 + √
+3
+4
++
+2 −
+√
+3
+4
+= 1. Run this check every time; it catches a dropped
+conjugate or a lost factor of √
+1
+2
+immediately.
+This basis is close to {|+⟩, |−⟩} rotated slightly, so |+⟩ lands overwhelmingly on |u⟩ — which
+is what the numbers say.
+Now do these yourself. Final answers follow, but the working is what is being asked for.
+T2.6(a)
+√
+3
+2
+|0⟩ − 1
+2
+|1⟩, in the basis {|0⟩, |1⟩}.
+17Quantum Computing Essentials (CS236AT) Unit I
+T2.6(b)
+√
+3
+2
+|1⟩ − 1
+2
+|0⟩, in the basis {|0⟩, |1⟩}.
+T2.6(d) |0⟩, in the basis {|+⟩, |−⟩}.
+T2.6(e) √
+1
+2
+(|0⟩ − |1⟩), in the basis {|i⟩, |−i⟩}.
+T2.6(f) |1⟩, in the basis {|i⟩, |−i⟩}.
+Final answers. (a) P(0) = 3
+4
+, P(1) = 1
+4
+. (b) P(0) = 1
+4
+, P(1) = 3
+4
+. (d) P(+) =
+P(−) = 1
+2
+. (e) P(i) = P(−i) = 1
+2
+. (f) P(i) = P(−i) = 1
+2
+.
+Look at (d), (e) and (f) together. Each measures a basis state of one basis in a different
+basis, and every answer is 1
+2
+. That is no accident: the three bases {|0⟩, |1⟩}, {|+⟩, |−⟩} and
+{|i⟩, |−i⟩} are mutually unbiased — a basis state of any one of them is maximally uncertain
+in either of the others. BB84 in Section 6 rests on exactly this property of the first two.
+4.4 Superposition is basis-dependent
+Superposition is relative to a basis
+a |0⟩ + b |1⟩ with a, b ̸= 0 is a superposition with respect to {|0⟩, |1⟩}. But with respect to the
+basis {a |0⟩ + b |1⟩,
+¯b |0⟩ − a¯ |1⟩} it is simply a basis vector — not a superposition at all.
+Every state is a superposition in some bases and not in others. There is no such
+thing as “a state that is in superposition,” full stop.
+This is a genuine conceptual hurdle. Read Worked Example 4.1 again with it in mind.
+4.5 Textbook exercises: superposition relative to a basis
+In each part, decide whether the state is a superposition with respect to the standard basis. If it
+is, give a basis with respect to which it is not.
+Textbook Exercise 2.3(d) — worked
+Is
+√
+3
+2
+|+⟩ − 1
+2
+|−⟩ a superposition with respect to the standard basis?
+Step 1 — rewrite in the standard basis. Substitute |+⟩ = √
+1
+2
+(|0⟩ + |1⟩) and |−⟩ =
+√
+1
+2
+(|0⟩ − |1⟩):
+√
+3
+2
+|+⟩ − 1
+2
+|−⟩ = √
+1
+2
+h  √
+3
+2 −
+1
+2
+
+|0⟩ +
+  √
+3
+2 +
+1
+2
+
+|1⟩
+i
+=
+√
+3−1
+2
+√
+2
+|0⟩ +
+√
+3+1
+2
+√
+2
+|1⟩.
+Both amplitudes are non-zero, so yes, it is a superposition in the standard basis.
+Step 2 — find a basis in which it is not. Take the state itself as one basis vector and
+use the orthogonal-partner recipe of the previous subsection, ¯b |β1⟩ − a¯ |β2⟩. The recipe holds
+in any orthonormal basis, so work in {|+⟩, |−⟩}, where the coefficients are simpler:
+|b1⟩ =
+√
+3
+2
+|+⟩ − 1
+2
+|−⟩, |b2⟩ =
+1
+2
+|+⟩ +
+√
+3
+2
+|−⟩.
+Step 3 — verify. Both are unit vectors, and
+⟨b1|b2⟩ =
+√
+3
+2
+·
+1
+2 +
+
+−
+1
+2
+
+·
+√
+3
+2 =
+√
+3
+4 −
+√
+3
+4 = 0.
+With respect to {|b1⟩, |b2⟩} the state reads 1 · |b1⟩ + 0 · |b2⟩ — not a superposition.
+Worth extracting. Choose the basis that makes the arithmetic shortest. Doing Step 2 in
+the standard basis would have meant handling
+√
+3±1
+2
+√
+2
+throughout, to no benefit.
+18Quantum Computing Essentials (CS236AT) Unit I
+Textbook Exercise 2.3(e) — worked
+Is √
+1
+2
+(|i⟩ − |−i⟩) a superposition with respect to the standard basis?
+Expand.
+√
+1
+2
+(|i⟩ − |−i⟩) = 1
+2
+h
+(|0⟩ + i|1⟩) − (|0⟩ − i|1⟩)
+i
+=
+1
+2
+
+2i|1⟩
+
+= i|1⟩.
+i|1⟩ differs from |1⟩ by the global phase i, so it is the state |1⟩ — a standard basis vector.
+Not a superposition in the standard basis.
+The trap. Written as √
+1
+2
+(|i⟩ − |−i⟩), the expression looks like a superposition — and it is
+one, with respect to {|i⟩, |−i⟩}. Whether a state is a superposition can never be read off the
+way it happens to be written. Name the basis, expand, then answer.
+Now do these yourself.
+T2.3(a) |+⟩
+T2.3(b) √
+1
+2
+(|+⟩ + |−⟩)
+T2.3(c) √
+1
+2
+(|+⟩ − |−⟩)
+T2.3(f) √
+1
+2
+(|0⟩ − |1⟩)
+T2.4. Which of the six states of Exercise 2.3 are superpositions with respect to the Hadamard
+basis, and which are not?
+Final answers. T2.3(a) Superposition; it is a basis vector of {|+⟩, |−⟩}. (b) Equals |0⟩;
+not a superposition. (c) Equals |1⟩; not a superposition. (f) Equals |−⟩; superposition,
+and a basis vector of {|+⟩, |−⟩}.
+T2.4. Not superpositions in the Hadamard basis: (a) and (f). Superpositions in it: (b), (c),
+(d), (e).
+Read the two lists side by side. States (a) and (f) are superpositions in the standard basis
+but not in the Hadamard basis; (b), (c) and (e) are the other way round; (d) is a superposition
+in both. No state is a superposition in every basis, and none in no basis — which is the keybox
+above, made concrete.
+4.6 A superposition is not a probabilistic mixture
+Common error 6 — the most important misconception in Unit I
+It is tempting to read |v⟩ = √
+1
+2
+(|0⟩ + |1⟩) as “the qubit is really either |0⟩ or |1⟩, we just don’t
+know which, fifty-fifty.” This is wrong.
+A probabilistic mixture is classical ignorance about a definite value. A superposition is a
+definite state that happens to give random results in certain bases.
+Here is the argument that settles it. Consider two situations:
+ Mixture: a coin was flipped and the qubit was prepared as |0⟩ or |1⟩ accordingly.
+ Superposition: the qubit was prepared in state |+⟩.
+Measured in the standard basis, both give 0 or 1 with probability 1
+2 — indistinguishable.
+Now measure in the Hadamard basis instead.
+19Quantum Computing Essentials (CS236AT) Unit I
+ The superposition |+⟩ gives outcome + with certainty.
+ The mixture gives outcome + with probability 1
+2
+, whichever way the coin fell, since | ⟨+|0⟩ |2 =
+| ⟨+|1⟩ |2 =
+1
+2
+.
+The two situations are experimentally distinguishable. They are not the same thing.
+It is acceptable to think of a superposition as “both |0⟩ and |1⟩ at once” provided you do not
+take it literally. The states
+√
+1
+2
+(|0⟩ + |1⟩), √
+1
+2
+(|0⟩ − |1⟩), √
+1
+2
+(|0⟩ + i|1⟩)
+all mix |0⟩ and |1⟩ in equal proportions, yet they are three distinct states that behave differently.
+A “both at once” picture with no room for the amplitudes cannot account for that.
+4.7 How much information is in a qubit?
+Given that a qubit has a continuum of states, could we encode a large number in the amplitude a
+and read it back?
+No. The reasons compose:
+1. Information can be obtained only by measurement.
+2. Any single-qubit measurement has exactly two outcomes, so it yields at most one classical
+bit.
+3. Measurement destroys the state, so you cannot measure again in a different basis.
+4. Cloning is impossible, so you cannot make copies and measure those.
+Result
+A single qubit can be in any of infinitely many states, but at most one classical bit of
+information can be extracted from it.
+20Quantum Computing Essentials (CS236AT) Unit I
+5 The State Space of a Single-Qubit System
+5.1 Global phase carries no physical meaning
+We have required state vectors to be unit vectors, which removes some redundancy. Some remains.
+Global phase
+Two unit vectors that differ by a factor e
+iϕ of modulus one represent the same physical
+state:
+|v⟩ ∼ |v
+′
+⟩ iff |v
+′
+⟩ = e
+iϕ |v⟩ for some real ϕ.
+The factor e
+iϕ is called the global phase. It has no physical meaning and no measurement
+can detect it.
+Why no measurement can detect it. Measuring e
+iϕ |v⟩ in any basis {|β1⟩, |β2⟩} gives
+P(βj ) =
+
+
+ ⟨βj |e
+iϕv⟩
+
+
+
+2
+=
+
+
+
+e
+iϕ
+
+
+
+2
+|⟨βj |v⟩|2 = |⟨βj |v⟩|2
+,
+since |e
+iϕ| = 1. Identical probabilities in every basis, so no experiment can distinguish them.
+The resulting quotient space is the complex projective space CP
+1 = {a |0⟩ + b |1⟩}/∼. We will
+not use this name again, but you will meet it in the literature.
+5.2 Relative phase does carry physical meaning
+Relative phase
+The relative phase of a |0⟩+b |1⟩ (in the standard basis) is the modulus-one complex number
+e
+iϕ satisfying
+a
+b
+= e
+iϕ |a|
+|b|
+.
+It measures the angle in the complex plane between a and b. Two states whose amplitudes
+have the same magnitudes but different relative phase are different states.
+Common error 7 — confusing global and relative phase
+e
+iϕ |v⟩ is the same state as |v⟩.
+√
+1
+2
+(e
+iϕ |0⟩ + |1⟩) is generally not the same state as √
+1
+2
+(|0⟩ + |1⟩).
+The difference: in the first, the phase multiplies the whole vector; in the second, it multiplies
+only one component. Multiplying everything changes nothing. Multiplying one part changes
+the state.
+Worked Example 5.1
+Do √
+1
+2
+(|0⟩ + |1⟩) and √
+1
+2
+(|0⟩ − |1⟩) represent the same state?
+Suppose √
+1
+2
+(|0⟩ − |1⟩) = c · √
+1
+2
+(|0⟩ + |1⟩). Comparing |0⟩ coefficients gives c = 1; comparing
+|1⟩ coefficients gives c = −1. Contradiction. So no.
+A measurement that distinguishes them: measure in the Hadamard basis. The first
+is |+⟩, giving outcome + with probability 1. The second is |−⟩, giving outcome + with
+probability 0.
+21Quantum Computing Essentials (CS236AT) Unit I
+Worked Example 5.2
+Do √
+1
+2
+
+|0⟩ + e
+iπ/4
+|1⟩
+
+and √
+1
+2
+
+e
+−iπ/4
+|0⟩ + |1⟩
+
+represent the same state?
+Factor e
+iπ/4 out of the first expression... or more simply, multiply the second by e
+iπ/4
+:
+e
+iπ/4
+· √
+1
+2
+
+e
+−iπ/4
+|0⟩ + |1⟩
+
+= √
+1
+2
+
+|0⟩ + e
+iπ/4
+|1⟩
+
+.
+They differ by a global phase e
+iπ/4
+, so yes — same state.
+5.3 Textbook exercises: do two expressions give the same state?
+In each part, decide whether the two expressions represent the same state. If they do not, give a
+measurement whose outcome probabilities differ, and give those probabilities.
+Textbook Exercise 2.2(c) — worked
+√
+1
+2
+(|0⟩ + |1⟩) and √
+1
+2
+(− |0⟩ + i|1⟩).
+Step 1 — identify each. The first is |+⟩. The second is
+√
+1
+2
+(− |0⟩ + i|1⟩) = − √
+1
+2
+(|0⟩ − i|1⟩) = − |−i⟩.
+Step 2 — compare the amplitude ratios. A global phase multiplies both amplitudes,
+so the ratio b/a is unchanged by it and is therefore a reliable test. For |+⟩ the ratio is 1; for
+− |−i⟩ it is
+i/√
+2
+−1/
+√
+2
+= −i. Different ratios, so different states.
+Step 3 — find a measurement that separates them. The standard basis will not do:
+both give 0 and 1 with probability 1
+2
+. Use the Hadamard basis.
+For |+⟩: outcome |+⟩ with probability 1, outcome |−⟩ with probability 0.
+For − |−i⟩, the global sign is irrelevant to probabilities, so compute with |−i⟩:
+⟨+| − i⟩ =
+1
+2
+(1 − i), ⟨−| − i⟩ =
+1
+2
+(1 + i),
+giving
+|1 ∓ i|
+2
+4
+=
+1
+2
+for each outcome.
+So one state is certain in the Hadamard basis and the other is a fair coin — as decisive a
+separation as one could ask for.
+Textbook Exercise 2.2(j) — worked
+√
+1
+2
+
+|0⟩ + e
+iπ/4
+|1⟩
+
+and √
+1
+2
+
+e
+−iπ/4
+|0⟩ + |1⟩
+
+.
+The method: try to pull one constant out of the whole vector. Multiply the second
+expression by e
+iπ/4
+:
+e
+iπ/4
+· √
+1
+2
+
+e
+−iπ/4
+|0⟩ + |1⟩
+
+= √
+1
+2
+
+|0⟩ + e
+iπ/4
+|1⟩
+
+,
+which is the first expression exactly.
+One constant, of modulus one, worked for both coefficients. That is a global phase, so yes —
+same state.
+22Quantum Computing Essentials (CS236AT) Unit I
+Contrast with part (c) above. There, matching the |0⟩ coefficients forced one value of
+the constant and matching the |1⟩ coefficients forced another. When a single constant serves
+both, the states agree; when two different constants are needed, they do not. That one test
+settles every question of this kind.
+Now do these yourself.
+T2.2(a) |0⟩ and − |0⟩
+T2.2(b) |1⟩ and i|1⟩
+T2.2(c) √
+1
+2
+(|0⟩ + |1⟩) and √
+1
+2
+(|0⟩ − |1⟩)
+T2.2(d) √
+1
+2
+(|0⟩ − |1⟩) and √
+1
+2
+(|1⟩ − |0⟩)
+T2.2(e) √
+1
+2
+(|0⟩ + i|1⟩) and √
+1
+2
+(i|1⟩ − |0⟩)
+T2.2(f) √
+1
+2
+(|+⟩ + |−⟩) and |0⟩
+T2.2(g) √
+1
+2
+(|i⟩ − |−i⟩) and |1⟩
+T2.2(h) √
+1
+2
+(|i⟩ + |−i⟩) and √
+1
+2
+(|−⟩ + |+⟩)
+Final answers.
+(a) Same: − |0⟩ = e
+iπ |0⟩. (b) Same: i|1⟩ = e
+iπ/2
+|1⟩. (e) Same: the second is (−1) times
+the first; both are |−⟩. (g) Same: both equal |0⟩. (h) Same: the first equals i|1⟩. (i)
+Same: both equal |0⟩.
+(d) Different — these are |+⟩ and |−⟩, which are orthogonal. In the Hadamard basis the first
+gives |+⟩ with probability 1 and the second gives |−⟩ with probability 1.
+(f) Different — these are |i⟩ and − |−i⟩, which are orthogonal. In the basis {|i⟩, |−i⟩} the
+first gives |i⟩ with probability 1 and the second gives |−i⟩ with probability 1.
+Six of the eight are the same state. That proportion is deliberate on the textbook’s part:
+expressions that look different usually are not, and the only way to know is to run the test.
+5.4 Textbook exercises: for which θ are the states equivalent?
+Textbook Exercise 2.5(a) — worked
+Give all θ for which |1⟩ and √
+1
+2
+
+|+⟩ + e
+iθ |−⟩
+are equivalent.
+Step 1 — put the second expression in the standard basis.
+√
+1
+2
+
+|+⟩ + e
+iθ |−⟩
+=
+1
+2
+
+1 + e
+iθ
+|0⟩ +
+1
+2
+
+1 − e
+iθ
+|1⟩.
+Step 2 — impose the condition. This is equivalent to |1⟩ exactly when its |0⟩ amplitude
+vanishes, that is when 1 + e
+iθ = 0, so e
+iθ = −1.
+Step 3 — solve.
+θ = π + 2kπ, k ∈ Z.
+For these values the |1⟩ amplitude is 1
+2
+(1 − (−1)) = 1, so the vector equals |1⟩ exactly, not
+merely up to phase.
+23Quantum Computing Essentials (CS236AT) Unit I
+Textbook Exercise 2.5(b) — worked
+Give all θ for which √
+1
+2
+
+|i⟩ + e
+iθ |−i⟩
+
+and √
+1
+2
+
+|−i⟩ + e
+−iθ |i⟩
+
+are equivalent.
+Factor a constant out of the second.
+√
+1
+2
+
+|−i⟩ + e
+−iθ |i⟩
+
+= e
+−iθ
+√
+1
+2
+
+|i⟩ + e
+iθ |−i⟩
+
+.
+The second expression is always the first multiplied by e
+−iθ, which has modulus one. So the
+two are equivalent for every real θ — the condition is vacuous.
+Note what made this work. Nothing about the particular basis {|i⟩, |−i⟩} was used. The
+same rearrangement succeeds in any orthonormal basis, because it is pure algebra on the
+coefficients.
+Now do this one yourself.
+T2.5(c) 1
+2
+|0⟩ −
+√
+3
+2
+|1⟩ and e
+iθ
+1
+2
+|0⟩ −
+√
+3
+2
+|1⟩
+
+Final answer. (c) Equivalent for every real θ: the two vectors differ by the global phase e
+iθ
+by construction.
+5.5 Named single-qubit states: a recap
+The four named states were defined in Section 1.6. They are collected here because the next
+subsection places them on the Bloch sphere, and because this is the point at which their phase
+structure becomes the thing to notice:
+|+⟩ = √
+1
+2
+(|0⟩ + |1⟩) relative phase + 1 (1)
+|−⟩ = √
+1
+2
+(|0⟩ − |1⟩) relative phase − 1 (2)
+|i⟩ = √
+1
+2
+(|0⟩ + i|1⟩) relative phase + i (3)
+|−i⟩ = √
+1
+2
+(|0⟩ − i|1⟩) relative phase − i (4)
+All four have amplitudes of equal magnitude √
+1
+2
+, so all four give 0 and 1 with probability 1
+2
+in
+the standard basis. They differ only in relative phase — which is precisely why relative phase
+had to be physical, and why the four are four distinct states rather than one.
+The basis {|+⟩, |−⟩} is called the Hadamard basis. In photon-polarisation language it is
+written {|↗⟩, |↖⟩}.
+5.6 Geometric picture: the Bloch sphere
+The ket representation is not one-to-one (because of global phase). Two representations that are
+one-to-one exist.
+(1) The extended complex plane. Map
+a |0⟩ + b |1⟩ 7−→ α = b/a ∈ C, with |1⟩ 7→ ∞.
+Every state corresponds to exactly one point of C∪{∞}. For instance |0⟩ 7→ 0, |1⟩ 7→ ∞, |+⟩ 7→ +1,
+|−⟩ 7→ −1, |i⟩ 7→ i, |−i⟩ 7→ −i.
+24Quantum Computing Essentials (CS236AT) Unit I
+(2) The Bloch sphere. Apply stereographic projection to send C∪ {∞} onto the unit sphere
+in R
+3
+. Writing α = s + it,
+(s, t) 7−→
+2s
+|α|
+2 + 1
+,
+2t
+|α|
+2 + 1
+,
+1 − |α|
+2
+|α|
+2 + 1
+, ∞ 7→ (0, 0, −1).
+z
+x
+y
+|0⟩
+|1⟩
+|−⟩ |+⟩
+|i⟩
+|−i⟩
+The correspondences are:
+|0⟩ 7→ (0, 0, 1), |1⟩ 7→ (0, 0, −1), |+⟩ 7→ (1, 0, 0),
+|−⟩ 7→ (−1, 0, 0), |i⟩ 7→ (0, 1, 0), |−i⟩ 7→ (0, −1, 0).
+Two facts to remember about the Bloch sphere
+1. Orthogonal states are antipodal. |0⟩ and |1⟩ sit at opposite poles; |+⟩ and |−⟩
+at opposite points of the equator. Consequently every diameter of the sphere
+corresponds to a measurement basis, and you can read all possible bases straight
+off the picture.
+2. Angles are doubled. The angle between two points on the Bloch sphere is twice the
+angle appearing in the inner-product formula. |0⟩ and |1⟩ are orthogonal (inner-product
+angle 90◦
+) yet sit 180◦ apart on the sphere.
+Common error 8
+Writing that |0⟩ and |1⟩ are “at 90◦” on the Bloch sphere because they are orthogonal. They
+are at 180◦
+. Orthogonality in C
+2 becomes antipodality on the sphere.
+5.7 Textbook exercises: which bases contain a given state?
+Textbook Exercise 2.7(a) — worked
+Describe all orthonormal bases that include √
+1
+2
+(|0⟩ + i|1⟩) = |i⟩.
+The general fact, established once and reused. Let |ψ⟩ be a unit vector in C
+2 and
+let |ψ
+⊥⟩ be any unit vector orthogonal to it. The vectors orthogonal to |ψ⟩ form a one￾dimensional subspace, spanned by |ψ
+⊥⟩, and the unit vectors in it are exactly e
+iφ |ψ
+⊥⟩ for
+25Quantum Computing Essentials (CS236AT) Unit I
+φ ∈ [0, 2π). Hence the orthonormal bases containing |ψ⟩ are exactly
+n
+|ψ⟩, eiφ |ψ
+⊥⟩
+o
+, φ ∈ [0, 2π).
+But e
+iφ |ψ
+⊥⟩ is the same state for every φ, so as a set of states there is only one such basis.
+On the Bloch sphere this says something you can see: the bases containing |ψ⟩ are given by
+the single diameter through the point of |ψ⟩. That is the keybox above, read in reverse.
+Apply it. With a = √
+1
+2
+and b = √
+i
+2
+, the recipe ¯b |0⟩ − a¯ |1⟩ gives
+√−i
+2
+|0⟩ − √
+1
+2
+|1⟩ = −i
+
+√
+1
+2
+|0⟩ − √
+i
+2
+|1⟩
+
+= −i |−i⟩.
+So the bases are
+|i⟩, eiφ |−i⟩
+
+, and up to phase the single basis {|i⟩, |−i⟩}.
+Textbook Exercise 2.7(c) — worked
+Describe all orthonormal bases that include √
+1
+2
+
+|0⟩ + e
+iπ/6
+|1⟩
+
+.
+With a = √
+1
+2
+and b = √
+1
+2
+e
+iπ/6
+, the recipe gives
+¯b |0⟩ − a¯ |1⟩ = √
+1
+2
+
+e
+−iπ/6
+|0⟩ − |1⟩
+
+= e
+−iπ/6
+√
+1
+2
+
+|0⟩ − e
+iπ/6
+|1⟩
+
+.
+Discarding the global phase, set |ψ
+⊥⟩ = √
+1
+2
+
+|0⟩ − e
+iπ/6
+|1⟩
+
+.
+Direct verification.
+⟨ψ|ψ
+⊥⟩ =
+1
+2
+
+1 − e
+−iπ/6
+e
+iπ/6
+
+=
+1
+2
+(1 − 1) = 0.
+The bases are
+n
+√
+1
+2
+
+|0⟩ + e
+iπ/6
+|1⟩
+
+, eiφ
+√
+1
+2
+
+|0⟩ − e
+iπ/6
+|1⟩
+ o , φ ∈ [0, 2π),
+a single basis up to phase.
+A pattern worth keeping. For any state √
+1
+2
+(|0⟩ + e
+iϕ |1⟩) — that is, any point on the
+equator of the Bloch sphere — the partner is √
+1
+2
+(|0⟩ − e
+iϕ |1⟩), the antipodal equatorial point.
+One sign flip, nothing more.
+Now do these yourself.
+T2.7(b) 1+i
+2
+|0⟩ − 1−i
+2
+|1⟩
+T2.7(d) 1
+2
+|+⟩ − i
+√
+3
+2
+|−⟩
+Final answers.
+(b) Using 1 + i =
+√
+2e
+iπ/4 and 1 − i =
+√
+2e
+−iπ/4
+, the vector equals e
+iπ/4
+|i⟩ — the state |i⟩ of
+part (a) wearing a global phase. So the bases are again {|i⟩, |−i⟩} up to phase. Recognising
+a familiar state in disguise is most of the work here.
+(d) Work in {|+⟩, |−⟩}, where a =
+1
+2
+and b = −
+i
+√
+3
+2
+. The partner is
+√
+3
+2
+|+⟩ +
+i
+2
+|−⟩, so the
+bases are
+n
+1
+2
+|+⟩ − i
+√
+3
+2
+|−⟩, eiφ   √
+3
+2
+|+⟩ +
+i
+2
+|−⟩ o .
+26Quantum Computing Essentials (CS236AT) Unit I
+In the standard basis this is, up to phase, n
+√
+1
+2
+
+|0⟩ + e
+2πi/3
+|1⟩
+
+, √
+1
+2
+
+|0⟩ − e
+2πi/3
+|1⟩
+ o
+—
+another equatorial pair, as in the worked part (c).
+5.8 Textbook exercises: the Bloch sphere
+Throughout, θ is the angle of the Bloch vector from the positive z-axis, and φ the angle of its
+projection onto the xy-plane measured from the positive x-axis towards the positive y-axis.
+Textbook Exercise 2.12(a) — worked
+Show that the surface of the Bloch sphere is parametrised by the two real angles θ ∈ [0, π]
+and φ ∈ [0, 2π], in one-to-one correspondence with single-qubit states, apart from the points
+of |0⟩ and |1⟩.
+Step 1 — every state has the form cos θ
+2
+|0⟩ + e
+iφ sin θ
+2
+|1⟩. Let a |0⟩ + b |1⟩ be a state. A
+global phase changes nothing, so choose it to make a real and a ≥ 0. From a
+2 + |b|
+2 = 1 with
+0 ≤ a ≤ 1, there is a unique θ ∈ [0, π] with a = cos θ
+2
+, and then |b| = sin θ
+2
+. Writing b in polar
+form, b = e
+iφ sin θ
+2 with φ ∈ [0, 2π). Hence
+|ψ(θ, φ)⟩ = cos θ
+2
+|0⟩ + e
+iφ sin θ
+2
+|1⟩.
+Step 2 — these angles are the spherical angles of the Bloch vector. For 0 ≤ θ < π
+we have α = b/a = e
+iφ tan θ
+2
+, so s = tan θ
+2
+cos φ, t = tan θ
+2
+sin φ, and |α|
+2 + 1 = sec2 θ
+2
+. The
+stereographic projection of Section 5.4 gives
+x = 2 tan θ
+2
+cos φ cos2 θ
+2 = 2 sin θ
+2
+cos θ
+2
+cos φ = sin θ cos φ,
+y = sin θ sin φ,
+z =
+
+1 − tan2 θ
+2
+
+cos2 θ
+2 = cos2 θ
+2 − sin2 θ
+2 = cos θ.
+At θ = π the state is e
+iφ |1⟩, whose point is (0, 0, −1), and the formulas give the same. So the
+point is (sin θ cos φ, sin θ sin φ, cos θ) — exactly the point with polar angle θ and azimuth φ.
+Step 3 — where the correspondence is one-to-one, and where it fails. If 0 < θ <
+π then sin θ ̸= 0, so θ = arccos z is determined and φ is determined by (cos φ,sin φ) =
+(x, y)/ sin θ, uniquely in [0, 2π). The two exceptions are the poles: at θ = 0 and θ = π we
+have sin θ = 0 and every φ gives the same point. Correspondingly |ψ(0, φ)⟩ = |0⟩ for all φ,
+and |ψ(π, φ)⟩ = e
+iφ |1⟩ is the state |1⟩ for all φ.
+Why this form is worth memorising. cos θ
+2
+|0⟩+e
+iφ sin θ
+2
+|1⟩ shows the two real parameters
+of a qubit state explicitly, with the global phase already removed. It is the standard way of
+writing a general qubit state, and the half-angle is exactly the doubling noted in the keybox
+above.
+Textbook Exercise 2.14(a) — worked
+Show that antipodal points of the Bloch sphere represent orthogonal states.
+Step 1 — write both states. By Exercise 2.12(a), the point with angles (θ, φ) represents
+|ψ⟩ = cos θ
+2
+|0⟩ + e
+iφ sin θ
+2
+|1⟩.
+The antipodal point (−x, −y, −z) has angles (π − θ, φ + π), since
+sin(π − θ) cos(φ + π) = − sin θ cos φ, sin(π − θ) sin(φ + π) = − sin θ sin φ,
+27Quantum Computing Essentials (CS236AT) Unit I
+cos(π − θ) = − cos θ.
+It therefore represents
+|ψ
+′
+⟩ = cos π−θ
+2
+|0⟩ + e
+i(φ+π)
+sin π−θ
+2
+|1⟩ = sin θ
+2
+|0⟩ − e
+iφ cos θ
+2
+|1⟩,
+using cos π−θ
+2 = sin θ
+2
+, sin π−θ
+2 = cos θ
+2
+and e
+iπ = −1.
+Step 2 — take the bracket.
+⟨ψ|ψ
+′
+⟩ = cos θ
+2
+sin θ
+2 + e
+iφ sin θ
+2
+·
+
+−e
+iφ cos θ
+2
+
+= cos θ
+2
+sin θ
+2 − sin θ
+2
+cos θ
+2 = 0.
+Because the parametrisation covers every point of the sphere, including the poles, antipodal
+points always represent orthogonal states.
+Note where the conjugate did its work. The e
+−iφ from the bra cancelled the e
+iφ in
+the ket, leaving a real expression that cancels term by term. Drop the conjugate and the
+cancellation fails.
+Now do these yourself.
+T2.12(b) What are θ and φ for each of |+⟩, |−⟩, |i⟩ and |−i⟩?
+T2.13 Relate the three parametrisations to one another: given Bloch coordinates (x, y, z) with
+x
+2 + y
+2 + z
+2 = 1, express (a) the state in ket notation, (b) the corresponding element
+of the extended complex plane, and (c) the spherical angles θ and φ.
+T2.14(b) Show conversely that any two orthogonal states correspond to antipodal points.
+Final answers.
+T2.12(b). All four have |a| = |b| = √
+1
+2
+, so cos θ
+2 = √
+1
+2
+and θ =
+π
+2 — all four lie on the
+equator. The azimuths are
+|+⟩ : φ = 0, |−⟩ : φ = π, |i⟩ : φ =
+π
+2
+, |−i⟩ : φ =
+3π
+2
+,
+agreeing with the points (1, 0, 0), (−1, 0, 0), (0, 1, 0), (0, −1, 0) listed in Section 5.4.
+T2.13(a). |ψ⟩ =
+r
+1 + z
+2
+|0⟩ +
+x + iy
+p
+2(1 + z)
+|1⟩ for z ̸= −1, and |ψ⟩ = |1⟩ when z = −1;
+determined up to global phase.
+(b). α =
+x + iy
+1 + z
+for z ̸= −1, and α = ∞ at (0, 0, −1).
+(c). θ = arccos z ∈ [0, π]; and for z ̸= ±1, φ is the unique angle in [0, 2π) with cos φ =
+x/p
+x
+2 + y
+2 and sin φ = y/p
+x
+2 + y
+2. At the poles φ is undefined — any value serves.
+T2.14(b). Writing both states in the form of Exercise 2.12(a) and computing gives the
+identity
+|⟨ψ1|ψ2⟩|2 =
+1 + ⃗r1 · ⃗r2
+2
+,
+where ⃗r1, ⃗r2 are the Bloch vectors. Orthogonality forces ⃗r1 · ⃗r2 = −1, which for unit vectors
+happens only when ⃗r2 = −⃗r1 — the points are antipodal.
+That identity is worth having. It contains part (a) as the case ⃗r1 · ⃗r2 = −1, and it shows that
+the angle between two Bloch vectors is twice the angle arccos|⟨ψ1|ψ2⟩| between the states —
+which is the doubling asserted in the keybox above, now proved.
+28Quantum Computing Essentials (CS236AT) Unit I
+Summary: three representations of the single-qubit state space
+1. Ket: a |0⟩ + b |1⟩, |a|
+2 + |b|
+2 = 1. Convenient for calculation. Not one-to-one (global
+phase).
+2. Extended complex plane: α ∈ C ∪ {∞}. One-to-one.
+3. Bloch sphere: points on the unit sphere in R
+3
+. One-to-one, and geometrically the
+most useful.
+29Quantum Computing Essentials (CS236AT) Unit I
+6 A Quantum Key Distribution Protocol: BB84
+We now have enough theory for a real application — one with no classical analogue, and one that
+is commercially sold today.
+6.1 The problem
+Cryptographic security rests on keys. Two general classes exist:
+ Public–private key pairs: a public key known to all, and a private key guarded by its
+owner.
+ Symmetric keys: a single shared key known to all legitimate parties and nobody else.
+BB84 establishes a symmetric key between two parties, conventionally called Alice and Bob,
+in the presence of an eavesdropper Eve.
+Why quantum key distribution matters
+Classical key-agreement protocols such as Diffie–Hellman are secure because a certain problem
+(the discrete logarithm) is believed to be computationally hard. BB84’s security rests instead
+on the laws of physics — specifically on the fact that measurement disturbs the state.
+This distinction is not academic. The discrete logarithm problem is tractable on a quan￾tum computer (Shor’s algorithm, Unit II of the fourth-semester course). A sufficiently large
+quantum computer breaks Diffie–Hellman; it does not break BB84.
+6.2 Setup
+Alice and Bob share two public channels:
+ a bidirectional classical channel;
+ a unidirectional quantum channel, allowing Alice to send single qubits (photons) to Bob.
+Eve can observe both.
+The two agreed encoding bases are:
+Standard basis (⊕) : 0 → |↑⟩, 1 → |→⟩
+Hadamard basis (⊗) : 0 → |↗⟩ = √
+1
+2
+(|↑⟩ + |→⟩), 1 → |↖⟩ = √
+1
+2
+(|↑⟩ − |→⟩)
+6.3 The protocol
+Step 1. Alice generates a random sequence of classical bits.
+Step 2. For each bit, Alice randomly picks one of the two bases and encodes the bit in that
+basis. She sends the resulting photons to Bob over the quantum channel.
+Step 3. Bob measures each photon, choosing a basis at random and independently of Alice.
+Step 4. Over the classical channel, Bob confirms he received a photon for every one sent.
+Step 5. Only then do Alice and Bob announce, over the classical channel, which bases
+they used — never the bit values.
+Step 6. They discard every position where their bases differed. On average half the bits
+survive. This is the sifted key.
+Step 7. They publicly compare a sample of the surviving bits to estimate the error rate.
+These sampled bits are then discarded.
+30Quantum Computing Essentials (CS236AT) Unit I
+Step 8. If the error rate is acceptably low, the remaining bits become the shared private
+key.
+BB84 transmits no message
+The bits Alice generates in Step 1 are random. They carry no information, and nobody
+needs any particular value of them. What BB84 produces is a shared secret key: a random
+bit string known to Alice and Bob and to nobody else. The message itself never travels over
+the quantum channel.
+How the key is then used. The message m is sent afterwards, separately, over the ordinary
+public classical channel, encrypted with the key k as a one-time pad. Bit by bit, Alice sends
+cj = mj + kj (mod 2),
+and Bob recovers mj = cj + kj (mod 2), since adding the same bit twice changes nothing.
+Anyone may read c. Provided the key is random, as long as the message, and never reused, c
+reveals nothing whatever about m.
+Why discarding bits loses nothing. Step 6 throws away about half the positions, and
+Step 7 sacrifices some more. Each discarded bit was a coin toss, so the only cost is the photon
+that carried it, and photons are cheap. Alice simply sends more than twice as many photons
+as the key bits she needs. For a 128-bit key with 40 sifted bits sacrificed for checking, she
+needs 168 sifted bits, hence about 336 photons.
+A refinement of Step 8. In practice two classical steps come between Step 7 and the use of
+the key: error correction, which removes the few errors that real channels introduce so that
+Alice’s and Bob’s strings agree exactly, and privacy amplification, which shortens the key so
+that any partial information Eve may hold becomes negligible.
+6.4 Why it works: the two cases
+ Bases agree. Bob measures in exactly the basis Alice encoded in, so the state he receives
+is one of his measurement basis states. He gets Alice’s bit with probability 1.
+ Bases differ. Say Alice sent |↑⟩ (standard, bit 0) and Bob measures in the Hadamard basis.
+Then
+P(↗) = | ⟨↗ | ↑⟩ |2 =
+
+
+  √
+1
+2
+
+
+
+2
+=
+1
+2
+,
+and likewise for |↖⟩. Bob’s result is random — it carries no information about Alice’s bit.
+Hence these positions are discarded.
+31Quantum Computing Essentials (CS236AT) Unit I
+Worked Example 6.1 — a run of the protocol
+Alice’s bit 1 0 1 1 0 0 1 0
+Alice’s basis ⊕ ⊕ ⊗ ⊗ ⊕ ⊗ ⊕ ⊗
+Photon sent |→⟩ |↑⟩ |↖⟩ |↖⟩ |↑⟩ |↗⟩ |→⟩ |↗⟩
+Bob’s basis ⊕ ⊗ ⊗ ⊕ ⊕ ⊗ ⊗ ⊗
+Bases match? yes no yes no yes yes no yes
+Bob’s bit 1 ? 1 ? 0 0 ? 0
+Sifted key 1 — 1 — 0 0 — 0
+Five of eight positions survive here (the long-run average is one half). Sifted key: 11000. A
+sample of these would then be compared publicly to check for eavesdropping.
+6.5 Eve’s intercept–resend attack, and the 25% signature
+Eve’s problem is one of timing. She must forward photons to Bob before the bases are announced
+— because Alice and Bob only compare bases after Bob confirms receipt.
+Her options:
+ Forward the photons untouched: she learns nothing.
+ Send fabricated photons: Alice and Bob detect the errors immediately.
+ Measure, then forward — the intercept–resend attack. This is the one worth analysing.
+Worked Example 6.2 — deriving the 25% error rate
+Consider only positions where Alice’s and Bob’s bases agree, since all others are discarded.
+Without Eve, Bob’s bit would always match Alice’s. Compute the probability of a mismatch
+when Eve intercepts.
+Case A: Eve guesses the right basis (probability 1
+2
+).
+She measures in Alice’s basis, so she gets Alice’s bit correctly and the state is unchanged by
+her measurement. She forwards the original state. Bob (same basis) gets Alice’s bit.
+P(Bob wrong | A) = 0.
+Case B: Eve guesses the wrong basis (probability 1
+2
+).
+Say Alice sent |↑⟩ and Eve measures in the Hadamard basis. She obtains |↗⟩ or |↖⟩, each
+with probability 1
+2 — and, crucially, the photon collapses to whichever she got. She forwards
+that.
+Bob now measures in the standard basis (matching Alice). Take the case Eve forwarded
+|↗⟩ = √
+1
+2
+(|↑⟩ + |→⟩):
+P(|↑⟩) =
+
+
+  √
+1
+2
+
+
+
+2
+=
+1
+2
+, P(|→⟩) = 1
+2
+.
+So Bob gets the wrong bit with probability 1
+2
+. The same holds if Eve forwarded |↖⟩.
+P(Bob wrong | B) = 1
+2
+.
+Combining:
+P(Bob wrong) = 1
+2
+|{z}
+P(A)
+×0 + 1
+2
+|{z}
+P(B)
+×
+1
+2 =
+1
+4
+32Quantum Computing Essentials (CS236AT) Unit I
+Interpretation. On positions that should agree perfectly, Eve’s presence introduces a 25%
+error rate. Comparing n sample bits, the probability Eve escapes detection is (3/4)n — for
+n = 40 that is under 10−5
+.
+6.6 Why Eve cannot simply copy
+An obvious idea: Eve copies each photon, forwards the original, and measures her copies later
+once the bases are public. Then her measurements would be in the correct basis and would disturb
+nothing.
+This fails because of the no-cloning principle (proved in Unit IV): an unknown quantum
+state cannot be reliably copied. All quantum copying machines are basis-dependent, and copying
+with the wrong machine both fails to produce an accurate copy and disturbs the original, much
+as measuring in the wrong basis does.
+The limits of BB84
+Like Diffie–Hellman, BB84 is vulnerable to a man-in-the-middle attack, in which Eve
+impersonates Bob to Alice and Alice to Bob. Quantum mechanics does not solve this. BB84
+must be combined with an authentication protocol.
+Also note what BB84 guarantees and what it does not. It guarantees: if a key is established,
+it is almost certainly secret. It does not guarantee that a key will be established at all — an
+eavesdropper can always force the protocol to abort.
+The three quantum facts BB84 depends on
+1. Measurement in the wrong basis gives a random result.
+2. Measurement disturbs the state (collapse).
+3. Unknown states cannot be cloned.
+Remove any one and the protocol breaks. This is worth stating explicitly in an examination
+answer.
+33Quantum Computing Essentials (CS236AT) Unit I
+7 Solved Examination Questions
+In the Semester End Examination, Unit I is examined by a compulsory question with a maximum of
+three sub-divisions. The following are model questions in that format, with full solutions. Bloom’s
+taxonomy levels are indicated, since the internal tests are set across those levels.
+Question 2 (Set A)
+(a) Explain the three-polaroid experiment. Show clearly why a classical “sieve” model of
+polarisation cannot account for the observed result. [Understanding]
+(b) A photon leaves polaroid A horizontally polarised. Polaroid B has its axis at 60◦
+to the
+horizontal, and polaroid C is vertical. Calculate the fraction of photons reaching the screen.
+[Applying]
+(c) State the two components of the quantum-mechanical model of polarisation. [Remem￾bering]
+Solution
+(a) The experiment. Light is shone at a screen through polaroid A, oriented horizontally; intensity
+drops to roughly half. A second polaroid C, oriented vertically (orthogonal to A), is added; no
+light reaches the screen. A third polaroid B is then inserted between A and C at 45◦
+to both; light
+now reaches the screen, with maximum intensity at 45◦
+.
+Why the sieve model fails. Under a sieve model, each polaroid passively selects photons already
+possessing a property and blocks the rest. Under this model the set of photons reaching the screen
+after {A, B, C} would be a subset of those reaching it after {A, C}, since B can only remove
+photons, never add them. But {A, C} delivers zero photons and {A, B, C} delivers a non-zero
+number. A subset of the empty set cannot be non-empty. The sieve model is therefore contradicted
+by experiment.
+What must be true instead. The polaroid must change the state of photons that pass through
+it, not merely select them. This is the first evidence for measurement-induced state change.
+(b) A photon leaving A is in state |→⟩.
+Step 1 — passing B. B’s preferred axis is |v⟩ = cos 60◦
+|→⟩ + sin 60◦
+|↑⟩. The amplitude of
+|→⟩ along |v⟩ is ⟨v| →⟩ = cos 60◦ =
+1
+2
+.
+P(pass B) =
+
+
+1
+2
+
+
+2 =
+1
+4
+.
+Photons that pass emerge in state |v⟩.
+Step 2 — passing C. C is vertical. The amplitude of |v⟩ along |↑⟩ is sin 60◦ =
+√
+3
+2
+.
+P(pass C) =
+
+
+
+√
+3
+2
+
+
+
+2
+=
+3
+4
+.
+Step 3 — total.
+P =
+1
+4 ×
+3
+4 =
+3
+16 = 0.1875.
+Check against the general formula 1
+4
+sin2
+2θ with θ = 60◦
+:
+1
+4
+sin2
+120◦ =
+1
+4
+·
+3
+4 =
+3
+16 , which agrees.
+(c) The model has two parts.
+1. A model of the photon’s state: polarisation is represented by a unit vector a |↑⟩ + b |→⟩ in
+a two-dimensional complex vector space, with |a|
+2 + |b|
+2 = 1. The coefficients are called
+amplitudes.
+34Quantum Computing Essentials (CS236AT) Unit I
+2. A model of the interaction: a photon meeting a polaroid with axis |↑⟩ passes with probability
+|a|
+2 and is absorbed with probability |b|
+2
+; and any photon that passes emerges polarised along
+the polaroid’s axis, whatever its prior state.
+Question 2 (Set B)
+(a) Define a qubit. Distinguish clearly between a qubit and a classical bit under at least four
+heads. [Remembering / Understanding]
+(b) State the measurement postulate for a single qubit. Given the state |ψ⟩ =
+1
+2
+|0⟩ +
+√
+3
+2
+|1⟩,
+determine the measurement outcomes and their probabilities in (i) the standard basis and (ii)
+the Hadamard basis. State the post-measurement state in each case. [Applying]
+(c) Justify the claim that although a qubit has infinitely many possible states, only one
+classical bit of information can be extracted from it. [Analysing]
+Solution
+(a) Definition. A qubit is a quantum system whose state space is a two-dimensional complex
+vector space with two distinguished orthonormal states |0⟩ and |1⟩. Its state is a unit vector
+|ψ⟩ = a |0⟩ + b |1⟩ with a, b ∈ C and |a|
+2 + |b|
+2 = 1.
+Distinctions.
+Head Classical bit Qubit
+State space two values, 0 and 1 continuum of unit vectors in C
+2
+Reading non-destructive, repeatable destructive; state collapses to the
+outcome
+Determinism deterministic probabilistic unless the state is a
+basis state
+Copying unrestricted impossible for unknown states (no￾cloning)
+Information yield 1 bit 1 bit, despite the continuum
+(b) Postulate. Any device measuring a two-state system has an associated orthonormal basis
+{|u⟩, |u
+⊥⟩}. Given |v⟩ = a |u⟩ + b |u
+⊥⟩, the device returns |u⟩ with probability |a|
+2 and |u
+⊥⟩ with
+probability |b|
+2
+, and the system is left in the returned state.
+(i) Standard basis. The state is already written in this basis.
+P(0) =
+
+
+1
+2
+
+
+2 =
+1
+4
+, P(1) =
+
+
+
+√
+3
+2
+
+
+
+2
+=
+3
+4
+.
+Post-measurement state: |0⟩ or |1⟩ respectively.
+(ii) Hadamard basis. We need ⟨+|ψ⟩ and ⟨−|ψ⟩.
+⟨+|ψ⟩ = √
+1
+2
+
+⟨0| + ⟨1|
+
+
+1
+2
+|0⟩ +
+√
+3
+2
+|1⟩
+
+= √
+1
+2
+
+1
+2 +
+√
+3
+2
+
+=
+1 + √
+3
+2
+√
+2
+.
+⟨−|ψ⟩ = √
+1
+2
+
+1
+2 −
+√
+3
+2
+
+=
+1 −
+√
+3
+2
+√
+2
+.
+35Quantum Computing Essentials (CS236AT) Unit I
+Therefore
+P(+) = (1 + √
+3)2
+8
+=
+4 + 2√
+3
+8
+=
+2 + √
+3
+4
+≈ 0.933,
+P(−) = (1 −
+√
+3)2
+8
+=
+4 − 2
+√
+3
+8
+=
+2 −
+√
+3
+4
+≈ 0.067.
+Check: P(+) + P(−) = 4
+4 = 1, as required. Post-measurement state: |+⟩ or |−⟩ respectively.
+(c) The argument is a chain of four steps, each of which is needed.
+1. Information about a quantum state can be obtained only by measurement.
+2. Any measurement of a single qubit has exactly two possible outcomes (the two basis states
+of the device), and so yields at most one classical bit.
+3. Measurement collapses the state to the outcome obtained, so the original state is destroyed;
+a second measurement in a different basis interrogates the collapsed state, not the original.
+4. One might try to evade (3) by copying the qubit first and measuring the copies in different
+bases. The no-cloning principle forbids this for unknown states.
+Since (1)–(4) close off every route, at most one classical bit is extractable, however finely the
+amplitudes were tuned.
+Question 2 (Set C)
+(a) Distinguish between global phase and relative phase. For each of the following pairs,
+determine whether the two expressions represent the same quantum state, giving reasons;
+where they differ, describe a measurement that distinguishes them. [Evaluating]
+(i) |0⟩ and − |0⟩ (ii) √
+1
+2
+(|0⟩ + |1⟩) and √
+1
+2
+(|0⟩ − |1⟩)
+(iii) √
+1
+2
+(|0⟩ + i|1⟩) and √
+1
+2
+(i|1⟩ − |0⟩)
+(b) Describe the Bloch sphere representation of a single-qubit state. Mark the positions
+of |0⟩, |1⟩, |+⟩, |−⟩, |i⟩, |−i⟩ and state two properties that make the representation useful.
+[Understanding]
+(c) Explain why the notion of “superposition” is basis-dependent, with an example.
+[Analysing]
+Solution
+(a) Global phase is a factor e
+iϕ multiplying the entire state vector. It has no physical significance:
+for any basis {|βj ⟩},
+
+
+ ⟨βj |e
+iϕv⟩
+
+
+
+2
+= |e
+iϕ|
+2
+|⟨βj |v⟩|2 = |⟨βj |v⟩|2
+,
+so no measurement whatsoever can detect it.
+Relative phase is the phase between the amplitudes of a superposition: for a |0⟩ + b |1⟩, the
+modulus-one number e
+iϕ with a/b = e
+iϕ|a|/|b|. It is physically significant — states with identical
+amplitude magnitudes but different relative phase are different states.
+(i) − |0⟩ = e
+iπ |0⟩. This is a global phase. Same state.
+(ii) If √
+1
+2
+(|0⟩ − |1⟩) = c √
+1
+2
+(|0⟩ + |1⟩), comparing coefficients gives c = 1 and c = −1 simultane￾ously — impossible. Different states. They differ in relative phase (+1 versus −1).
+Distinguishing measurement: measure in the Hadamard basis {|+⟩, |−⟩}. The first state gives
+outcome + with probability 1; the second gives outcome + with probability 0.
+36Quantum Computing Essentials (CS236AT) Unit I
+(iii) √
+1
+2
+(i|1⟩ − |0⟩) = − √
+1
+2
+(|0⟩ − i|1⟩). Compare with √
+1
+2
+(|0⟩ + i|1⟩): the sign of the |1⟩
+amplitude relative to the |0⟩ amplitude differs, so no single constant c works. Different states.
+(Indeed the first is |i⟩ and the second is − |−i⟩ ∼ |−i⟩.)
+Distinguishing measurement: measure in the basis {|i⟩, |−i⟩}. The first gives |i⟩ with proba￾bility 1; the second gives |i⟩ with probability 0.
+(b) Construction. A single-qubit state a |0⟩ + b |1⟩ is first mapped to the extended complex
+plane by α = b/a (with |1⟩ 7→ ∞), and then stereographically projected onto the unit sphere in
+R
+3
+:
+α = s + it 7−→
+2s
+|α|
+2 + 1
+,
+2t
+|α|
+2 + 1
+,
+1 − |α|
+2
+|α|
+2 + 1
+, ∞ 7→ (0, 0, −1).
+Positions. |0⟩ → (0, 0, 1) [north pole]; |1⟩ → (0, 0, −1) [south pole]; |+⟩ → (1, 0, 0); |−⟩ →
+(−1, 0, 0); |i⟩ → (0, 1, 0); |−i⟩ → (0, −1, 0).
+Two useful properties.
+1. The representation is one-to-one: each physical state corresponds to exactly one point, so
+the global-phase ambiguity of the ket notation disappears.
+2. Orthogonal states are antipodal, so every diameter of the sphere is a measurement basis
+and all possible bases can be read directly off the picture.
+(A third, worth a mark: single-qubit unitary transformations become rotations of the sphere —
+used in Unit IV.)
+(c) A state is a superposition only with respect to a specified basis: |v⟩ = a1 |β1⟩ + a2 |β2⟩ is a
+superposition of {|β1⟩, |β2⟩} when both a1, a2 ̸= 0.
+Example. |+⟩ = √
+1
+2
+(|0⟩+|1⟩) is a superposition with respect to {|0⟩, |1⟩}, since both amplitudes
+are non-zero. But with respect to the Hadamard basis {|+⟩, |−⟩} we have |+⟩ = 1 · |+⟩ + 0 · |−⟩,
+which is a basis vector — not a superposition at all.
+Consequence. There is no absolute property “being in superposition.” Every state is a super￾position in some bases and not in others. This is precisely why measurement of |+⟩ is random in
+the standard basis and deterministic in the Hadamard basis.
+Question 2 (Set D)
+(a) Describe the BB84 quantum key distribution protocol in detail, stating the encodings used
+and all steps performed over the classical and quantum channels. [Understanding]
+(b) Eve mounts an intercept–resend attack on the quantum channel. Derive the resulting
+error rate observed by Alice and Bob on the positions where their bases agree. [Analysing]
+(c) Identify the quantum-mechanical properties on which the security of BB84 depends, and
+state one attack against which it offers no protection. [Evaluating]
+Solution
+(a) Encodings. Two bases are agreed in advance:
+Standard : 0 → |↑⟩, 1 → |→⟩;
+Hadamard : 0 → |↗⟩ = √
+1
+2
+(|↑⟩ + |→⟩), 1 → |↖⟩ = √
+1
+2
+(|↑⟩ − |→⟩).
+Protocol.
+1. Alice generates a random bit string.
+37Quantum Computing Essentials (CS236AT) Unit I
+2. For each bit she chooses a basis at random and encodes the bit in it; she transmits the
+photons over the quantum channel.
+3. Bob measures each photon in an independently, randomly chosen basis.
+4. Over the classical channel, Bob confirms receipt of one photon per transmission.
+5. Only after this confirmation do they announce their basis choices — never the bit values.
+6. Positions with differing bases are discarded (about half). The remainder is the sifted key.
+7. A sample of the sifted key is publicly compared to estimate the error rate; these bits are then
+discarded.
+8. If the error rate is low enough, the remaining bits form the shared secret key.
+Why the sifting works. Where the bases agree, Bob’s measurement basis contains the exact state
+Alice sent, so he recovers her bit with probability 1. Where they differ, the state has amplitude √
+1
+2
+along each of Bob’s basis vectors, so his outcome is uniformly random and carries no information
+— hence discarded.
+(b) Restrict attention to positions where Alice’s and Bob’s bases agree; in the absence of Eve
+these agree with certainty.
+Timing constraint. Eve must forward a photon to Bob before the bases are announced (Step 5
+follows Step 4), so she must guess a basis.
+Case A — Eve guesses correctly (P =
+1
+2
+). Her measurement basis contains the transmitted
+state, so her measurement returns it unchanged. She forwards the original state and Bob recovers
+Alice’s bit. Error probability 0.
+Case B — Eve guesses incorrectly (P =
+1
+2
+). Suppose Alice sent |↑⟩ and Eve measures in the
+Hadamard basis. She obtains |↗⟩ or |↖⟩ with probability 1
+2
+each, and the photon collapses to
+that state. Suppose she forwards |↗⟩ = √
+1
+2
+(|↑⟩ + |→⟩). Bob measures in the standard basis and
+obtains
+P(|↑⟩) =
+
+
+  √
+1
+2
+
+
+
+2
+=
+1
+2
+, P(|→⟩) = 1
+2
+,
+so Bob’s bit is wrong with probability 1
+2
+. The same holds for |↖⟩, and symmetrically for all other
+encodings.
+Total.
+P(error) = 1
+2
+· 0 + 1
+2
+·
+1
+2 =
+1
+4 = 25%.
+Detection. On n compared bits, Eve escapes detection with probability (3/4)n
+, which falls
+below 10−5
+for n = 40. Hence eavesdropping is detected with near-certainty.
+(c) Properties relied upon:
+1. Measurement in a basis other than the encoding basis yields a uniformly random outcome.
+2. Measurement disturbs the state (collapse), so eavesdropping leaves a statistical trace.
+3. Unknown quantum states cannot be cloned, so Eve cannot keep a copy and measure it after
+the bases are announced.
+Attack not prevented: the man-in-the-middle attack, in which Eve impersonates Bob to Alice
+and Alice to Bob. Quantum mechanics offers no defence here; BB84 must be combined with an
+authentication protocol. (A further limitation: BB84 guarantees that any key established is secret,
+but does not guarantee that a key can be established at all.)
+38Quantum Computing Essentials (CS236AT) Unit I
+8 Objective Questions (Part A Practice)
+Part A of the Semester End Examination consists of objective questions drawn from across the
+whole syllabus. Answers are given at the end of this section — attempt all first.
+O1. A qubit state a |0⟩ + b |1⟩ must satisfy .
+O2. The probability of measuring |v⟩ = a |0⟩ + b |1⟩ as |0⟩ in the standard basis is (a) a (b) |a|
+(c) |a|
+2
+(d) a
+2
+.
+O3. True or false: a two-state quantum system has exactly two possible states.
+O4. The conjugate transpose of |v⟩ =
+
+1
+i
+
+is .
+O5. ⟨+|0⟩ = .
+O6. Which of the following differ from |0⟩ only by a global phase?
+(a) − |0⟩ (b) i|0⟩ (c) e
+iπ/3
+|0⟩ (d) all of these.
+O7. On the Bloch sphere, |+⟩ is located at the point .
+O8. Orthogonal qubit states appear on the Bloch sphere as points.
+O9. In BB84, Alice and Bob announce their over the classical channel, but never
+their .
+O10. After sifting, approximately what fraction of transmitted bits remain in BB84?
+(a) 25% (b) 50% (c) 75% (d) 100%.
+O11. An intercept–resend attack by Eve introduces an error rate of on matching-basis
+positions.
+O12. The maximum number of classical bits extractable from one qubit is .
+O13. The basis {|+⟩, |−⟩} is known as the basis.
+O14. State the value of |e
+iθ| for real θ.
+O15. True or false: superposition is a basis-independent property of a state.
+O16. Measuring |−⟩ in the Hadamard basis yields outcome |−⟩ with probability .
+O17. Name one attack against which BB84 provides no protection.
+O18. A three-dimensional quantum unit of information is called a .
+O19. The state √
+1
+2
+(|0⟩ + i|1⟩) is denoted by the shorthand .
+O20. True or false: after measuring a qubit in the standard basis and obtaining |0⟩, an immediate
+second standard-basis measurement may yield |1⟩.
+Answers. O1. |a|
+2 + |b|
+2 = 1 (normalisation). O2. (c). O3. False — it has infinitely
+many; “two-state” refers to the dimension of the space. O4. ⟨v| = (1 − i). O5. √
+1
+2
+.
+O6. (d). O7. (1, 0, 0). O8. Antipodal (diametrically opposite). O9. Bases; bit
+values. O10. (b). O11. 25%. O12. One. O13. Hadamard. O14. 1. O15.
+False — it is basis-dependent. O16. 1. O17. Man-in-the-middle. O18. Qutrit.
+O19. |i⟩. O20. False — the state has collapsed to |0⟩, so the repeat measurement returns
+|0⟩ with probability 1.
+39Quantum Computing Essentials (CS236AT) Unit I
+9 Exercises
+Graded by difficulty. Full solutions follow in Section 10. Attempt each with a pen before reading
+the solution — reading solutions is not learning.
+9.1 Level 1 — Foundations
+E1. Verify that |ψ⟩ =
+3
+5
+|0⟩ +
+4i
+5
+|1⟩ is a valid qubit state.
+E2. Normalise 2 |0⟩ + i|1⟩.
+E3. Compute ⟨i|+⟩ where |i⟩ = √
+1
+2
+(|0⟩ + i|1⟩) and |+⟩ = √
+1
+2
+(|0⟩ + |1⟩).
+E4. Express |0⟩ and |1⟩ in terms of |+⟩ and |−⟩.
+E5. Show that {|i⟩, |−i⟩} is an orthonormal basis.
+9.2 Level 2 — Measurement and phase
+E6. A qubit is in state |ψ⟩ = √
+1
+5
+|0⟩ + √
+2
+5
+|1⟩. Find the outcome probabilities in (i) the standard
+basis, (ii) the Hadamard basis.
+E7. Which of the following pairs represent the same state? Justify each answer.
+(a) √
+1
+2
+(|0⟩ − |1⟩) and √
+1
+2
+(|1⟩ − |0⟩) (b) √
+1
+2
+(|0⟩ + i|1⟩) and √
+1
+2
+(|0⟩ − i|1⟩)
+(c) √
+1
+2
+
+|0⟩ + e
+iπ/3
+|1⟩
+
+and √
+1
+2
+
+e
+−iπ/3
+|0⟩ + |1⟩
+
+E8. A photon is prepared in state |↗⟩ and measured with a vertically oriented polaroid. What
+is the probability it passes, and what is its state afterwards if it does?
+E9. Find a basis with respect to which 3
+5
+|0⟩ +
+4
+5
+|1⟩ is not a superposition.
+E10. Show that measuring a state in a basis, then measuring the result again in the same basis,
+always returns the same outcome.
+9.3 Level 3 — Analysis and protocol
+E11. In the three-polaroid experiment, suppose two intermediate polaroids are inserted between
+horizontal A and vertical C, at 30◦ and 60◦
+. What fraction of photons leaving A reach the
+screen? Compare with the single-polaroid case at 45◦
+.
+E12. Generalise E11: with n equally spaced intermediate polaroids between A and C, find the
+transmitted fraction, and its limit as n → ∞. Comment on the result.
+E13. In a BB84 run, Alice sends the bits 1 0 1 1 0 1 using bases ⊕ ⊗ ⊗ ⊕ ⊕ ⊗, and Bob
+measures in bases ⊕ ⊗ ⊕ ⊕ ⊗ ⊗. Which positions survive sifting, and what is the sifted
+key?
+E14. Alice and Bob compare 20 bits of their sifted key and find no errors. Assuming Eve performed
+an intercept–resend attack on every transmission, what is the probability of this happening?
+What if Eve attacked only half the transmissions?
+E15. Explain precisely why BB84 requires that Bob confirm receipt of all photons before the bases
+are announced. What attack becomes possible if this ordering is reversed?
+E16. Suppose Eve knows that Alice uses only the standard basis (i.e. the protocol has been mis￾implemented). Show that Eve can obtain the entire key undetected.
+40Quantum Computing Essentials (CS236AT) Unit I
+10 Solutions to Exercises
+E1.
+
+
+3
+5
+
+
+2 +
+
+
+4i
+5
+
+
+2
+=
+9
+25 +
+16
+25 = 1. Note
+
+
+4i
+5
+
+
+2
+=
+4i
+5
+·
+−4i
+5 =
+16
+25 . Valid.
+E2. ∥2 |0⟩ + i|1⟩ ∥2 = |2|
+2 + |i|
+2 = 4 + 1 = 5. Normalised: √
+2
+5
+|0⟩ + √
+i
+5
+|1⟩.
+E3. ⟨i| = √
+1
+2
+(⟨0| − i⟨1|) — note the conjugation turns +i into −i.
+⟨i|+⟩ =
+1
+2
+(⟨0| − i⟨1|)(|0⟩ + |1⟩) = 1
+2
+(1 − i).
+As a check, | ⟨i|+⟩ |2 =
+1
+4
+(1 + 1) = 1
+2
+, so measuring |+⟩ in the {|i⟩, |−i⟩} basis is a fair coin flip.
+E4. Adding and subtracting the definitions:
+|+⟩ + |−⟩ = √
+1
+2
+(2 |0⟩) =⇒ |0⟩ = √
+1
+2
+(|+⟩ + |−⟩), |1⟩ = √
+1
+2
+(|+⟩ − |−⟩).
+E5. Norms: ⟨i|i⟩ =
+1
+2
+(1 · 1 + (−i)(i)) = 1
+2
+(1 + 1) = 1; similarly ⟨−i| − i⟩ = 1. Orthogonality:
+⟨i| − i⟩ =
+1
+2
+(⟨0| − i⟨1|)(|0⟩ − i|1⟩) = 1
+2
+
+1 + (−i)(−i)
+
+=
+1
+2
+(1 + i
+2
+) = 1
+2
+(1 − 1) = 0.
+Both conditions hold, and the space is two-dimensional, so this is an orthonormal basis.
+E6. (i) P(0) = 1
+5
+, P(1) = 4
+5
+.
+(ii) ⟨+|ψ⟩ = √
+1
+2
+
+√
+1
+5
++ √
+2
+5
+
+= √
+3
+10 and ⟨−|ψ⟩ = √
+1
+2
+
+√
+1
+5
+− √
+2
+5
+
+= √−1
+10 .
+P(+) = 9
+10 , P(−) = 1
+10 . Sum = 1.
+E7. (a) √
+1
+2
+(|1⟩ − |0⟩) = − √
+1
+2
+(|0⟩ − |1⟩). Global phase −1 = e
+iπ
+. Same state.
+(b) Suppose √
+1
+2
+(|0⟩−i|1⟩) = c √
+1
+2
+(|0⟩+i|1⟩). The |0⟩ coefficients force c = 1; the |1⟩ coefficients
+force c = −1. Different states — these are |−i⟩ and |i⟩, which are orthogonal. Measuring in
+{|i⟩, |−i⟩} distinguishes them with certainty.
+(c) Multiply the second by e
+iπ/3
+: e
+iπ/3
+· √
+1
+2
+(e
+−iπ/3
+|0⟩ + |1⟩) = √
+1
+2
+(|0⟩ + e
+iπ/3
+|1⟩). Same state.
+E8. |↗⟩ = √
+1
+2
+(|↑⟩ + |→⟩). The vertical polaroid’s axis is |↑⟩, and the amplitude along it is √
+1
+2
+.
+So
+P(pass) =
+
+
+  √
+1
+2
+
+
+
+2
+=
+1
+2
+,
+and if it passes, its state becomes |↑⟩ — not |↗⟩. The polaroid re-prepares the photon along its
+own axis.
+E9. Take the state itself as one basis vector and any orthogonal unit vector as the other. For
+|ψ⟩ =
+3
+5
+|0⟩+
+4
+5
+|1⟩, an orthogonal partner is |ψ
+⊥⟩ =
+4
+5
+|0⟩ − 3
+5
+|1⟩ (check: 3
+5
+·
+4
+5 +
+4
+5
+·
+
+−
+3
+5
+
+= 0). With
+respect to {|ψ⟩, |ψ
+⊥⟩}, the state is 1 · |ψ⟩ + 0 · |ψ
+⊥⟩ — not a superposition.
+E10. Let the measurement basis be {|u⟩, |u
+⊥⟩} and suppose the first measurement returned
+|u⟩. By the collapse postulate the state is now exactly |u⟩. Writing it in the measurement basis,
+|u⟩ = 1 · |u⟩ + 0 · |u
+⊥⟩, so
+P(u) = |1|
+2 = 1, P(u
+⊥) = |0|
+2 = 0.
+The second measurement returns |u⟩ with certainty. This is the formal statement of “measurement
+is repeatable.”
+E11. Photons leave A in state |→⟩. Each polaroid rotates the state by 30◦
+, and at each stage
+the transmission probability is cos2 30◦ =
+3
+4
+. There are three stages (|→⟩ → 30◦
+, 30◦ → 60◦
+, 60◦ →
+vertical), so
+P =
+
+3
+4
+ 3 =
+27
+64 ≈ 0.422.
+41Quantum Computing Essentials (CS236AT) Unit I
+Compare with 1
+4 = 0.25 for a single polaroid at 45◦
+. More polaroids let through more light.
+This is the sieve model’s contradiction made even sharper.
+E12. With n intermediate polaroids the total 90◦
+is divided into n + 1 steps of 90◦
+n+1 , and
+P(n) =
+cos2
+
+π
+2(n + 1)  n+1
+.
+Let m = n + 1 and θ = π/(2m). For large m, cos2
+θ ≈ 1 − θ
+2
+, so
+ln P ≈ m ln
+1 −
+π
+2
+4m2
+
+≈ −
+π
+2
+4m
+−→ 0,
+hence P(n) → 1 as n → ∞.
+Comment. With enough intermediate polaroids, almost all light passes through a stack whose
+first and last elements are orthogonal — a configuration that blocks everything on its own. This is
+the quantum Zeno effect in optical form, and it is about as decisive a refutation of the sieve model
+as one could construct.
+E13.
+Position 1 2 3 4 5 6
+Alice’s bit 1 0 1 1 0 1
+Alice’s basis ⊕ ⊗ ⊗ ⊕ ⊕ ⊗
+Bob’s basis ⊕ ⊗ ⊕ ⊕ ⊗ ⊗
+Match? yes yes no yes no yes
+Positions 1, 2, 4, 6 survive. Sifted key: 1011. (Four of six survive here; the long-run average is
+one half.)
+E14. Each compared bit is correct with probability 3
+4
+under a full intercept–resend attack,
+independently. So
+P(20 bits all agree) =
+3
+4
+ 20
+≈ 3.17 × 10−3
+,
+about 1 in 315. Eve is very likely detected.
+If Eve attacks only half the transmissions, a compared bit is in error with probability 1
+2 ×
+1
+4 =
+1
+8
+,
+so it agrees with probability 7
+8
+:
+P =
+
+7
+8
+ 20
+≈ 0.069,
+about 6.9%. Partial attacks are correspondingly harder to detect — which is why real implemen￾tations compare far more than 20 bits and use privacy amplification.
+E15. The ordering deprives Eve of the information she would need to measure without distur￾bance. If bases were announced before Bob confirmed receipt, Eve — who observes the classical
+channel — would learn Alice’s basis for each photon while the photon was still in her possession.
+She could then measure every photon in the correct basis. Because the photon is already in an
+eigenstate of that measurement, her measurement would leave it unchanged; she would forward
+the original state and Bob would see a 0% error rate.
+Eve would obtain the entire key with no detectable trace. The security of BB84 rests entirely
+on Eve being forced to guess.
+E16. If Alice only ever uses the standard basis, Eve measures every photon in the standard
+basis. Each photon is then already in an eigenstate of her measurement (|↑⟩ or |→⟩), so:
+ Eve’s outcome is deterministic and equals Alice’s bit;
+42Quantum Computing Essentials (CS236AT) Unit I
+ by the collapse postulate the post-measurement state equals the pre-measurement state, so
+the photon she forwards is identical to the one Alice sent;
+ Bob’s statistics are therefore exactly as they would be with no eavesdropper, and the error
+rate is 0%.
+Eve learns the whole key undetected.
+Moral. The randomness of the basis choice, not of the bit values, is what makes BB84 secure.
+Two non-orthogonal bases are the minimum requirement — a point worth remembering, because
+it is exactly what the B92 protocol exploits with a single pair of non-orthogonal states.
+43Quantum Computing Essentials (CS236AT) Unit I
+11 Summary of Unit I
+Mathematics
+ Complex numbers: |z|
+2 = zz¯; |e
+iϕ| = 1 always.
+ Inner product on C
+n
+: ⟨a|b⟩ =
+P
+j
+aj bj — conjugate the left vector.
+ Orthonormal basis: ⟨βi
+|βj ⟩ = δij .
+Physics
+ The three-polaroid experiment refutes any sieve model of measurement: adding a filter
+increases transmission.
+ A polaroid does not select photons; it re-prepares them along its own axis.
+The qubit
+ |ψ⟩ = a |0⟩ + b |1⟩ with |a|
+2 + |b|
+2 = 1; a unit vector in C
+2
+.
+ Infinitely many states; at most one classical bit extractable.
+Measurement
+ Every measuring device has an orthonormal basis. Outcome |u⟩ occurs with probability
+| ⟨u|ψ⟩ |2
+, and the state collapses to |u⟩.
+ “Measure” is meaningless without a stated basis.
+ Superposition is basis-dependent; a superposition is not a probabilistic mixture.
+State space
+ Global phase e
+iϕ: physically meaningless. Relative phase: physically real.
+ Bloch sphere: one-to-one; orthogonal states are antipodal; every diameter is a basis.
+BB84
+ Encode each random bit in a randomly chosen basis; announce bases only after receipt;
+discard mismatches; sample to detect eavesdropping.
+ BB84 produces a shared random key, not a message. The message is sent afterwards
+over the classical channel, encrypted with the key as a one-time pad; discarded positions
+cost only photons.
+ Intercept–resend gives a 25% error rate on matching-basis positions.
+ Rests on: random outcomes in the wrong basis, collapse, and no-cloning. Does not
+defend against man-in-the-middle.
+Looking ahead
+Unit II generalises everything here to n qubits. The key new construction is the tensor product,
+which is what allows a state of two qubits to be something other than a pair of individual qubit
+states. That possibility is entanglement, and it will let us build a second, quite different quantum
+key distribution protocol using entangled states.
+BB84 itself returns in Unit IV, once quantum gates are available. Alice’s basis and bit can
+then be drawn as a two-gate circuit, and the matching-basis case of Section 6.4 — settled there
+by checking the possibilities one at a time — follows in one line from HH = I: Bob’s Hadamard
+undoes Alice’s. The protocol and its security are unchanged; only the proof gets shorter.
+44Quantum Computing Essentials (CS236AT) Unit I
+Reference. These notes follow E. Rieffel and W. Polak, Quantum Computing: A Gentle Introduction,
+MIT Press, 2011, Chapter 2. Students are encouraged to attempt the exercises at the end of that
+chapter in addition to those given here.
+45

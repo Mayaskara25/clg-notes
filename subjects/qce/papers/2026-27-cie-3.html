@@ -1,0 +1,67 @@
+{
+  "title": "CIE-III",
+  "year": "2026-27",
+  "date": "2026-12-16",
+  "date_text": "16 December 2026",
+  "marks": 50,
+  "time": "90 minutes",
+  "updated": "2026-12-27",
+  "images": [
+    {
+      "file": "2026-27-cie-3-p1.webp",
+      "w": 1320,
+      "h": 1800,
+      "screened": "2026-12-27"
+    }
+  ]
+}
+@@q 1a|6|No-cloning principle
+State and prove the no-cloning principle.
+@@use unit-4#cie-3-q1a
+@@end
+
+@@q 1b|4|Testing unitarity
+Define a unitary transformation. Determine which of the following can represent a quantum state transformation, and write the inverse of each one that can: A = (1/√2)[[1,i],[i,1]] and B = [[1,1],[0,1]].
+@@use unit-4#cie-3-q1b
+@@end
+
+@@q 2a|6|Hadamard conjugation
+Show that HXH = Z, and hence explain why Z acts as a NOT gate on the Hadamard basis {<span class="kt">|+⟩</span>, <span class="kt">|−⟩</span>}.
+@@use unit-4#cie-3-q2a
+@@end
+
+@@q 2b|4|Local transformations
+Explain how a multiple-qubit transformation is obtained from single-qubit transformations, and why a transformation of the form U ⊗ V cannot change the entanglement of a two-qubit state. Compute (H ⊗ H)<span class="kt">|01⟩</span> and express the result in the standard basis.
+@@use unit-4#cie-3-q2b
+@@end
+
+@@q 3a|6|Dense coding
+Alice and Bob share the EPR pair <span class="kt">|Φ⁺⟩</span>. Explain how, in dense coding, Alice conveys two classical bits to Bob by sending only her qubit. If Alice applies Z to her qubit, show that Bob's decoding (CNOT, then H on the first qubit) yields <span class="kt">|10⟩</span>.
+@@use unit-4#cie-3-q3a
+@@end
+
+@@q 3b|4|Preparing a Bell state
+Design a circuit using only X, H and CNOT gates that transforms <span class="kt">|00⟩</span> into the Bell state <span class="kt">|Ψ⁻⟩</span> = (<span class="kt">|01⟩</span> − <span class="kt">|10⟩</span>)/√2, giving the state after each gate.
+@@use unit-4#cie-3-q3b
+@@end
+
+@@q 4a|6|Teleportation
+With the help of a circuit diagram, explain the quantum teleportation protocol by which Alice transfers an unknown state <span class="kt">|φ⟩</span> = a<span class="kt">|0⟩</span> + b<span class="kt">|1⟩</span> to Bob, using a shared EPR pair and two classical bits. Show that for each of Alice's four measurement outcomes, Bob recovers <span class="kt">|φ⟩</span> by applying a suitable Pauli transformation.
+@@use unit-4#cie-3-q4a
+@@fig unit-4#circ-tele
+@@end
+
+@@q 4b|4|Toffoli gate
+Define the Toffoli gate T and show that T|x, y, 0⟩ = |x, y, x ∧ y⟩ is a reversible AND. Determine the action of T on <span class="kt">|+⟩</span><span class="kt">|+⟩</span><span class="kt">|0⟩</span> and interpret the result.
+@@use unit-5#cie-3-q4b
+@@end
+
+@@q 5a|6|Reversible computation
+Explain why quantum computations are reversible prior to measurement, while classical computations in general are not. For f with n input bits and m output bits, describe the standard reversible extension π<sub>f</sub>(x, y) = (x, y ⊕ f(x)) and show that U<sub>f</sub> is unitary.
+@@use unit-5#cie-3-q5a
+@@end
+
+@@q 5b|4|Fredkin gate
+Show that the Fredkin gate F conserves the number of 1s in its input.
+@@use unit-5#cie-3-q5b
+@@end

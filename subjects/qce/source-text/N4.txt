@@ -1,0 +1,2117 @@
+Quantum Computing Essentials
+Course Code: CS236AT · Semester III
+UNIT IV
+Quantum State Transformations
+Dr. Venugopal K.
+Assistant Professor
+Department of Mathematics
+RV College of Engineering
+Aligned to: Rieffel & Polak, Quantum Computing: A Gentle IntroductionQuantum Computing Essentials (CS236AT) Unit IV
+Contents
+Before you begin 2
+1 Unitary Transformations 3
+1.1 What nature allows . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3
+1.2 Equivalent characterisations . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3
+1.3 Closure properties . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+1.4 Reversibility . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+1.5 Unitary versus Hermitian: the central distinction of this unit . . . . . . . . . . . . 4
+2 The No-Cloning Principle 5
+2.1 What no-cloning does and does not forbid . . . . . . . . . . . . . . . . . . . . . . . 5
+3 Simple Quantum Gates 7
+3.1 The Pauli gates . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+3.2 The Hadamard gate . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+3.3 Multi-qubit gates from single-qubit gates . . . . . . . . . . . . . . . . . . . . . . . . 8
+3.4 Controlled-not and other controlled gates . . . . . . . . . . . . . . . . . . . . . . . 8
+3.5 The controlled phase shift . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9
+3.6 Building circuits: the swap . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 10
+3.7 Three cautions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 10
+4 Applications: Dense Coding and Teleportation 12
+4.1 Common setup . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 12
+4.2 Dense coding . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 12
+4.3 Quantum teleportation . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 13
+5 Solved Examination Questions 16
+6 Objective Questions (Part A Practice) 22
+7 Exercises 23
+7.1 Level 1: Gates and unitarity . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 23
+7.2 Level 2: Cloning, circuits and entanglement . . . . . . . . . . . . . . . . . . . . . . 23
+7.3 Level 3: Circuit design and protocols . . . . . . . . . . . . . . . . . . . . . . . . . . 23
+8 Solutions to Exercises 25
+9 Summary of Unit IV 32
+1Quantum Computing Essentials (CS236AT) Unit IV
+Before you begin
+Units I to III were about what quantum states are and what happens when you look at them.
+This unit is about what you can do to them: the transformations that carry out a computation.
+The no-cloning principle, which the security of BB84 (Unit I) and Ekert 91 (Unit II) relied
+on without proof, is proved in Section 2.
+The unit in one sentence
+Nature permits exactly the unitary transformations, and a handful of them (the Pauli gates,
+the Hadamard gate and the controlled-not) already suffice for two protocols with no classical
+counterpart: dense coding and quantum teleportation.
+What you need from earlier units. Tensor products and the Kronecker rule (Unit II);
+entanglement and the separability test (Unit II); the outer product |a⟩ ⟨b| and the adjoint O†
+(Unit III); Bell states (Unit II); measurement in the standard basis (Units I–III).
+2Quantum Computing Essentials (CS236AT) Unit IV
+1 Unitary Transformations
+1.1 What nature allows
+A quantum transformation is a map from the state space of a closed quantum system to itself.
+Measurement is not a transformation in this sense: it has finitely many outcomes and its result is
+probabilistic.
+Nature does not permit arbitrary maps. Two requirements are forced on us.
+Requirement 1: linearity. A superposition must go to the superposition of the images:
+U
+
+a1 |ψ1⟩ + · · · + ak |ψk⟩
+
+= a1U |ψ1⟩ + · · · + akU |ψk⟩.
+Requirement 2: unit vectors go to unit vectors. States must remain states. More
+strongly, the transformation must preserve the inner product, so that measuring after transforming
+gives the same statistics as transforming after measuring in the transformed basis:
+⟨ϕ|U
+†U |ψ⟩ = ⟨ϕ|ψ⟩ for all |ψ⟩, |ϕ⟩.
+Unitary operator
+The condition above holds for all |ψ⟩, |ϕ⟩ exactly when
+U
+†U = I, equivalently U
+† = U
+−1
+An operator satisfying this is called unitary.
+The set of physically allowed transformations of a quantum system is exactly the
+set of unitary operators on its state space.
+1.2 Equivalent characterisations
+Four ways to recognise a unitary matrix
+1. U
+†U = I.
+2. The columns form an orthonormal set. (The ith column is the image U |i⟩ of the ith
+basis vector.)
+3. The rows form an orthonormal set. (Because U
+†
+is unitary whenever U is.)
+4. U maps some orthonormal basis to an orthonormal basis. (The converse also holds: any
+linear map doing this is unitary.)
+Checking columns is usually the fastest test in an examination.
+Geometrically, every quantum transformation is a rotation of the complex vector space:
+lengths and angles are preserved, and nothing is stretched or squashed.
+3Quantum Computing Essentials (CS236AT) Unit IV
+1.3 Closure properties
+What preserves unitarity
+ The product U1U2 of two unitary operators is unitary. (Circuits can be composed.)
+ The tensor product U1 ⊗U2 is unitary. (Gates can act on different qubits in parallel.)
+ A linear combination aU1 + bU2 is not in general unitary.
+The first two are what make it possible to build circuits out of gates. The third rules out
+making a new gate by adding two existing ones.
+1.4 Reversibility
+Every quantum computation is reversible
+Since U
+† = U
+−1 and U
+†
+is itself a legal transformation, every quantum gate can be undone.
+There is no quantum analogue of the classical and gate, which destroys information: from
+the output 0 you cannot recover which of 00, 01, 10 was the input.
+Classical computation can nevertheless be carried out on a quantum computer. Work by
+Bennett, Fredkin and Toffoli, done before quantum computing existed and covered in Unit V,
+shows that any classical computation can be made reversible with little loss of efficiency.
+1.5 Unitary versus Hermitian: the central distinction of this unit
+Common error 1: confusing observables with transformations
+Unit III used Hermitian operators. This unit uses unitary operators. They do different jobs,
+and the same matrix can appear in both roles.
+Hermitian (observable) Unitary (transformation)
+Condition O† = O U†U = I
+Role specifies a measurement acts on the state
+Does it act on |ψ⟩? no; the projectors do yes, directly
+Result probabilistic outcome deterministic new state
+Reversible? no (collapse) yes
+Eigenvalues real modulus one
+X and Z happen to be both Hermitian and unitary, so they appear in Unit III as observables
+and in Unit IV as gates. The matrix is the same; the physics is not. When Z is used as
+an observable it merely labels a subspace decomposition. When Z is used as a gate it changes
+the state.
+4Quantum Computing Essentials (CS236AT) Unit IV
+2 The No-Cloning Principle
+BB84 (Unit I) and Ekert 91 (Unit II) both relied on the fact that an unknown quantum state
+cannot be copied. The proof needs only linearity, not the full unitarity condition.
+No-cloning theorem
+There is no unitary transformation U satisfying
+U
+
+|a⟩ |0⟩
+
+= |a⟩ |a⟩ for all quantum states |a⟩.
+That is: an arbitrary unknown quantum state cannot be copied.
+Proof
+Suppose such a U exists. Let |a⟩ and |b⟩ be orthogonal states. By assumption
+U(|a⟩ |0⟩) = |a⟩ |a⟩, U(|b⟩ |0⟩) = |b⟩ |b⟩.
+Now consider the superposition |c⟩ = √
+1
+2
+(|a⟩ + |b⟩).
+Route 1: use linearity.
+U(|c⟩ |0⟩) = √
+1
+2
+
+U(|a⟩ |0⟩) + U(|b⟩ |0⟩)
+
+= √
+1
+2
+
+|a⟩ |a⟩ + |b⟩ |b⟩
+
+.
+Route 2: use the cloning property on |c⟩ directly.
+U(|c⟩ |0⟩) = |c⟩ |c⟩ =
+1
+2
+
+|a⟩ + |b⟩
+
+⊗
+
+|a⟩ + |b⟩
+
+=
+1
+2
+
+|a⟩ |a⟩ + |a⟩ |b⟩ + |b⟩ |a⟩ + |b⟩ |b⟩
+
+.
+Compare. Route 1 gives no |a⟩ |b⟩ or |b⟩ |a⟩ terms; Route 2 gives them with coefficient 1
+2
+.
+The two results are different, so no such U exists. □
+Comparing the two routes
+Route 1 is what linearity forces. Route 2 is what cloning would require. Cloning is a nonlinear
+demand, since it asks the machine to reproduce whatever state it is given, and quantum
+mechanics is linear. The theorem is exactly this mismatch.
+Note also that Route 1’s output √
+1
+2
+(|a⟩ |a⟩ + |b⟩ |b⟩) is entangled, while Route 2’s |c⟩ |c⟩ is
+separable. A cloning machine would have to produce a product state where linearity produces
+an entangled one.
+2.1 What no-cloning does and does not forbid
+Common error 2: overstating the theorem
+It does not forbid copying a known state. If you know the state is |+⟩, you can prepare as
+many copies as you like.
+It does not forbid operations that look like copying in one basis. Applying Cnot to (a |0⟩ +
+b |1⟩)|0⟩ gives a |00⟩ + b |11⟩. This is a faithful copy when a or b is zero, and an entangled
+state otherwise.
+It does forbid producing (a |0⟩ + b |1⟩) ⊗ (a |0⟩ + b |1⟩) from an unknown a |0⟩ + b |1⟩.
+5Quantum Computing Essentials (CS236AT) Unit IV
+What no-cloning secures
+BB84 (Unit I). Eve cannot copy each photon, keep one copy and measure it later once the
+bases are public. Cloning is impossible, so she must guess a basis and thereby disturb the
+state.
+Ekert 91 (Unit II). The same argument applies to the halves of the EPR pairs.
+The information bound (Units I and III). A qubit yields at most one classical bit partly
+because you cannot clone it and measure the copies in different bases.
+6Quantum Computing Essentials (CS236AT) Unit IV
+3 Simple Quantum Gates
+Gate, circuit
+A quantum gate is a unitary transformation acting on a small number of qubits. A sequence
+of gates is a quantum circuit (or gate array).
+In circuit diagrams, each horizontal line is one qubit, and time runs left to right.
+q2 U0
+U2
+q1 U3
+q0 U1
+Applying a single-qubit gate U to qubit i of an n-qubit system means applying
+I ⊗ · · · ⊗ I ⊗ U ⊗ I ⊗ · · · ⊗ I
+to the whole system, with identity on every other qubit.
+3.1 The Pauli gates
+Pauli transformations
+I = |0⟩ ⟨0| + |1⟩ ⟨1| =
+
+1 0
+0 1
+identity
+X = |1⟩ ⟨0| + |0⟩ ⟨1| =
+
+0 1
+1 0
+negation (classical not)
+Y = − |1⟩ ⟨0| + |0⟩ ⟨1| =
+
+0 1
+−1 0
+negation with phase change
+Z = |0⟩ ⟨0| − |1⟩ ⟨1| =
+
+1 0
+0 −1
+
+relative phase change
+Note Y = ZX.
+X is the quantum not gate: it swaps |0⟩ and |1⟩. Z leaves |0⟩ alone and flips the sign of |1⟩,
+which changes the relative phase of a superposition:
+Z
+
+a |0⟩ + b |1⟩
+
+= a |0⟩ − b |1⟩.
+Common error 3: two different matrices are called Y
+This textbook uses Y =
+
+0 1
+−1 0
+. Most other texts use σy =
+
+0 −i
+i 0
+
+, which is the matrix Unit
+III used as an observable.
+The relation is σy = −iY . They differ by a global phase, so as single-qubit transformations
+they are physically the same. But σy is Hermitian and Y is not, so only σy can describe a
+measurement. When reading other sources, check which convention is in force. The notation
+σx, σy, σz also appears for X, −iY, Z.
+7Quantum Computing Essentials (CS236AT) Unit IV
+3.2 The Hadamard gate
+Hadamard transformation
+H = √
+1
+2
+
+|0⟩ ⟨0| + |1⟩ ⟨0| + |0⟩ ⟨1| − |1⟩ ⟨1|
+
+= √
+1
+2
+
+1 1
+1 −1
+
+H : |0⟩ 7→ |+⟩ = √
+1
+2
+(|0⟩ + |1⟩), |1⟩ 7→ |−⟩ = √
+1
+2
+(|0⟩ − |1⟩).
+Note HH = I: the Hadamard gate is its own inverse.
+H creates an even superposition from a basis state. It is the most frequently used gate in
+quantum algorithms, because applying it to every qubit of |0 · · · 0⟩ produces an equal superposition
+of all 2n basis states at once.
+Worked Example 3.1: H on two qubits
+(H ⊗ H)|00⟩ = |+⟩ ⊗ |+⟩ =
+1
+2
+
+|00⟩ + |01⟩ + |10⟩ + |11⟩
+
+.
+In general H⊗n
+|0 · · · 0⟩ = √
+1
+2n
+P2
+n−1
+x=0 |x⟩. This gives all 2n basis states, equally weighted,
+using only n gates.
+3.3 Multi-qubit gates from single-qubit gates
+Tensor products of single-qubit gates give multi-qubit gates, but of a limited kind: U ⊗ V is just
+U applied to one qubit and V to the other, in either order.
+Product gates cannot change entanglement
+If |ψ⟩ is a two-qubit state and U, V are single-qubit unitaries, then
+(U ⊗ V )|ψ⟩ is entangled ⇐⇒ |ψ⟩ is entangled.
+Entanglement is not a local property, so transformations acting separately on the parts cannot
+create or destroy it. To change entanglement you need a genuinely two-qubit gate.
+3.4 Controlled-not and other controlled gates
+Controlled-not
+Cnot flips the second qubit if the first is |1⟩, and does nothing otherwise.
+Cnot = |0⟩ ⟨0| ⊗ I + |1⟩ ⟨1| ⊗ X = |00⟩ ⟨00| + |01⟩ ⟨01| + |11⟩ ⟨10| + |10⟩ ⟨11|
+Cnot : |00⟩ 7→ |00⟩, |01⟩ 7→ |01⟩, |10⟩ 7→ |11⟩, |11⟩ 7→ |10⟩
+Cnot =
+
+
+1 0 0 0
+0 1 0 0
+0 0 0 1
+0 0 1 0
+
+
+control
+target
+8Quantum Computing Essentials (CS236AT) Unit IV
+Cnot is unitary and is its own inverse. It cannot be written as a tensor product of two
+single-qubit gates.
+Worked Example 3.2: Cnot creates entanglement
+Cnot
+|+⟩ ⊗ |0⟩
+
+= Cnot
+√
+1
+2
+(|00⟩ + |10⟩)
+
+= √
+1
+2
+
+|00⟩ + |11⟩
+
+= |Φ
++⟩.
+A separable input has become a Bell state. Since Cnot is its own inverse, running it backwards
+takes the entangled state back to a separable one.
+This is the standard way to make an EPR pair: apply H to the first qubit of |00⟩, then
+Cnot.
+|0⟩ H
+|Φ
++⟩
+|0⟩
+General singly controlled gate
+For a single-qubit gate Q, the controlled version applies Q to the second qubit when the first
+is |1⟩:
+∧ Q = |0⟩ ⟨0| ⊗ I + |1⟩ ⟨1| ⊗ Q =
+
+I 0
+0 Q
+
+.
+In this notation Cnot = ∧ X. In a circuit diagram the control is drawn as a dot joined to a
+box labelled Q on the target line.
+3.5 The controlled phase shift
+Worked Example 3.3: a global phase made physical
+Let K(θ) = e
+iθI. As a single-qubit gate this is a global phase and cannot be detected. Its
+controlled version, however, can:
+∧ e
+iθ = |00⟩ ⟨00| + |01⟩ ⟨01| + e
+iθ |10⟩ ⟨10| + e
+iθ |11⟩ ⟨11| =
+
+
+1 0 0 0
+0 1 0 0
+0 0 e
+iθ 0
+0 0 0 e
+iθ
+
+ .
+Apply it to a Bell state:
+√
+1
+2
+(|00⟩ + |11⟩) 7−→ √
+1
+2
+(|00⟩ + e
+iθ |11⟩).
+The phase now sits on one term of a superposition, so it is a relative phase, which is physically
+real (Unit II).
+A transformation that is trivial on its own can become non-trivial when made conditional.
+Quantum algorithms use this repeatedly.
+9Quantum Computing Essentials (CS236AT) Unit IV
+3.6 Building circuits: the swap
+Worked Example 3.4: the swap circuit
+Three Cnot gates, alternating control and target, exchange two qubits.
+Trace |10⟩ through: |10⟩ → |11⟩ → |01⟩ → |01⟩. Similarly |01⟩ → |01⟩ → |11⟩ → |10⟩, while
+|00⟩ and |11⟩ are fixed. Hence
+|ψ⟩ |ϕ⟩ 7−→ |ϕ⟩ |ψ⟩ for all single-qubit |ψ⟩, |ϕ⟩.
+3.7 Three cautions
+The following three points are frequent sources of error.
+Caution 1: specifications are about vectors, not states
+The controlled phase shift sends the four states |00⟩, |01⟩, |10⟩, |11⟩ to themselves, since
+e
+iθ |10⟩ and |10⟩ are the same state. Yet it is not the identity transformation, as Worked
+Example 3.3 showed.
+The resolution: notation such as “|10⟩ 7→ e
+iθ |10⟩” specifies a unitary map on the vector space,
+in terms of vectors. Specifying that |0⟩ goes to − |1⟩ is different from specifying that |0⟩ goes
+to |1⟩, even though − |1⟩ and |1⟩ are the same state.
+Caution 2: “control” and “target” are basis-dependent
+In the standard basis Cnot behaves like the classical gate. In the Hadamard basis it acts
+differently:
+Cnot : |++⟩ 7→ |++⟩, |+−⟩ 7→ |−−⟩, |−+⟩ 7→ |−+⟩, |−−⟩ 7→ |+−⟩.
+Here the second qubit is unchanged and the first is flipped depending on the second. The
+roles of control and target have swapped. The transformation has not changed at all;
+only the basis we describe it in has.
+A consequence used in algorithms and error correction: these two circuits are equal.
+=
+H H
+H H
+In most bases there is no control qubit and no target qubit at all, as when Cnot turns |+⟩ |0⟩
+into an entangled state in which neither qubit has a state of its own.
+Caution 3: you cannot read a circuit line by line
+Consider this circuit acting on |00⟩:
+10Quantum Computing Essentials (CS236AT) Unit IV
+|0⟩ H H
+|0⟩
+Since HH = I, it looks as though the first qubit should end unchanged. It does not. By
+Caution 2, Cnot does not leave the control qubit alone in general. The actual output is
+1
+2
+
+|00⟩ + |10⟩ + |01⟩ − |11⟩
+
+,
+which cannot be found by inspecting either line separately. The output has to be computed.
+11Quantum Computing Essentials (CS236AT) Unit IV
+4 Applications: Dense Coding and Teleportation
+For decades EPR pairs were regarded as a theoretical curiosity. These two protocols showed that
+entanglement is a usable resource.
+The two results
+Dense coding: send 2 classical bits by physically transmitting 1 qubit, given a shared
+EPR pair.
+Teleportation: send the state of 1 qubit by transmitting 2 classical bits, given a shared
+EPR pair.
+They are inverses of one another: the encoding step of one is the decoding step of the other.
+Both are surprising. Dense coding appears to contradict the Unit I result that only one classical
+bit can be extracted from a qubit. Teleportation transmits an unknown quantum state, one of
+infinitely many possibilities, using two classical bits and without violating no-cloning.
+4.1 Common setup
+Alice and Bob each hold one qubit of an EPR pair
+|ψ0⟩ = √
+1
+2
+
+|0⟩A
+|0⟩B + |1⟩A
+|1⟩B
+
+.
+Until a particle is physically sent, Alice can apply only transformations of the form Q⊗I and Bob
+only I ⊗ Q.
+4.2 Dense coding
+Alice’s encoding. She wishes to send a number 0–3, i.e. two classical bits. She applies one
+of the four Pauli gates to her qubit.
+Value Transformation Resulting state
+0 (I ⊗ I)|ψ0⟩ √
+1
+2
+(|00⟩ + |11⟩) = |Φ
++⟩
+1 (X ⊗ I)|ψ0⟩ √
+1
+2
+(|10⟩ + |01⟩) = |Ψ+⟩
+2 (Z ⊗ I)|ψ0⟩ √
+1
+2
+(|00⟩ − |11⟩) = |Φ
+−⟩
+3 (Y ⊗ I)|ψ0⟩ √
+1
+2
+(|01⟩ − |10⟩) = |Ψ−⟩
+She then sends her single qubit to Bob.
+Why dense coding works
+The four Pauli gates map the EPR pair onto the four Bell states, which are mutually
+orthogonal and therefore perfectly distinguishable. Alice, acting on only one qubit, has steered
+the joint two-qubit state into one of four distinguishable configurations.
+Bob’s decoding. Bob now holds both qubits. He applies Cnot, then H to the first qubit,
+then measures both in the standard basis.
+12Quantum Computing Essentials (CS236AT) Unit IV
+from Alice H
+Bob’s qubit
+Worked Example 4.1: tracing Bob’s decoder
+Track all four cases through Cnot, then H ⊗ I.
+After Alice After Cnot Factored After H ⊗ I
+√
+1
+2
+(|00⟩ + |11⟩) √
+1
+2
+(|00⟩ + |10⟩) |+⟩ ⊗ |0⟩ |00⟩
+√
+1
+2
+(|10⟩ + |01⟩) √
+1
+2
+(|11⟩ + |01⟩) |+⟩ ⊗ |1⟩ |01⟩
+√
+1
+2
+(|00⟩ − |11⟩) √
+1
+2
+(|00⟩ − |10⟩) |−⟩ ⊗ |0⟩ |10⟩
+√
+1
+2
+(|01⟩ − |10⟩) √
+1
+2
+(|01⟩ − |11⟩) |−⟩ ⊗ |1⟩ |11⟩
+Each of the four inputs maps to a distinct standard basis state, so Bob’s measurement recovers
+Alice’s two bits with certainty.
+Sample check, row 2: Cnot flips the second qubit when the first is |1⟩, so |10⟩ → |11⟩ and
+|01⟩ → |01⟩. Then √
+1
+2
+(|11⟩ + |01⟩) = √
+1
+2
+(|1⟩ + |0⟩) ⊗ |1⟩ = |+⟩ ⊗ |1⟩, and H |+⟩ = |0⟩, giving
+|01⟩.
+Common error 4: dense coding does not beat the information bound
+It is tempting to say “one qubit carried two bits.” That is not quite right. Two qubits were
+involved; Bob had held one since before the message existed. What dense coding shows is
+that if entanglement is distributed in advance, only one qubit needs to travel at message time.
+The total quantum resource is still two qubits for two bits.
+4.3 Quantum teleportation
+Alice holds a qubit in an unknown state |ϕ⟩ = a |0⟩ + b |1⟩ and wants Bob to have that state, using
+only a classical channel.
+Alice’s encoding. Alice controls the first two qubits (her unknown state and her half of the
+EPR pair); Bob controls the third. She applies Cnot ⊗I then H ⊗I ⊗I, which is exactly Bob’s
+decoding step from dense coding. She then measures her two qubits and sends the two results
+to Bob over the classical channel (double lines).
+|ϕ⟩ H
+EPR
+X Z |ϕ⟩
+13Quantum Computing Essentials (CS236AT) Unit IV
+Worked Example 4.2: the teleportation calculation
+Initial state.
+|ϕ⟩ ⊗ |ψ0⟩ = √
+1
+2
+
+a |0⟩ ⊗ (|00⟩ + |11⟩) + b |1⟩ ⊗ (|00⟩ + |11⟩)
+
+= √
+1
+2
+
+a |000⟩ + a |011⟩ + b |100⟩ + b |111⟩
+
+.
+Apply Cnot to qubits 1 and 2 (flip qubit 2 when qubit 1 is |1⟩):
+√
+1
+2
+
+a |000⟩ + a |011⟩ + b |110⟩ + b |101⟩
+
+.
+Apply H to qubit 1, using |0⟩ → |+⟩ and |1⟩ → |−⟩:
+1
+2
+
+a(|000⟩ + |011⟩ + |100⟩ + |111⟩) + b(|010⟩ + |001⟩ − |110⟩ − |101⟩)
+
+.
+Regroup by Alice’s two qubits.
+1
+2
+h
+|00⟩
+
+a |0⟩ + b |1⟩
+
++ |01⟩
+
+a |1⟩ + b |0⟩
+
++ |10⟩
+
+a |0⟩ − b |1⟩
+
++ |11⟩
+
+a |1⟩ − b |0⟩
+
+i
+.
+Read off the result. Alice measures her two qubits and obtains each of |00⟩, |01⟩, |10⟩, |11⟩
+with probability 1
+4
+. Bob’s qubit is thereby projected onto the corresponding bracket.
+Bob’s decoding. Alice sends her two measured bits classically. Bob applies the matching
+Pauli gate.
+Bob’s state Bits received Decoding gate
+a |0⟩ + b |1⟩ 00 I
+a |1⟩ + b |0⟩ 01 X
+a |0⟩ − b |1⟩ 10 Z
+a |1⟩ − b |0⟩ 11 Y
+After decoding, Bob’s qubit is in the state a |0⟩ + b |1⟩ that Alice’s qubit started in.
+The circuit above implements this table as two classically controlled gates: Bob applies X if
+the second bit is 1, then Z if the first bit is 1. For the bits 11 this gives ZX = Y .
+Four things to notice
+1. Alice never learns a and b. Her measurement outcomes are uniformly random and
+carry no information about the state. This is consistent with Unit I: an unknown state
+cannot be determined from a single copy.
+2. No-cloning is respected. Alice’s measurement destroys her copy. At any moment
+exactly one of them can reconstruct the state. Teleportation moves a state; it does not
+duplicate one.
+3. No faster-than-light transfer. Without the two classical bits Bob does not know
+which of the four gates to apply, and his qubit alone tells him nothing.
+14Quantum Computing Essentials (CS236AT) Unit IV
+4. Two classical bits carry a continuum. The state a |0⟩ + b |1⟩ has infinitely many
+possibilities, yet two bits suffice. This is possible only because Alice and Bob shared an
+EPR pair in advance.
+The duality
+Bob’s decoding step in dense coding (Cnot then H) is Alice’s encoding step in teleportation.
+Alice’s encoding step in dense coding (a Pauli gate) is Bob’s decoding step in teleportation.
+The two protocols are inverses of one another.
+15Quantum Computing Essentials (CS236AT) Unit IV
+5 Solved Examination Questions
+Unit IV is examined as a choice between two alternative questions, each with at most three sub￾divisions.
+Question 6 (Set A)
+(a) State the conditions that a quantum state transformation must satisfy, and derive the
+unitarity condition U
+†U = I. Give three equivalent tests for a matrix to be unitary.
+(b) State and prove the no-cloning principle. Explain precisely what it does and does not
+forbid.
+(c) Explain how the no-cloning principle underlies the security of the BB84 protocol.
+Solution
+(a) Conditions. A quantum transformation maps the state space of a closed system to itself and
+must satisfy two requirements.
+Linearity: a superposition maps to the superposition of images,
+U
+
+a1 |ψ1⟩ + · · · + ak |ψk⟩
+
+= a1U |ψ1⟩ + · · · + akU |ψk⟩.
+Preservation of the inner product: unit vectors must map to unit vectors, and orthogonal
+subspaces to orthogonal subspaces, so that measuring after transforming agrees with transforming
+after measuring in the transformed basis. Formally,
+⟨ϕ|U
+†U |ψ⟩ = ⟨ϕ|ψ⟩ for all |ψ⟩, |ϕ⟩.
+Derivation. The relation above holds for all |ψ⟩, |ϕ⟩ precisely when U
+†U = I, since an operator
+whose matrix elements agree with those of the identity in every pair of basis vectors is the identity.
+Hence U
+† = U
+−1
+, which is the definition of a unitary operator. The condition is also sufficient, so
+the physically allowed transformations are exactly the unitary ones.
+Three equivalent tests.
+1. The columns of the matrix form an orthonormal set (the ith column is the image U |i⟩ of the
+ith basis vector).
+2. The rows form an orthonormal set (since U
+†
+is unitary whenever U is).
+3. U maps some orthonormal basis to an orthonormal basis.
+(b) Statement. There is no unitary U with U(|a⟩ |0⟩) = |a⟩ |a⟩ for all states |a⟩. An unknown
+quantum state cannot be copied.
+Proof. Suppose such U exists, and let |a⟩, |b⟩ be orthogonal states, so
+U(|a⟩ |0⟩) = |a⟩ |a⟩, U(|b⟩ |0⟩) = |b⟩ |b⟩.
+Put |c⟩ = √
+1
+2
+(|a⟩ + |b⟩). By linearity,
+U(|c⟩ |0⟩) = √
+1
+2
+
+U(|a⟩ |0⟩) + U(|b⟩ |0⟩)
+
+= √
+1
+2
+
+|a⟩ |a⟩ + |b⟩ |b⟩
+
+.
+But by the assumed cloning property applied to |c⟩,
+U(|c⟩ |0⟩) = |c⟩ |c⟩ =
+1
+2
+
+|a⟩ |a⟩ + |a⟩ |b⟩ + |b⟩ |a⟩ + |b⟩ |b⟩
+
+.
+These disagree: the second has cross terms |a⟩ |b⟩ and |b⟩ |a⟩ which the first lacks. Contradiction,
+so no such U exists.
+16Quantum Computing Essentials (CS236AT) Unit IV
+Note that only linearity was used, not the full unitarity condition. Cloning is a nonlinear
+demand and quantum mechanics is linear.
+What it forbids and permits. It does not forbid copying a known state: knowing the state is
+|+⟩, one can prepare arbitrarily many copies. It does not forbid operations resembling copying in
+a particular basis: Cnot applied to (a |0⟩ + b |1⟩)|0⟩ produces a |00⟩ + b |11⟩, which is a two-qubit
+entangled state unless a or b is zero. It does forbid producing (a |0⟩ + b |1⟩) ⊗ (a |0⟩ + b |1⟩) from
+an unknown a |0⟩ + b |1⟩.
+(c) In BB84, Eve’s difficulty is that she must forward each photon to Bob before Alice and Bob
+announce their bases, so she does not know in which basis to measure. Measuring in the wrong
+basis disturbs the state and introduces a detectable 25% error rate.
+An apparently clean escape would be for Eve to copy each photon, forward the original un￾touched, and measure her copies later once the bases are public. She would then always measure
+in the correct basis and disturb nothing.
+The no-cloning principle forbids exactly this. All quantum copying machines are basis-de￾pendent; copying with the wrong machine both fails to produce an accurate copy and disturbs
+the original, much as measuring in the wrong basis does. Eve is therefore forced to guess a basis
+while the photon is in her possession, and her guessing is what makes her detectable. Without
+no-cloning, BB84 would be insecure.
+Question 7 (Set B)
+(a) Define the Pauli transformations and the Hadamard transformation, giving both their
+Dirac and matrix representations, and describe the action of each.
+(b) Define the controlled-not gate and give its matrix representation. Show that it can create
+entanglement, and show that it cannot be written as a tensor product of two single-qubit
+transformations.
+(c) Explain, with an example, why the notions of “control qubit” and “target qubit” are
+basis-dependent.
+Solution
+(a) Pauli transformations.
+I = |0⟩ ⟨0| + |1⟩ ⟨1| =
+
+1 0
+0 1
+identity; leaves the state unchanged
+X = |1⟩ ⟨0| + |0⟩ ⟨1| =
+
+0 1
+1 0
+negation: |0⟩ ↔ |1⟩ (classical not)
+Y = − |1⟩ ⟨0| + |0⟩ ⟨1| =
+
+0 1
+−1 0
+negation together with a phase change
+Z = |0⟩ ⟨0| − |1⟩ ⟨1| =
+
+1 0
+0 −1
+
+relative phase change: a |0⟩ + b |1⟩ 7→ a |0⟩ − b |1⟩
+Note Y = ZX.
+Hadamard transformation.
+H = √
+1
+2
+
+|0⟩ ⟨0| + |1⟩ ⟨0| + |0⟩ ⟨1| − |1⟩ ⟨1|
+
+= √
+1
+2
+
+1 1
+1 −1
+
+,
+H : |0⟩ 7→ |+⟩ = √
+1
+2
+(|0⟩ + |1⟩), |1⟩ 7→ |−⟩ = √
+1
+2
+(|0⟩ − |1⟩).
+17Quantum Computing Essentials (CS236AT) Unit IV
+It produces an even superposition from either basis state, and satisfies HH = I.
+(b) Definition. Cnot flips the second qubit when the first is |1⟩:
+Cnot = |0⟩ ⟨0| ⊗ I + |1⟩ ⟨1| ⊗ X = |00⟩ ⟨00| + |01⟩ ⟨01| + |11⟩ ⟨10| + |10⟩ ⟨11| ,
+Cnot =
+
+
+1 0 0 0
+0 1 0 0
+0 0 0 1
+0 0 1 0
+
+ .
+It is unitary and is its own inverse.
+Creating entanglement.
+Cnot
+√
+1
+2
+(|0⟩ + |1⟩) ⊗ |0⟩
+
+= Cnot
+√
+1
+2
+(|00⟩ + |10⟩)
+
+= √
+1
+2
+(|00⟩ + |11⟩) = |Φ
++⟩.
+The input is separable (a00a11 = 0 = a01a10), while the output has a00a11 =
+1
+2
+̸= 0 = a01a10 and
+so is entangled. Since Cnot is its own inverse, it also takes this entangled state back to a separable
+one.
+Not a tensor product. Suppose Cnot = U ⊗V for single-qubit unitaries U, V . By the result that
+product transformations preserve entanglement, (U ⊗ V )|ψ⟩ is entangled if and only if |ψ⟩ is. But
+Cnot maps the separable state |+⟩ ⊗ |0⟩ to the entangled state |Φ
++⟩. Contradiction, so no such
+factorisation exists.
+(c) The terms “control” and “target” are inherited from the classical gate and describe the
+behaviour of Cnot in the standard basis only.
+Example. Expressed in the Hadamard basis, Cnot acts as
+|++⟩ 7→ |++⟩, |+−⟩ 7→ |−−⟩, |−+⟩ 7→ |−+⟩, |−−⟩ 7→ |+−⟩.
+Here the second qubit is never changed, while the first is flipped exactly when the second is |−⟩.
+The roles of control and target have been exchanged. The transformation itself is unaltered; only
+the basis in which it is described has changed.
+Consequence. A useful circuit identity follows: conjugating a Cnot by Hadamard gates on both
+qubits reverses the direction of control.
+More strongly. In most bases there is no control qubit and no target qubit at all. Applying
+Cnot to |+⟩ |0⟩ yields |Φ
++⟩, an entangled state in which neither qubit possesses a state of its own,
+so neither can be described as having been controlled or targeted.
+Question 6 (Set C)
+(a) Describe the dense coding protocol in full, including Alice’s encoding table and Bob’s
+decoding circuit, and trace all four cases through the decoder.
+(b) Explain why dense coding does not contradict the result that only one classical bit of
+information can be extracted from a qubit.
+(c) State the relationship between dense coding and quantum teleportation.
+Solution
+(a) Setup. Alice and Bob each hold one qubit of an EPR pair |ψ0⟩ = √
+1
+2
+(|00⟩ + |11⟩), distributed
+in advance. Alice wishes to send two classical bits.
+Alice’s encoding. She applies one of the four Pauli gates to her qubit:
+18Quantum Computing Essentials (CS236AT) Unit IV
+Value Transformation Resulting state
+0 I ⊗ I √
+1
+2
+(|00⟩ + |11⟩) = |Φ
++⟩
+1 X ⊗ I √
+1
+2
+(|10⟩ + |01⟩) = |Ψ+⟩
+2 Z ⊗ I √
+1
+2
+(|00⟩ − |11⟩) = |Φ
+−⟩
+3 Y ⊗ I √
+1
+2
+(|01⟩ − |10⟩) = |Ψ−⟩
+She then sends her single qubit to Bob. The four results are the Bell states, which are mutually
+orthogonal and hence perfectly distinguishable.
+Bob’s decoding. Holding both qubits, Bob applies Cnot, then H to the first qubit, then measures
+both in the standard basis.
+Tracing all four cases.
+After Alice After Cnot Factored After H ⊗ I
+√
+1
+2
+(|00⟩ + |11⟩) √
+1
+2
+(|00⟩ + |10⟩) |+⟩ ⊗ |0⟩ |00⟩
+√
+1
+2
+(|10⟩ + |01⟩) √
+1
+2
+(|11⟩ + |01⟩) |+⟩ ⊗ |1⟩ |01⟩
+√
+1
+2
+(|00⟩ − |11⟩) √
+1
+2
+(|00⟩ − |10⟩) |−⟩ ⊗ |0⟩ |10⟩
+√
+1
+2
+(|01⟩ − |10⟩) √
+1
+2
+(|01⟩ − |11⟩) |−⟩ ⊗ |1⟩ |11⟩
+The four inputs map to four distinct standard basis states, so Bob’s measurement recovers Alice’s
+two bits with certainty.
+(b) The Unit I bound concerns extracting information from one qubit in isolation. Dense
+coding involves two qubits: Bob has held his half of the EPR pair since before the message
+existed, and he measures both qubits together at the end.
+What dense coding actually establishes is that if entanglement is distributed in advance, then
+only one qubit needs to be physically transmitted at message time. The total quantum resource
+remains two qubits for two bits, consistent with the bound. The saving is in transmission at the
+moment of communication, not in information density.
+(c) The two protocols are inverses of one another, in a precise sense.
+Resource accounting. Dense coding uses one transmitted qubit plus a shared EPR pair to
+convey two classical bits. Teleportation uses two transmitted classical bits plus a shared EPR pair
+to convey the state of one qubit. Each consumes what the other produces.
+Circuit correspondence. Bob’s decoding step in dense coding (apply Cnot, then H to the first
+qubit) is exactly Alice’s encoding step in teleportation. Alice’s encoding step in dense coding
+(apply one of I, X, Z, Y ) is exactly Bob’s decoding step in teleportation.
+Both rely on the same fact: the four Pauli operators, applied to one half of an EPR pair,
+produce the four mutually orthogonal Bell states, and the Cnot-then-H circuit maps those four
+states onto the four standard basis states.
+Question 7 (Set D)
+(a) Describe the quantum teleportation protocol, showing all steps of the calculation and
+stating the decoding table.
+(b) Explain why teleportation does not violate the no-cloning principle and does not permit
+faster-than-light communication.
+19Quantum Computing Essentials (CS236AT) Unit IV
+(c) Explain why the controlled phase shift is non-trivial even though an uncontrolled global
+phase shift has no physical effect.
+Solution
+(a) Objective. Alice holds a qubit in an unknown state |ϕ⟩ = a |0⟩ + b |1⟩ and wishes Bob to
+end up with that state, using only a classical channel. Alice and Bob share an EPR pair |ψ0⟩ =
+√
+1
+2
+(|00⟩ + |11⟩); Alice controls the first two qubits and Bob the third.
+Initial state.
+|ϕ⟩ ⊗ |ψ0⟩ = √
+1
+2
+
+a |000⟩ + a |011⟩ + b |100⟩ + b |111⟩
+
+.
+Alice applies Cnot to qubits 1 and 2, flipping qubit 2 when qubit 1 is |1⟩:
+√
+1
+2
+
+a |000⟩ + a |011⟩ + b |110⟩ + b |101⟩
+
+.
+Alice applies H to qubit 1, using |0⟩ → |+⟩, |1⟩ → |−⟩:
+1
+2
+
+a(|000⟩ + |011⟩ + |100⟩ + |111⟩) + b(|010⟩ + |001⟩ − |110⟩ − |101⟩)
+
+.
+Regrouping by Alice’s two qubits:
+1
+2
+h
+|00⟩(a |0⟩ + b |1⟩) + |01⟩(a |1⟩ + b |0⟩) + |10⟩(a |0⟩ − b |1⟩) + |11⟩(a |1⟩ − b |0⟩)
+i
+.
+Alice measures her two qubits, obtaining each of the four outcomes with probability 1
+4
+, and
+sends the two resulting classical bits to Bob.
+Bob’s decoding.
+Bob’s state Bits received Decoding gate
+a |0⟩ + b |1⟩ 00 I
+a |1⟩ + b |0⟩ 01 X
+a |0⟩ − b |1⟩ 10 Z
+a |1⟩ − b |0⟩ 11 Y
+After decoding, Bob’s qubit is in the state a |0⟩ + b |1⟩ in which Alice’s qubit began.
+(b) No-cloning is respected. Alice’s measurement of her two qubits destroys the original state:
+her qubit is projected into a standard basis state and no longer carries a and b. At any moment
+exactly one of the two parties can reconstruct the state, never both. Teleportation moves a state
+rather than duplicating one, which is why it is called teleportation rather than copying.
+Note also that Alice never learns a or b. Her four outcomes are equally likely regardless of the
+state, so they carry no information about it, consistent with the Unit I result that an unknown
+state cannot be determined from one copy.
+No faster-than-light communication. Immediately after Alice’s measurement, Bob’s qubit is in
+one of the four listed states, but he does not know which. Without the two classical bits he cannot
+choose a decoding gate, and no measurement on his qubit alone reveals the answer, since his local
+statistics are unchanged by anything Alice does. The two classical bits must travel over a classical
+channel and are therefore limited by the speed of light. The entanglement supplies correlation, not
+communication.
+(c) A global phase shift K(θ) = e
+iθI multiplies the entire state vector, and states differing by
+a modulus-one factor are physically identical. Applied to a single qubit on its own it is therefore
+undetectable.
+20Quantum Computing Essentials (CS236AT) Unit IV
+In a controlled version, however, the phase is applied only when the control qubit is |1⟩, that is,
+only to part of a superposition. It thereby becomes a relative phase between terms, and relative
+phases are physically meaningful. For example,
+∧ e
+iθ : √
+1
+2
+(|00⟩ + |11⟩) 7−→ √
+1
+2
+(|00⟩ + e
+iθ |11⟩),
+and for θ ̸= 0 these two states are different; for θ = π they are |Φ
++⟩ and |Φ
+−⟩, which are orthogonal
+and so perfectly distinguishable by measurement. A transformation that is trivial in isolation
+becomes non-trivial when made conditional.
+21Quantum Computing Essentials (CS236AT) Unit IV
+6 Objective Questions (Part A Practice)
+O1. The condition for an operator U to be unitary is .
+O2. True or false: measurement is a unitary transformation.
+O3. Give a quick test for unitarity in terms of the matrix’s columns.
+O4. True or false: a linear combination of two unitary operators is unitary.
+O5. Every quantum transformation is , because U
+† = U
+−1
+.
+O6. State the no-cloning principle.
+O7. Which single property of quantum mechanics is enough to prove no-cloning?
+O8. Write the matrix for X and state its effect on |0⟩ and |1⟩.
+O9. H |0⟩ = and H |1⟩ = .
+O10. What is HH?
+O11. Write the matrix for Cnot.
+O12. Cnot(|+⟩ ⊗ |0⟩) = .
+O13. True or false: Cnot can be written as a tensor product of two single-qubit gates.
+O14. How many Cnot gates are needed to swap two qubits?
+O15. In dense coding, how many classical bits are sent, and how many qubits are physically
+transmitted?
+O16. In teleportation, how many classical bits does Alice send Bob?
+O17. In teleportation, which gate does Bob apply on receiving the bits 10?
+O18. Write the controlled gate ∧ Q in block matrix form.
+O19. True or false: the controlled version of a global phase shift e
+iθI can change measurement
+statistics.
+O20. In teleportation, does Alice learn the amplitudes a and b of the state she sends?
+Answers. O1. U
+†U = I, equivalently U
+† = U
+−1
+. O2. False; it is probabilistic and
+irreversible. O3. The columns must form an orthonormal set. O4. False. O5.
+Reversible. O6. No unitary U satisfies U(|a⟩ |0⟩) = |a⟩ |a⟩ for all |a⟩; unknown states
+cannot be copied. O7. Linearity. O8. (
+0 1
+1 0 ); it swaps |0⟩ and |1⟩. O9. |+⟩; |−⟩.
+O10. I; H is its own inverse. O11.   1 0 0 0
+0 1 0 0
+0 0 0 1
+0 0 1 0
+. O12. |Φ
++⟩ = √
+1
+2
+(|00⟩ + |11⟩). O13.
+False. O14. Three. O15. Two classical bits; one qubit. O16. Two. O17. Z.
+O18.
+I 0
+0 Q
+
+. O19. True; the phase falls on only part of a superposition and becomes a
+relative phase. O20. No; her four outcomes are equally likely whatever the state.
+22Quantum Computing Essentials (CS236AT) Unit IV
+7 Exercises
+The end-of-chapter exercises of Rieffel & Polak, Chapter 5, that fall within the syllabus (textbook
+Sections 5.1 to 5.3) are included below, each marked with its textbook number. Every exercise
+can be solved with the methods of this unit.
+7.1 Level 1: Gates and unitarity
+E1. Verify that H is unitary by checking its columns.
+E2. Compute XZ and ZX. Are they equal? What does this say about the order of gates?
+E3. Show that HXH = Z and HZH = X.
+E4. Compute Z
+
+√
+1
+2
+(|0⟩ + |1⟩)
+
+and identify the resulting state.
+E5. Show that Y = ZX using the textbook’s convention Y =
+
+0 1
+−1 0
+.
+E6. Show that the Pauli operators I, X, Y, Z form a basis for all linear operators on a two￾dimensional space.
+[Textbook 5.7]
+E7. Show that any linear transformation U that takes unit vectors to unit vectors preserves
+orthogonality: if subspaces S1 and S2 are orthogonal, then so are US1 and US2.
+[Textbook 5.1]
+7.2 Level 2: Cloning, circuits and entanglement
+E8. For which sets of states is there a cloning operator? If the set has a cloning operator, give
+the operator. If not, explain your reasoning.
+(a) {|0⟩, |1⟩} (b) {|+⟩, |−⟩} (c) {|0⟩, |1⟩, |+⟩, |−⟩}
+(d) {|0⟩ |+⟩, |0⟩ |−⟩, |1⟩ |+⟩, |1⟩ |−⟩} (e) {a |0⟩+b |1⟩} with |a|
+2 +|b|
+2 = 1 [Textbook 5.2]
+E9. Compute the output of the circuit H on qubit 1, then Cnot, then H on qubit 1, applied to
+|00⟩. Confirm the value stated in Caution 3.
+E10. Show that the swap circuit of Worked Example 3.4 does indeed swap two single-qubit values,
+in that it sends |ψ⟩ |ϕ⟩ to |ϕ⟩ |ψ⟩ for all single-qubit states |ψ⟩ and |ϕ⟩. [Textbook 5.13]
+E11. Verify the four Hadamard-basis actions of Cnot given in Caution 2, by expanding |+−⟩ in
+the standard basis.
+E12. Show that applying Cnot to (a |0⟩ + b |1⟩) ⊗ |0⟩ gives a |00⟩ + b |11⟩, and explain why this is
+not a violation of no-cloning.
+E13. Verify that the four Pauli gates applied to the first qubit of |Φ
++⟩ give the four Bell states.
+E14. A vector |ψ⟩ is stabilised by an operator U if U |ψ⟩ = |ψ⟩. Find the set of vectors stabilised
+by
+(a) the Pauli operator X (b) the Pauli operator Y (c) the Pauli operator Z
+(d) X ⊗ X (e) Z ⊗ X (f) Cnot [Textbook 5.5]
+E15. What measurement does the operator iY describe? [Textbook 5.8]
+7.3 Level 3: Circuit design and protocols
+In E22 and E23 you may use, besides the gates of Section 3, the single-qubit gate
+G(θ) =
+cos θ − sin θ
+sin θ cos θ
+
+, G(θ)|0⟩ = cos θ |0⟩ + sin θ |1⟩,
+23Quantum Computing Essentials (CS236AT) Unit IV
+and its controlled version ∧ G(θ) (Section 3.4). The columns of G(θ) are orthonormal, so it is
+unitary.
+E16. Suppose Eve attacks BB84 as follows. For each qubit she intercepts, she prepares a second
+qubit in state |0⟩, applies a Cnot from the transmitted qubit to her prepared qubit, sends
+the first qubit on to Bob, and measures her qubit. How much information can she gain, on
+average, in this way? What is the probability that she is detected by Alice and Bob when
+they compare s bits? How do these quantities compare with those of the direct measure￾and-resend attack of Unit I?
+[Textbook 5.3]
+E17. An n-qubit cat state is the state √
+1
+2
+
+|00 · · · 0⟩+|11 · · · 1⟩
+
+. Design a circuit that, upon input
+of |00 · · · 0⟩, constructs a cat state. [Textbook 5.10]
+E18. Design a circuit that permutes the values of three qubits, in that it sends |ψ⟩ |ϕ⟩ |η⟩ to
+|ϕ⟩ |η⟩ |ψ⟩ for all single-qubit states |ψ⟩, |ϕ⟩ and |η⟩. [Textbook 5.16]
+E19. The circuit below acts on qubits b1, b0, a1, a0. How can it be used to measure the qubits b0
+and b1 for equality without learning anything else about the state of b0 and b1? (Hint: you
+are free to choose any initial state on the register consisting of qubits a1 and a0.)
+[Textbook 5.9]
+b1
+b0
+a1
+a0
+E20. Compare the effect of the following two circuits, in which the top qubit starts in |0⟩ and the
+bottom qubit is in an arbitrary state |ψ⟩. [Textbook 5.17]
+|0⟩ H H
+|ψ⟩ X
+|0⟩ H H
+|ψ⟩ Z
+E21. Design a circuit that determines whether two single qubits are in the same quantum state.
+The circuit may include an ancilla qubit to be measured. The measurement should give
+a positive answer if the two states are identical, a negative answer if the two states are
+orthogonal, and be more likely to give a positive answer the closer the states are to being
+identical. [Textbook 5.15]
+E22. Let |Wn⟩ = √
+1
+n
+
+|0 · · · 001⟩ + |0 · · · 010⟩ + |0 · · · 100⟩ + · · · + |1 · · · 000⟩
+
+. Design a circuit that,
+upon input of |00 · · · 0⟩, constructs |Wn⟩. [Textbook 5.11]
+E23. Design a circuit that constructs the Hardy state √
+1
+12
+
+3 |00⟩ + |01⟩ + |10⟩ + |11⟩
+
+from |00⟩.
+[Textbook 5.12]
+24Quantum Computing Essentials (CS236AT) Unit IV
+8 Solutions to Exercises
+E1. H = √
+1
+2
+
+1 1
+1 −1
+
+. First column √
+1
+2
+
+1
+1
+
+has norm √
+1
+2
+√
+1 + 1 = 1; second column √
+1
+2
+
+1
+−1
+
+likewise. Their inner product is 1
+2
+(1 · 1 + 1 · (−1)) = 0. The columns are orthonormal, so H is
+unitary.
+E2.
+XZ =
+
+0 1
+1 0   1 0
+0 −1
+
+=
+
+0 −1
+1 0
+, ZX =
+
+0 1
+−1 0
+.
+They are not equal; XZ = −ZX. Gate order matters, so a sequence of gates cannot be rearranged
+freely.
+E3.
+HXH =
+1
+2
+
+1 1
+1 −1
+   0 1
+1 0   1 1
+1 −1
+
+=
+1
+2
+
+1 1
+−1 1   1 1
+1 −1
+
+=
+1
+2
+
+2 0
+0 −2
+
+= Z.
+Since HH = I, conjugating again gives HZH = H(HXH)H = X. Geometrically, H exchanges
+the x- and z-axes of the Bloch sphere, which is why it converts standard-basis measurement into
+Hadamard-basis measurement.
+E4. Z
+
+√
+1
+2
+(|0⟩ + |1⟩)
+
+= √
+1
+2
+(|0⟩ − |1⟩) = |−⟩. So Z maps |+⟩ to |−⟩: a relative phase change
+that is fully visible in the Hadamard basis, though invisible in the standard basis (both give 0 and
+1 with probability 1
+2
+).
+E5. ZX =
+
+1 0
+0 −1
+   0 1
+1 0
+=
+
+0 1
+−1 0
+= Y , as required.
+E6. The space of linear operators on a two-dimensional space is the space of 2 × 2 complex
+matrices, which has dimension 4. For complex numbers α, β, γ, δ,
+αI + βX + γY + δZ =
+
+α + δ β + γ
+β − γ α − δ
+
+.
+Setting this equal to an arbitrary matrix
+a b
+c d
+gives
+α =
+a+d
+2
+, δ =
+a−d
+2
+, β =
+b+c
+2
+, γ =
+b−c
+2
+,
+and these values are the only solution. So every operator is a combination of I, X, Y, Z, and in
+exactly one way; the four Pauli operators therefore form a basis. In particular a = b = c = d = 0
+forces α = β = γ = δ = 0, which is linear independence.
+In Dirac notation the same computation reads
+|0⟩ ⟨0| =
+1
+2
+(I + Z), |1⟩ ⟨1| =
+1
+2
+(I − Z), |0⟩ ⟨1| =
+1
+2
+(X + Y ), |1⟩ ⟨0| =
+1
+2
+(X − Y ),
+and the four outer products on the left already span all operators (Unit III).
+E7. Step 1: U preserves the length of every vector. If |v⟩ ̸= 0, then |v⟩ /∥ |v⟩ ∥ is a unit vector,
+so by linearity ∥U |v⟩ ∥ = ∥ |v⟩ ∥
+
+U
+
+|v⟩ /∥ |v⟩ ∥
+ = ∥ |v⟩ ∥.
+Step 2: U preserves orthogonality of unit vectors. Let |u⟩, |w⟩ be orthogonal unit vectors and
+put z = ⟨Uu|Uw⟩. Since |u⟩ ⊥ |w⟩,
+
+ |u⟩ + |w⟩
+
+
+2 = 2,
+
+ |u⟩ + i|w⟩
+
+
+2 = ⟨u|u⟩ + ⟨w|w⟩ + i⟨u|w⟩ − i⟨w|u⟩ = 2.
+By Step 1 and linearity, the images have the same lengths:
+2 =
+
+U |u⟩ + U |w⟩
+
+
+2 = 2 + z + ¯z = 2 + 2 Re z,
+25Quantum Computing Essentials (CS236AT) Unit IV
+2 =
+
+U |u⟩ + iU |w⟩
+
+
+2 = 2 + iz − iz¯ = 2 − 2 Im z.
+Hence Re z = Im z = 0, so ⟨Uu|Uw⟩ = 0.
+Step 3: subspaces. Every element of US1 has the form U |s1⟩ with |s1⟩ ∈ S1, and every element
+of US2 the form U |s2⟩ with |s2⟩ ∈ S2, where |s1⟩ ⊥ |s2⟩. If either is zero the images are trivially
+orthogonal. Otherwise apply Step 2 to the normalised vectors and use linearity. Hence US1 ⊥ US2.
+Remark. The second calculation, with i|w⟩, is needed because the inner product is complex.
+The first alone only shows that the real part vanishes.
+E8. A necessary condition. If a unitary U clones both |a⟩ and |b⟩, then since U preserves inner
+products,
+⟨a|b⟩ = ⟨a|b⟩ ⟨0|0⟩ =
+
+⟨a| ⟨0|
+  |b⟩ |0⟩
+
+=
+
+⟨a| ⟨a|
+  |b⟩ |b⟩
+
+= ⟨a|b⟩
+2
+,
+so ⟨a|b⟩ is 0 or 1. Two distinct states in a clonable set must be orthogonal.
+(a) Yes. Cnot clones the standard basis: |0⟩ |0⟩ 7→ |00⟩ and |1⟩ |0⟩ 7→ |11⟩.
+(b) Yes. Use (H ⊗ H) Cnot (H ⊗ I): Hadamard on the first qubit, then Cnot, then Hadamard
+on both. Check:
+|+⟩ |0⟩
+H⊗I −−−→ |0⟩ |0⟩
+Cnot −−−→ |00⟩
+H⊗H −−−→ |+⟩ |+⟩, |−⟩ |0⟩
+H⊗I −−−→ |1⟩ |0⟩
+Cnot −−−→ |11⟩
+H⊗H −−−→ |−⟩ |−⟩.
+(c) No. The set contains |0⟩ and |+⟩ with ⟨0|+⟩ = √
+1
+2
+, which is neither 0 nor 1. By the
+necessary condition no cloner exists.
+(d) Yes. The four two-qubit states are mutually orthogonal. A cloner needs four qubits: qubits
+1 and 2 hold the state, qubits 3 and 4 start in |00⟩. Apply Cnot from qubit 1 to qubit 3, which
+copies the standard-basis value; and apply the cloner of part (b) to qubits 2 and 4: H on qubit 2,
+Cnot from qubit 2 to qubit 4, then H on qubits 2 and 4. For example
+|0⟩ |−⟩ |0⟩ |0⟩ 7−→ |0⟩ |−⟩ |0⟩ |−⟩,
+that is, |ψ⟩ |00⟩ 7→ |ψ⟩ |ψ⟩ for each of the four states.
+(e) No. This set contains the set of part (c), so no cloner exists; this is the no-cloning theorem
+itself.
+General principle: a cloner exists for a set precisely when its distinct members are mutually
+orthogonal.
+E9. Start with |00⟩.
+H on qubit 1: √
+1
+2
+(|00⟩ + |10⟩).
+Cnot: √
+1
+2
+(|00⟩ + |11⟩).
+H on qubit 1: √
+1
+2
+
+√
+1
+2
+(|00⟩ + |10⟩) + √
+1
+2
+(|01⟩ − |11⟩)
+
+=
+1
+2
+
+|00⟩ + |10⟩ + |01⟩ − |11⟩
+
+.
+This matches Caution 3. The first qubit is not left unchanged, despite the two Hadamards,
+because Cnot acted on it in between.
+E10. Let |ψ⟩ = a |0⟩ + b |1⟩ and |ϕ⟩ = c |0⟩ + d |1⟩, so
+|ψ⟩ |ϕ⟩ = ac |00⟩ + ad |01⟩ + bc |10⟩ + bd |11⟩.
+Worked Example 3.4 established the action of the swap circuit on the four basis states: |00⟩ → |00⟩,
+|01⟩ → |10⟩, |10⟩ → |01⟩, |11⟩ → |11⟩. The circuit is linear, so
+ac |00⟩ + ad |10⟩ + bc |01⟩ + bd |11⟩ = ca |00⟩ + cb |01⟩ + da |10⟩ + db |11⟩ = |ϕ⟩ |ψ⟩.
+Checking the basis states suffices only because the transformation is linear, and this should be
+stated explicitly.
+E11. |+−⟩ = √
+1
+2
+(|0⟩ + |1⟩) ⊗ √
+1
+2
+(|0⟩ − |1⟩) = 1
+2
+(|00⟩ − |01⟩ + |10⟩ − |11⟩).
+26Quantum Computing Essentials (CS236AT) Unit IV
+Apply Cnot (flip the second qubit when the first is |1⟩): |10⟩ → |11⟩ and |11⟩ → |10⟩, so the
+state becomes
+1
+2
+(|00⟩ − |01⟩ + |11⟩ − |10⟩) = 1
+2
+(|00⟩ − |01⟩ − |10⟩ + |11⟩) = |−⟩ ⊗ |−⟩ = |−−⟩.
+So |+−⟩ 7→ |−−⟩, confirming the table. The other three follow in the same way.
+E12. (a |0⟩ + b |1⟩) ⊗ |0⟩ = a |00⟩ + b |10⟩. Applying Cnot gives a |00⟩ + b |11⟩.
+Why this is not cloning. A true clone would be
+(a |0⟩ + b |1⟩) ⊗ (a |0⟩ + b |1⟩) = a
+2
+|00⟩ + ab |01⟩ + ba |10⟩ + b
+2
+|11⟩,
+which is separable. The circuit’s output a |00⟩ + b |11⟩ is entangled whenever both a and b are
+non-zero (the test gives ab ̸= 0 = a01a10). The two coincide only when a or b is zero, that is,
+exactly on the standard basis states, where cloning is permitted.
+E13. With |Φ
++⟩ = √
+1
+2
+(|00⟩ + |11⟩), acting on the first qubit:
+I: √
+1
+2
+(|00⟩ + |11⟩) = |Φ
++⟩.
+X: |0⟩ → |1⟩, |1⟩ → |0⟩, giving √
+1
+2
+(|10⟩ + |01⟩) = |Ψ+⟩.
+Z: |0⟩ → |0⟩, |1⟩ → − |1⟩, giving √
+1
+2
+(|00⟩ − |11⟩) = |Φ
+−⟩.
+Y = ZX: with the textbook’s Y , |0⟩ → − |1⟩ and |1⟩ → |0⟩, giving
+√
+1
+2
+
+− |10⟩ + |01⟩
+
+= √
+1
+2
+
+|01⟩ − |10⟩
+
+= |Ψ
+−⟩.
+All four Bell states are produced exactly.
+E14. In each case the stabilised vectors are the eigenvectors with eigenvalue 1, together with
+the zero vector, so they form a subspace.
+(a) X. X(a, b)
+T = (b, a)
+T
+, which equals (a, b)
+T
+exactly when a = b. The set is {c |+⟩ : c ∈ C}.
+(b) Y . Y (a, b)
+T = (b, −a)
+T
+. Equality with (a, b)
+T needs b = a and −a = b, so a = b = 0.
+Only the zero vector is stabilised. The reason is that the textbook’s Y satisfies Y
+2 = −I, so its
+eigenvalues are ±i and never 1.
+(c) Z. Z(a, b)
+T = (a, −b)
+T
+, so b = 0. The set is {c |0⟩}.
+(d) X ⊗ X. This exchanges |00⟩ ↔ |11⟩ and |01⟩ ↔ |10⟩, so Pajk |jk⟩ is stabilised exactly
+when a00 = a11 and a01 = a10. The set is the two-dimensional subspace spanned by |Φ
++⟩ and
+|Ψ+⟩. Equivalently it is spanned by |++⟩ and |−−⟩, since X |+⟩ = |+⟩ and X |−⟩ = − |−⟩ give
+(X ⊗ X)|−−⟩ = (−1)2
+|−−⟩.
+(e) Z ⊗ X. Write a general state as |0⟩ |u⟩ + |1⟩ |w⟩ with |u⟩, |w⟩ unnormalised single-qubit
+vectors. Then
+(Z ⊗ X)
+
+|0⟩ |u⟩ + |1⟩ |w⟩
+
+= |0⟩ X |u⟩ − |1⟩ X |w⟩,
+which equals the original exactly when X |u⟩ = |u⟩ and X |w⟩ = − |w⟩, i.e. |u⟩ is a multiple of |+⟩
+and |w⟩ a multiple of |−⟩. The set is spanned by |0⟩ |+⟩ and |1⟩ |−⟩.
+(f ) Cnot. With the same notation, Cnot
+|0⟩ |u⟩+|1⟩ |w⟩
+
+= |0⟩ |u⟩+|1⟩ X |w⟩. This is stabilised
+exactly when X |w⟩ = |w⟩. The set is the three-dimensional subspace spanned by |00⟩, |01⟩ and
+|1⟩ |+⟩.
+E15. iY =
+
+0 i
+−i 0
+
+. Transposing gives
+0 −i
+i 0
+
+and conjugating returns
+0 i
+−i 0
+
+, so iY is
+Hermitian and specifies a measurement (Unit III). (The textbook’s Y itself is not Hermitian; see
+Common error 3.)
+Eigenvectors. With |±i⟩ = √
+1
+2
+(|0⟩ ± i|1⟩),
+iY |i⟩ = √
+1
+2
+
+0 i
+−i 0
+   1
+i
+
+= √
+1
+2
+
+−1
+−i
+
+= − |i⟩, iY |−i⟩ = √
+1
+2
+
+1
+−i
+
+= |−i⟩.
+27Quantum Computing Essentials (CS236AT) Unit IV
+So iY has eigenvalue +1 on |−i⟩ and −1 on |i⟩: it describes measurement in the basis {|i⟩, |−i⟩}.
+Since iY = −σy, this is the same measurement as σy in Unit III with the two eigenvalue labels
+exchanged, and labels carry no physical content.
+E16. The attack. Eve’s Cnot acts from the transmitted qubit (control) to her fresh |0⟩ (target).
+If Alice used the standard basis, the qubit is |0⟩ or |1⟩. Then Cnot gives |00⟩ or |11⟩, Eve
+measures and learns Alice’s bit exactly, and Bob’s qubit is undisturbed. No detection.
+If Alice used the Hadamard basis, say the qubit is |+⟩. Then
+Cnot(|+⟩ ⊗ |0⟩) = √
+1
+2
+(|00⟩ + |11⟩) = |Φ
++⟩.
+Eve measures her qubit and obtains 0 or 1 with probability 1
+2
+, which gives no information about
+Alice’s bit, and Bob’s qubit collapses to |0⟩ or |1⟩. When Bob measures in the Hadamard basis
+(matching Alice) he now gets |+⟩ or |−⟩ with probability 1
+2
+, so he is wrong half the time. The case
+|−⟩ is the same.
+Information gained. Half the qubits are sent in each basis, so Eve learns Alice’s bit on half of
+them and nothing on the rest: on average 1
+2
+bit per qubit. Once the bases are announced she
+knows which of her results are the reliable ones.
+Detection. On the sifted positions the error rate is 1
+2
+· 0 + 1
+2
+·
+1
+2 =
+1
+4
+. Comparing s bits, all agree
+with probability
+3
+4
+ s
+, so Eve is detected with probability
+1 −
+
+3
+4
+ s
+.
+Comparison. These are the same figures as for the direct measure-and-resend attack of Unit I,
+where Eve also learns the bit on the half of the positions where her basis guess is right and causes
+a 25% error rate. The Cnot strategy is no improvement: entangling her qubit with the transmitted
+one disturbs it exactly as measuring does. This is a concrete illustration of no-cloning: gathering
+information about an unknown state disturbs it.
+E17. Apply H to the first qubit, then a Cnot from the first qubit to each of the others. For
+n = 4:
+|0⟩ H
+|0⟩
+|0⟩
+|0⟩
+Verification. After H the state is √
+1
+2
+
+|00 · · · 0⟩ + |10 · · · 0⟩
+
+. Each Cnot flips its target only in the
+second term, where the first qubit is |1⟩. After all n − 1 of them,
+√
+1
+2
+
+|00 · · · 0⟩ + |11 · · · 1⟩
+
+.
+The circuit uses one H and n − 1 Cnot gates. For n = 2 it is the EPR circuit of Worked Example
+3.2. A chain of Cnots from qubit k to qubit k + 1 works equally well, since each control is |1⟩
+exactly in the second term.
+E18. Swap the first two qubits, then the last two:
+|ψ⟩ |ϕ⟩ |η⟩
+swap(1,2) −−−−−−−→ |ϕ⟩ |ψ⟩ |η⟩
+swap(2,3) −−−−−−−→ |ϕ⟩ |η⟩ |ψ⟩.
+Each swap is the three-Cnot circuit of Worked Example 3.4, so the whole circuit uses six Cnot gates:
+|ψ⟩ |ϕ⟩
+|ϕ⟩ |η⟩
+|η⟩ |ψ⟩
+28Quantum Computing Essentials (CS236AT) Unit IV
+By E10 each swap exchanges arbitrary single-qubit states, not only basis states, so the composite
+does too.
+E19. Choice of initial state. Prepare a1a0 in the EPR state |Φ
++⟩ = √
+1
+2
+(|00⟩+|11⟩) (by Worked
+Example 3.2). The circuit flips a1 when b0 = 1 and a0 when b1 = 1.
+Effect on a basis state |b1b0⟩. The register a1a0 becomes
+√
+1
+2
+
+|b0 b1⟩ + |
+¯b0
+¯b1⟩
+
+,
+where ¯b denotes the complement. If b0 = b1 this is |Φ
++⟩ (for 00 and for 11); if b0 ̸= b1 it is |Ψ+⟩
+(for 01 and for 10). So the a-register records only whether the bits are equal.
+Effect on a general state. By linearity, for Pcb1b0
+|b1b0⟩ the output is
+
+c00 |00⟩ + c11 |11⟩
+
+⊗ |Φ
++⟩ +
+
+c01 |01⟩ + c10 |10⟩
+
+⊗ |Ψ
++⟩.
+Measurement. Measure a1 and a0 in the standard basis. |Φ
++⟩ gives 00 or 11, and |Ψ+⟩ gives 01 or
+10, so the outcomes are equal exactly when b1 = b0. This happens with probability |c00|
+2 + |c11|
+2
+,
+and the b-register is left in c00 |00⟩ + c11 |11⟩, renormalised; otherwise it is left in c01 |01⟩ + c10 |10⟩,
+renormalised. Within each case the two possible outcomes (00 or 11, say) occur with probability
+1
+2
+each whatever the b-state, so nothing else about b1, b0 is learned, and the superposition within
+each case survives. This is the bit-equality (parity) measurement of Unit III, Worked Example
+3.3, carried out by a circuit.
+Why the hint matters. If a1a0 started in |00⟩, the circuit would copy b0 into a1 and b1 into a0.
+Reading the a-register would then reveal both bits and destroy any superposition of the b-register.
+E20. General form. For a controlled single-qubit gate U, with the top qubit as control,
+|0⟩ |ψ⟩
+H⊗I
+−−−→ √
+1
+2
+
+|0⟩ |ψ⟩ + |1⟩ |ψ⟩
+  ∧ U
+−−→ √
+1
+2
+
+|0⟩ |ψ⟩ + |1⟩U |ψ⟩
+
+H⊗I
+−−−→ 1
+2
+h
+|0⟩
+
+|ψ⟩ + U |ψ⟩
+
++ |1⟩
+
+|ψ⟩ − U |ψ⟩
+
+i
+.
+Second circuit (U = Z). Write |ψ⟩ = a |0⟩ + b |1⟩. Then |ψ⟩ + Z |ψ⟩ = 2a |0⟩ and |ψ⟩ − Z |ψ⟩ =
+2b |1⟩, so the output is
+a |0⟩ |0⟩ + b |1⟩ |1⟩.
+The top qubit now carries a copy of the standard-basis value of |ψ⟩, exactly as a Cnot with |ψ⟩ as
+control would produce (compare E12).
+First circuit (U = X). Write |ψ⟩ = α |+⟩ + β |−⟩. Since X |+⟩ = |+⟩ and X |−⟩ = − |−⟩, we
+get |ψ⟩ + X |ψ⟩ = 2α |+⟩ and |ψ⟩ − X |ψ⟩ = 2β |−⟩, so the output is
+α |0⟩ |+⟩ + β |1⟩ |−⟩.
+The top qubit now records the Hadamard-basis value of |ψ⟩.
+Comparison. The circuits differ only in the controlled gate, and they record different properties
+of |ψ⟩. If the top qubit is then measured, the second circuit measures |ψ⟩ in the standard basis
+and the first measures it in the Hadamard basis, in each case leaving the bottom qubit in the
+corresponding basis state. The two are related by HXH = Z (E3): the first circuit is the second
+with an H applied to the bottom qubit before and after.
+E21. Circuit. No ancilla is needed. Use Bob’s dense-coding decoder: apply Cnot from the first
+qubit to the second, then H to the first, and measure both. Answer negative if the outcome is
+11, and positive otherwise.
+|ψ⟩ H
+|ϕ⟩
+29Quantum Computing Essentials (CS236AT) Unit IV
+Analysis. Let |ψ⟩ = a |0⟩+b |1⟩ and |ϕ⟩ = c |0⟩+d |1⟩, so the input is ac |00⟩+ad |01⟩+bc |10⟩+
+bd |11⟩. After Cnot it is ac |00⟩ + ad |01⟩ + bc |11⟩ + bd |10⟩. The Hadamard on the first qubit sends
+|0x⟩ 7→ √
+1
+2
+(|0x⟩ + |1x⟩) and |1x⟩ 7→ √
+1
+2
+(|0x⟩ − |1x⟩), so the amplitude of |11⟩ comes from the |01⟩
+and |11⟩ terms only:
+amplitude of |11⟩ = √
+1
+2
+(ad − bc), P(negative) = 1
+2
+|ad − bc|
+2
+.
+(Equivalently, this is the amplitude of |ψ⟩ |ϕ⟩ along |Ψ−⟩, since the decoder sends |Ψ−⟩ to |11⟩.)
+In terms of the overlap. With ⟨ψ|ϕ⟩ = ¯ac + ¯bd,
+|ad − bc|
+2 = |a|
+2
+|d|
+2 + |b|
+2
+|c|
+2 − 2 Re
+ad ¯bc¯
+
+,
+|ac¯ + ¯bd|
+2 = |a|
+2
+|c|
+2 + |b|
+2
+|d|
+2 + 2 Re
+ac b ¯
+¯d
+
+.
+The two cross terms are complex conjugates of each other and so have equal real parts. Adding,
+|ad − bc|
+2 + | ⟨ψ|ϕ⟩ |2 =
+
+|a|
+2 + |b|
+2
+ |c|
+2 + |d|
+2
+
+= 1.
+Therefore
+P(negative) = 1 − | ⟨ψ|ϕ⟩ |2
+2
+, P(positive) = 1 + | ⟨ψ|ϕ⟩ |2
+2
+.
+Checking the requirements. Identical states give | ⟨ψ|ϕ⟩ | = 1, so the answer is positive with
+certainty. Orthogonal states give P(negative) = 1
+2
+. As the states approach each other, | ⟨ψ|ϕ⟩ |
+increases and so does the probability of a positive answer.
+Why 1
+2
+is the best possible for orthogonal states. Any test that answers “positive” with certainty
+on every identical pair must have all of |00⟩, |11⟩ and |+⟩ |+⟩ in its positive subspace, hence also
+|Ψ+⟩, because |+⟩ |+⟩ =
+1
+2
+(|00⟩ + |11⟩) + √
+1
+2
+|Ψ+⟩. The orthogonal pair |0⟩ |1⟩ = √
+1
+2
+(|Ψ+⟩ + |Ψ−⟩)
+then has probability at least | ⟨Ψ+|01⟩ |2 =
+1
+2
+of a positive answer. So a negative answer on
+orthogonal states cannot be guaranteed by any circuit; the test above achieves the largest possible
+probability, 1
+2
+.
+E22. Building block. On two neighbouring qubits k and k + 1, apply ∧ G(θ) with control k
+and target k + 1, then Cnot with control k + 1 and target k. Call this Bk(θ). Its action on the two
+inputs that occur is
+|00⟩ 7→ |00⟩, |10⟩
+∧ G(θ)
+−−−−→ cos θ |10⟩ + sin θ |11⟩
+Cnot −−−→ cos θ |10⟩ + sin θ |01⟩.
+So Bk(θ) leaves the pair alone if it holds no 1, and otherwise moves part of the 1 from qubit k to
+qubit k + 1.
+Circuit. Apply X to qubit 1, then B1(θ1), B2(θ2), . . . , Bn−1(θn−1) in turn, with
+cos θk =
+1
+√
+n − k + 1
+, sin θk =
+r
+n − k
+n − k + 1
+.
+For n = 3 (cos θ1 = √
+1
+3
+, θ2 =
+π
+4
+):
+|0⟩ X
+|0⟩ G(θ1)
+|0⟩ G(θ2)
+30Quantum Computing Essentials (CS236AT) Unit IV
+Verification. Write |ej ⟩ for the basis state with a single 1 in position j. We show that before
+step k the state is
+√
+1
+n
+
+|e1⟩ + · · · + |ek−1⟩
+
++
+q
+n−k+1
+n
+|ek⟩.
+For k = 1 this is |e1⟩, the state after X. Step k acts on qubits k, k + 1. The terms |ej ⟩ with j < k
+hold 00 there and are unchanged. The term |ek⟩ holds 10 and becomes cos θk |ek⟩ + sin θk |ek+1⟩,
+with coefficients
+q
+n−k+1
+n
+· √
+1
+n−k+1 = √
+1
+n
+,
+q
+n−k+1
+n
+·
+q
+n−k
+n−k+1 =
+q
+n−k
+n
+,
+which is the claimed form for k + 1. After step n − 1 the last coefficient is p
+1/n, so the state is
+√
+1
+n
+
+|e1⟩ + · · · + |en⟩
+
+= |Wn⟩.
+The circuit uses one X, n − 1 controlled-G gates and n − 1 Cnot gates. For n = 2 it gives
+√
+1
+2
+(|10⟩ + |01⟩) = |Ψ+⟩.
+E23. Plan. Group the Hardy state by its first qubit:
+√
+1
+12
+
+3 |00⟩ + |01⟩ + |10⟩ + |11⟩
+
+=
+q
+5
+6
+|0⟩ ⊗ √
+1
+10
+
+3 |0⟩ + |1⟩
+
++ √
+1
+6
+|1⟩ ⊗ |+⟩.
+So prepare the first qubit with amplitudes p
+5/6 and 1/
+√
+6, then prepare the second qubit in
+√
+1
+10 (3 |0⟩ + |1⟩) or in |+⟩ according to the first.
+A property of G. Multiplying the two matrices and using the angle-addition formulas for sine
+and cosine gives
+G(α) G(β) = G(α + β).
+Circuit. Choose θ1 with cos θ1 =
+p
+5/6, sin θ1 = 1/
+√
+6, and θ2 with cos θ2 = 3/
+√
+10, sin θ2 =
+1/
+√
+10. Apply G(θ1) to qubit 1 and G(θ2) to qubit 2, then ∧ G(
+π
+4 − θ2) with qubit 1 as control.
+|0⟩ G(θ1)
+|0⟩ G(θ2) G(
+π
+4 − θ2)
+Verification. After the first two gates the state is p
+5/6 |0⟩ + √
+1
+6
+|1⟩
+
+⊗ √
+1
+10 (3 |0⟩ + |1⟩). The
+controlled gate acts only on the |1⟩ term, where it gives G(
+π
+4 − θ2)G(θ2)|0⟩ = G(
+π
+4
+)|0⟩ = |+⟩. The
+final state is
+q
+5
+6
+· √
+1
+10
+
+3 |00⟩ + |01⟩
+
++ √
+1
+6
+· √
+1
+2
+
+|10⟩ + |11⟩
+
+= √
+1
+12
+
+3 |00⟩ + |01⟩ + |10⟩ + |11⟩
+
+,
+since p
+5/6/
+√
+10 = 1/
+√
+12 and 1/(
+√
+6
+√
+2) = 1/
+√
+12.
+Remarks. The angles are tan θ1 = 1/
+√
+5, tan θ2 =
+1
+3
+and tan( π
+4 − θ2) = 1
+2
+. A two-qubit gate
+is unavoidable here: the Hardy state is entangled, since a00a11 =
+3
+12 ̸=
+1
+12 = a01a10, and product
+gates cannot create entanglement (Section 3).
+31Quantum Computing Essentials (CS236AT) Unit IV
+9 Summary of Unit IV
+Unitary transformations
+ Allowed transformations are exactly the unitary ones: U
+†U = I, i.e. U
+† = U
+−1
+.
+ Test: columns (or rows) orthonormal.
+ Products and tensor products of unitaries are unitary; linear combinations are not.
+ Every quantum transformation is reversible. Measurement is not a transformation.
+ Hermitian operators specify measurements; unitary operators act on states.
+No-cloning
+ No unitary sends |a⟩ |0⟩ to |a⟩ |a⟩ for all |a⟩. Linearity alone suffices to prove it.
+ Known states may be copied; sets of mutually orthogonal states may be cloned; unknown
+states may not.
+ This is what secures BB84 and Ekert 91.
+Gates
+ Pauli: I, X (negation), Y = ZX, Z (relative phase). Textbook’s Y =
+
+0 1
+−1 0
+; elsewhere
+σy = −iY .
+ Hadamard: |0⟩ → |+⟩, |1⟩ → |−⟩; HH = I; creates equal superpositions.
+ Cnot = |0⟩ ⟨0| ⊗ I + |1⟩ ⟨1| ⊗ X; its own inverse; not a tensor product; changes entangle￾ment.
+ Singly controlled gates: ∧ Q = |0⟩ ⟨0| ⊗ I + |1⟩ ⟨1| ⊗ Q.
+ H then Cnot on |00⟩ makes an EPR pair. Three Cnots make a swap.
+ Controlled phase shift: a global phase becomes a relative phase when made conditional.
+ Three cautions: specifications are about vectors not states; control/target are basis￾dependent; circuits cannot be read line by line.
+Dense coding and teleportation
+ Dense coding: 2 classical bits via 1 transmitted qubit plus a shared EPR pair. Alice
+applies a Pauli gate; Bob applies Cnot then H then measures.
+ Teleportation: 1 qubit state via 2 classical bits plus a shared EPR pair. Alice applies
+Cnot then H then measures; Bob applies I, X, Z or Y .
+ The two are inverses: each one’s encoder is the other’s decoder.
+Looking ahead
+Unit V asks how ordinary computation fits inside this framework. The obstacle is reversibility:
+classical gates such as and destroy information, while every quantum gate must be undoable.
+The resolution, due to Bennett, Fredkin and Toffoli and older than quantum computing itself,
+is that any classical circuit can be made reversible at little cost. The key gate is the Toffoli gate,
+a controlled-controlled-not: it flips a target qubit when two control qubits are both |1⟩, extending
+the singly controlled gates of this unit. Unit V builds arithmetic circuits on this foundation, and
+then turns to the practical question of what today’s noisy hardware can actually run.
+32Quantum Computing Essentials (CS236AT) Unit IV
+Reference. These notes follow E. Rieffel and W. Polak, Quantum Computing: A Gentle Introduction,
+MIT Press, 2011, Chapter 5, Sections 5.1 to 5.3. Exercises 5.1–5.3, 5.5, 5.7–5.13 and 5.15–5.17 of that
+chapter are included in Section 7, marked with their textbook numbers.
+33
