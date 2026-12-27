@@ -1,0 +1,26 @@
+{
+  "code": "QCE",
+  "order": 4,
+  "title": "QCE Exam Notes",
+  "course": "Quantum Computing Essentials",
+  "course_code": "CS236AT",
+  "status": "Units 1–5 in one guide",
+  "accent": "#4C3F91",
+  "search_hint": "e.g. Bloch sphere, Bell states, teleportation",
+  "units": [
+    {
+      "n": "1–5",
+      "source": "QCE Exam Notes.html",
+      "title": "Complete exam notes and solved CIE papers",
+      "topics": "Qubits, multi-qubit systems, measurement, quantum gates, teleportation, reversible circuits and quantum hardware",
+      "updated": "2026-12-27"
+    }
+  ],
+  "changelog": [
+    {
+      "date": "2026-12-27",
+      "units": [],
+      "text": "Units 1–5 and solved questions from CIE 1, 2 and 3"
+    }
+  ]
+}

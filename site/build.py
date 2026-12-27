@@ -553,7 +553,7 @@ def status(s):
         return "Notes in progress"
     if planned and n < planned:
         return f"{n} of {planned} units ready"
-    return f"{n} unit{'s' if n != 1 else ''}"
+    return s.get("status", f"{n} unit{'s' if n != 1 else ''}")
 
 
 CHANGE_MAX = 60
