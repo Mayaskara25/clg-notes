@@ -32,8 +32,8 @@ th{text-transform:none;font-size:13px;letter-spacing:0}
 <script>(function(){var m=false;try{m=matchMedia('(prefers-color-scheme: dark)').matches}catch(e){}
 document.documentElement.setAttribute('data-theme',m?'dark':'light')})();</script></head>
 <body><button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle light and dark mode"><span class="ico" id="themeIco">🌙</span><span id="themeLbl">Dark</span></button>
-<div class="shell"><nav class="sidebar"><div class="brand"><span class="eyebrow">CS236AT · Semester III</span><span class="title">Quantum Computing Essentials</span><span class="sub">Unit 4 · Quantum State Transformations</span></div>
-<a class="navlink top-of-part" href="#index"><span class="dot"></span>Index</a><a class="navlink top-of-part" href="#syllabus"><span class="dot"></span>Syllabus map</a><div class="navgroup"><div class="part-label">Topics</div>
+<div class="shell"><nav class="sidebar"><div class="brand"><span class="eyebrow">CS236AT · Unit 4</span><span class="title">Quantum State Transformations</span></div>
+<a class="navlink top-of-part" href="#index"><span class="dot"></span>Contents</a><div class="navgroup"><div class="part-label">Topics</div>
 <a class="navlink" href="#u4-unitary"><span class="dot"></span>4.1 Unitary transformations</a>
 <a class="navlink" href="#u4-noclone"><span class="dot"></span>4.2 The no-cloning principle</a>
 <a class="navlink" href="#u4-gates"><span class="dot"></span>4.3 Single-qubit gates</a>
@@ -44,10 +44,11 @@ document.documentElement.setAttribute('data-theme',m?'dark':'light')})();</scrip
 <a class="navlink" href="#u4-solved"><span class="dot"></span>4.7 Unit IV solved numericals</a>
 <a class="navlink" href="#u4-ex"><span class="dot"></span>4.8 Unit IV notes exercises</a>
 <a class="navlink" href="#u4-sets"><span class="dot"></span>4.9 Unit IV set questions</a>
-</div><div class="navgroup"><div class="part-label">Revision</div>
+</div><div class="navgroup"><div class="part-label">Practice</div>
 <a class="navlink" href="#revise"><span class="dot"></span>Quick revision</a>
-<a class="navlink" href="#qbank"><span class="dot"></span>Question bank</a>
+<a class="navlink" href="#qbank"><span class="dot"></span>Past questions</a>
 <a class="navlink" href="#nindex"><span class="dot"></span>Index of class-notes questions</a>
+<a class="navlink" href="#syllabus"><span class="dot"></span>Syllabus and sources</a>
 </div></nav>
 <div class="main"><section class="cover section" id="index">
 <div class="kicker">Quantum Computing Essentials · CS236AT · Unit 4</div><h1>Quantum State Transformations</h1>
@@ -64,27 +65,12 @@ document.documentElement.setAttribute('data-theme',m?'dark':'light')})();</scrip
 <a class="index-card" style="--card-color:var(--plum)" href="#u4-solved"><span class="num">4.7</span><h3>Unit IV solved numericals</h3><p>Gate identities, circuits and protocol calculations.</p></a>
 <a class="index-card" style="--card-color:var(--plum)" href="#u4-ex"><span class="num">4.8</span><h3>Unit IV notes exercises</h3><p>The remaining exercises E2 to E23 from the class notes, on gates, cloning and circuit design.</p></a>
 <a class="index-card" style="--card-color:var(--plum)" href="#u4-sets"><span class="num">4.9</span><h3>Unit IV set questions</h3><p>The parts of Sets A to D in the class notes that are not already solved above.</p></a>
-</div><div class="part-divider">Revision</div><div class="index-grid">
+</div><div class="part-divider">Practice</div><div class="index-grid">
 <a class="index-card" style="--card-color:var(--ink)" href="#revise"><span class="num">R.1</span><h3>Quick revision</h3><p>Formula sheet, one-line answers and exam planning for the last evening.</p></a>
-<a class="index-card" style="--card-color:var(--ink)" href="#qbank"><span class="num">R.2</span><h3>Question bank</h3><p>CIE questions for this unit and links to their answers.</p></a>
+<a class="index-card" style="--card-color:var(--ink)" href="#qbank"><span class="num">R.2</span><h3>Past questions</h3><p>CIE questions for this unit and links to their answers.</p></a>
 <a class="index-card" style="--card-color:var(--ink)" href="#nindex"><span class="num">R.3</span><h3>Index of class-notes questions</h3><p>Every exercise and set question in the class notes, with a link to its answer.</p></a>
+<a class="index-card" style="--card-color:var(--ink)" href="#syllabus"><span class="num">R.4</span><h3>Syllabus and sources</h3><p>Where each syllabus topic is, and what the guide was built from.</p></a>
 </div></section>
-<section class="page section" id="syllabus" style="--accent:var(--ink);--accent-soft:var(--line-soft);">
-<div class="section-head"><span class="tag">MAP</span><h1>Syllabus map</h1></div>
-<p class="section-sub">Where to find the Unit IV syllabus topics in this guide.</p>
-<div class="tw"><table><tr><th>Unit</th><th>Syllabus topic</th><th>Section</th></tr>
-<tr><td rowspan="6"><strong>IV</strong> (9 h)<br>Quantum state transformations</td><td>Unitary transformations</td><td><a href="#u4-unitary">4.1</a></td></tr>
-<tr><td>No-cloning principle</td><td><a href="#u4-noclone">4.2</a></td></tr>
-<tr><td>Simple gates; Pauli and Hadamard transformations</td><td><a href="#u4-gates">4.3</a></td></tr>
-<tr><td>Multiple-qubit transformations; CNOT and other singly controlled gates</td><td><a href="#u4-multi">4.4</a></td></tr>
-<tr><td>Applications of simple gates; Dense coding</td><td><a href="#u4-dense">4.5</a></td></tr>
-<tr><td>Quantum teleportation</td><td><a href="#u4-tele">4.6</a></td></tr>
-</table></div>
-<div class="callout clarify"><span class="label">How the sources combine, and where this guide fills gaps</span>
-<ul><li>The class notes are the main source for all five units. The slides add material to Units I, III and IV. No slides were supplied for Units II and V.</li>
-<li>Errors found in the notes and slides are corrected in purple boxes next to the topic.</li>
-<li>Questions marked "Extra practice" were written for this guide. Those marked "Notes" come from your class notes. The <a href="#nindex">exercise index</a> links to the solutions for this unit. The marks on "Notes" questions are suggested, because the class notes do not give any.</li></ul></div>
-<a class="backtotop" href="#index">↑ Back to index</a></section>
 <section class="page section" id="u4-unitary" style="--accent:var(--plum);--accent-soft:var(--plum-soft);">
 <div class="section-head"><span class="tag">4.1</span><h1>Unitary transformations</h1></div>
 <p class="section-sub">What a quantum state is allowed to do between measurements, and how to test a matrix. Covers CIE-3 Q1b. <cite class="src" data-src="N4" data-p="4-5"></cite> <cite class="src" data-src="D4" data-p="3-6"></cite></p>
@@ -123,7 +109,7 @@ A<sup>†</sup>A = <span class="fr"><span>1</span><span>2</span></span><span cla
 <div class="formula-block">B<sup>†</sup>B = <span class="mx" style="grid-template-columns:repeat(2,auto)"><span>1</span><span>0</span><span>1</span><span>1</span></span><span class="mx" style="grid-template-columns:repeat(2,auto)"><span>1</span><span>1</span><span>0</span><span>1</span></span> = <span class="mx" style="grid-template-columns:repeat(2,auto)"><span>1</span><span>1</span><span>1</span><span>2</span></span> ≠ I</div>
 <p>B is <strong>not unitary</strong>, so it cannot represent a quantum transformation. Its second column has length √2. For example, B<span class="kt">|1⟩</span> = <span class="kt">|0⟩</span> + <span class="kt">|1⟩</span>, which is not a unit vector. B does have an ordinary matrix inverse, <span class="mx" style="grid-template-columns:repeat(2,auto)"><span>1</span><span>−1</span><span>0</span><span>1</span></span>. Being invertible is not enough.</p>
 </div></div>
-<a class="backtotop" href="#index">↑ Back to index</a></section>
+<a class="backtotop" href="#index">↑ Back to contents</a></section>
 <section class="page section" id="u4-noclone" style="--accent:var(--plum);--accent-soft:var(--plum-soft);">
 <div class="section-head"><span class="tag">4.2</span><h1>The no-cloning principle</h1></div>
 <p class="section-sub">Statement, proof, and what it does and does not forbid. Covers CIE-3 Q1a. <cite class="src" data-src="N4" data-p="6-7"></cite> <cite class="src" data-src="D4" data-p="7-8"></cite></p>
@@ -158,7 +144,7 @@ By cloning:     U(|c⟩|0⟩) = |c⟩|c⟩ = <span class="fr"><span>1</span><spa
 </table></div>
 <p>CNOT applied to (a<span class="kt">|0⟩</span> + b<span class="kt">|1⟩</span>)<span class="kt">|0⟩</span> gives a<span class="kt">|00⟩</span> + b<span class="kt">|11⟩</span>. This is an entangled state, not two copies.</p>
 <p><strong>Why it matters.</strong> It secures BB84 and E91, it prevents faster-than-light signalling with entangled pairs, and it means quantum error correction cannot simply make backup copies.</p>
-<a class="backtotop" href="#index">↑ Back to index</a></section>
+<a class="backtotop" href="#index">↑ Back to contents</a></section>
 <section class="page section" id="u4-gates" style="--accent:var(--plum);--accent-soft:var(--plum-soft);">
 <div class="section-head"><span class="tag">4.3</span><h1>Single-qubit gates</h1></div>
 <p class="section-sub">The Pauli gates, Hadamard and phase gates. Covers CIE-3 Q2a. <cite class="src" data-src="N4" data-p="8-9"></cite> <cite class="src" data-src="D4" data-p="9-17"></cite></p>
@@ -198,7 +184,7 @@ Z|−⟩ = HXH|−⟩ = HX|1⟩ = H|0⟩ = |+⟩</div>
 <text x="254.6" y="41.0" text-anchor="middle" font-size="22" font-family="JetBrains Mono, monospace" fill="#1C1E21">=</text>
 <rect x="294.6" y="18" width="32.0" height="32" rx="4" fill="#F6E9F0" stroke="#93316B" stroke-width="1.5"/><text x="310.6" y="39.0" text-anchor="middle" font-size="14" font-family="JetBrains Mono, monospace" fill="#93316B">Z</text>
 </svg><div class="cap">Fig 15. The identity HXH = Z as circuits.</div></div>
-<a class="backtotop" href="#index">↑ Back to index</a></section>
+<a class="backtotop" href="#index">↑ Back to contents</a></section>
 <section class="page section" id="u4-multi" style="--accent:var(--plum);--accent-soft:var(--plum-soft);">
 <div class="section-head"><span class="tag">4.4</span><h1>Multi-qubit transformations</h1></div>
 <p class="section-sub">Tensor products of gates, CNOT and controlled gates, and circuit design. Covers CIE-3 Q2b and Q3b. <cite class="src" data-src="N4" data-p="9-12"></cite> <cite class="src" data-src="D4" data-p="18-27"></cite></p>
@@ -323,7 +309,7 @@ Z|−⟩ = HXH|−⟩ = HX|1⟩ = H|0⟩ = |+⟩</div>
 </table></div>
 <p><strong>General rule:</strong> starting from |x y⟩, H on qubit 1 then CNOT gives <span class="kt">|00⟩</span> → Φ<sup>+</sup>, <span class="kt">|01⟩</span> → Ψ<sup>+</sup>, <span class="kt">|10⟩</span> → Φ<sup>−</sup>, <span class="kt">|11⟩</span> → Ψ<sup>−</sup>. So prepare <span class="kt">|11⟩</span> with two X gates and use the Bell circuit.</p>
 </div>
-<a class="backtotop" href="#index">↑ Back to index</a></section>
+<a class="backtotop" href="#index">↑ Back to contents</a></section>
 <section class="page section" id="u4-dense" style="--accent:var(--plum);--accent-soft:var(--plum-soft);">
 <div class="section-head"><span class="tag">4.5</span><h1>Dense coding</h1></div>
 <p class="section-sub">Sending two classical bits with one qubit. Covers CIE-3 Q3a. <cite class="src" data-src="N4" data-p="13-14"></cite> <cite class="src" data-src="D4" data-p="28-30"></cite></p>
@@ -384,7 +370,7 @@ Bob: H on qubit 1      |1⟩|0⟩ = |10⟩   <span class="cm">H|−⟩ = |1⟩</
 <div class="callout key"><span class="label">Does this break the one-bit limit?</span>
 <p>No. Two qubits are used in total: one was delivered in advance and one was sent later. Neither carries the message alone. If Eve intercepts Alice's qubit, it gives 0 or 1 with probability ½ whatever Alice encoded.</p>
 </div>
-<a class="backtotop" href="#index">↑ Back to index</a></section>
+<a class="backtotop" href="#index">↑ Back to contents</a></section>
 <section class="page section" id="u4-tele" style="--accent:var(--plum);--accent-soft:var(--plum-soft);">
 <div class="section-head"><span class="tag">4.6</span><h1>Quantum teleportation</h1></div>
 <p class="section-sub">Moving an unknown state with a shared pair and two classical bits. Covers CIE-3 Q4a. <cite class="src" data-src="N4" data-p="14-16"></cite> <cite class="src" data-src="D4" data-p="31-34"></cite></p>
@@ -460,7 +446,7 @@ Bob: H on qubit 1      |1⟩|0⟩ = |10⟩   <span class="cm">H|−⟩ = |1⟩</
 <div class="callout clarify"><span class="label">XZ in the slides, ZX in the notes</span>
 <p>For outcome 11 (and for bits 11 in dense coding) the slides use XZ and the class notes use Y = ZX. These satisfy XZ = −ZX. The difference is a global phase of −1, so both are correct.</p>
 </div>
-<a class="backtotop" href="#index">↑ Back to index</a></section>
+<a class="backtotop" href="#index">↑ Back to contents</a></section>
 <section class="page section" id="u4-solved" style="--accent:var(--plum);--accent-soft:var(--plum-soft);">
 <div class="section-head"><span class="tag">4.7</span><h1>Unit IV solved numericals</h1></div>
 <p class="section-sub">Gate identities, circuits and protocol calculations. <cite class="src" data-src="N4" data-p="17-22"></cite> <cite class="src" data-src="D4" data-p="35-36"></cite></p>
@@ -576,7 +562,7 @@ Apply Z:     0.6|0⟩ + 0.8|1⟩ = |φ⟩   <span class="cm">changes the sign of
 <div class="ans-label">Not of the form U ⊗ V</div>
 <p>Suppose CNOT = U ⊗ V. Then CNOT(<span class="kt">|+⟩</span><span class="kt">|0⟩</span>) = U<span class="kt">|+⟩</span> ⊗ V<span class="kt">|0⟩</span>, which is a product. But we have just shown that it is <span class="kt">|Φ<sup>+</sup>⟩</span>, which is entangled. This is a contradiction, so no such U and V exist. ∎</p>
 </div>
-<a class="backtotop" href="#index">↑ Back to index</a></section>
+<a class="backtotop" href="#index">↑ Back to contents</a></section>
 <section class="page section" id="u4-ex" style="--accent:var(--plum);--accent-soft:var(--plum-soft);">
 <div class="section-head"><span class="tag">4.8</span><h1>Unit IV notes exercises</h1></div>
 <p class="section-sub">The remaining exercises E2 to E23 from the class notes, on gates, cloning and circuit design. <cite class="src" data-src="N4" data-p="24-32"></cite></p>
@@ -941,7 +927,7 @@ B₂:      <span class="fr"><span>1</span><span>√<span class="rt">3</span></sp
       = <span class="fr"><span>1</span><span>√12</span></span>(3|00⟩ + |01⟩ + |10⟩ + |11⟩)</div>
 <p><strong>Remark.</strong> A two-qubit gate cannot be avoided. The state is entangled, since ad − bc = 3/12 − 1/12 = 1/6 ≠ 0, and single-qubit gates cannot create entanglement.</p>
 </div>
-<a class="backtotop" href="#index">↑ Back to index</a></section>
+<a class="backtotop" href="#index">↑ Back to contents</a></section>
 <section class="page section" id="u4-sets" style="--accent:var(--plum);--accent-soft:var(--plum-soft);">
 <div class="section-head"><span class="tag">4.9</span><h1>Unit IV set questions</h1></div>
 <p class="section-sub">The parts of Sets A to D in the class notes that are not already solved above. <cite class="src" data-src="N4" data-p="17-22"></cite></p>
@@ -1046,7 +1032,7 @@ CNOT|−+⟩ = |−+⟩       CNOT|−−⟩ = |+−⟩</div>
 <p>For θ = π this turns <span class="kt">|Φ<sup>+</sup>⟩</span> into <span class="kt">|Φ<sup>−</sup>⟩</span>. These are orthogonal, so a measurement can tell them apart with certainty.</p>
 <p><strong>Another way to see it.</strong> The controlled gate is diag(1, 1, e<sup>iθ</sup>, e<sup>iθ</sup>), which equals <span class="mx" style="grid-template-columns:repeat(2,auto)"><span>1</span><span>0</span><span>0</span><span>e<sup>iθ</sup></span></span> acting on the <em>control</em> qubit. For θ = π this is Z on the control, which turns <span class="kt">|+⟩</span> into <span class="kt">|−⟩</span>.</p>
 </div>
-<a class="backtotop" href="#index">↑ Back to index</a></section>
+<a class="backtotop" href="#index">↑ Back to contents</a></section>
 <section class="page section" id="revise" style="--accent:var(--ink);--accent-soft:var(--line-soft);">
 <div class="section-head"><span class="tag">R.1</span><h1>Quick revision</h1></div>
 <p class="section-sub">Formula sheet, one-line answers and exam planning for the last evening.</p>
@@ -1104,20 +1090,20 @@ Dense coding and teleportation:  00 → I    01 → X    10 → Z    11 → Y = 
 <li>Saying teleportation is instant or copies the state.</li>
 <li>Saying Bell's theorem rules out <em>all</em> hidden variables. It rules out local ones.</li>
 </ul>
-<a class="backtotop" href="#index">↑ Back to index</a></section>
+<a class="backtotop" href="#index">↑ Back to contents</a></section>
 <section class="page section" id="qbank" style="--accent:var(--ink);--accent-soft:var(--line-soft);">
-<div class="section-head"><span class="tag">R.2</span><h1>Question bank</h1></div>
+<div class="section-head"><span class="tag">R.2</span><h1>Past questions</h1></div>
 <p class="section-sub">CIE questions for this unit, with links to the worked answers.</p>
 <h2>CIE-3 (16 December 2026)</h2>
-<div class="tw"><table><tr><th>No. and marks</th><th>Question</th><th>Answer</th></tr>
-<tr><td>1.a (6)</td><td>State and prove the no-cloning principle.</td><td><a href="#cie-3-q1a">Solved in 4.2</a></td></tr>
-<tr><td>1.b (4)</td><td>Define a unitary transformation. Determine which of the following can represent a quantum state transformation, and write the inverse of each one that can: A = (1/√2)[[1,i],[i,1]] and B = [[1,1],[0,1]].</td><td><a href="#cie-3-q1b">Solved in 4.1</a></td></tr>
-<tr><td>2.a (6)</td><td>Show that HXH = Z, and hence explain why Z acts as a NOT gate on the Hadamard basis {<span class="kt">|+⟩</span>, <span class="kt">|−⟩</span>}.</td><td><a href="#cie-3-q2a">Solved in 4.3</a></td></tr>
-<tr><td>2.b (4)</td><td>Explain how a multiple-qubit transformation is obtained from single-qubit transformations, and why a transformation of the form U ⊗ V cannot change the entanglement of a two-qubit state. Compute (H ⊗ H)<span class="kt">|01⟩</span> and express the result in the standard basis.</td><td><a href="#cie-3-q2b">Solved in 4.4</a></td></tr>
-<tr><td>3.a (6)</td><td>Alice and Bob share the EPR pair <span class="kt">|Φ⁺⟩</span>. Explain how, in dense coding, Alice conveys two classical bits to Bob by sending only her qubit. If Alice applies Z to her qubit, show that Bob's decoding (CNOT, then H on the first qubit) yields <span class="kt">|10⟩</span>.</td><td><a href="#cie-3-q3a">Solved in 4.5</a></td></tr>
-<tr><td>3.b (4)</td><td>Design a circuit using only X, H and CNOT gates that transforms <span class="kt">|00⟩</span> into the Bell state <span class="kt">|Ψ⁻⟩</span> = (<span class="kt">|01⟩</span> − <span class="kt">|10⟩</span>)/√2, giving the state after each gate.</td><td><a href="#cie-3-q3b">Solved in 4.4</a></td></tr>
-<tr><td>4.a (6)</td><td>With the help of a circuit diagram, explain the quantum teleportation protocol by which Alice transfers an unknown state <span class="kt">|φ⟩</span> = a<span class="kt">|0⟩</span> + b<span class="kt">|1⟩</span> to Bob, using a shared EPR pair and two classical bits. Show that for each of Alice's four measurement outcomes, Bob recovers <span class="kt">|φ⟩</span> by applying a suitable Pauli transformation.</td><td><a href="#cie-3-q4a">Solved in 4.6</a></td></tr></table></div>
-<a class="backtotop" href="#index">↑ Back to index</a></section>
+<div class="tw"><table><tr><th>Paper</th><th>Question</th><th>Answer</th></tr>
+<tr><td>CIE-III 2026–27 Q1a, 6 marks</td><td>State and prove the no-cloning principle.</td><td><a href="#cie-3-q1a">Solved in 4.2</a></td></tr>
+<tr><td>CIE-III 2026–27 Q1b, 4 marks</td><td>Define a unitary transformation. Determine which of the following can represent a quantum state transformation, and write the inverse of each one that can: A = (1/√2)[[1,i],[i,1]] and B = [[1,1],[0,1]].</td><td><a href="#cie-3-q1b">Solved in 4.1</a></td></tr>
+<tr><td>CIE-III 2026–27 Q2a, 6 marks</td><td>Show that HXH = Z, and hence explain why Z acts as a NOT gate on the Hadamard basis {<span class="kt">|+⟩</span>, <span class="kt">|−⟩</span>}.</td><td><a href="#cie-3-q2a">Solved in 4.3</a></td></tr>
+<tr><td>CIE-III 2026–27 Q2b, 4 marks</td><td>Explain how a multiple-qubit transformation is obtained from single-qubit transformations, and why a transformation of the form U ⊗ V cannot change the entanglement of a two-qubit state. Compute (H ⊗ H)<span class="kt">|01⟩</span> and express the result in the standard basis.</td><td><a href="#cie-3-q2b">Solved in 4.4</a></td></tr>
+<tr><td>CIE-III 2026–27 Q3a, 6 marks</td><td>Alice and Bob share the EPR pair <span class="kt">|Φ⁺⟩</span>. Explain how, in dense coding, Alice conveys two classical bits to Bob by sending only her qubit. If Alice applies Z to her qubit, show that Bob's decoding (CNOT, then H on the first qubit) yields <span class="kt">|10⟩</span>.</td><td><a href="#cie-3-q3a">Solved in 4.5</a></td></tr>
+<tr><td>CIE-III 2026–27 Q3b, 4 marks</td><td>Design a circuit using only X, H and CNOT gates that transforms <span class="kt">|00⟩</span> into the Bell state <span class="kt">|Ψ⁻⟩</span> = (<span class="kt">|01⟩</span> − <span class="kt">|10⟩</span>)/√2, giving the state after each gate.</td><td><a href="#cie-3-q3b">Solved in 4.4</a></td></tr>
+<tr><td>CIE-III 2026–27 Q4a, 6 marks</td><td>With the help of a circuit diagram, explain the quantum teleportation protocol by which Alice transfers an unknown state <span class="kt">|φ⟩</span> = a<span class="kt">|0⟩</span> + b<span class="kt">|1⟩</span> to Bob, using a shared EPR pair and two classical bits. Show that for each of Alice's four measurement outcomes, Bob recovers <span class="kt">|φ⟩</span> by applying a suitable Pauli transformation.</td><td><a href="#cie-3-q4a">Solved in 4.6</a></td></tr></table></div>
+<a class="backtotop" href="#index">↑ Back to contents</a></section>
 <section class="page section" id="nindex" style="--accent:var(--ink);--accent-soft:var(--line-soft);">
 <div class="section-head"><span class="tag">R.3</span><h1>Index of class-notes questions</h1></div>
 <p class="section-sub">Every exercise and set question in the class notes, with a link to its answer.</p>
@@ -1162,7 +1148,23 @@ Dense coding and teleportation:  00 → I    01 → X    10 → Z    11 → Y = 
 <tr><td>Set D(b)</td><td>Explain why teleportation does not violate the no-cloning principle and does not permit faster-than-light communication.</td><td><a href="#u4-notes-set-d-b">Solved here</a></td></tr>
 <tr><td>Set D(c)</td><td>Why is a controlled phase shift non-trivial, although a global phase shift has no physical effect?</td><td><a href="#u4-notes-set-d-c">Solved here</a></td></tr>
 </table></div>
-<a class="backtotop" href="#index">↑ Back to index</a></section></div></div>
+<a class="backtotop" href="#index">↑ Back to contents</a></section>
+<section class="page section" id="syllabus" style="--accent:var(--ink);--accent-soft:var(--line-soft);">
+<div class="section-head"><span class="tag">MAP</span><h1>Syllabus and sources</h1></div>
+<p class="section-sub">Where to find the Unit IV syllabus topics in this guide.</p>
+<div class="tw"><table><tr><th>Unit</th><th>Syllabus topic</th><th>Section</th></tr>
+<tr><td rowspan="6"><strong>IV</strong> (9 h)<br>Quantum state transformations</td><td>Unitary transformations</td><td><a href="#u4-unitary">4.1</a></td></tr>
+<tr><td>No-cloning principle</td><td><a href="#u4-noclone">4.2</a></td></tr>
+<tr><td>Simple gates; Pauli and Hadamard transformations</td><td><a href="#u4-gates">4.3</a></td></tr>
+<tr><td>Multiple-qubit transformations; CNOT and other singly controlled gates</td><td><a href="#u4-multi">4.4</a></td></tr>
+<tr><td>Applications of simple gates; Dense coding</td><td><a href="#u4-dense">4.5</a></td></tr>
+<tr><td>Quantum teleportation</td><td><a href="#u4-tele">4.6</a></td></tr>
+</table></div>
+<div class="callout clarify"><span class="label">How the sources combine, and where this guide fills gaps</span>
+<ul><li>The class notes are the main source for all five units. The slides add material to Units I, III and IV. No slides were supplied for Units II and V.</li>
+<li>Errors found in the notes and slides are corrected in purple boxes next to the topic.</li>
+<li>Questions marked "Extra practice" were written for this guide. Those marked "Notes" come from your class notes. The <a href="#nindex">exercise index</a> links to the solutions for this unit. The marks on "Notes" questions are suggested, because the class notes do not give any.</li></ul></div>
+<a class="backtotop" href="#index">↑ Back to contents</a></section></div></div>
 <script>
 const sections=document.querySelectorAll('.section[id]'),navLinks=document.querySelectorAll('.navlink');
 const setActive=()=>{let cur='';const y=window.scrollY+140;sections.forEach(s=>{if(s.offsetTop<=y)cur=s.id});

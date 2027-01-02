@@ -32,8 +32,8 @@ th{text-transform:none;font-size:13px;letter-spacing:0}
 <script>(function(){var m=false;try{m=matchMedia('(prefers-color-scheme: dark)').matches}catch(e){}
 document.documentElement.setAttribute('data-theme',m?'dark':'light')})();</script></head>
 <body><button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle light and dark mode"><span class="ico" id="themeIco">🌙</span><span id="themeLbl">Dark</span></button>
-<div class="shell"><nav class="sidebar"><div class="brand"><span class="eyebrow">CS236AT · Semester III</span><span class="title">Quantum Computing Essentials</span><span class="sub">Unit 2 · Multiple-Qubit Systems</span></div>
-<a class="navlink top-of-part" href="#index"><span class="dot"></span>Index</a><a class="navlink top-of-part" href="#syllabus"><span class="dot"></span>Syllabus map</a><div class="navgroup"><div class="part-label">Topics</div>
+<div class="shell"><nav class="sidebar"><div class="brand"><span class="eyebrow">CS236AT · Unit 2</span><span class="title">Multiple-Qubit Systems</span></div>
+<a class="navlink top-of-part" href="#index"><span class="dot"></span>Contents</a><div class="navgroup"><div class="part-label">Topics</div>
 <a class="navlink" href="#u2-spaces"><span class="dot"></span>2.1 Direct sum and tensor product</a>
 <a class="navlink" href="#u2-nqubit"><span class="dot"></span>2.2 State space of an n-qubit system</a>
 <a class="navlink" href="#u2-bell"><span class="dot"></span>2.3 The Bell basis</a>
@@ -43,10 +43,11 @@ document.documentElement.setAttribute('data-theme',m?'dark':'light')})();</scrip
 </div><div class="navgroup"><div class="part-label">Worked questions</div>
 <a class="navlink" href="#u2-solved"><span class="dot"></span>2.7 Unit II solved numericals</a>
 <a class="navlink" href="#u2-ex"><span class="dot"></span>2.8 Unit II notes exercises</a>
-</div><div class="navgroup"><div class="part-label">Revision</div>
+</div><div class="navgroup"><div class="part-label">Practice</div>
 <a class="navlink" href="#revise"><span class="dot"></span>Quick revision</a>
-<a class="navlink" href="#qbank"><span class="dot"></span>Question bank</a>
+<a class="navlink" href="#qbank"><span class="dot"></span>Past questions</a>
 <a class="navlink" href="#nindex"><span class="dot"></span>Index of class-notes questions</a>
+<a class="navlink" href="#syllabus"><span class="dot"></span>Syllabus and sources</a>
 </div></nav>
 <div class="main"><section class="cover section" id="index">
 <div class="kicker">Quantum Computing Essentials · CS236AT · Unit 2</div><h1>Multiple-Qubit Systems</h1>
@@ -62,26 +63,12 @@ document.documentElement.setAttribute('data-theme',m?'dark':'light')})();</scrip
 </div><div class="part-divider">Worked questions</div><div class="index-grid">
 <a class="index-card" style="--card-color:var(--indigo)" href="#u2-solved"><span class="num">2.7</span><h3>Unit II solved numericals</h3><p>Bell-basis expansions, partial measurement, and attacks on E91.</p></a>
 <a class="index-card" style="--card-color:var(--indigo)" href="#u2-ex"><span class="num">2.8</span><h3>Unit II notes exercises</h3><p>The remaining exercises 3.1 to 3.14 from the class notes, worked in full.</p></a>
-</div><div class="part-divider">Revision</div><div class="index-grid">
+</div><div class="part-divider">Practice</div><div class="index-grid">
 <a class="index-card" style="--card-color:var(--ink)" href="#revise"><span class="num">R.1</span><h3>Quick revision</h3><p>Formula sheet, one-line answers and exam planning for the last evening.</p></a>
-<a class="index-card" style="--card-color:var(--ink)" href="#qbank"><span class="num">R.2</span><h3>Question bank</h3><p>CIE questions for this unit and links to their answers.</p></a>
+<a class="index-card" style="--card-color:var(--ink)" href="#qbank"><span class="num">R.2</span><h3>Past questions</h3><p>CIE questions for this unit and links to their answers.</p></a>
 <a class="index-card" style="--card-color:var(--ink)" href="#nindex"><span class="num">R.3</span><h3>Index of class-notes questions</h3><p>Every exercise and set question in the class notes, with a link to its answer.</p></a>
+<a class="index-card" style="--card-color:var(--ink)" href="#syllabus"><span class="num">R.4</span><h3>Syllabus and sources</h3><p>Where each syllabus topic is, and what the guide was built from.</p></a>
 </div></section>
-<section class="page section" id="syllabus" style="--accent:var(--ink);--accent-soft:var(--line-soft);">
-<div class="section-head"><span class="tag">MAP</span><h1>Syllabus map</h1></div>
-<p class="section-sub">Where to find the Unit II syllabus topics in this guide.</p>
-<div class="tw"><table><tr><th>Unit</th><th>Syllabus topic</th><th>Section</th></tr>
-<tr><td rowspan="5"><strong>II</strong> (9 h)<br>Multiple-qubit systems</td><td>Quantum state spaces; Direct sums; Tensor products</td><td><a href="#u2-spaces">2.1</a></td></tr>
-<tr><td>State space of an n-qubit system</td><td><a href="#u2-nqubit">2.2</a></td></tr>
-<tr><td>Entangled states</td><td><a href="#u2-bell">2.3</a>, <a href="#u2-ent">2.4</a></td></tr>
-<tr><td>Multi-qubit measurement</td><td><a href="#u2-measure">2.5</a></td></tr>
-<tr><td>QKD using entangled states</td><td><a href="#u2-e91">2.6</a></td></tr>
-</table></div>
-<div class="callout clarify"><span class="label">How the sources combine, and where this guide fills gaps</span>
-<ul><li>The class notes are the main source for all five units. The slides add material to Units I, III and IV. No slides were supplied for Units II and V.</li>
-<li>Errors found in the notes and slides are corrected in purple boxes next to the topic.</li>
-<li>Questions marked "Extra practice" were written for this guide. Those marked "Notes" come from your class notes. The <a href="#nindex">exercise index</a> links to the solutions for this unit. The marks on "Notes" questions are suggested, because the class notes do not give any.</li></ul></div>
-<a class="backtotop" href="#index">↑ Back to index</a></section>
 <section class="page section" id="u2-spaces" style="--accent:var(--indigo);--accent-soft:var(--indigo-soft);">
 <div class="section-head"><span class="tag">2.1</span><h1>Direct sum and tensor product</h1></div>
 <p class="section-sub">Two ways to combine vector spaces, and why quantum systems use the second. Covers CIE-1 Q4b. <cite class="src" data-src="N2" data-p="4-8"></cite></p>
@@ -128,7 +115,7 @@ inner product:  (⟨v<sub>1</sub>| ⊗ ⟨w<sub>1</sub>|)(|v<sub>2</sub>⟩ ⊗ 
 <p><strong>Worked example.</strong> (1, 2) ⊕ (3, 4) = (1, 2, 3, 4), whereas (1, 2) ⊗ (3, 4) = (3, 4, 6, 8). For two 2-dimensional spaces both have 4 entries, since 2 + 2 = 2 × 2. Three such spaces show the difference clearly: 6 against 8.</p>
 <p><strong>Why it matters.</strong> Three classical particles, each described by 2 numbers, need 6 numbers together. Three qubits need 8 amplitudes, and 50 qubits need about 10<sup>15</sup>. The tensor product is the source of the large quantum state space and of entanglement.</p>
 </div>
-<a class="backtotop" href="#index">↑ Back to index</a></section>
+<a class="backtotop" href="#index">↑ Back to contents</a></section>
 <section class="page section" id="u2-nqubit" style="--accent:var(--indigo);--accent-soft:var(--indigo-soft);">
 <div class="section-head"><span class="tag">2.2</span><h1>State space of an n-qubit system</h1></div>
 <p class="section-sub">Basis labels, normalisation, and how two qubits differ from one. Covers CIE-2 Q2a. <cite class="src" data-src="N2" data-p="7-11"></cite></p>
@@ -156,7 +143,7 @@ two qubits:  a<sub>00</sub>|00⟩ + a<sub>01</sub>|01⟩ + a<sub>10</sub>|10⟩ 
 <p><strong>The key difference.</strong> Two separate qubits have only 2 + 2 = 4 real parameters, but the two-qubit space needs 6. So there must be states that are <em>not</em> pairs of single-qubit states. These are the entangled states, such as <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(<span class="kt">|00⟩</span> + <span class="kt">|11⟩</span>).</p>
 <p><strong>Example of combining.</strong> <span class="kt">|+⟩</span> ⊗ <span class="kt">|0⟩</span> = <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(<span class="kt">|0⟩</span> + <span class="kt">|1⟩</span>) ⊗ <span class="kt">|0⟩</span> = <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(<span class="kt">|00⟩</span> + <span class="kt">|10⟩</span>).</p>
 </div>
-<a class="backtotop" href="#index">↑ Back to index</a></section>
+<a class="backtotop" href="#index">↑ Back to contents</a></section>
 <section class="page section" id="u2-bell" style="--accent:var(--indigo);--accent-soft:var(--indigo-soft);">
 <div class="section-head"><span class="tag">2.3</span><h1>The Bell basis</h1></div>
 <p class="section-sub">Four entangled states that form an orthonormal basis. Covers CIE-2 Q3b. <cite class="src" data-src="N2" data-p="9-11"></cite></p>
@@ -183,7 +170,7 @@ Orthogonal:    ⟨Φ<sup>+</sup>|Φ<sup>−</sup>⟩ = <span class="fr"><span>1<
 <li>They are the shared resource in E91 and teleportation.</li>
 </ul>
 </div></div>
-<a class="backtotop" href="#index">↑ Back to index</a></section>
+<a class="backtotop" href="#index">↑ Back to contents</a></section>
 <section class="page section" id="u2-ent" style="--accent:var(--indigo);--accent-soft:var(--indigo-soft);">
 <div class="section-head"><span class="tag">2.4</span><h1>Entangled and separable states</h1></div>
 <p class="section-sub">Definition, the quick test, examples, and what entanglement depends on. Covers CIE-2 Q4b. <cite class="src" data-src="N2" data-p="12-17"></cite></p>
@@ -233,7 +220,7 @@ ad = 0  ⇒  a = 0 or d = 0.   If a = 0 then ac = 0.   If d = 0 then bd = 0.   C
 <li>Entanglement is not communication. Alice cannot choose her outcome, so she cannot send a message through it.</li>
 </ul>
 </div>
-<a class="backtotop" href="#index">↑ Back to index</a></section>
+<a class="backtotop" href="#index">↑ Back to contents</a></section>
 <section class="page section" id="u2-measure" style="--accent:var(--indigo);--accent-soft:var(--indigo-soft);">
 <div class="section-head"><span class="tag">2.5</span><h1>Measuring one qubit of a multi-qubit system</h1></div>
 <p class="section-sub">Partial measurement as a split into subspaces, with the full method. Covers CIE-2 Q3a. <cite class="src" data-src="N2" data-p="18-25"></cite></p>
@@ -286,7 +273,7 @@ Outcome 1:  <span class="fr"><span>(2/√10)(|10⟩ + |11⟩)</span><span>√(4/
 |Φ<sup>+</sup>⟩ = <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(|00⟩ + |11⟩) = <span class="fr"><span>1</span><span>2√2</span></span>(2|++⟩ + 2|−−⟩) = <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(|++⟩ + |−−⟩)</div>
 <p>The <span class="kt">|+−⟩</span> and <span class="kt">|−+⟩</span> terms cancel. Therefore P(+ +) = P(− −) = ½ and P(+ −) = P(− +) = 0. Each person's result is random, but the two results are always the same. The relevance to E91 is explained in the <a href="#u2-e91">next section</a>.</p>
 </div>
-<a class="backtotop" href="#index">↑ Back to index</a></section>
+<a class="backtotop" href="#index">↑ Back to contents</a></section>
 <section class="page section" id="u2-e91" style="--accent:var(--indigo);--accent-soft:var(--indigo-soft);">
 <div class="section-head"><span class="tag">2.6</span><h1>Quantum key distribution using entangled states (E91)</h1></div>
 <p class="section-sub">Ekert's protocol, a numerical example, and how it compares with BB84. Covers CIE-2 Q1a and Q4a. <cite class="src" data-src="N2" data-p="26-30"></cite></p>
@@ -368,7 +355,7 @@ error rate = <span class="fr"><span>1</span><span>2</span></span> × 0 + <span c
 <tr><td>Difficulty</td><td>Easier to build</td><td>Harder: needs entangled pairs distributed reliably</td></tr>
 </table></div>
 <p><strong>Extra advantage of E91.</strong> In principle the parties could store their entangled qubits and measure only when the key is needed, so there would be no stored key to steal. In practice qubits cannot yet be stored reliably for long, so this advantage is not available today.</p>
-<a class="backtotop" href="#index">↑ Back to index</a></section>
+<a class="backtotop" href="#index">↑ Back to contents</a></section>
 <section class="page section" id="u2-solved" style="--accent:var(--indigo);--accent-soft:var(--indigo-soft);">
 <div class="section-head"><span class="tag">2.7</span><h1>Unit II solved numericals</h1></div>
 <p class="section-sub">Bell-basis expansions, partial measurement, and attacks on E91. <cite class="src" data-src="N2" data-p="34-36"></cite> <cite class="src" data-src="N2" data-p="40-46"></cite></p>
@@ -450,7 +437,7 @@ P(−) = |<span class="fr"><span>1</span><span>√<span class="rt">2</span></spa
 P(1) = 1/3             state after: |1⟩ ⊗ |00⟩</div>
 <p>After outcome 0 the other two qubits are in a Bell state, so they are <strong>still entangled</strong>. After outcome 1 all entanglement is gone. This is different from the GHZ state, where measuring one qubit in the standard basis always destroys the entanglement. The W state is therefore called more persistent.</p>
 </div>
-<a class="backtotop" href="#index">↑ Back to index</a></section>
+<a class="backtotop" href="#index">↑ Back to contents</a></section>
 <section class="page section" id="u2-ex" style="--accent:var(--indigo);--accent-soft:var(--indigo-soft);">
 <div class="section-head"><span class="tag">2.8</span><h1>Unit II notes exercises</h1></div>
 <p class="section-sub">The remaining exercises 3.1 to 3.14 from the class notes, worked in full. <cite class="src" data-src="N2" data-p="31-46"></cite></p>
@@ -563,7 +550,7 @@ Basis B:     |0⟩ = <span class="fr"><span>1</span><span>√<span class="rt">2<
 <p>The first result is i or −i with probability ½. Both <span class="kt">|i⟩</span> and <span class="kt">|−i⟩</span> have standard amplitudes of modulus 1/√2, so the second measurement is again 50/50. Each of the four sequences has probability <strong>¼</strong>.</p>
 <p><strong>Point to notice.</strong> A standard measurement alone gives 0 with certainty. After an intermediate measurement in B it gives 1 half the time. The intermediate measurement has changed the state, which is the same effect that reveals Eve in BB84.</p>
 </div>
-<a class="backtotop" href="#index">↑ Back to index</a></section>
+<a class="backtotop" href="#index">↑ Back to contents</a></section>
 <section class="page section" id="revise" style="--accent:var(--ink);--accent-soft:var(--line-soft);">
 <div class="section-head"><span class="tag">R.1</span><h1>Quick revision</h1></div>
 <p class="section-sub">Formula sheet, one-line answers and exam planning for the last evening.</p>
@@ -604,22 +591,22 @@ Partial measurement:  keep matching terms, add |amplitude|², divide by √p</di
 <li>Saying teleportation is instant or copies the state.</li>
 <li>Saying Bell's theorem rules out <em>all</em> hidden variables. It rules out local ones.</li>
 </ul>
-<a class="backtotop" href="#index">↑ Back to index</a></section>
+<a class="backtotop" href="#index">↑ Back to contents</a></section>
 <section class="page section" id="qbank" style="--accent:var(--ink);--accent-soft:var(--line-soft);">
-<div class="section-head"><span class="tag">R.2</span><h1>Question bank</h1></div>
+<div class="section-head"><span class="tag">R.2</span><h1>Past questions</h1></div>
 <p class="section-sub">CIE questions for this unit, with links to the worked answers.</p>
 <h2>CIE-1 (13 October 2026)</h2>
-<div class="tw"><table><tr><th>No. and marks</th><th>Question</th><th>Answer</th></tr>
-<tr><td>4.b (4)</td><td>Distinguish between direct sum and tensor product of vector spaces with examples.</td><td><a href="#cie-1-q4b">Solved in 2.1</a></td></tr></table></div>
+<div class="tw"><table><tr><th>Paper</th><th>Question</th><th>Answer</th></tr>
+<tr><td>CIE-I 2026–27 Q4b, 4 marks</td><td>Distinguish between direct sum and tensor product of vector spaces with examples.</td><td><a href="#cie-1-q4b">Solved in 2.1</a></td></tr></table></div>
 <h2>CIE-2 (18 November 2026)</h2>
-<div class="tw"><table><tr><th>No. and marks</th><th>Question</th><th>Answer</th></tr>
-<tr><td>1.a (6)</td><td>Analyze the working principles of Quantum Key Distribution and examine the role of entangled Bell states in secure key generation and eavesdropping detection, using a suitable mathematical example.</td><td><a href="#cie-2-q1a">Solved in 2.6</a></td></tr>
-<tr><td>2.a (6)</td><td>Define the state space of a multiple-qubit system. Explain how the state space of a two-qubit system differs from that of a single-qubit system.</td><td><a href="#cie-2-q2a">Solved in 2.2</a></td></tr>
-<tr><td>3.a (6)</td><td><span class="kt">|ψ⟩</span> = (1/√10)(<span class="kt">|00⟩</span> + <span class="kt">|01⟩</span> + 2<span class="kt">|10⟩</span> + 2<span class="kt">|11⟩</span>). The first qubit is measured in the standard basis. Find (i) the possible outcomes, (ii) the probability of each, (iii) the normalized post-measurement state for each.</td><td><a href="#cie-2-q3a">Solved in 2.5</a></td></tr>
-<tr><td>3.b (4)</td><td>Define the four Bell states and explain their significance as an orthonormal basis for a two-qubit system.</td><td><a href="#cie-2-q3b">Solved in 2.3</a></td></tr>
-<tr><td>4.a (6)</td><td>For the Bell state <span class="kt">|Φ⁺⟩</span>, show that when Alice and Bob measure their qubits in the Hadamard basis, their outcomes are correlated. Explain the relevance of this correlation in the E91 protocol.</td><td><a href="#cie-2-q4a-first-part">Proof in 2.5</a> and <a href="#cie-2-q4a-second-part">relevance in 2.6</a></td></tr>
-<tr><td>4.b (4)</td><td>Discuss the difference between separable and entangled states with examples.</td><td><a href="#cie-2-q4b">Solved in 2.4</a></td></tr></table></div>
-<a class="backtotop" href="#index">↑ Back to index</a></section>
+<div class="tw"><table><tr><th>Paper</th><th>Question</th><th>Answer</th></tr>
+<tr><td>CIE-II 2026–27 Q1a, 6 marks</td><td>Analyze the working principles of Quantum Key Distribution and examine the role of entangled Bell states in secure key generation and eavesdropping detection, using a suitable mathematical example.</td><td><a href="#cie-2-q1a">Solved in 2.6</a></td></tr>
+<tr><td>CIE-II 2026–27 Q2a, 6 marks</td><td>Define the state space of a multiple-qubit system. Explain how the state space of a two-qubit system differs from that of a single-qubit system.</td><td><a href="#cie-2-q2a">Solved in 2.2</a></td></tr>
+<tr><td>CIE-II 2026–27 Q3a, 6 marks</td><td><span class="kt">|ψ⟩</span> = (1/√10)(<span class="kt">|00⟩</span> + <span class="kt">|01⟩</span> + 2<span class="kt">|10⟩</span> + 2<span class="kt">|11⟩</span>). The first qubit is measured in the standard basis. Find (i) the possible outcomes, (ii) the probability of each, (iii) the normalized post-measurement state for each.</td><td><a href="#cie-2-q3a">Solved in 2.5</a></td></tr>
+<tr><td>CIE-II 2026–27 Q3b, 4 marks</td><td>Define the four Bell states and explain their significance as an orthonormal basis for a two-qubit system.</td><td><a href="#cie-2-q3b">Solved in 2.3</a></td></tr>
+<tr><td>CIE-II 2026–27 Q4a, 6 marks</td><td>For the Bell state <span class="kt">|Φ⁺⟩</span>, show that when Alice and Bob measure their qubits in the Hadamard basis, their outcomes are correlated. Explain the relevance of this correlation in the E91 protocol.</td><td><a href="#cie-2-q4a-first-part">Proof in 2.5</a> and <a href="#cie-2-q4a-second-part">relevance in 2.6</a></td></tr>
+<tr><td>CIE-II 2026–27 Q4b, 4 marks</td><td>Discuss the difference between separable and entangled states with examples.</td><td><a href="#cie-2-q4b">Solved in 2.4</a></td></tr></table></div>
+<a class="backtotop" href="#index">↑ Back to contents</a></section>
 <section class="page section" id="nindex" style="--accent:var(--ink);--accent-soft:var(--line-soft);">
 <div class="section-head"><span class="tag">R.3</span><h1>Index of class-notes questions</h1></div>
 <p class="section-sub">Every exercise and set question in the class notes, with a link to its answer.</p>
@@ -646,7 +633,22 @@ Partial measurement:  keep matching terms, add |amplitude|², divide by √p</di
 <tr><td>3.15(a)</td><td>In E91, Eve measures Bob's half of every pair before it reaches him. How likely is she to stay undetected if she (1) always uses the standard basis, (2) picks standard or Hadamard at random, (3) picks a completely random basis?</td><td><a href="#u2-notes-3-15-a">Solved here</a></td></tr>
 <tr><td>3.15(b)</td><td>Eve replaces the source and sends <span class="kt">|00⟩</span>, <span class="kt">|11⟩</span>, <span class="kt">|++⟩</span> or <span class="kt">|−−⟩</span> at random. What fraction of the kept bits agree, and how many does Eve know?</td><td><a href="#u2-notes-3-15-b">Solved here</a></td></tr>
 </table></div>
-<a class="backtotop" href="#index">↑ Back to index</a></section></div></div>
+<a class="backtotop" href="#index">↑ Back to contents</a></section>
+<section class="page section" id="syllabus" style="--accent:var(--ink);--accent-soft:var(--line-soft);">
+<div class="section-head"><span class="tag">MAP</span><h1>Syllabus and sources</h1></div>
+<p class="section-sub">Where to find the Unit II syllabus topics in this guide.</p>
+<div class="tw"><table><tr><th>Unit</th><th>Syllabus topic</th><th>Section</th></tr>
+<tr><td rowspan="5"><strong>II</strong> (9 h)<br>Multiple-qubit systems</td><td>Quantum state spaces; Direct sums; Tensor products</td><td><a href="#u2-spaces">2.1</a></td></tr>
+<tr><td>State space of an n-qubit system</td><td><a href="#u2-nqubit">2.2</a></td></tr>
+<tr><td>Entangled states</td><td><a href="#u2-bell">2.3</a>, <a href="#u2-ent">2.4</a></td></tr>
+<tr><td>Multi-qubit measurement</td><td><a href="#u2-measure">2.5</a></td></tr>
+<tr><td>QKD using entangled states</td><td><a href="#u2-e91">2.6</a></td></tr>
+</table></div>
+<div class="callout clarify"><span class="label">How the sources combine, and where this guide fills gaps</span>
+<ul><li>The class notes are the main source for all five units. The slides add material to Units I, III and IV. No slides were supplied for Units II and V.</li>
+<li>Errors found in the notes and slides are corrected in purple boxes next to the topic.</li>
+<li>Questions marked "Extra practice" were written for this guide. Those marked "Notes" come from your class notes. The <a href="#nindex">exercise index</a> links to the solutions for this unit. The marks on "Notes" questions are suggested, because the class notes do not give any.</li></ul></div>
+<a class="backtotop" href="#index">↑ Back to contents</a></section></div></div>
 <script>
 const sections=document.querySelectorAll('.section[id]'),navLinks=document.querySelectorAll('.navlink');
 const setActive=()=>{let cur='';const y=window.scrollY+140;sections.forEach(s=>{if(s.offsetTop<=y)cur=s.id});

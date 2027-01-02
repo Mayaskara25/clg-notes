@@ -32,8 +32,8 @@ th{text-transform:none;font-size:13px;letter-spacing:0}
 <script>(function(){var m=false;try{m=matchMedia('(prefers-color-scheme: dark)').matches}catch(e){}
 document.documentElement.setAttribute('data-theme',m?'dark':'light')})();</script></head>
 <body><button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle light and dark mode"><span class="ico" id="themeIco">🌙</span><span id="themeLbl">Dark</span></button>
-<div class="shell"><nav class="sidebar"><div class="brand"><span class="eyebrow">CS236AT · Semester III</span><span class="title">Quantum Computing Essentials</span><span class="sub">Unit 3 · Measurement of Multiple-Qubit States</span></div>
-<a class="navlink top-of-part" href="#index"><span class="dot"></span>Index</a><a class="navlink top-of-part" href="#syllabus"><span class="dot"></span>Syllabus map</a><div class="navgroup"><div class="part-label">Topics</div>
+<div class="shell"><nav class="sidebar"><div class="brand"><span class="eyebrow">CS236AT · Unit 3</span><span class="title">Measurement of Multiple-Qubit States</span></div>
+<a class="navlink top-of-part" href="#index"><span class="dot"></span>Contents</a><div class="navgroup"><div class="part-label">Topics</div>
 <a class="navlink" href="#u3-linalg"><span class="dot"></span>3.1 Matrices, eigenvalues and Hermitian operators</a>
 <a class="navlink" href="#u3-dirac"><span class="dot"></span>3.2 Dirac notation for linear transformations</a>
 <a class="navlink" href="#u3-proj"><span class="dot"></span>3.3 Projection operators for measurement</a>
@@ -44,10 +44,11 @@ document.documentElement.setAttribute('data-theme',m?'dark':'light')})();</scrip
 <a class="navlink" href="#u3-solved"><span class="dot"></span>3.7 Unit III solved numericals</a>
 <a class="navlink" href="#u3-ex"><span class="dot"></span>3.8 Unit III notes exercises</a>
 <a class="navlink" href="#u3-sets"><span class="dot"></span>3.9 Unit III set questions</a>
-</div><div class="navgroup"><div class="part-label">Revision</div>
+</div><div class="navgroup"><div class="part-label">Practice</div>
 <a class="navlink" href="#revise"><span class="dot"></span>Quick revision</a>
-<a class="navlink" href="#qbank"><span class="dot"></span>Question bank</a>
+<a class="navlink" href="#qbank"><span class="dot"></span>Past questions</a>
 <a class="navlink" href="#nindex"><span class="dot"></span>Index of class-notes questions</a>
+<a class="navlink" href="#syllabus"><span class="dot"></span>Syllabus and sources</a>
 </div></nav>
 <div class="main"><section class="cover section" id="index">
 <div class="kicker">Quantum Computing Essentials · CS236AT · Unit 3</div><h1>Measurement of Multiple-Qubit States</h1>
@@ -64,25 +65,12 @@ document.documentElement.setAttribute('data-theme',m?'dark':'light')})();</scrip
 <a class="index-card" style="--card-color:var(--teal)" href="#u3-solved"><span class="num">3.7</span><h3>Unit III solved numericals</h3><p>Observables, projectors and Bell tests.</p></a>
 <a class="index-card" style="--card-color:var(--teal)" href="#u3-ex"><span class="num">3.8</span><h3>Unit III notes exercises</h3><p>The remaining exercises E3 to E16 from the class notes, on operators, projectors and Bell's theorem.</p></a>
 <a class="index-card" style="--card-color:var(--teal)" href="#u3-sets"><span class="num">3.9</span><h3>Unit III set questions</h3><p>The parts of Sets A to D in the class notes that are not already solved above.</p></a>
-</div><div class="part-divider">Revision</div><div class="index-grid">
+</div><div class="part-divider">Practice</div><div class="index-grid">
 <a class="index-card" style="--card-color:var(--ink)" href="#revise"><span class="num">R.1</span><h3>Quick revision</h3><p>Formula sheet, one-line answers and exam planning for the last evening.</p></a>
-<a class="index-card" style="--card-color:var(--ink)" href="#qbank"><span class="num">R.2</span><h3>Question bank</h3><p>CIE questions for this unit and links to their answers.</p></a>
+<a class="index-card" style="--card-color:var(--ink)" href="#qbank"><span class="num">R.2</span><h3>Past questions</h3><p>CIE questions for this unit and links to their answers.</p></a>
 <a class="index-card" style="--card-color:var(--ink)" href="#nindex"><span class="num">R.3</span><h3>Index of class-notes questions</h3><p>Every exercise and set question in the class notes, with a link to its answer.</p></a>
+<a class="index-card" style="--card-color:var(--ink)" href="#syllabus"><span class="num">R.4</span><h3>Syllabus and sources</h3><p>Where each syllabus topic is, and what the guide was built from.</p></a>
 </div></section>
-<section class="page section" id="syllabus" style="--accent:var(--ink);--accent-soft:var(--line-soft);">
-<div class="section-head"><span class="tag">MAP</span><h1>Syllabus map</h1></div>
-<p class="section-sub">Where to find the Unit III syllabus topics in this guide.</p>
-<div class="tw"><table><tr><th>Unit</th><th>Syllabus topic</th><th>Section</th></tr>
-<tr><td rowspan="4"><strong>III</strong> (9 h)<br>Measurement of multiple-qubit states</td><td>Dirac bra/ket notation for linear transformations</td><td><a href="#u3-linalg">3.1</a>, <a href="#u3-dirac">3.2</a></td></tr>
-<tr><td>Projection operators for measurement</td><td><a href="#u3-proj">3.3</a></td></tr>
-<tr><td>Hermitian operator formalism for measurement</td><td><a href="#u3-herm">3.4</a></td></tr>
-<tr><td>EPR paradox and Bell's theorem</td><td><a href="#u3-epr">3.5</a>, <a href="#u3-bell">3.6</a></td></tr>
-</table></div>
-<div class="callout clarify"><span class="label">How the sources combine, and where this guide fills gaps</span>
-<ul><li>The class notes are the main source for all five units. The slides add material to Units I, III and IV. No slides were supplied for Units II and V.</li>
-<li>Errors found in the notes and slides are corrected in purple boxes next to the topic.</li>
-<li>Questions marked "Extra practice" were written for this guide. Those marked "Notes" come from your class notes. The <a href="#nindex">exercise index</a> links to the solutions for this unit. The marks on "Notes" questions are suggested, because the class notes do not give any.</li></ul></div>
-<a class="backtotop" href="#index">↑ Back to index</a></section>
 <section class="page section" id="u3-linalg" style="--accent:var(--teal);--accent-soft:var(--teal-soft);">
 <div class="section-head"><span class="tag">3.1</span><h1>Matrices, eigenvalues and Hermitian operators</h1></div>
 <p class="section-sub">The linear algebra that measurement is built on, with the three standard proofs. <cite class="src" data-src="N3" data-p="5-8"></cite> <cite class="src" data-src="D3" data-p="4"></cite> <cite class="src" data-src="D3" data-p="10"></cite></p>
@@ -115,7 +103,7 @@ Then solve    (A − λI)|v⟩ = 0,  and normalise</div>
 <div class="formula-block">A = 3|+⟩⟨+| + 1|−⟩⟨−| = <span class="fr"><span>3</span><span>2</span></span><span class="mx" style="grid-template-columns:repeat(2,auto)"><span>1</span><span>1</span><span>1</span><span>1</span></span> + <span class="fr"><span>1</span><span>2</span></span><span class="mx" style="grid-template-columns:repeat(2,auto)"><span>1</span><span>−1</span><span>−1</span><span>1</span></span> = <span class="mx" style="grid-template-columns:repeat(2,auto)"><span>2</span><span>1</span><span>1</span><span>2</span></span></div>
 <p><strong>Remark.</strong> A = 2I + X. Adding a multiple of I shifts every eigenvalue by the same amount but leaves the eigenvectors alone, so A has the same eigenvectors as X.</p>
 </div>
-<a class="backtotop" href="#index">↑ Back to index</a></section>
+<a class="backtotop" href="#index">↑ Back to contents</a></section>
 <section class="page section" id="u3-dirac" style="--accent:var(--teal);--accent-soft:var(--teal-soft);">
 <div class="section-head"><span class="tag">3.2</span><h1>Dirac notation for linear transformations</h1></div>
 <p class="section-sub">Inner and outer products, and writing any operator as a sum of outer products. Covers CIE-2 Q1b and Q5b. <cite class="src" data-src="N3" data-p="9-11"></cite> <cite class="src" data-src="D3" data-p="3-5"></cite></p>
@@ -149,7 +137,7 @@ Then solve    (A − λI)|v⟩ = 0,  and normalise</div>
 O = 2|0⟩⟨0| + 1|0⟩⟨1| + 3|1⟩⟨0| + 4|1⟩⟨1|</div>
 <p><strong>Check.</strong> O<span class="kt">|0⟩</span> = 2<span class="kt">|0⟩</span> + 3<span class="kt">|1⟩</span>, the first column. O<span class="kt">|1⟩</span> = <span class="kt">|0⟩</span> + 4<span class="kt">|1⟩</span>, the second column. Note that O is not Hermitian, since 1 ≠ 3.</p>
 </div>
-<a class="backtotop" href="#index">↑ Back to index</a></section>
+<a class="backtotop" href="#index">↑ Back to contents</a></section>
 <section class="page section" id="u3-proj" style="--accent:var(--teal);--accent-soft:var(--teal-soft);">
 <div class="section-head"><span class="tag">3.3</span><h1>Projection operators for measurement</h1></div>
 <p class="section-sub">Describing any measurement with projectors, including measurements that reveal only part of the information. <cite class="src" data-src="N3" data-p="12-14"></cite> <cite class="src" data-src="D3" data-p="6-9"></cite></p>
@@ -194,7 +182,7 @@ state after = <span class="fr"><span>2</span><span>√<span class="rt">3</span><
 Check:  p<sub>1</sub> + p<sub>2</sub> = <span class="fr"><span>3</span><span>4</span></span> + <span class="fr"><span>1</span><span>4</span></span> = 1</div>
 <p><strong>Comment.</strong> After "equal" the system is still in a superposition, and an entangled one, because that subspace is two-dimensional. The ratio of the <span class="kt">|00⟩</span> and <span class="kt">|11⟩</span> amplitudes has not changed. After "different" the state is a single basis vector only because the <span class="kt">|10⟩</span> amplitude was zero to begin with.</p>
 </div>
-<a class="backtotop" href="#index">↑ Back to index</a></section>
+<a class="backtotop" href="#index">↑ Back to contents</a></section>
 <section class="page section" id="u3-herm" style="--accent:var(--teal);--accent-soft:var(--teal-soft);">
 <div class="section-head"><span class="tag">3.4</span><h1>Hermitian operator formalism for measurement</h1></div>
 <p class="section-sub">Packaging projectors and outcome labels into one operator, the observable. Covers CIE-2 Q2b and Q5a. <cite class="src" data-src="N3" data-p="15-20"></cite> <cite class="src" data-src="D3" data-p="10-13"></cite></p>
@@ -260,7 +248,7 @@ P(−1) = |⟨1|+⟩|² = <span class="fr"><span>1</span><span>2</span></span>  
 Average: ⟨+|O|+⟩ = 2(<span class="fr"><span>1</span><span>2</span></span>) + (−1)(<span class="fr"><span>1</span><span>2</span></span>) = <span class="fr"><span>1</span><span>2</span></span></div>
 <p>The average, 0.5, is never itself an outcome. A single run gives only 2 or −1.</p>
 </div></div>
-<a class="backtotop" href="#index">↑ Back to index</a></section>
+<a class="backtotop" href="#index">↑ Back to contents</a></section>
 <section class="page section" id="u3-epr" style="--accent:var(--teal);--accent-soft:var(--teal-soft);">
 <div class="section-head"><span class="tag">3.5</span><h1>EPR paradox</h1></div>
 <p class="section-sub">Einstein, Podolsky and Rosen's argument, hidden variables, and why entanglement cannot send signals. <cite class="src" data-src="N3" data-p="21-22"></cite> <cite class="src" data-src="D3" data-p="14-15"></cite></p>
@@ -287,7 +275,7 @@ Alice uses the Hadamard basis:   Bob has |+⟩ or |−⟩, each <span class="fr"
                                  P(Bob gets 0) = <span class="fr"><span>1</span><span>2</span></span>·<span class="fr"><span>1</span><span>2</span></span> + <span class="fr"><span>1</span><span>2</span></span>·<span class="fr"><span>1</span><span>2</span></span> = <span class="fr"><span>1</span><span>2</span></span></div>
 <p><strong>It is also wrong to say Alice's measurement causes Bob's result.</strong> Observers moving at different speeds can disagree about who measured first, and the statistics are the same either way. "Correlated" is the safe word.</p>
 <p>For almost 30 years this looked like a philosophical question. Bell showed that it can be tested.</p>
-<a class="backtotop" href="#index">↑ Back to index</a></section>
+<a class="backtotop" href="#index">↑ Back to contents</a></section>
 <section class="page section" id="u3-bell" style="--accent:var(--teal);--accent-soft:var(--teal-soft);">
 <div class="section-head"><span class="tag">3.6</span><h1>Bell's theorem</h1></div>
 <p class="section-sub">An inequality every local hidden variable theory must satisfy, and the quantum prediction that breaks it. <cite class="src" data-src="N3" data-p="22-24"></cite> <cite class="src" data-src="D3" data-p="16-18"></cite></p>
@@ -335,7 +323,7 @@ P(agree) = <span class="fr"><span>3</span><span>9</span></span>·1 + <span class
 <tr><td>Result</td><td>Suggested hidden variables</td><td>Experiments rule out local ones</td></tr>
 <tr><td>Use in computing</td><td>EPR pairs as a resource</td><td>Security test in E91</td></tr>
 </table></div>
-<a class="backtotop" href="#index">↑ Back to index</a></section>
+<a class="backtotop" href="#index">↑ Back to contents</a></section>
 <section class="page section" id="u3-solved" style="--accent:var(--teal);--accent-soft:var(--teal-soft);">
 <div class="section-head"><span class="tag">3.7</span><h1>Unit III solved numericals</h1></div>
 <p class="section-sub">Observables, projectors and Bell tests. <cite class="src" data-src="N3" data-p="25-30"></cite> <cite class="src" data-src="N3" data-p="32-35"></cite> <cite class="src" data-src="D3" data-p="19-20"></cite></p>
@@ -386,7 +374,7 @@ P(0,60) = cos²60° = <span class="fr"><span>1</span><span>4</span></span>
 Sum = 1.75 ≥ 1   <span class="cm">not violated</span></div>
 <p>So these settings do not expose the conflict. The angles are too close together, which makes agreement likely. With −60°, 0° and 60° each term is ¼ and the sum is ¾ &lt; 1, a clear violation. The choice of angles is part of the design of a Bell test.</p>
 </div>
-<a class="backtotop" href="#index">↑ Back to index</a></section>
+<a class="backtotop" href="#index">↑ Back to contents</a></section>
 <section class="page section" id="u3-ex" style="--accent:var(--teal);--accent-soft:var(--teal-soft);">
 <div class="section-head"><span class="tag">3.8</span><h1>Unit III notes exercises</h1></div>
 <p class="section-sub">The remaining exercises E3 to E16 from the class notes, on operators, projectors and Bell's theorem. <cite class="src" data-src="N3" data-p="32-35"></cite></p>
@@ -501,7 +489,7 @@ Sum = <span class="fr"><span>1</span><span>2</span></span> + <span class="fr"><s
 <p>The first argument needs all the eigenvalues to be different, which forces an entangled eigenbasis. <span class="kt">|11⟩</span>⟨11| has eigenvalue 0 three times, so there is freedom to choose the eigenvectors, and a product basis is available.</p>
 <p><strong>Caution.</strong> Measuring <span class="kt">|11⟩</span>⟨11| is still not the same as measuring each qubit. It has two outcomes, "both are 1" and "not both 1", while measuring each qubit has four.</p>
 </div>
-<a class="backtotop" href="#index">↑ Back to index</a></section>
+<a class="backtotop" href="#index">↑ Back to contents</a></section>
 <section class="page section" id="u3-sets" style="--accent:var(--teal);--accent-soft:var(--teal-soft);">
 <div class="section-head"><span class="tag">3.9</span><h1>Unit III set questions</h1></div>
 <p class="section-sub">The parts of Sets A to D in the class notes that are not already solved above. <cite class="src" data-src="N3" data-p="25-30"></cite></p>
@@ -663,7 +651,7 @@ P(agree) = <span class="fr"><span>1</span><span>3</span></span> · 1 + <span cla
 Sum = <span class="fr"><span>3</span><span>4</span></span> &lt; 1</div>
 <p>The inequality is violated, and experiments confirm the value ¾. So the correlations of entangled photons cannot be explained by instructions that the photons carried from the source.</p>
 </div>
-<a class="backtotop" href="#index">↑ Back to index</a></section>
+<a class="backtotop" href="#index">↑ Back to contents</a></section>
 <section class="page section" id="revise" style="--accent:var(--ink);--accent-soft:var(--line-soft);">
 <div class="section-head"><span class="tag">R.1</span><h1>Quick revision</h1></div>
 <p class="section-sub">Formula sheet, one-line answers and exam planning for the last evening.</p>
@@ -721,17 +709,17 @@ Bell:  agree with probability cos²(θ<sub>1</sub> − θ<sub>2</sub>)
 <li>Saying teleportation is instant or copies the state.</li>
 <li>Saying Bell's theorem rules out <em>all</em> hidden variables. It rules out local ones.</li>
 </ul>
-<a class="backtotop" href="#index">↑ Back to index</a></section>
+<a class="backtotop" href="#index">↑ Back to contents</a></section>
 <section class="page section" id="qbank" style="--accent:var(--ink);--accent-soft:var(--line-soft);">
-<div class="section-head"><span class="tag">R.2</span><h1>Question bank</h1></div>
+<div class="section-head"><span class="tag">R.2</span><h1>Past questions</h1></div>
 <p class="section-sub">CIE questions for this unit, with links to the worked answers.</p>
 <h2>CIE-2 (18 November 2026)</h2>
-<div class="tw"><table><tr><th>No. and marks</th><th>Question</th><th>Answer</th></tr>
-<tr><td>1.b (4)</td><td>Analyze Dirac bra-ket notation using suitable examples and demonstrate the mathematical representation and computation of inner products and outer products of quantum states.</td><td><a href="#cie-2-q1b">Solved in 3.2</a></td></tr>
-<tr><td>2.b (4)</td><td>Differentiate between projection operators and Hermitian operators with examples.</td><td><a href="#cie-2-q2b">Solved in 3.4</a></td></tr>
-<tr><td>5.a (6)</td><td>Given O = [[2,0],[0,−1]], verify that it is Hermitian and determine its eigenvalues and corresponding eigenvectors. For <span class="kt">|+⟩</span>, determine the possible measurement outcomes and their probabilities.</td><td><a href="#cie-2-q5a">Solved in 3.4</a></td></tr>
-<tr><td>5.b (4)</td><td>Explain how a linear operator can be represented using outer products in Dirac notation. Express O = [[2,1],[3,4]] as a sum of outer products.</td><td><a href="#cie-2-q5b">Solved in 3.2</a></td></tr></table></div>
-<a class="backtotop" href="#index">↑ Back to index</a></section>
+<div class="tw"><table><tr><th>Paper</th><th>Question</th><th>Answer</th></tr>
+<tr><td>CIE-II 2026–27 Q1b, 4 marks</td><td>Analyze Dirac bra-ket notation using suitable examples and demonstrate the mathematical representation and computation of inner products and outer products of quantum states.</td><td><a href="#cie-2-q1b">Solved in 3.2</a></td></tr>
+<tr><td>CIE-II 2026–27 Q2b, 4 marks</td><td>Differentiate between projection operators and Hermitian operators with examples.</td><td><a href="#cie-2-q2b">Solved in 3.4</a></td></tr>
+<tr><td>CIE-II 2026–27 Q5a, 6 marks</td><td>Given O = [[2,0],[0,−1]], verify that it is Hermitian and determine its eigenvalues and corresponding eigenvectors. For <span class="kt">|+⟩</span>, determine the possible measurement outcomes and their probabilities.</td><td><a href="#cie-2-q5a">Solved in 3.4</a></td></tr>
+<tr><td>CIE-II 2026–27 Q5b, 4 marks</td><td>Explain how a linear operator can be represented using outer products in Dirac notation. Express O = [[2,1],[3,4]] as a sum of outer products.</td><td><a href="#cie-2-q5b">Solved in 3.2</a></td></tr></table></div>
+<a class="backtotop" href="#index">↑ Back to contents</a></section>
 <section class="page section" id="nindex" style="--accent:var(--ink);--accent-soft:var(--line-soft);">
 <div class="section-head"><span class="tag">R.3</span><h1>Index of class-notes questions</h1></div>
 <p class="section-sub">Every exercise and set question in the class notes, with a link to its answer.</p>
@@ -769,7 +757,21 @@ Bell:  agree with probability cos²(θ<sub>1</sub> − θ<sub>2</sub>)
 <tr><td>Set D(b)</td><td>State and prove Bell's theorem for polaroid settings −60°, 0° and +60°. Compare the quantum prediction with the bound for local hidden-variable theories.</td><td><a href="#u3-notes-set-d-b">Solved here</a></td></tr>
 <tr><td>Set D(c)</td><td>State Bell's inequality in its general form and show that quantum mechanics violates it.</td><td><a href="#u3-notes-set-d-c">Solved here</a></td></tr>
 </table></div>
-<a class="backtotop" href="#index">↑ Back to index</a></section></div></div>
+<a class="backtotop" href="#index">↑ Back to contents</a></section>
+<section class="page section" id="syllabus" style="--accent:var(--ink);--accent-soft:var(--line-soft);">
+<div class="section-head"><span class="tag">MAP</span><h1>Syllabus and sources</h1></div>
+<p class="section-sub">Where to find the Unit III syllabus topics in this guide.</p>
+<div class="tw"><table><tr><th>Unit</th><th>Syllabus topic</th><th>Section</th></tr>
+<tr><td rowspan="4"><strong>III</strong> (9 h)<br>Measurement of multiple-qubit states</td><td>Dirac bra/ket notation for linear transformations</td><td><a href="#u3-linalg">3.1</a>, <a href="#u3-dirac">3.2</a></td></tr>
+<tr><td>Projection operators for measurement</td><td><a href="#u3-proj">3.3</a></td></tr>
+<tr><td>Hermitian operator formalism for measurement</td><td><a href="#u3-herm">3.4</a></td></tr>
+<tr><td>EPR paradox and Bell's theorem</td><td><a href="#u3-epr">3.5</a>, <a href="#u3-bell">3.6</a></td></tr>
+</table></div>
+<div class="callout clarify"><span class="label">How the sources combine, and where this guide fills gaps</span>
+<ul><li>The class notes are the main source for all five units. The slides add material to Units I, III and IV. No slides were supplied for Units II and V.</li>
+<li>Errors found in the notes and slides are corrected in purple boxes next to the topic.</li>
+<li>Questions marked "Extra practice" were written for this guide. Those marked "Notes" come from your class notes. The <a href="#nindex">exercise index</a> links to the solutions for this unit. The marks on "Notes" questions are suggested, because the class notes do not give any.</li></ul></div>
+<a class="backtotop" href="#index">↑ Back to contents</a></section></div></div>
 <script>
 const sections=document.querySelectorAll('.section[id]'),navLinks=document.querySelectorAll('.navlink');
 const setActive=()=>{let cur='';const y=window.scrollY+140;sections.forEach(s=>{if(s.offsetTop<=y)cur=s.id});

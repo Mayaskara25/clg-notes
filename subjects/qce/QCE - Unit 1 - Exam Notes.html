@@ -32,8 +32,8 @@ th{text-transform:none;font-size:13px;letter-spacing:0}
 <script>(function(){var m=false;try{m=matchMedia('(prefers-color-scheme: dark)').matches}catch(e){}
 document.documentElement.setAttribute('data-theme',m?'dark':'light')})();</script></head>
 <body><button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle light and dark mode"><span class="ico" id="themeIco">🌙</span><span id="themeLbl">Dark</span></button>
-<div class="shell"><nav class="sidebar"><div class="brand"><span class="eyebrow">CS236AT · Semester III</span><span class="title">Quantum Computing Essentials</span><span class="sub">Unit 1 · Introduction &amp; Quantum Building Blocks</span></div>
-<a class="navlink top-of-part" href="#index"><span class="dot"></span>Index</a><a class="navlink top-of-part" href="#syllabus"><span class="dot"></span>Syllabus map</a><div class="navgroup"><div class="part-label">Topics</div>
+<div class="shell"><nav class="sidebar"><div class="brand"><span class="eyebrow">CS236AT · Unit 1</span><span class="title">Introduction &amp; Quantum Building Blocks</span></div>
+<a class="navlink top-of-part" href="#index"><span class="dot"></span>Contents</a><div class="navgroup"><div class="part-label">Topics</div>
 <a class="navlink" href="#u1-intro"><span class="dot"></span>1.1 Basics of quantum mechanics for computing</a>
 <a class="navlink" href="#u1-math"><span class="dot"></span>1.2 Mathematical toolkit and Dirac notation</a>
 <a class="navlink" href="#u1-concepts"><span class="dot"></span>1.3 Superposition, measurement, entanglement, interference</a>
@@ -47,10 +47,11 @@ document.documentElement.setAttribute('data-theme',m?'dark':'light')})();</scrip
 <a class="navlink" href="#u1-ex"><span class="dot"></span>1.10 Unit I notes exercises</a>
 <a class="navlink" href="#u1-text"><span class="dot"></span>1.11 Unit I textbook exercises</a>
 <a class="navlink" href="#u1-sets"><span class="dot"></span>1.12 Unit I set questions</a>
-</div><div class="navgroup"><div class="part-label">Revision</div>
+</div><div class="navgroup"><div class="part-label">Practice</div>
 <a class="navlink" href="#revise"><span class="dot"></span>Quick revision</a>
-<a class="navlink" href="#qbank"><span class="dot"></span>Question bank</a>
+<a class="navlink" href="#qbank"><span class="dot"></span>Past questions</a>
 <a class="navlink" href="#nindex"><span class="dot"></span>Index of class-notes questions</a>
+<a class="navlink" href="#syllabus"><span class="dot"></span>Syllabus and sources</a>
 </div></nav>
 <div class="main"><section class="cover section" id="index">
 <div class="kicker">Quantum Computing Essentials · CS236AT · Unit 1</div><h1>Introduction &amp; Quantum Building Blocks</h1>
@@ -70,31 +71,12 @@ document.documentElement.setAttribute('data-theme',m?'dark':'light')})();</scrip
 <a class="index-card" style="--card-color:var(--blue)" href="#u1-ex"><span class="num">1.10</span><h3>Unit I notes exercises</h3><p>The remaining exercises from the class notes, on normalisation, phase and measurement.</p></a>
 <a class="index-card" style="--card-color:var(--blue)" href="#u1-text"><span class="num">1.11</span><h3>Unit I textbook exercises</h3><p>Exercises 2.1 to 2.14 from the textbook, as set in the class notes.</p></a>
 <a class="index-card" style="--card-color:var(--blue)" href="#u1-sets"><span class="num">1.12</span><h3>Unit I set questions</h3><p>The parts of Sets A to D in the class notes that are not already solved above.</p></a>
-</div><div class="part-divider">Revision</div><div class="index-grid">
+</div><div class="part-divider">Practice</div><div class="index-grid">
 <a class="index-card" style="--card-color:var(--ink)" href="#revise"><span class="num">R.1</span><h3>Quick revision</h3><p>Formula sheet, one-line answers and exam planning for the last evening.</p></a>
-<a class="index-card" style="--card-color:var(--ink)" href="#qbank"><span class="num">R.2</span><h3>Question bank</h3><p>CIE questions for this unit and links to their answers.</p></a>
+<a class="index-card" style="--card-color:var(--ink)" href="#qbank"><span class="num">R.2</span><h3>Past questions</h3><p>CIE questions for this unit and links to their answers.</p></a>
 <a class="index-card" style="--card-color:var(--ink)" href="#nindex"><span class="num">R.3</span><h3>Index of class-notes questions</h3><p>Every exercise and set question in the class notes, with a link to its answer.</p></a>
+<a class="index-card" style="--card-color:var(--ink)" href="#syllabus"><span class="num">R.4</span><h3>Syllabus and sources</h3><p>Where each syllabus topic is, and what the guide was built from.</p></a>
 </div></section>
-<section class="page section" id="syllabus" style="--accent:var(--ink);--accent-soft:var(--line-soft);">
-<div class="section-head"><span class="tag">MAP</span><h1>Syllabus map</h1></div>
-<p class="section-sub">Where to find the Unit I syllabus topics in this guide.</p>
-<div class="tw"><table><tr><th>Unit</th><th>Syllabus topic</th><th>Section</th></tr>
-<tr><td rowspan="8"><strong>I</strong> (9 h)<br>Introduction; Quantum building blocks</td><td>Basics of quantum mechanics for computing</td><td><a href="#u1-intro">1.1</a>, <a href="#u1-math">1.2</a></td></tr>
-<tr><td>Qubits vs classical bits; Single quantum bits</td><td><a href="#u1-qubit">1.4</a></td></tr>
-<tr><td>Quantum entanglement; Superposition and measurement</td><td><a href="#u1-concepts">1.3</a></td></tr>
-<tr><td>Bloch sphere representation</td><td><a href="#u1-state">1.7</a></td></tr>
-<tr><td>Quantum mechanics of photon polarization</td><td><a href="#u1-photon">1.5</a></td></tr>
-<tr><td>Single qubit measurement</td><td><a href="#u1-measure">1.6</a></td></tr>
-<tr><td>A quantum key distribution protocol</td><td><a href="#u1-bb84">1.8</a></td></tr>
-<tr><td>State space of a single-qubit system</td><td><a href="#u1-state">1.7</a></td></tr>
-</table></div>
-<div class="callout clarify"><span class="label">How the sources combine, and where this guide fills gaps</span>
-<ul><li>The class notes are the main source for all five units. The slides add material to Units I, III and IV. No slides were supplied for Units II and V.</li>
-<li><strong>Entanglement</strong> is in the Unit I syllabus and in CIE-1, but the class notes define it only in Unit II. It is introduced in 1.3 and proved in 2.4.</li>
-<li><strong>Interference</strong> is asked in CIE-1 but is brief in the notes, so 1.3 adds a worked example.</li>
-<li>Errors found in the notes and slides are corrected in purple boxes next to the topic.</li>
-<li>Questions marked "Extra practice" were written for this guide. Those marked "Notes" come from your class notes. The <a href="#nindex">exercise index</a> links to the solutions for this unit. The marks on "Notes" questions are suggested, because the class notes do not give any.</li></ul></div>
-<a class="backtotop" href="#index">↑ Back to index</a></section>
 <section class="page section" id="u1-intro" style="--accent:var(--blue);--accent-soft:var(--blue-soft);">
 <div class="section-head"><span class="tag">1.1</span><h1>Basics of quantum mechanics for computing</h1></div>
 <p class="section-sub">What quantum computing is, the six physical ideas behind it, and how it compares with classical computing. <cite class="src" data-src="N1" data-p="4"></cite> <cite class="src" data-src="N1" data-p="15-16"></cite> <cite class="src" data-src="D1" data-p="3-6"></cite> <cite class="src" data-src="D1" data-p="13-14"></cite></p>
@@ -129,7 +111,7 @@ document.documentElement.setAttribute('data-theme',m?'dark':'light')})();</scrip
 <li><strong>Photon:</strong> travels long distances in optical fibre, so it suits communication and cryptography.</li>
 </ul>
 <p><strong>Applications:</strong> simulating molecules and materials, drug discovery, cryptography and security, and selected machine-learning tasks. Unit V assesses how realistic each one is.</p>
-<a class="backtotop" href="#index">↑ Back to index</a></section>
+<a class="backtotop" href="#index">↑ Back to contents</a></section>
 <section class="page section" id="u1-math" style="--accent:var(--blue);--accent-soft:var(--blue-soft);">
 <div class="section-head"><span class="tag">1.2</span><h1>Mathematical toolkit and Dirac notation</h1></div>
 <p class="section-sub">Complex numbers, inner products, bras and kets, and the six named states used in every later unit. Covers CIE-1 Q5b. <cite class="src" data-src="N1" data-p="5-11"></cite> <cite class="src" data-src="D1" data-p="8-12"></cite> <cite class="src" data-src="D1" data-p="15"></cite></p>
@@ -173,7 +155,7 @@ Values:  e<sup>0</sup> = 1    e<sup>iπ/2</sup> = i    e<sup>iπ</sup> = −1   
 <li>Writing |i|² = −1. Modulus squared is z z̄, so |i|² = 1.</li>
 </ul>
 </div>
-<a class="backtotop" href="#index">↑ Back to index</a></section>
+<a class="backtotop" href="#index">↑ Back to contents</a></section>
 <section class="page section" id="u1-concepts" style="--accent:var(--blue);--accent-soft:var(--blue-soft);">
 <div class="section-head"><span class="tag">1.3</span><h1>Superposition, measurement, entanglement, interference</h1></div>
 <p class="section-sub">The four fundamental concepts with an example and the significance of each. This is the full answer to CIE-1 Q1 (10 marks). <cite class="src" data-src="N1" data-p="15-17"></cite> <cite class="src" data-src="N1" data-p="35-36"></cite> <cite class="src" data-src="D1" data-p="19-21"></cite></p>
@@ -209,7 +191,7 @@ H again = <span class="fr"><span>1</span><span>2</span></span>[(|0⟩ + |1⟩) +
 <g font-size="12" font-family="Inter, sans-serif"><text x="545" y="32" fill="#12796F">½ + ½ (constructive)</text><text x="545" y="228" fill="#93316B">½ − ½ (destructive)</text></g></g>
 </svg><div class="cap">Fig 1. Interference in H followed by H. Two paths lead to each output; the paths into |1⟩ cancel.</div></div>
 <p><strong>Significance.</strong> Measuring a superposition of all answers just returns a random one. Quantum algorithms work by arranging phases so that wrong answers cancel and the right answer is left with high probability.</p>
-<a class="backtotop" href="#index">↑ Back to index</a></section>
+<a class="backtotop" href="#index">↑ Back to contents</a></section>
 <section class="page section" id="u1-qubit" style="--accent:var(--blue);--accent-soft:var(--blue-soft);">
 <div class="section-head"><span class="tag">1.4</span><h1>Qubits and classical bits</h1></div>
 <p class="section-sub">Definition of a qubit, the comparison table, and why qubits are more powerful. Covers CIE-1 Q2a. <cite class="src" data-src="N1" data-p="15-16"></cite> <cite class="src" data-src="D1" data-p="7"></cite> <cite class="src" data-src="D1" data-p="13-14"></cite></p>
@@ -237,7 +219,7 @@ H again = <span class="fr"><span>1</span><span>2</span></span>[(|0⟩ + |1⟩) +
 <div class="callout"><span class="label">Common mistake</span>
 <p>"Two-state system" does not mean the qubit has two possible states. It has infinitely many. The name means every state is a combination of two basis states. A system with three basis states is a <strong>qutrit</strong>, and with n, a <strong>qudit</strong>.</p>
 </div>
-<a class="backtotop" href="#index">↑ Back to index</a></section>
+<a class="backtotop" href="#index">↑ Back to contents</a></section>
 <section class="page section" id="u1-photon" style="--accent:var(--blue);--accent-soft:var(--blue-soft);">
 <div class="section-head"><span class="tag">1.5</span><h1>Photon polarization and the three-polaroid experiment</h1></div>
 <p class="section-sub">Why adding a filter lets more light through, and how amplitudes explain it. Covers CIE-1 Q5a. <cite class="src" data-src="N1" data-p="12-14"></cite> <cite class="src" data-src="D1" data-p="16-18"></cite></p>
@@ -278,7 +260,7 @@ fraction of photons from the lamp   = <span class="fr"><span>1</span><span>8</sp
 <div class="callout clarify"><span class="label">Two labelling conventions in your material</span>
 <p>The class notes and BB84 use <span class="kt">|↑⟩</span> for bit 0 and <span class="kt">|→⟩</span> for bit 1. The slides use <span class="kt">|H⟩</span> = <span class="kt">|0⟩</span> and <span class="kt">|V⟩</span> = <span class="kt">|1⟩</span>, with <span class="kt">|D⟩</span> (45°) = <span class="kt">|+⟩</span>, <span class="kt">|A⟩</span> (135°) = <span class="kt">|−⟩</span> and circular light = (<span class="kt">|0⟩</span> ± i<span class="kt">|1⟩</span>)/√2. The physics is identical. Pick one and define it at the start of your answer.</p>
 </div>
-<a class="backtotop" href="#index">↑ Back to index</a></section>
+<a class="backtotop" href="#index">↑ Back to contents</a></section>
 <section class="page section" id="u1-measure" style="--accent:var(--blue);--accent-soft:var(--blue-soft);">
 <div class="section-head"><span class="tag">1.6</span><h1>Single-qubit measurement</h1></div>
 <p class="section-sub">The measurement postulate and how to measure in any basis. Covers CIE-1 Q4a. <cite class="src" data-src="N1" data-p="17-21"></cite> <cite class="src" data-src="D1" data-p="20-21"></cite> <cite class="src" data-src="D1" data-p="26"></cite></p>
@@ -321,7 +303,7 @@ Check: 0.933 + 0.067 = 1</div>
 <div class="callout key"><span class="label">Mutually unbiased bases</span>
 <p>A basis state of any one of {<span class="kt">|0⟩</span>, <span class="kt">|1⟩</span>}, {<span class="kt">|+⟩</span>, <span class="kt">|−⟩</span>}, {<span class="kt">|i⟩</span>, <span class="kt">|−i⟩</span>} gives ½ and ½ when measured in either of the other two. BB84 relies on this.</p>
 </div>
-<a class="backtotop" href="#index">↑ Back to index</a></section>
+<a class="backtotop" href="#index">↑ Back to contents</a></section>
 <section class="page section" id="u1-state" style="--accent:var(--blue);--accent-soft:var(--blue-soft);">
 <div class="section-head"><span class="tag">1.7</span><h1>State space, phase and the Bloch sphere</h1></div>
 <p class="section-sub">Global and relative phase, and the picture that shows every qubit state as a point. Covers CIE-1 Q2b. <cite class="src" data-src="N1" data-p="22-30"></cite> <cite class="src" data-src="D1" data-p="22-24"></cite></p>
@@ -385,7 +367,7 @@ P(0) = cos²<span class="fr"><span>θ</span><span>2</span></span>        P(1) = 
 </ul>
 <p><strong>Other representation.</strong> Mapping a<span class="kt">|0⟩</span> + b<span class="kt">|1⟩</span> to α = b/a gives the extended complex plane ℂ ∪ {∞}, with <span class="kt">|0⟩</span> → 0, <span class="kt">|1⟩</span> → ∞, <span class="kt">|±⟩</span> → ±1 and <span class="kt">|±i⟩</span> → ±i. Stereographic projection of this plane gives the sphere.</p>
 <p><strong>Proof that antipodal points are orthogonal.</strong> The antipode of (θ, φ) is (π − θ, φ + π), which is the state sin<span class="fr"><span>θ</span><span>2</span></span><span class="kt">|0⟩</span> − e<sup>iφ</sup>cos<span class="fr"><span>θ</span><span>2</span></span><span class="kt">|1⟩</span>. Its inner product with <span class="kt">|ψ⟩</span> is cos<span class="fr"><span>θ</span><span>2</span></span> sin<span class="fr"><span>θ</span><span>2</span></span> − e<sup>−iφ</sup>e<sup>iφ</sup> sin<span class="fr"><span>θ</span><span>2</span></span> cos<span class="fr"><span>θ</span><span>2</span></span> = 0.</p>
-<a class="backtotop" href="#index">↑ Back to index</a></section>
+<a class="backtotop" href="#index">↑ Back to contents</a></section>
 <section class="page section" id="u1-bb84" style="--accent:var(--blue);--accent-soft:var(--blue-soft);">
 <div class="section-head"><span class="tag">1.8</span><h1>BB84 quantum key distribution</h1></div>
 <p class="section-sub">The protocol, a worked run, the 25% error signature and how many bits to compare. Covers CIE-1 Q3a and Q3b. <cite class="src" data-src="N1" data-p="31-34"></cite> <cite class="src" data-src="D1" data-p="27-34"></cite></p>
@@ -458,7 +440,7 @@ Check:  n = 8 gives 0.8999      n = 9 gives 0.9249</div>
 <h2>What BB84 relies on, and its limits</h2>
 <p><strong>Relies on:</strong> (1) measuring in the wrong basis gives a random result, (2) measurement disturbs the state, (3) unknown states cannot be cloned.</p>
 <p><strong>Limits:</strong> it does not stop a <strong>man-in-the-middle attack</strong>, where Eve impersonates each party to the other, so it needs authentication. Eve can also block key creation altogether. BB84 sends no message. It makes a random key, which is then used as a <strong>one-time pad</strong>: Alice sends c = m ⊕ k and Bob recovers m = c ⊕ k.</p>
-<a class="backtotop" href="#index">↑ Back to index</a></section>
+<a class="backtotop" href="#index">↑ Back to contents</a></section>
 <section class="page section" id="u1-solved" style="--accent:var(--blue);--accent-soft:var(--blue-soft);">
 <div class="section-head"><span class="tag">1.9</span><h1>Unit I solved numericals</h1></div>
 <p class="section-sub">Further worked problems on normalisation, bases, polaroids and BB84. <cite class="src" data-src="N1" data-p="35-39"></cite></p>
@@ -542,7 +524,7 @@ Eve attacks half of them:   (<span class="fr"><span>7</span><span>8</span></span
 <p><strong>Example.</strong> Alice sends <span class="kt">|↗&#xFE0E;⟩</span>. If Eve knows the basis is ⊗, she finds <span class="kt">|↗&#xFE0E;⟩</span> with probability 1, records bit 0 and sends <span class="kt">|↗&#xFE0E;⟩</span> on. If she has to guess and picks ⊕, she forwards <span class="kt">|↑⟩</span> or <span class="kt">|→⟩</span>, and Bob is wrong half the time.</p>
 <p>So the security of BB84 depends on Eve being forced to guess the basis. Announcing the bases early removes the guess, and she obtains the whole key undetected.</p>
 </div>
-<a class="backtotop" href="#index">↑ Back to index</a></section>
+<a class="backtotop" href="#index">↑ Back to contents</a></section>
 <section class="page section" id="u1-ex" style="--accent:var(--blue);--accent-soft:var(--blue-soft);">
 <div class="section-head"><span class="tag">1.10</span><h1>Unit I notes exercises</h1></div>
 <p class="section-sub">The remaining exercises from the class notes, on normalisation, phase and measurement. <cite class="src" data-src="N1" data-p="41-44"></cite></p>
@@ -597,7 +579,7 @@ Eve attacks half of them:   (<span class="fr"><span>7</span><span>8</span></span
 </ol>
 <p><strong>Conclusion.</strong> Random bit values are not enough. Security comes from the random choice between two <strong>non-orthogonal</strong> bases, which forces Eve to guess and to disturb the photon when she guesses wrongly.</p>
 </div>
-<a class="backtotop" href="#index">↑ Back to index</a></section>
+<a class="backtotop" href="#index">↑ Back to contents</a></section>
 <section class="page section" id="u1-text" style="--accent:var(--blue);--accent-soft:var(--blue-soft);">
 <div class="section-head"><span class="tag">1.11</span><h1>Unit I textbook exercises</h1></div>
 <p class="section-sub">Exercises 2.1 to 2.14 from the textbook, as set in the class notes. <cite class="src" data-src="N1" data-p="17-21"></cite> <cite class="src" data-src="N1" data-p="41-44"></cite></p>
@@ -753,7 +735,7 @@ b = e<sup>iφ</sup> sin<span class="fr"><span>θ</span><span>2</span></span> = <
 <p>Here <strong>r</strong><sub>1</sub> and <strong>r</strong><sub>2</sub> are the two Bloch vectors. If the states are orthogonal the left side is 0, so <strong>r</strong><sub>1</sub> · <strong>r</strong><sub>2</sub> = −1. For unit vectors this happens only when <strong>r</strong><sub>2</sub> = −<strong>r</strong><sub>1</sub>, so the points are antipodal. ∎</p>
 <p><strong>Use.</strong> The identity gives any measurement probability from the picture. States 90° apart on the sphere, such as <span class="kt">|0⟩</span> and <span class="kt">|+⟩</span>, give ½(1 + 0) = ½.</p>
 </div>
-<a class="backtotop" href="#index">↑ Back to index</a></section>
+<a class="backtotop" href="#index">↑ Back to contents</a></section>
 <section class="page section" id="u1-sets" style="--accent:var(--blue);--accent-soft:var(--blue-soft);">
 <div class="section-head"><span class="tag">1.12</span><h1>Unit I set questions</h1></div>
 <p class="section-sub">The parts of Sets A to D in the class notes that are not already solved above. <cite class="src" data-src="N1" data-p="35-39"></cite></p>
@@ -810,7 +792,7 @@ Hadamard basis:   |+⟩ = 1·|+⟩ + 0·|−⟩   <span class="cm">not a superpo
 <p><strong>Man-in-the-middle.</strong> Eve cuts both channels. She runs BB84 with Alice while pretending to be Bob, and separately with Bob while pretending to be Alice. She then shares one key with each of them and can decrypt, read and re-encrypt every message. Neither run shows any errors, because each is a perfectly normal BB84 session.</p>
 <p><strong>Remedy.</strong> The classical channel must be <strong>authenticated</strong>, for example with a short secret shared in advance. BB84 therefore extends a shared secret into a longer key; it does not create trust from nothing. Eve can also simply block the channel, which stops the key being made but reveals nothing.</p>
 </div>
-<a class="backtotop" href="#index">↑ Back to index</a></section>
+<a class="backtotop" href="#index">↑ Back to contents</a></section>
 <section class="page section" id="revise" style="--accent:var(--ink);--accent-soft:var(--line-soft);">
 <div class="section-head"><span class="tag">R.1</span><h1>Quick revision</h1></div>
 <p class="section-sub">Formula sheet, one-line answers and exam planning for the last evening.</p>
@@ -871,21 +853,21 @@ BB84:  sifting keeps <span class="fr"><span>1</span><span>2</span></span>,  Eve 
 <li>Saying teleportation is instant or copies the state.</li>
 <li>Saying Bell's theorem rules out <em>all</em> hidden variables. It rules out local ones.</li>
 </ul>
-<a class="backtotop" href="#index">↑ Back to index</a></section>
+<a class="backtotop" href="#index">↑ Back to contents</a></section>
 <section class="page section" id="qbank" style="--accent:var(--ink);--accent-soft:var(--line-soft);">
-<div class="section-head"><span class="tag">R.2</span><h1>Question bank</h1></div>
+<div class="section-head"><span class="tag">R.2</span><h1>Past questions</h1></div>
 <p class="section-sub">CIE questions for this unit, with links to the worked answers.</p>
 <h2>CIE-1 (13 October 2026)</h2>
-<div class="tw"><table><tr><th>No. and marks</th><th>Question</th><th>Answer</th></tr>
-<tr><td>1 (10)</td><td>Define the following fundamental concepts in quantum computing: I. Superposition II. Measurement III. Entanglement IV. Interference. Illustrate your answer with suitable examples and explain the significance of each concept in quantum computing.</td><td><a href="#u1-concepts">Section 1.3</a></td></tr>
-<tr><td>2.a (6)</td><td>Distinguish between classical bits and qubits. Explain why qubits are more powerful.</td><td><a href="#u1-qubit">Section 1.4</a></td></tr>
-<tr><td>2.b (4)</td><td>Describe the Bloch sphere representation of a single qubit state. Mark the positions of <span class="kt">|0⟩</span>, <span class="kt">|1⟩</span>, <span class="kt">|+⟩</span>, <span class="kt">|−⟩</span>, <span class="kt">|i⟩</span>, <span class="kt">|−i⟩</span>.</td><td><a href="#u1-state">Section 1.7</a></td></tr>
-<tr><td>3.a (6)</td><td>Describe the BB84 protocol in detail and explain with an example how eavesdropping is detected.</td><td><a href="#u1-bb84">Section 1.8</a></td></tr>
-<tr><td>3.b (4)</td><td>In the BB84 protocol, how many bits must Alice and Bob compare to achieve a 90% probability of detecting Eve's presence? Make suitable assumptions and justify your answer.</td><td><a href="#cie-1-q3b">Solved in 1.8</a></td></tr>
-<tr><td>4.a (6)</td><td>State the measurement postulate for a single qubit. Given <span class="kt">|ψ⟩</span> = ½<span class="kt">|0⟩</span> + (√3/2)<span class="kt">|1⟩</span>, determine the measurement outcomes and their probabilities in (i) the standard basis and (ii) the Hadamard basis.</td><td><a href="#cie-1-q4a">Solved in 1.6</a></td></tr>
-<tr><td>5.a (6)</td><td>Apply the principles of quantum polarization to explain the photon polarization experiment involving multiple polaroids and demonstrate how quantum mechanics accounts for the surprising transmission results.</td><td><a href="#u1-photon">Section 1.5</a></td></tr>
-<tr><td>5.b (4)</td><td>The computational basis states are <span class="kt">|0⟩</span> = [1, 0]ᵀ, <span class="kt">|1⟩</span> = [0, 1]ᵀ. Define the inner product ⟨ψ<span class="kt">|ψ⟩</span> for two qubit states. Using the column-vector forms above, evaluate ⟨0<span class="kt">|0⟩</span>, ⟨1<span class="kt">|1⟩</span>, ⟨0<span class="kt">|1⟩</span> and ⟨1<span class="kt">|0⟩</span>.</td><td><a href="#cie-1-q5b">Solved in 1.2</a></td></tr></table></div>
-<a class="backtotop" href="#index">↑ Back to index</a></section>
+<div class="tw"><table><tr><th>Paper</th><th>Question</th><th>Answer</th></tr>
+<tr><td>CIE-I 2026–27 Q1, 10 marks</td><td>Define the following fundamental concepts in quantum computing: I. Superposition II. Measurement III. Entanglement IV. Interference. Illustrate your answer with suitable examples and explain the significance of each concept in quantum computing.</td><td><a href="#u1-concepts">Section 1.3</a></td></tr>
+<tr><td>CIE-I 2026–27 Q2a, 6 marks</td><td>Distinguish between classical bits and qubits. Explain why qubits are more powerful.</td><td><a href="#u1-qubit">Section 1.4</a></td></tr>
+<tr><td>CIE-I 2026–27 Q2b, 4 marks</td><td>Describe the Bloch sphere representation of a single qubit state. Mark the positions of <span class="kt">|0⟩</span>, <span class="kt">|1⟩</span>, <span class="kt">|+⟩</span>, <span class="kt">|−⟩</span>, <span class="kt">|i⟩</span>, <span class="kt">|−i⟩</span>.</td><td><a href="#u1-state">Section 1.7</a></td></tr>
+<tr><td>CIE-I 2026–27 Q3a, 6 marks</td><td>Describe the BB84 protocol in detail and explain with an example how eavesdropping is detected.</td><td><a href="#u1-bb84">Section 1.8</a></td></tr>
+<tr><td>CIE-I 2026–27 Q3b, 4 marks</td><td>In the BB84 protocol, how many bits must Alice and Bob compare to achieve a 90% probability of detecting Eve's presence? Make suitable assumptions and justify your answer.</td><td><a href="#cie-1-q3b">Solved in 1.8</a></td></tr>
+<tr><td>CIE-I 2026–27 Q4a, 6 marks</td><td>State the measurement postulate for a single qubit. Given <span class="kt">|ψ⟩</span> = ½<span class="kt">|0⟩</span> + (√3/2)<span class="kt">|1⟩</span>, determine the measurement outcomes and their probabilities in (i) the standard basis and (ii) the Hadamard basis.</td><td><a href="#cie-1-q4a">Solved in 1.6</a></td></tr>
+<tr><td>CIE-I 2026–27 Q5a, 6 marks</td><td>Apply the principles of quantum polarization to explain the photon polarization experiment involving multiple polaroids and demonstrate how quantum mechanics accounts for the surprising transmission results.</td><td><a href="#u1-photon">Section 1.5</a></td></tr>
+<tr><td>CIE-I 2026–27 Q5b, 4 marks</td><td>The computational basis states are <span class="kt">|0⟩</span> = [1, 0]ᵀ, <span class="kt">|1⟩</span> = [0, 1]ᵀ. Define the inner product ⟨ψ<span class="kt">|ψ⟩</span> for two qubit states. Using the column-vector forms above, evaluate ⟨0<span class="kt">|0⟩</span>, ⟨1<span class="kt">|1⟩</span>, ⟨0<span class="kt">|1⟩</span> and ⟨1<span class="kt">|0⟩</span>.</td><td><a href="#cie-1-q5b">Solved in 1.2</a></td></tr></table></div>
+<a class="backtotop" href="#index">↑ Back to contents</a></section>
 <section class="page section" id="nindex" style="--accent:var(--ink);--accent-soft:var(--line-soft);">
 <div class="section-head"><span class="tag">R.3</span><h1>Index of class-notes questions</h1></div>
 <p class="section-sub">Every exercise and set question in the class notes, with a link to its answer.</p>
@@ -933,7 +915,27 @@ BB84:  sifting keeps <span class="fr"><span>1</span><span>2</span></span>,  Eve 
 <tr><td>Set D(b)</td><td>Derive the error rate caused by an intercept-resend attack.</td><td><a href="#u1-bb84">Section 1.8</a> (same as CIE-1 Q3a)</td></tr>
 <tr><td>Set D(c)</td><td>Identify the quantum-mechanical properties on which the security of BB84 depends, and state one attack against which it offers no protection.</td><td><a href="#u1-notes-set-d-c">Solved here</a></td></tr>
 </table></div>
-<a class="backtotop" href="#index">↑ Back to index</a></section></div></div>
+<a class="backtotop" href="#index">↑ Back to contents</a></section>
+<section class="page section" id="syllabus" style="--accent:var(--ink);--accent-soft:var(--line-soft);">
+<div class="section-head"><span class="tag">MAP</span><h1>Syllabus and sources</h1></div>
+<p class="section-sub">Where to find the Unit I syllabus topics in this guide.</p>
+<div class="tw"><table><tr><th>Unit</th><th>Syllabus topic</th><th>Section</th></tr>
+<tr><td rowspan="8"><strong>I</strong> (9 h)<br>Introduction; Quantum building blocks</td><td>Basics of quantum mechanics for computing</td><td><a href="#u1-intro">1.1</a>, <a href="#u1-math">1.2</a></td></tr>
+<tr><td>Qubits vs classical bits; Single quantum bits</td><td><a href="#u1-qubit">1.4</a></td></tr>
+<tr><td>Quantum entanglement; Superposition and measurement</td><td><a href="#u1-concepts">1.3</a></td></tr>
+<tr><td>Bloch sphere representation</td><td><a href="#u1-state">1.7</a></td></tr>
+<tr><td>Quantum mechanics of photon polarization</td><td><a href="#u1-photon">1.5</a></td></tr>
+<tr><td>Single qubit measurement</td><td><a href="#u1-measure">1.6</a></td></tr>
+<tr><td>A quantum key distribution protocol</td><td><a href="#u1-bb84">1.8</a></td></tr>
+<tr><td>State space of a single-qubit system</td><td><a href="#u1-state">1.7</a></td></tr>
+</table></div>
+<div class="callout clarify"><span class="label">How the sources combine, and where this guide fills gaps</span>
+<ul><li>The class notes are the main source for all five units. The slides add material to Units I, III and IV. No slides were supplied for Units II and V.</li>
+<li><strong>Entanglement</strong> is in the Unit I syllabus and in CIE-1, but the class notes define it only in Unit II. It is introduced in 1.3 and proved in 2.4.</li>
+<li><strong>Interference</strong> is asked in CIE-1 but is brief in the notes, so 1.3 adds a worked example.</li>
+<li>Errors found in the notes and slides are corrected in purple boxes next to the topic.</li>
+<li>Questions marked "Extra practice" were written for this guide. Those marked "Notes" come from your class notes. The <a href="#nindex">exercise index</a> links to the solutions for this unit. The marks on "Notes" questions are suggested, because the class notes do not give any.</li></ul></div>
+<a class="backtotop" href="#index">↑ Back to contents</a></section></div></div>
 <script>
 const sections=document.querySelectorAll('.section[id]'),navLinks=document.querySelectorAll('.navlink');
 const setActive=()=>{let cur='';const y=window.scrollY+140;sections.forEach(s=>{if(s.offsetTop<=y)cur=s.id});

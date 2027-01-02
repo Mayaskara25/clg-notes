@@ -32,8 +32,8 @@ th{text-transform:none;font-size:13px;letter-spacing:0}
 <script>(function(){var m=false;try{m=matchMedia('(prefers-color-scheme: dark)').matches}catch(e){}
 document.documentElement.setAttribute('data-theme',m?'dark':'light')})();</script></head>
 <body><button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle light and dark mode"><span class="ico" id="themeIco">🌙</span><span id="themeLbl">Dark</span></button>
-<div class="shell"><nav class="sidebar"><div class="brand"><span class="eyebrow">CS236AT · Semester III</span><span class="title">Quantum Computing Essentials</span><span class="sub">Unit 5 · Reversible Computation &amp; Quantum Platforms</span></div>
-<a class="navlink top-of-part" href="#index"><span class="dot"></span>Index</a><a class="navlink top-of-part" href="#syllabus"><span class="dot"></span>Syllabus map</a><div class="navgroup"><div class="part-label">Topics</div>
+<div class="shell"><nav class="sidebar"><div class="brand"><span class="eyebrow">CS236AT · Unit 5</span><span class="title">Reversible Computation &amp; Quantum Platforms</span></div>
+<a class="navlink top-of-part" href="#index"><span class="dot"></span>Contents</a><div class="navgroup"><div class="part-label">Topics</div>
 <a class="navlink" href="#u5-rev"><span class="dot"></span>5.1 From reversible classical to quantum computation</a>
 <a class="navlink" href="#u5-gates"><span class="dot"></span>5.2 Reversible and quantum versions of simple gates</a>
 <a class="navlink" href="#u5-circuits"><span class="dot"></span>5.3 Reversible implementations of classical circuits</a>
@@ -46,10 +46,11 @@ document.documentElement.setAttribute('data-theme',m?'dark':'light')})();</scrip
 <a class="navlink" href="#u5-solved"><span class="dot"></span>5.9 Unit V solved questions</a>
 <a class="navlink" href="#u5-ex"><span class="dot"></span>5.10 Unit V notes exercises</a>
 <a class="navlink" href="#u5-sets"><span class="dot"></span>5.11 Unit V set questions</a>
-</div><div class="navgroup"><div class="part-label">Revision</div>
+</div><div class="navgroup"><div class="part-label">Practice</div>
 <a class="navlink" href="#revise"><span class="dot"></span>Quick revision</a>
-<a class="navlink" href="#qbank"><span class="dot"></span>Question bank</a>
+<a class="navlink" href="#qbank"><span class="dot"></span>Past questions</a>
 <a class="navlink" href="#nindex"><span class="dot"></span>Index of class-notes questions</a>
+<a class="navlink" href="#syllabus"><span class="dot"></span>Syllabus and sources</a>
 </div></nav>
 <div class="main"><section class="cover section" id="index">
 <div class="kicker">Quantum Computing Essentials · CS236AT · Unit 5</div><h1>Reversible Computation &amp; Quantum Platforms</h1>
@@ -68,29 +69,12 @@ document.documentElement.setAttribute('data-theme',m?'dark':'light')})();</scrip
 <a class="index-card" style="--card-color:var(--amber)" href="#u5-solved"><span class="num">5.9</span><h3>Unit V solved questions</h3><p>No CIE paper has tested the NISQ, tools, applications or hardware topics, so practise these for the semester exam.</p></a>
 <a class="index-card" style="--card-color:var(--amber)" href="#u5-ex"><span class="num">5.10</span><h3>Unit V notes exercises</h3><p>The remaining exercises E1 to E16 from the class notes, on reversible circuits, uncomputing and assessing claims.</p></a>
 <a class="index-card" style="--card-color:var(--amber)" href="#u5-sets"><span class="num">5.11</span><h3>Unit V set questions</h3><p>The parts of Sets A to D in the class notes that are not already solved above.</p></a>
-</div><div class="part-divider">Revision</div><div class="index-grid">
+</div><div class="part-divider">Practice</div><div class="index-grid">
 <a class="index-card" style="--card-color:var(--ink)" href="#revise"><span class="num">R.1</span><h3>Quick revision</h3><p>Formula sheet, one-line answers and exam planning for the last evening.</p></a>
-<a class="index-card" style="--card-color:var(--ink)" href="#qbank"><span class="num">R.2</span><h3>Question bank</h3><p>CIE questions for this unit and links to their answers.</p></a>
+<a class="index-card" style="--card-color:var(--ink)" href="#qbank"><span class="num">R.2</span><h3>Past questions</h3><p>CIE questions for this unit and links to their answers.</p></a>
 <a class="index-card" style="--card-color:var(--ink)" href="#nindex"><span class="num">R.3</span><h3>Index of class-notes questions</h3><p>Every exercise and set question in the class notes, with a link to its answer.</p></a>
+<a class="index-card" style="--card-color:var(--ink)" href="#syllabus"><span class="num">R.4</span><h3>Syllabus and sources</h3><p>Where each syllabus topic is, and what the guide was built from.</p></a>
 </div></section>
-<section class="page section" id="syllabus" style="--accent:var(--ink);--accent-soft:var(--line-soft);">
-<div class="section-head"><span class="tag">MAP</span><h1>Syllabus map</h1></div>
-<p class="section-sub">Where to find the Unit V syllabus topics in this guide.</p>
-<div class="tw"><table><tr><th>Unit</th><th>Syllabus topic</th><th>Section</th></tr>
-<tr><td rowspan="8"><strong>V</strong> (9 h)<br>Quantum versions of classical computations; Platforms and applications</td><td>Reversible classical computations to quantum computations</td><td><a href="#u5-rev">5.1</a></td></tr>
-<tr><td>Reversible and quantum versions of simple classical gates</td><td><a href="#u5-gates">5.2</a></td></tr>
-<tr><td>Reversible implementations of classical circuits</td><td><a href="#u5-circuits">5.3</a></td></tr>
-<tr><td>Example programs for arithmetic operations</td><td><a href="#u5-arith">5.4</a></td></tr>
-<tr><td>NISQ era of quantum computing and limitations</td><td><a href="#u5-nisq">5.5</a></td></tr>
-<tr><td>Quantum simulators and tools</td><td><a href="#u5-tools">5.6</a></td></tr>
-<tr><td>Applications in optimisation, cryptography and AI</td><td><a href="#u5-apps">5.7</a></td></tr>
-<tr><td>Quantum hardware: goals and challenges</td><td><a href="#u5-hw">5.8</a></td></tr>
-</table></div>
-<div class="callout clarify"><span class="label">How the sources combine, and where this guide fills gaps</span>
-<ul><li>The class notes are the main source for all five units. The slides add material to Units I, III and IV. No slides were supplied for Units II and V.</li>
-<li>Errors found in the notes and slides are corrected in purple boxes next to the topic.</li>
-<li>Questions marked "Extra practice" were written for this guide. Those marked "Notes" come from your class notes. The <a href="#nindex">exercise index</a> links to the solutions for this unit. The marks on "Notes" questions are suggested, because the class notes do not give any.</li></ul></div>
-<a class="backtotop" href="#index">↑ Back to index</a></section>
 <section class="page section" id="u5-rev" style="--accent:var(--amber);--accent-soft:var(--amber-soft);">
 <div class="section-head"><span class="tag">5.1</span><h1>From reversible classical to quantum computation</h1></div>
 <p class="section-sub">Why quantum gates must be reversible, and how any classical function is made reversible. Covers CIE-3 Q5a. <cite class="src" data-src="N5" data-p="5-6"></cite></p>
@@ -126,7 +110,7 @@ with y = 0:   |x, 0⟩ → |x, f(x)⟩</div>
 <p>So U<sub>f</sub> is its own inverse, and hence a bijection on the 2<sup>n+m</sup> standard basis states: it permutes them. A linear map that permutes an orthonormal basis preserves inner products, so U<sub>f</sub> is unitary. ∎</p>
 </div></div>
 <p><strong>Efficiency.</strong> A general unitary on n qubits may need exponentially many gates. U<sub>f</sub> does not: if f has an efficient classical circuit, build an efficient <em>reversible</em> circuit for it, then replace each reversible gate with its quantum version.</p>
-<a class="backtotop" href="#index">↑ Back to index</a></section>
+<a class="backtotop" href="#index">↑ Back to contents</a></section>
 <section class="page section" id="u5-gates" style="--accent:var(--amber);--accent-soft:var(--amber-soft);">
 <div class="section-head"><span class="tag">5.2</span><h1>Reversible and quantum versions of simple gates</h1></div>
 <p class="section-sub">NOT, XOR, Toffoli and Fredkin, and why the last two are universal. Covers CIE-3 Q4b and Q5b. <cite class="src" data-src="N5" data-p="7-9"></cite></p>
@@ -241,7 +225,7 @@ T|+⟩|+⟩|0⟩ = <span class="fr"><span>1</span><span>2</span></span>(|000⟩ 
 <tr><td>4. CNOT (c → b)</td><td>a ⊕ b ⊕ c = s</td><td>carry-out c′</td></tr>
 </table></div>
 <p>The notes describe this as two blocks. <strong>Carry</strong> is gates 1 to 3 (2 Toffoli, 1 CNOT). <strong>Sum</strong> is CNOT(a; b) then CNOT(c; b) and expects the original b. Carry leaves a ⊕ b there, so b must be restored with CNOT(a; b) between the blocks. In a single adder the restoring CNOT and Sum's first CNOT cancel, which leaves the four gates shown.</p>
-<a class="backtotop" href="#index">↑ Back to index</a></section>
+<a class="backtotop" href="#index">↑ Back to contents</a></section>
 <section class="page section" id="u5-circuits" style="--accent:var(--amber);--accent-soft:var(--amber-soft);">
 <div class="section-head"><span class="tag">5.3</span><h1>Reversible implementations of classical circuits</h1></div>
 <p class="section-sub">The naive method, uncomputing, and the general efficiency theorem. <cite class="src" data-src="N5" data-p="10-12"></cite></p>
@@ -329,7 +313,7 @@ T|+⟩|+⟩|0⟩ = <span class="fr"><span>1</span><span>2</span></span>(|000⟩ 
 <tr><td>Role of uncomputing</td><td>Saves space</td><td>Required for a correct result</td></tr>
 </table></div>
 <p><strong>Small example.</strong> Start with <span class="kt">|+⟩</span><span class="kt">|0⟩</span>. If a CNOT leaves a copy of the first qubit in a temporary, the state is <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(<span class="kt">|00⟩</span> + <span class="kt">|11⟩</span>). Applying H to the first qubit now gives 0 or 1 with probability ½ each. If we first uncompute with a second CNOT, the state returns to <span class="kt">|+⟩</span><span class="kt">|0⟩</span> and H gives 0 with certainty. Leftover junk destroyed the interference.</p>
-<a class="backtotop" href="#index">↑ Back to index</a></section>
+<a class="backtotop" href="#index">↑ Back to contents</a></section>
 <section class="page section" id="u5-arith" style="--accent:var(--amber);--accent-soft:var(--amber-soft);">
 <div class="section-head"><span class="tag">5.4</span><h1>A language for quantum implementations and arithmetic programs</h1></div>
 <p class="section-sub">The textbook's notation, efficient AND, controlled gates, and modular arithmetic. <cite class="src" data-src="N5" data-p="13-18"></cite></p>
@@ -392,7 +376,7 @@ T|+⟩|+⟩|0⟩ = <span class="fr"><span>1</span><span>2</span></span>(|000⟩ 
 <div class="callout key"><span class="label">Addition can be done in place, multiplication cannot</span>
 <p>|a, b, M⟩ → |a, ab mod M, M⟩ is not reversible. For a = 2 and M = 4, both b = 1 and b = 3 give 2. Two inputs give one output, so it is not a permutation and not unitary. TimesMod therefore needs a separate result register p.</p>
 </div>
-<a class="backtotop" href="#index">↑ Back to index</a></section>
+<a class="backtotop" href="#index">↑ Back to contents</a></section>
 <section class="page section" id="u5-nisq" style="--accent:var(--amber);--accent-soft:var(--amber-soft);">
 <div class="section-head"><span class="tag">5.5</span><h1>The NISQ era and its limitations</h1></div>
 <p class="section-sub">What today's machines can do, the depth budget, and error mitigation against error correction. <cite class="src" data-src="N5" data-p="19-21"></cite></p>
@@ -440,7 +424,7 @@ p = 10<sup>−2</sup>: about 100 gates        p = 10<sup>−3</sup>: about 1000 
 <div class="callout"><span class="label">Judging a claim about "logical qubits"</span>
 <p>The term is not standardised. Ask: (1) How many physical qubits per logical qubit? (2) What is the code distance? (3) Is the full gate set available? (4) Is correction done in real time? Also check that the logical error rate is below the physical one.</p>
 </div>
-<a class="backtotop" href="#index">↑ Back to index</a></section>
+<a class="backtotop" href="#index">↑ Back to contents</a></section>
 <section class="page section" id="u5-tools" style="--accent:var(--amber);--accent-soft:var(--amber-soft);">
 <div class="section-head"><span class="tag">5.6</span><h1>Quantum simulators and tools</h1></div>
 <p class="section-sub">Why classical simulation hits a wall, and the main software frameworks. <cite class="src" data-src="N5" data-p="22-23"></cite></p>
@@ -477,7 +461,7 @@ print(Statevector(qc).sample_counts(1000))
 <div class="callout clarify"><span class="label">Not in your materials, added as an illustration</span>
 <p>The notes describe this as a five-line program but do not print it. Run with Qiskit 2.6 for this guide, it gave 505 and 495 counts of 00 and 11. Qiskit orders bits right to left, so qubit 0 is the last character of each string.</p>
 </div>
-<a class="backtotop" href="#index">↑ Back to index</a></section>
+<a class="backtotop" href="#index">↑ Back to contents</a></section>
 <section class="page section" id="u5-apps" style="--accent:var(--amber);--accent-soft:var(--amber-soft);">
 <div class="section-head"><span class="tag">5.7</span><h1>Applications: cryptography, optimisation and AI</h1></div>
 <p class="section-sub">What is proven, what is plausible, and what has not been shown. <cite class="src" data-src="N5" data-p="24-26"></cite></p>
@@ -527,7 +511,7 @@ print(Statevector(qc).sample_counts(1000))
 <li><strong>Output problem:</strong> a measurement gives at most n bits per run, so large outputs need many repetitions.</li>
 </ul>
 <p>Several claimed speed-ups were later <strong>dequantised</strong>, meaning classical algorithms were found that perform comparably.</p>
-<a class="backtotop" href="#index">↑ Back to index</a></section>
+<a class="backtotop" href="#index">↑ Back to contents</a></section>
 <section class="page section" id="u5-hw" style="--accent:var(--amber);--accent-soft:var(--amber-soft);">
 <div class="section-head"><span class="tag">5.8</span><h1>Quantum hardware: goals and challenges</h1></div>
 <p class="section-sub">DiVincenzo's criteria, the main platforms, and the cost of error correction. <cite class="src" data-src="N5" data-p="27-29"></cite></p>
@@ -576,7 +560,7 @@ print(Statevector(qc).sample_counts(1000))
 <div class="callout key"><span class="label">A balanced concluding statement</span>
 <p>Quantum error correction has been shown to work in principle, so the question has moved from "is it possible?" to "how much will it cost?". But no quantum computer has yet solved a commercially valuable problem better than a classical one, and the resource gap is still several orders of magnitude.</p>
 </div>
-<a class="backtotop" href="#index">↑ Back to index</a></section>
+<a class="backtotop" href="#index">↑ Back to contents</a></section>
 <section class="page section" id="u5-solved" style="--accent:var(--amber);--accent-soft:var(--amber-soft);">
 <div class="section-head"><span class="tag">5.9</span><h1>Unit V solved questions</h1></div>
 <p class="section-sub">No CIE paper has tested the NISQ, tools, applications or hardware topics, so practise these for the semester exam. <cite class="src" data-src="N5" data-p="30-35"></cite></p>
@@ -705,7 +689,7 @@ Uncomputed:     a second CNOT gives |+⟩|0⟩,  then H:  |0⟩ with certainty</
 <div class="ans-label">Recommendation</div>
 <p>Change the aim from "beat classical solvers" to "compare fairly". Implement QAOA, run a good classical solver on the same instances, and report solution quality, running time and how both change with size. Explain where QAOA falls short and why. That is a stronger project than an advantage claim that cannot be supported.</p>
 </div>
-<a class="backtotop" href="#index">↑ Back to index</a></section>
+<a class="backtotop" href="#index">↑ Back to contents</a></section>
 <section class="page section" id="u5-ex" style="--accent:var(--amber);--accent-soft:var(--amber-soft);">
 <div class="section-head"><span class="tag">5.10</span><h1>Unit V notes exercises</h1></div>
 <p class="section-sub">The remaining exercises E1 to E16 from the class notes, on reversible circuits, uncomputing and assessing claims. <cite class="src" data-src="N5" data-p="37-41"></cite></p>
@@ -831,7 +815,7 @@ Uncomputed:     a second CNOT gives |+⟩|0⟩,  then H:  |0⟩ with certainty</
 <div class="ans-label">Conclusion</div>
 <p>The case for chemistry rests on the structure of the problem, and the case for machine learning rests mainly on hope. Neither has yet shown a practical advantage on useful problems, but chemistry is the more likely to do so.</p>
 </div>
-<a class="backtotop" href="#index">↑ Back to index</a></section>
+<a class="backtotop" href="#index">↑ Back to contents</a></section>
 <section class="page section" id="u5-sets" style="--accent:var(--amber);--accent-soft:var(--amber-soft);">
 <div class="section-head"><span class="tag">5.11</span><h1>Unit V set questions</h1></div>
 <p class="section-sub">The parts of Sets A to D in the class notes that are not already solved above. <cite class="src" data-src="N5" data-p="30-35"></cite></p>
@@ -960,7 +944,7 @@ Conclusion:                   qubit 1 flipped, so apply X to it</div>
 <div class="ans-label">Judgement</div>
 <p>Both areas are worth researching but should be treated as unproven. A fair test compares the quantum method with the <strong>best</strong> classical method on the same problem, counting all the costs of loading data and reading results.</p>
 </div>
-<a class="backtotop" href="#index">↑ Back to index</a></section>
+<a class="backtotop" href="#index">↑ Back to contents</a></section>
 <section class="page section" id="revise" style="--accent:var(--ink);--accent-soft:var(--line-soft);">
 <div class="section-head"><span class="tag">R.1</span><h1>Quick revision</h1></div>
 <p class="section-sub">Formula sheet, one-line answers and exam planning for the last evening.</p>
@@ -1020,16 +1004,16 @@ Surface code:  about 2d² physical per logical</div>
 <li>Saying teleportation is instant or copies the state.</li>
 <li>Saying Bell's theorem rules out <em>all</em> hidden variables. It rules out local ones.</li>
 </ul>
-<a class="backtotop" href="#index">↑ Back to index</a></section>
+<a class="backtotop" href="#index">↑ Back to contents</a></section>
 <section class="page section" id="qbank" style="--accent:var(--ink);--accent-soft:var(--line-soft);">
-<div class="section-head"><span class="tag">R.2</span><h1>Question bank</h1></div>
+<div class="section-head"><span class="tag">R.2</span><h1>Past questions</h1></div>
 <p class="section-sub">CIE questions for this unit, with links to the worked answers.</p>
 <h2>CIE-3 (16 December 2026)</h2>
-<div class="tw"><table><tr><th>No. and marks</th><th>Question</th><th>Answer</th></tr>
-<tr><td>4.b (4)</td><td>Define the Toffoli gate T and show that T|x, y, 0⟩ = |x, y, x ∧ y⟩ is a reversible AND. Determine the action of T on <span class="kt">|+⟩</span><span class="kt">|+⟩</span><span class="kt">|0⟩</span> and interpret the result.</td><td><a href="#cie-3-q4b">Solved in 5.2</a></td></tr>
-<tr><td>5.a (6)</td><td>Explain why quantum computations are reversible prior to measurement, while classical computations in general are not. For f with n input bits and m output bits, describe the standard reversible extension π<sub>f</sub>(x, y) = (x, y ⊕ f(x)) and show that U<sub>f</sub> is unitary.</td><td><a href="#cie-3-q5a">Solved in 5.1</a></td></tr>
-<tr><td>5.b (4)</td><td>Show that the Fredkin gate F conserves the number of 1s in its input.</td><td><a href="#cie-3-q5b">Solved in 5.2</a></td></tr></table></div>
-<a class="backtotop" href="#index">↑ Back to index</a></section>
+<div class="tw"><table><tr><th>Paper</th><th>Question</th><th>Answer</th></tr>
+<tr><td>CIE-III 2026–27 Q4b, 4 marks</td><td>Define the Toffoli gate T and show that T|x, y, 0⟩ = |x, y, x ∧ y⟩ is a reversible AND. Determine the action of T on <span class="kt">|+⟩</span><span class="kt">|+⟩</span><span class="kt">|0⟩</span> and interpret the result.</td><td><a href="#cie-3-q4b">Solved in 5.2</a></td></tr>
+<tr><td>CIE-III 2026–27 Q5a, 6 marks</td><td>Explain why quantum computations are reversible prior to measurement, while classical computations in general are not. For f with n input bits and m output bits, describe the standard reversible extension π<sub>f</sub>(x, y) = (x, y ⊕ f(x)) and show that U<sub>f</sub> is unitary.</td><td><a href="#cie-3-q5a">Solved in 5.1</a></td></tr>
+<tr><td>CIE-III 2026–27 Q5b, 4 marks</td><td>Show that the Fredkin gate F conserves the number of 1s in its input.</td><td><a href="#cie-3-q5b">Solved in 5.2</a></td></tr></table></div>
+<a class="backtotop" href="#index">↑ Back to contents</a></section>
 <section class="page section" id="nindex" style="--accent:var(--ink);--accent-soft:var(--line-soft);">
 <div class="section-head"><span class="tag">R.3</span><h1>Index of class-notes questions</h1></div>
 <p class="section-sub">Every exercise and set question in the class notes, with a link to its answer.</p>
@@ -1067,7 +1051,25 @@ Surface code:  about 2d² physical per logical</div>
 <tr><td>Set D(b)</td><td>Estimate the number of physical qubits needed to break RSA-2048, stating your assumptions, and comment on the implications.</td><td><a href="#u5-notes-set-d-b">Solved here</a></td></tr>
 <tr><td>Set D(c)</td><td>Assess the current state of quantum computing applications in optimisation and artificial intelligence.</td><td><a href="#u5-notes-set-d-c">Solved here</a></td></tr>
 </table></div>
-<a class="backtotop" href="#index">↑ Back to index</a></section></div></div>
+<a class="backtotop" href="#index">↑ Back to contents</a></section>
+<section class="page section" id="syllabus" style="--accent:var(--ink);--accent-soft:var(--line-soft);">
+<div class="section-head"><span class="tag">MAP</span><h1>Syllabus and sources</h1></div>
+<p class="section-sub">Where to find the Unit V syllabus topics in this guide.</p>
+<div class="tw"><table><tr><th>Unit</th><th>Syllabus topic</th><th>Section</th></tr>
+<tr><td rowspan="8"><strong>V</strong> (9 h)<br>Quantum versions of classical computations; Platforms and applications</td><td>Reversible classical computations to quantum computations</td><td><a href="#u5-rev">5.1</a></td></tr>
+<tr><td>Reversible and quantum versions of simple classical gates</td><td><a href="#u5-gates">5.2</a></td></tr>
+<tr><td>Reversible implementations of classical circuits</td><td><a href="#u5-circuits">5.3</a></td></tr>
+<tr><td>Example programs for arithmetic operations</td><td><a href="#u5-arith">5.4</a></td></tr>
+<tr><td>NISQ era of quantum computing and limitations</td><td><a href="#u5-nisq">5.5</a></td></tr>
+<tr><td>Quantum simulators and tools</td><td><a href="#u5-tools">5.6</a></td></tr>
+<tr><td>Applications in optimisation, cryptography and AI</td><td><a href="#u5-apps">5.7</a></td></tr>
+<tr><td>Quantum hardware: goals and challenges</td><td><a href="#u5-hw">5.8</a></td></tr>
+</table></div>
+<div class="callout clarify"><span class="label">How the sources combine, and where this guide fills gaps</span>
+<ul><li>The class notes are the main source for all five units. The slides add material to Units I, III and IV. No slides were supplied for Units II and V.</li>
+<li>Errors found in the notes and slides are corrected in purple boxes next to the topic.</li>
+<li>Questions marked "Extra practice" were written for this guide. Those marked "Notes" come from your class notes. The <a href="#nindex">exercise index</a> links to the solutions for this unit. The marks on "Notes" questions are suggested, because the class notes do not give any.</li></ul></div>
+<a class="backtotop" href="#index">↑ Back to contents</a></section></div></div>
 <script>
 const sections=document.querySelectorAll('.section[id]'),navLinks=document.querySelectorAll('.navlink');
 const setActive=()=>{let cur='';const y=window.scrollY+140;sections.forEach(s=>{if(s.offsetTop<=y)cur=s.id});

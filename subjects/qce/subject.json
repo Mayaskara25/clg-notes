@@ -13,41 +13,41 @@
       "n": 1,
       "source": "QCE - Unit 1 - Exam Notes.html",
       "title": "Introduction & Quantum Building Blocks",
-      "topics": "Qubits, Dirac notation, polarization, the Bloch sphere, measurement and BB84.",
+      "topics": "Qubits, Dirac notation, polarization, the Bloch sphere, measurement and BB84",
       "accent": "#1D4E89",
-      "updated": "2026-12-27"
+      "updated": "2027-01-02"
     },
     {
       "n": 2,
       "source": "QCE - Unit 2 - Exam Notes.html",
       "title": "Multiple-Qubit Systems",
-      "topics": "Tensor products, Bell states, entanglement, partial measurement and E91.",
+      "topics": "Tensor products, Bell states, entanglement, partial measurement and E91",
       "accent": "#4C3F91",
-      "updated": "2026-12-27"
+      "updated": "2027-01-02"
     },
     {
       "n": 3,
       "source": "QCE - Unit 3 - Exam Notes.html",
       "title": "Measurement of Multiple-Qubit States",
-      "topics": "Linear operators, projectors, Hermitian observables, the EPR paradox and Bell’s theorem.",
+      "topics": "Linear operators, projectors, Hermitian observables, the EPR paradox and Bell’s theorem",
       "accent": "#12796F",
-      "updated": "2026-12-27"
+      "updated": "2027-01-02"
     },
     {
       "n": 4,
       "source": "QCE - Unit 4 - Exam Notes.html",
       "title": "Quantum State Transformations",
-      "topics": "Unitary operations, no-cloning, quantum gates, dense coding and teleportation.",
+      "topics": "Unitary operations, no-cloning, quantum gates, dense coding and teleportation",
       "accent": "#93316B",
-      "updated": "2026-12-27"
+      "updated": "2027-01-02"
     },
     {
       "n": 5,
       "source": "QCE - Unit 5 - Exam Notes.html",
       "title": "Reversible Computation & Quantum Platforms",
-      "topics": "Reversible gates, arithmetic circuits, simulators, NISQ devices, applications and hardware.",
+      "topics": "Reversible gates, arithmetic circuits, simulators, NISQ devices, applications and hardware",
       "accent": "#A66A0D",
-      "updated": "2026-12-27"
+      "updated": "2027-01-02"
     }
   ],
   "changelog": [
@@ -61,6 +61,18 @@
         5
       ],
       "text": "Exam notes, solved CIE papers and faculty material"
+    },
+    {
+      "date": "2027-01-02",
+      "units": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "text": "Same sidebar and layout as the other subjects",
+      "detail": "Contributed QCE guides (PR #5, K Karthik Pai) aligned with house conventions: sidebar title, Contents, Practice group, Past questions labelled by paper, Syllabus and sources last."
     }
   ],
   "sources": [
@@ -71,7 +83,8 @@
       "units": [
         1
       ],
-      "file": "unit-1-notes.pdf"
+      "file": "unit-1-notes.pdf",
+      "by": "Dept. lecture material"
     },
     {
       "id": "N2",
@@ -80,7 +93,8 @@
       "units": [
         2
       ],
-      "file": "unit-2-notes.pdf"
+      "file": "unit-2-notes.pdf",
+      "by": "Prof. Rushikesh Padaki"
     },
     {
       "id": "N3",
@@ -89,7 +103,8 @@
       "units": [
         3
       ],
-      "file": "unit-3-notes.pdf"
+      "file": "unit-3-notes.pdf",
+      "by": "Dept. lecture material"
     },
     {
       "id": "N4",
@@ -98,7 +113,8 @@
       "units": [
         4
       ],
-      "file": "unit-4-notes.pdf"
+      "file": "unit-4-notes.pdf",
+      "by": "Dept. lecture material"
     },
     {
       "id": "N5",
@@ -107,7 +123,8 @@
       "units": [
         5
       ],
-      "file": "unit-5-notes.pdf"
+      "file": "unit-5-notes.pdf",
+      "by": "Dept. lecture material"
     },
     {
       "id": "D1",
@@ -116,7 +133,8 @@
       "units": [
         1
       ],
-      "file": "unit-1-deck.pdf"
+      "file": "unit-1-deck.pdf",
+      "by": "Shreya B T"
     },
     {
       "id": "D3",
@@ -125,7 +143,8 @@
       "units": [
         3
       ],
-      "file": "unit-3-deck.pdf"
+      "file": "unit-3-deck.pdf",
+      "by": "Shreya B T"
     },
     {
       "id": "D4",
@@ -134,7 +153,8 @@
       "units": [
         4
       ],
-      "file": "unit-4-deck.pdf"
+      "file": "unit-4-deck.pdf",
+      "by": "Dept. lecture material"
     }
   ]
 }
