@@ -17,6 +17,12 @@ services:
       - path: /*
         name: Referrer-Policy
         value: strict-origin-when-cross-origin
+      - path: /get.sh
+        name: Content-Type
+        value: text/plain; charset=utf-8
+      - path: /get.ps1
+        name: Content-Type
+        value: text/plain; charset=utf-8
       - path: /*/pack/*
         name: Content-Type
         value: text/plain; charset=utf-8

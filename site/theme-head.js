@@ -1,9 +1,8 @@
-/* Runs in <head> of every page, before first paint. The list of themes lives here and in site/themes.css.
+/* Runs in <head> of every page, before first paint. The list of themes comes from site/themes.json.
    Order: ?theme= in the address, then the reader's saved choice, then the device setting. */
 (function(){
   var r=document.documentElement,KEY='clgTheme',saved=null,url=null;
-  var list=[['light','Classic','Light'],['sepia','Sepia','Light'],['mist','Soft grey','Light'],['white','Clean white','Light'],['green','Pale green','Light'],
-    ['warm','Warm charcoal','Dark'],['grey','Neutral grey','Dark'],['dim','Soft dim','Dark'],['black','Black','Dark'],['dark','Midnight blue','Dark']];
+  var list=/*@list*/[];
   function ok(t){return list.some(function(x){return x[0]===t})}
   function show(t){
     var dark=list.some(function(x){return x[0]===t&&x[2]==='Dark'});

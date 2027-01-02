@@ -30,7 +30,7 @@ from urllib.parse import quote
 from code_highlight import highlight_code_blocks
 from packs import all_prompt, build_packs, write_text
 from fold_notes import fold_notes
-import papers
+import papers, reader, themes
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = os.path.join(ROOT, "site")
@@ -581,6 +581,33 @@ def changelog_items(entries, code=None, slug=None, limit=5):
     return out
 
 
+def app_box(url):
+    """The reader app on the home page: one line per system, with its size. Nothing before the first release."""
+    rows = {}
+    if os.path.isfile(reader.RELEASES):
+        for line in read(reader.RELEASES).splitlines():
+            f = line.split("\t")
+            if len(f) == 6:
+                rows[f[0]] = (int(f[2]), f[5])
+    fonts = rows.get("fonts", (0, ""))[0]
+    out = []
+    for key, name, cmd in (("android-arm64", "Android", ""), ("windows-x86_64", "Windows", f"irm {url}/get.ps1 | iex"), ("linux-x86_64", "Linux", f"curl -fsSL {url}/get.sh | sh")):
+        if key not in rows:
+            continue
+        size, link = rows[key]
+        mb = f"{max((size + (fonts if cmd else 0)) / 1048576, .1):.1f} MB"
+        act = (f'<code>{e(cmd)}</code><button type="button" data-copy="{e(cmd)}">Copy</button>' if cmd
+               else f'<a class="get" href="{e(link)}">Download</a>')
+        hint = {"Windows": "paste in PowerShell", "Linux": "paste in a terminal"}.get(name, "open the file to install")
+        out.append(f'<li><span><b>{name}</b> {mb}<small>{hint}</small></span>{act}</li>')
+    if not out:
+        return ""
+    return ('<section class="getapp" id="app"><h2 class="h">Want a native reader?</h2>'
+            '<p>A small, fast app. Works offline and updates itself. The notes (@NOTES@) download on first start.</p>'
+            '<ul>' + "".join(out) + '</ul></section>\n<script>document.querySelectorAll("[data-copy]").forEach(function(b){b.onclick=function(){'
+            'navigator.clipboard.writeText(b.dataset.copy).then(function(){b.textContent="Copied \\u2713"},function(){getSelection().selectAllChildren(b.previousElementSibling)})}});</script>')
+
+
 def study_box(units, up, script, everything=False):
     """"Study with AI": pick a unit, copy a short prompt that links its topics. units: entries made in main()."""
     if not units:
@@ -616,8 +643,8 @@ def main():
     sidebar_top_t = read(os.path.join(SITE, "sidebar-top.html"))
     base_rules = set(css_rules(guide_base))
     # goes last in <head>: after each guide's own light/dark script and styles, so the reader's theme wins before first paint
-    theme_head = ("<style>\n" + read(os.path.join(SITE, "themes.css")) + "</style>\n<script>"
-                  + read(os.path.join(SITE, "theme-head.js")) + "</script>\n")
+    theme_head = ("<style>\n" + themes.css() + "</style>\n<script>"
+                  + themes.head_js() + "</script>\n")
 
     # visitor counts (GoatCounter: no cookies, no login); skipped for localhost and saved copies
     gc = cfg.get("goatcounter")
@@ -839,7 +866,7 @@ def main():
         "STYLE": style, "TITLE": e(cfg["title"]),
         "UPDATED_HUMAN": human(latest), "VERSION": ver, "REPO": cfg["repo"], "ANALYTICS": analytics,
         "SUBJECTS": "\n".join(subject_cards),
-        "STUDY": study_box(study, "", study_js, everything=True),
+        "STUDY": study_box(study, "", study_js, everything=True), "APP": app_box(cfg["url"]),
         "CHANGELOG": "\n".join(home_log) or '<li class="none">Nothing yet.</li>',
         "THEME_HEAD": theme_head, "THEME_LINKS": theme_js, "SEARCH_JS": search_js, "SEARCH_BASE": "", "SEARCH_SCOPE": "",
     }, "home")
@@ -869,6 +896,27 @@ def main():
         for f in fs:
             if f.lower().endswith(".pdf"):
                 err(f"public must contain no PDFs: {os.path.relpath(os.path.join(d, f), OUT)}")
+
+    # the same pages for the native reader app. On Render a problem here is only printed and the
+    # reader files are left out (the app keeps the notes it has), so it can never hold up the website
+    bad = []
+    try:
+        n, kb = reader.build(OUT, cfg["url"], ver, reader.app_version(), bad.append)
+        print(f"Reader app: {n} files, {kb // 1024} KB")
+        home_file = os.path.join(OUT, "index.html")
+        write(home_file, read(home_file).replace("@NOTES@", f"{round(kb / 1048576)} MB"))
+        for f in ("get.sh", "get.ps1"):      # the one-line installers shown on the home page
+            write(os.path.join(OUT, f), read(os.path.join(SITE, f)).replace("@SITE@", cfg["url"]))
+    except Exception as x:
+        bad.append(f"reader: {type(x).__name__}: {x}")
+        home_file = os.path.join(OUT, "index.html")
+        write(home_file, read(home_file).replace(" (@NOTES@)", ""))
+    if bad and os.environ.get("RENDER"):
+        shutil.rmtree(os.path.join(OUT, "reader"), ignore_errors=True)
+        print("warning: no reader files:\n  - " + "\n  - ".join(bad))
+    else:
+        for m in bad:
+            err(m)
 
     size = sum(os.path.getsize(os.path.join(d, f)) for d, _, fs in os.walk(OUT) for f in fs)
     if errors:
