@@ -1,0 +1,137 @@
+Unit 3
+Quantum Computing Essentials (CS236AT)
+Note : These slides serve as a supplementary study guide. Students are expected to thoroughly study the concepts using the
+prescribed textbooks.
+Measurement of Multiple-Qubit States
+Prof. Sahana D S
+Assistant Professor
+Department of Computer Science and Engineering
+RVCEContents of the unit
+● Dirac Bra & Ket Notation for Linear Transformation.
+● Projection Operators for Measurement.
+● Hermitian Operator Formalism for Measurement.
+● EPR
+● Paradox and Bell"s Theorem3.1.DIRAC NOTATION
+Ket( |ψ>): Represents a column state vector.
+Bra (<ψ|): Represents the conjugate transpose of $\vert{}\psi\rangle$ (row vector).
+Inner Product (<ψ|φ>): Computes a scalar value.
+Outer Product (|x><y|): Defines an operator (matrix mapping states).Operator Mechanics
+● Associativity & Scalars: Matrix multiplication is associative, allowing regrouping:
+(|a><b|)|c⟩=|a>(<b||c>)=(<b|c>)|a>.
+● State Action Example (|0⟩⟨1|): Maps |1⟩ → |0⟩ and |0⟩ → 0
+(|0><1|) |1⟩ = |0><1|1⟩ = |0⟩(1) = |0⟩
+(|0><1|) |0⟩ = |0><1|0⟩ = |0⟩(0) = 0Standard Basis Outer Products
+● In the standard basis {|0⟩, |1⟩}:
+● |0><0| = [1, 0]^T * [1, 0] = [[1, 0], [0, 0]]
+● |0><1| = [1, 0]^T * [0, 1] = [[0, 1], [0, 0]]
+● |1><0| = [0, 1]^T * [1, 0] = [[0, 0], [1, 0]]
+● |1><1| = [0, 1]^T * [0, 1] = [[0, 0], [0, 1]]
+Expressing 2D Linear Transformations
+Any 2x2 matrix operator can be written as:
+[a b][c d] = a|0><0| + b|0><1| + c|1><0| + d|1><1|3.2 Projection Operators for Measurement
+3.2.1 General Matrix Operators in Bra-Ket Notation:
+● Single-Entry Operator: The operator |i⟩⟨j| maps the basis state |j⟩ to |i⟩ and all other basis states to 0. Its matrix
+has a single 1 at row i, column j.
+● General Operator Expansion: Any operator O can be written as a linear combination of outer products:
+O = sum over i, j of (a_ij |i⟩⟨j|)
+● Matrix Elements: The ij-th entry of operator O in standard basis is calculated as ⟨i|O|j⟩.
+● Basis Independence: Bra/ket notation is compact, basis-independent, and avoids fixing a specific matrix
+ordering.3.2.2 Applying an Operator to a State Vector:
+● When applying O = sum(a_ij |i><j|) to a state |ψ>= sum(b_k |k⟩):
+● O|ψ⟩ = sum over i, j, k of (a_ij * b_k * |i><j|k⟩)
+● Since <j|k⟩ equals 1 when j = k (and 0 otherwise), this simplifies to:
+● O|ψ>= sum over i, j of (a_ij * b_j * |i⟩)3.2.3 Projection Operators (Projectors)
+● Subspace Decomposition: Any vector space V can be split into orthogonal subspaces: V = S1 ⊕ S2 ⊕ ... ⊕
+Sk.
+● State Splitting: Any state vector |v⟩ expands uniquely into components: |v⟩ = s1 + s2 + ... + sk (where each
+component s_i lies in subspace S_i).
+● Projector Action: The projection operator P_i maps any vector |v⟩ directly to its component s_i in subspace
+S_i:
+● P_i |v⟩ = s_i
+● Single-State Projection: The operator |ψ⟩⟨ψ| projects any state onto the 1D subspace spanned by |ψ⟩.3.2.4 Quantum Measurement Rule
+● A measurement device decomposes the state space into orthogonal subspaces: V = S1 ⊕ S2 ⊕ ... ⊕ Sk.
+● When measuring a state |ψ⟩:
+● Probability of outcome i: P(i) = |Pi |ψ>|^2
+● Post-measurement state: |φ⟩ = (Pi |ψ⟩) / |Pi |ψ>|3.3 Hermitian Operator Formalism for Measurement
+3.3.1 Hermitian Operators as Observables
+● Hermitian Definition: An operator O is Hermitian if it equals its adjoint (O† = O).
+● Real Eigenvalues: All eigenvalues of a Hermitian operator are real numbers .
+● Orthogonal Eigenspaces: Eigenvectors corresponding to distinct eigenvalues are strictly
+orthogonal.
+● Subspace Correspondence: The eigenspaces of a Hermitian operator form a complete orthogonal
+direct sum decomposition of the vector space3.3.2 Quantum Measurement Postulate:
+● Observables: Hermitian operators representing measurable physical quantities are called observables.
+● Measurement Outcomes: Possible measurement results correspond to the distinct eigenvalues (λi) of the
+observable O .
+● Outcome Probability: Measuring state |ψ yields outcome(λi)with probability:
+Pi =|Pi|ψ|2=<ψ|Pi|ψ>.
+● State Collapse (Projection): Immediately after obtaining outcome λi , the system collapses to the normalized
+projection onto Sλi
+|ψ’>=Pi|ψ/|Pi|ψ|.
+● Basis Equivalence: Different observables with the exact same eigenspace decomposition describe the same
+measurement, provided their eigenvalues remain distinct.3.3.3 Projectors & Multi-Qubit Observables
+3.3.3.1 Projector Properties:
+● For a subspace S with orthonormal basis {|i1>.....|in>},the projector is
+Ps=
+● tr(S)=dim(S).
+● Projector for S⊗T=Ps+Ts
+3.3.3.2Tensor Product Observables(O0 ⊗ O1)
+● Combines single-system Hermitian operators into a multi-qubit observable.
+● Eigenvalues are products of individual eigenvalues.
+● Single-Qubit Measurement: Takes the form I⊗···⊗ I ⊗ Q ⊗ I ⊗···⊗ I
+● Subsystem Measurement: Takes the form A ⊗ I on system V ⊗ W● Non-Factorizable Measurements: Most multi-qubit observables cannot be written as a simple tensor product(O0 ⊗
+O1) (e.g., entangled-basis measurements).
+3.3.4 Information Limits & Space Decompositions
+● Two Distinct Decompositions:
+1. Tensor Product(V1 ⊗···⊗ Vn):Splits the system into physical subsystems (individual qubits).
+2. Direct Sum: Splits the state space into orthogonal measurement outcome subspaces.
+● Universality of Standard Measurement: Any arbitrary measurement can be performed by applying unitary state
+transformations followed by a standard-basis measurement.
+● Classical Information Limit (Holevo's Bound Intuition):
+1. An observable on an n-qubit system has at most 2
+n distinct eigenvalues.
+2. Therefore, a single measurement extracts at most n bits of classical information, irreversibly altering the state.3.4 EPR Paradox and Bell’s Theorem
+● Origin: Proposed in 1935 by Einstein, Podolsky, and Rosen (simplified by David Bohm) to question whether
+quantum mechanics is a complete theory of physical reality.
+● EPR Pair State: Two entangled particles shared between Alice and Bob:
+|ψ==1/√2 (|00>+|11>)● Perfect Correlation: Measuring in the same basis always yields identical results (|00> or |11>) with a 50/50 random
+probability—acting like "magic coins" that always land the same way.
+● Compatibility with Relativity:
+○ For spacelike-separated measurements, "who measured first" depends on the observer's reference frame.
+○ Entanglement exhibits correlation, not causation—it cannot be used to transmit information faster than light.
+● Local Hidden-Variable Theories:
+● Classical Explanation: Postulates that particles carry pre-existing internal "hidden states" determined at creation, rather
+than outcomes being decided at the moment of measurement.
+● Locality Assumption: A particle's hidden state depends strictly on its local properties and cannot be influenced by
+distant particles or faraway measurement settings.
+● Bell's Breakthrough (1964): John Bell proved that local hidden-variable theories place strict mathematical limits
+(inequalities) on measurement correlations that quantum mechanics violates.Bell's Theorem — Experimental Setup & Quantum Prediction
+● An EPR source sends entangled photons|ψ>= (1/√2)(|↑↑> + |→→>)to two polaroids (Alice &
+Bob), each randomly set to one of three angles: +60◦ ,0◦, and −60◦
+● Measurement Outcomes: Each photon either
+Passes (P) or is Absorbed (A).
+● Quantum Mechanics Prediction:
+○ For angles θ1 and θ2, measurements agree (PP or AA) with probability cos2
+(θ1 − θ2).
+○ Same angle (prob. 1/3):Agreement cos2
+(θ)=1.
+○ Different angles (prob. 2/3, the difference between the angles is either 60 or 120
+degrees),Agreement cos2
+(60o
+)=1/4.
+○ Total Quantum Agreement: (1/3 *1)+(2/3 *1/4) =50%(confirmed by real experiments).Local Hidden-Variable Prediction (Special Case)
+● Pre-Determined Outcomes: Any local hidden state must belong to one of 2^3 = 8 response
+profiles (h0 to h7) for the three polaroid angles (e.g., PPP, PPA, PAP, etc.).
+● Identical Pairs: To ensure 100% agreement when polaroids match, both photons must share the
+exact same hidden profile hi.
+● Minimum Classical Agreement:Profiles h0 (PPP) and h7 (AAA) agree across all 9/9 angle
+pairs (100%).The other 6 profiles (e.g., PPA) agree across 5/9 angle pairs (55.6%).
+● The Contradiction: Any local hidden-variable theory predicts an overall agreement of at least
+5/9 (approx 55.6%), failing to match the observed 50%quantum result.General Bell's Inequality:
+● General Bell's Inequality: For any three distinct polaroid angles $a, b, c$, any local
+hidden-variable theory must satisfy: Pab + Pac + Pbc ≥ 1.
+● Quantum Violation: Substituting quantum probabilities( θ = φ = 60◦):
+cos2
+(60) + cos2
+(60) + cos2
+(120)=1/4 +1/4 +1/4 =3/4 <1Problems:The examples above are for reference only. Please make sure to solve the exercise problems as well..Thank You

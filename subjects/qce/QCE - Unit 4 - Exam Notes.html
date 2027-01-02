@@ -1,0 +1,1174 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QCE Unit 4 — Quantum State Transformations — Exam Notes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Newsreader:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../site/guide-base.css" data-guide-base>
+<style>
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.2;font-size:.86em;margin:0 .15em}
+.fr>span:first-child{border-bottom:1px solid currentColor;padding:0 .25em 1px}.fr>span:last-child{padding:1px .25em 0}
+.rt{border-top:1px solid currentColor;padding:0 .1em}
+.mx{display:inline-grid;vertical-align:middle;gap:1px 12px;padding:2px 9px;margin:0 3px;line-height:1.4;text-align:center;border-left:1.5px solid currentColor;border-right:1.5px solid currentColor;border-radius:9px;font-size:.92em}
+sup,sub{font-size:.72em;line-height:0}
+.tw{overflow-x:auto;margin:18px 0}.tw table{margin:0}
+.qbox p:last-child,.callout p:last-child{margin-bottom:0}.callout ul{margin-bottom:0}
+.formula-block sup,.formula-block sub{line-height:0}
+@media(max-width:760px){.svg-wrap svg.wide{min-width:620px}.cover{padding:60px 20px}.cover h1{font-size:34px}}
+@media print{.sidebar,.theme-toggle,.backtotop{display:none}.qbox,.svg-wrap,.callout{break-inside:avoid}}
+
+/* override: keep case-sensitive quantum state labels in table headers */
+th{text-transform:none;font-size:13px;letter-spacing:0}
+/* override: keep formula annotations together */
+.formula-block .cm{display:inline-block}
+.formula-block .fr{margin-top:4px;margin-bottom:4px}
+.formula-block .mx{margin-top:4px;margin-bottom:4px}
+
+/* override: retain the case of symbols in worked answer headings */
+.qbox .ans-label{text-transform:none;letter-spacing:.01em;font-size:13.5px;color:var(--ink-soft)}
+.section .formula-block strong,.section .formula-block em{color:inherit}
+.kt{white-space:nowrap}
+
+</style>
+<meta name="color-scheme" content="light dark">
+<script>(function(){var m=false;try{m=matchMedia('(prefers-color-scheme: dark)').matches}catch(e){}
+document.documentElement.setAttribute('data-theme',m?'dark':'light')})();</script></head>
+<body><button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle light and dark mode"><span class="ico" id="themeIco">🌙</span><span id="themeLbl">Dark</span></button>
+<div class="shell"><nav class="sidebar"><div class="brand"><span class="eyebrow">CS236AT · Semester III</span><span class="title">Quantum Computing Essentials</span><span class="sub">Unit 4 · Quantum State Transformations</span></div>
+<a class="navlink top-of-part" href="#index"><span class="dot"></span>Index</a><a class="navlink top-of-part" href="#syllabus"><span class="dot"></span>Syllabus map</a><div class="navgroup"><div class="part-label">Topics</div>
+<a class="navlink" href="#u4-unitary"><span class="dot"></span>4.1 Unitary transformations</a>
+<a class="navlink" href="#u4-noclone"><span class="dot"></span>4.2 The no-cloning principle</a>
+<a class="navlink" href="#u4-gates"><span class="dot"></span>4.3 Single-qubit gates</a>
+<a class="navlink" href="#u4-multi"><span class="dot"></span>4.4 Multi-qubit transformations</a>
+<a class="navlink" href="#u4-dense"><span class="dot"></span>4.5 Dense coding</a>
+<a class="navlink" href="#u4-tele"><span class="dot"></span>4.6 Quantum teleportation</a>
+</div><div class="navgroup"><div class="part-label">Worked questions</div>
+<a class="navlink" href="#u4-solved"><span class="dot"></span>4.7 Unit IV solved numericals</a>
+<a class="navlink" href="#u4-ex"><span class="dot"></span>4.8 Unit IV notes exercises</a>
+<a class="navlink" href="#u4-sets"><span class="dot"></span>4.9 Unit IV set questions</a>
+</div><div class="navgroup"><div class="part-label">Revision</div>
+<a class="navlink" href="#revise"><span class="dot"></span>Quick revision</a>
+<a class="navlink" href="#qbank"><span class="dot"></span>Question bank</a>
+<a class="navlink" href="#nindex"><span class="dot"></span>Index of class-notes questions</a>
+</div></nav>
+<div class="main"><section class="cover section" id="index">
+<div class="kicker">Quantum Computing Essentials · CS236AT · Unit 4</div><h1>Quantum State Transformations</h1>
+<p class="desc">Unitary operations, no-cloning, quantum gates, dense coding and teleportation.</p>
+<div class="meta"><span><b>9</b> topic sections</span><span><b>40</b> solved questions</span><span><b>18</b> diagrams</span></div>
+<div class="part-divider">Topics</div><div class="index-grid">
+<a class="index-card" style="--card-color:var(--plum)" href="#u4-unitary"><span class="num">4.1</span><h3>Unitary transformations</h3><p>What a quantum state is allowed to do between measurements, and how to test a matrix. Covers CIE-3 Q1b.</p></a>
+<a class="index-card" style="--card-color:var(--plum)" href="#u4-noclone"><span class="num">4.2</span><h3>The no-cloning principle</h3><p>Statement, proof, and what it does and does not forbid. Covers CIE-3 Q1a.</p></a>
+<a class="index-card" style="--card-color:var(--plum)" href="#u4-gates"><span class="num">4.3</span><h3>Single-qubit gates</h3><p>The Pauli gates, Hadamard and phase gates. Covers CIE-3 Q2a.</p></a>
+<a class="index-card" style="--card-color:var(--plum)" href="#u4-multi"><span class="num">4.4</span><h3>Multi-qubit transformations</h3><p>Tensor products of gates, CNOT and controlled gates, and circuit design. Covers CIE-3 Q2b and Q3b.</p></a>
+<a class="index-card" style="--card-color:var(--plum)" href="#u4-dense"><span class="num">4.5</span><h3>Dense coding</h3><p>Sending two classical bits with one qubit. Covers CIE-3 Q3a.</p></a>
+<a class="index-card" style="--card-color:var(--plum)" href="#u4-tele"><span class="num">4.6</span><h3>Quantum teleportation</h3><p>Moving an unknown state with a shared pair and two classical bits. Covers CIE-3 Q4a.</p></a>
+</div><div class="part-divider">Worked questions</div><div class="index-grid">
+<a class="index-card" style="--card-color:var(--plum)" href="#u4-solved"><span class="num">4.7</span><h3>Unit IV solved numericals</h3><p>Gate identities, circuits and protocol calculations.</p></a>
+<a class="index-card" style="--card-color:var(--plum)" href="#u4-ex"><span class="num">4.8</span><h3>Unit IV notes exercises</h3><p>The remaining exercises E2 to E23 from the class notes, on gates, cloning and circuit design.</p></a>
+<a class="index-card" style="--card-color:var(--plum)" href="#u4-sets"><span class="num">4.9</span><h3>Unit IV set questions</h3><p>The parts of Sets A to D in the class notes that are not already solved above.</p></a>
+</div><div class="part-divider">Revision</div><div class="index-grid">
+<a class="index-card" style="--card-color:var(--ink)" href="#revise"><span class="num">R.1</span><h3>Quick revision</h3><p>Formula sheet, one-line answers and exam planning for the last evening.</p></a>
+<a class="index-card" style="--card-color:var(--ink)" href="#qbank"><span class="num">R.2</span><h3>Question bank</h3><p>CIE questions for this unit and links to their answers.</p></a>
+<a class="index-card" style="--card-color:var(--ink)" href="#nindex"><span class="num">R.3</span><h3>Index of class-notes questions</h3><p>Every exercise and set question in the class notes, with a link to its answer.</p></a>
+</div></section>
+<section class="page section" id="syllabus" style="--accent:var(--ink);--accent-soft:var(--line-soft);">
+<div class="section-head"><span class="tag">MAP</span><h1>Syllabus map</h1></div>
+<p class="section-sub">Where to find the Unit IV syllabus topics in this guide.</p>
+<div class="tw"><table><tr><th>Unit</th><th>Syllabus topic</th><th>Section</th></tr>
+<tr><td rowspan="6"><strong>IV</strong> (9 h)<br>Quantum state transformations</td><td>Unitary transformations</td><td><a href="#u4-unitary">4.1</a></td></tr>
+<tr><td>No-cloning principle</td><td><a href="#u4-noclone">4.2</a></td></tr>
+<tr><td>Simple gates; Pauli and Hadamard transformations</td><td><a href="#u4-gates">4.3</a></td></tr>
+<tr><td>Multiple-qubit transformations; CNOT and other singly controlled gates</td><td><a href="#u4-multi">4.4</a></td></tr>
+<tr><td>Applications of simple gates; Dense coding</td><td><a href="#u4-dense">4.5</a></td></tr>
+<tr><td>Quantum teleportation</td><td><a href="#u4-tele">4.6</a></td></tr>
+</table></div>
+<div class="callout clarify"><span class="label">How the sources combine, and where this guide fills gaps</span>
+<ul><li>The class notes are the main source for all five units. The slides add material to Units I, III and IV. No slides were supplied for Units II and V.</li>
+<li>Errors found in the notes and slides are corrected in purple boxes next to the topic.</li>
+<li>Questions marked "Extra practice" were written for this guide. Those marked "Notes" come from your class notes. The <a href="#nindex">exercise index</a> links to the solutions for this unit. The marks on "Notes" questions are suggested, because the class notes do not give any.</li></ul></div>
+<a class="backtotop" href="#index">↑ Back to index</a></section>
+<section class="page section" id="u4-unitary" style="--accent:var(--plum);--accent-soft:var(--plum-soft);">
+<div class="section-head"><span class="tag">4.1</span><h1>Unitary transformations</h1></div>
+<p class="section-sub">What a quantum state is allowed to do between measurements, and how to test a matrix. Covers CIE-3 Q1b. <cite class="src" data-src="N4" data-p="4-5"></cite> <cite class="src" data-src="D4" data-p="3-6"></cite></p>
+<p>Between measurements, a quantum state changes only by a <strong>unitary transformation</strong>. A <strong>quantum gate</strong> is a unitary acting on a few qubits.</p>
+<p><strong>Definition.</strong> A linear operator U is unitary if U<sup>†</sup>U = UU<sup>†</sup> = I. Equivalently, U<sup>−1</sup> = U<sup>†</sup>.</p>
+<h2>Why it must be unitary</h2>
+<ol class="steps">
+<li><strong>It must be linear.</strong> A superposition must map to the same superposition of the results: U(Σ a<sub>i</sub><span class="kt">|ψ<sub>i</sub>⟩</span>) = Σ a<sub>i</sub>U<span class="kt">|ψ<sub>i</sub>⟩</span>. Otherwise measuring before or after the transformation would give inconsistent predictions.</li>
+<li><strong>It must preserve length,</strong> since probabilities must still add to 1.</li>
+<li><strong>It must preserve inner products,</strong> so that orthogonal states stay orthogonal and distinguishable.</li>
+</ol>
+<div class="formula-block">⟨ψ|U<sup>†</sup>U|φ⟩ = ⟨ψ|φ⟩ for all ψ, φ     ⇒     U<sup>†</sup>U = I</div>
+<h2>Tests for a unitary matrix</h2>
+<ul>
+<li>U<sup>†</sup>U = I (the definition), or</li>
+<li>the columns are orthonormal, or</li>
+<li>the rows are orthonormal, or</li>
+<li>it maps one orthonormal basis to an orthonormal basis.</li>
+</ul>
+<p><strong>Consequences.</strong> U<sup>−1</sup> = U<sup>†</sup> always exists, so <strong>every quantum gate is reversible</strong>. If U and V are unitary, so are UV and U ⊗ V. The product UV applies V <strong>first</strong>.</p>
+<div class="tw"><table><tr><th></th><th>Unitary</th><th>Hermitian</th></tr>
+<tr><td>Condition</td><td>U<sup>†</sup>U = I</td><td>O<sup>†</sup> = O</td></tr>
+<tr><td>Eigenvalues</td><td>Modulus 1: e<sup>iθ</sup></td><td>Real</td></tr>
+<tr><td>Role</td><td>Describes <strong>evolution</strong> (gates)</td><td>Describes <strong>measurement</strong> (observables)</td></tr>
+<tr><td>Is it applied to the state?</td><td>Yes: <span class="kt">|ψ⟩</span> → U<span class="kt">|ψ⟩</span></td><td>No: gives outcomes and probabilities</td></tr>
+<tr><td>Example of one only</td><td>S = <span class="mx" style="grid-template-columns:repeat(2,auto)"><span>1</span><span>0</span><span>0</span><span>i</span></span></td><td><span class="mx" style="grid-template-columns:repeat(2,auto)"><span>2</span><span>0</span><span>0</span><span>−1</span></span></td></tr>
+<tr><td>Both</td><td>X, Z, H</td><td>X, Z, H</td></tr>
+</table></div>
+<div class="qbox" id="cie-3-q1b"><div class="qmeta"><span class="qsrc">CIE-3 Q1b</span><span class="marks">4 marks</span></div><div class="qtext">Define a unitary transformation. Determine which of the following can represent a quantum state transformation, and write the inverse of each one that can: A = (1/√2)[[1,i],[i,1]] and B = [[1,1],[0,1]].</div><div class="ans-label">Answer</div><div>
+<p><strong>Definition.</strong> U is unitary if U<sup>†</sup>U = I. Such a transformation is linear and preserves inner products, so its inverse is U<sup>†</sup>.</p>
+<div class="ans-label">Matrix A</div>
+<div class="formula-block">A<sup>†</sup> = <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span><span class="mx" style="grid-template-columns:repeat(2,auto)"><span>1</span><span>−i</span><span>−i</span><span>1</span></span>
+A<sup>†</sup>A = <span class="fr"><span>1</span><span>2</span></span><span class="mx" style="grid-template-columns:repeat(2,auto)"><span>1</span><span>−i</span><span>−i</span><span>1</span></span><span class="mx" style="grid-template-columns:repeat(2,auto)"><span>1</span><span>i</span><span>i</span><span>1</span></span> = <span class="fr"><span>1</span><span>2</span></span><span class="mx" style="grid-template-columns:repeat(2,auto)"><span>1 + 1</span><span>i − i</span><span>−i + i</span><span>1 + 1</span></span> = <span class="mx" style="grid-template-columns:repeat(2,auto)"><span>1</span><span>0</span><span>0</span><span>1</span></span> = I</div>
+<p>A <strong>is unitary</strong>, so it is a valid transformation, with inverse A<sup>−1</sup> = A<sup>†</sup> = <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span><span class="mx" style="grid-template-columns:repeat(2,auto)"><span>1</span><span>−i</span><span>−i</span><span>1</span></span>.</p>
+<div class="ans-label">Matrix B</div>
+<div class="formula-block">B<sup>†</sup>B = <span class="mx" style="grid-template-columns:repeat(2,auto)"><span>1</span><span>0</span><span>1</span><span>1</span></span><span class="mx" style="grid-template-columns:repeat(2,auto)"><span>1</span><span>1</span><span>0</span><span>1</span></span> = <span class="mx" style="grid-template-columns:repeat(2,auto)"><span>1</span><span>1</span><span>1</span><span>2</span></span> ≠ I</div>
+<p>B is <strong>not unitary</strong>, so it cannot represent a quantum transformation. Its second column has length √2. For example, B<span class="kt">|1⟩</span> = <span class="kt">|0⟩</span> + <span class="kt">|1⟩</span>, which is not a unit vector. B does have an ordinary matrix inverse, <span class="mx" style="grid-template-columns:repeat(2,auto)"><span>1</span><span>−1</span><span>0</span><span>1</span></span>. Being invertible is not enough.</p>
+</div></div>
+<a class="backtotop" href="#index">↑ Back to index</a></section>
+<section class="page section" id="u4-noclone" style="--accent:var(--plum);--accent-soft:var(--plum-soft);">
+<div class="section-head"><span class="tag">4.2</span><h1>The no-cloning principle</h1></div>
+<p class="section-sub">Statement, proof, and what it does and does not forbid. Covers CIE-3 Q1a. <cite class="src" data-src="N4" data-p="6-7"></cite> <cite class="src" data-src="D4" data-p="7-8"></cite></p>
+<div class="qbox" id="cie-3-q1a"><div class="qmeta"><span class="qsrc">CIE-3 Q1a</span><span class="marks">6 marks</span></div><div class="qtext">State and prove the no-cloning principle.</div><div class="ans-label">Answer</div><div>
+<p><strong>Statement.</strong> There is no unitary transformation that can copy an arbitrary unknown quantum state. That is, no U satisfies U(<span class="kt">|a⟩</span><span class="kt">|0⟩</span>) = <span class="kt">|a⟩</span><span class="kt">|a⟩</span> for every state <span class="kt">|a⟩</span>.</p>
+<div class="ans-label">Proof by linearity</div>
+<p>Suppose such a U exists. Let <span class="kt">|a⟩</span> and <span class="kt">|b⟩</span> be two orthogonal states. Then</p>
+<div class="formula-block">U(|a⟩|0⟩) = |a⟩|a⟩        U(|b⟩|0⟩) = |b⟩|b⟩</div>
+<p>Consider <span class="kt">|c⟩</span> = <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(<span class="kt">|a⟩</span> + <span class="kt">|b⟩</span>). Work out U(<span class="kt">|c⟩</span><span class="kt">|0⟩</span>) in two ways.</p>
+<div class="formula-block">By linearity:   U(|c⟩|0⟩) = <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(U|a⟩|0⟩ + U|b⟩|0⟩) = <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(|a⟩|a⟩ + |b⟩|b⟩)
+
+By cloning:     U(|c⟩|0⟩) = |c⟩|c⟩ = <span class="fr"><span>1</span><span>2</span></span>(|a⟩|a⟩ + |a⟩|b⟩ + |b⟩|a⟩ + |b⟩|b⟩)</div>
+<p>These two states are not equal: the second contains <span class="kt">|a⟩</span><span class="kt">|b⟩</span> and <span class="kt">|b⟩</span><span class="kt">|a⟩</span> and the first does not. This is a contradiction, so no such U exists. ∎</p>
+<div class="ans-label">Alternative proof by inner products</div>
+<p>If U clones <span class="kt">|a⟩</span> and <span class="kt">|b⟩</span>, then because U preserves inner products,</p>
+<div class="formula-block">(⟨a|⟨0|)(|b⟩|0⟩) = (⟨a|⟨a|)(|b⟩|b⟩)   ⇒   ⟨a|b⟩ = ⟨a|b⟩²   ⇒   ⟨a|b⟩ = 0 or 1</div>
+<p>So one device can clone two states only if they are identical or orthogonal. It cannot work for all states.</p>
+</div></div>
+<div class="svg-wrap" id="fig-clone"><svg viewBox="0 0 660 200" width="660" class="wide" role="img">
+<defs><marker id="an" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#5B6169"/></marker></defs>
+<g font-family="Inter, sans-serif" font-size="13" text-anchor="middle" fill="#1C1E21">
+<rect x="10" y="72" width="140" height="52" rx="8" fill="#F6E9F0" stroke="#93316B" stroke-width="1.5"/><text x="80" y="94">input |c⟩|0⟩</text><text x="80" y="113" font-size="12">|c⟩ = (|a⟩+|b⟩)/√2</text>
+<rect x="265" y="18" width="385" height="52" rx="8" fill="#E8EFF8" stroke="#1D4E89" stroke-width="1.5"/><text x="457" y="40">(|aa⟩ + |bb⟩)/√2</text><text x="457" y="59" font-size="12" fill="#5B6169">entangled, 2 terms</text>
+<rect x="265" y="128" width="385" height="52" rx="8" fill="#F7EEDD" stroke="#A66A0D" stroke-width="1.5"/><text x="457" y="150">(|aa⟩ + |ab⟩ + |ba⟩ + |bb⟩)/2</text><text x="457" y="169" font-size="12" fill="#5B6169">product |c⟩|c⟩, 4 terms</text>
+<g stroke="#5B6169" stroke-width="1.6"><line x1="152" y1="88" x2="261" y2="48" marker-end="url(#an)"/><line x1="152" y1="108" x2="261" y2="150" marker-end="url(#an)"/></g><text x="196" y="54">linearity</text><text x="196" y="152">cloning</text><text x="457" y="106" font-size="20" fill="#93316B">≠</text></g>
+</svg><div class="cap">Fig 14. The two calculations disagree, so a cloning machine cannot exist.</div></div>
+<h2>What it does and does not say</h2>
+<div class="tw"><table><tr><th>Forbidden</th><th>Still allowed</th></tr>
+<tr><td>Copying an unknown state into two independent copies</td><td>Preparing many copies of a <strong>known</strong> state</td></tr>
+<tr><td>Copying non-orthogonal states with one device</td><td>Copying states known to be from one orthogonal basis, e.g. CNOT copies <span class="kt">|0⟩</span> and <span class="kt">|1⟩</span></td></tr>
+<tr><td>Copying to learn a state by repeated measurement</td><td>Moving a state (teleportation), because the original is destroyed</td></tr>
+</table></div>
+<p>CNOT applied to (a<span class="kt">|0⟩</span> + b<span class="kt">|1⟩</span>)<span class="kt">|0⟩</span> gives a<span class="kt">|00⟩</span> + b<span class="kt">|11⟩</span>. This is an entangled state, not two copies.</p>
+<p><strong>Why it matters.</strong> It secures BB84 and E91, it prevents faster-than-light signalling with entangled pairs, and it means quantum error correction cannot simply make backup copies.</p>
+<a class="backtotop" href="#index">↑ Back to index</a></section>
+<section class="page section" id="u4-gates" style="--accent:var(--plum);--accent-soft:var(--plum-soft);">
+<div class="section-head"><span class="tag">4.3</span><h1>Single-qubit gates</h1></div>
+<p class="section-sub">The Pauli gates, Hadamard and phase gates. Covers CIE-3 Q2a. <cite class="src" data-src="N4" data-p="8-9"></cite> <cite class="src" data-src="D4" data-p="9-17"></cite></p>
+<h2>The Pauli transformations</h2>
+<div class="tw"><table><tr><th>Gate</th><th>Outer products</th><th>Matrix</th><th>Action</th></tr>
+<tr><td>I (identity)</td><td><span class="kt">|0⟩</span>⟨0| + <span class="kt">|1⟩</span>⟨1|</td><td><span class="mx" style="grid-template-columns:repeat(2,auto)"><span>1</span><span>0</span><span>0</span><span>1</span></span></td><td>Nothing</td></tr>
+<tr><td>X (NOT, bit flip)</td><td><span class="kt">|1⟩</span>⟨0| + <span class="kt">|0⟩</span>⟨1|</td><td><span class="mx" style="grid-template-columns:repeat(2,auto)"><span>0</span><span>1</span><span>1</span><span>0</span></span></td><td><span class="kt">|0⟩</span> ↔ <span class="kt">|1⟩</span></td></tr>
+<tr><td>Z (phase flip)</td><td><span class="kt">|0⟩</span>⟨0| − <span class="kt">|1⟩</span>⟨1|</td><td><span class="mx" style="grid-template-columns:repeat(2,auto)"><span>1</span><span>0</span><span>0</span><span>−1</span></span></td><td><span class="kt">|0⟩</span> → <span class="kt">|0⟩</span>, <span class="kt">|1⟩</span> → −<span class="kt">|1⟩</span></td></tr>
+<tr><td>Y = ZX (both)</td><td>−<span class="kt">|1⟩</span>⟨0| + <span class="kt">|0⟩</span>⟨1|</td><td><span class="mx" style="grid-template-columns:repeat(2,auto)"><span>0</span><span>1</span><span>−1</span><span>0</span></span></td><td><span class="kt">|0⟩</span> → −<span class="kt">|1⟩</span>, <span class="kt">|1⟩</span> → <span class="kt">|0⟩</span></td></tr>
+</table></div>
+<div class="callout clarify"><span class="label">Y in this unit</span>
+<p>This is the textbook's definition, Y = ZX, used throughout Unit IV. Many books and the slides use σ<sub>y</sub> = <span class="mx" style="grid-template-columns:repeat(2,auto)"><span>0</span><span>−i</span><span>i</span><span>0</span></span> = −iY. The two differ only by a global phase, so all results below hold for either.</p>
+</div>
+<h2>The Hadamard gate</h2>
+<div class="formula-block">H = <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span><span class="mx" style="grid-template-columns:repeat(2,auto)"><span>1</span><span>1</span><span>1</span><span>−1</span></span>        H|0⟩ = |+⟩    H|1⟩ = |−⟩    H|+⟩ = |0⟩    H|−⟩ = |1⟩        HH = I</div>
+<p>H creates superposition from a basis state and switches between the standard and Hadamard bases. It is its own inverse.</p>
+<p><strong>Other useful gates.</strong> S = <span class="mx" style="grid-template-columns:repeat(2,auto)"><span>1</span><span>0</span><span>0</span><span>i</span></span> and T = <span class="mx" style="grid-template-columns:repeat(2,auto)"><span>1</span><span>0</span><span>0</span><span>e<sup>iπ/4</sup></span></span>, with S = T² and Z = S². They change only relative phase.</p>
+<div class="qbox" id="cie-3-q2a"><div class="qmeta"><span class="qsrc">CIE-3 Q2a</span><span class="marks">6 marks</span></div><div class="qtext">Show that HXH = Z, and hence explain why Z acts as a NOT gate on the Hadamard basis {|+⟩, |−⟩}.</div><div class="ans-label">Answer</div><div>
+<div class="ans-label">Matrix calculation</div>
+<div class="formula-block">XH = <span class="mx" style="grid-template-columns:repeat(2,auto)"><span>0</span><span>1</span><span>1</span><span>0</span></span> · <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span><span class="mx" style="grid-template-columns:repeat(2,auto)"><span>1</span><span>1</span><span>1</span><span>−1</span></span> = <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span><span class="mx" style="grid-template-columns:repeat(2,auto)"><span>1</span><span>−1</span><span>1</span><span>1</span></span>
+HXH = <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span><span class="mx" style="grid-template-columns:repeat(2,auto)"><span>1</span><span>1</span><span>1</span><span>−1</span></span> · <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span><span class="mx" style="grid-template-columns:repeat(2,auto)"><span>1</span><span>−1</span><span>1</span><span>1</span></span> = <span class="fr"><span>1</span><span>2</span></span><span class="mx" style="grid-template-columns:repeat(2,auto)"><span>2</span><span>0</span><span>0</span><span>−2</span></span> = <span class="mx" style="grid-template-columns:repeat(2,auto)"><span>1</span><span>0</span><span>0</span><span>−1</span></span> = Z</div>
+<div class="ans-label">Why Z swaps |+⟩ and |−⟩</div>
+<p>H swaps the two bases, so HXH means: go to the standard basis, apply NOT, and come back.</p>
+<div class="formula-block">Z|+⟩ = HXH|+⟩ = HX|0⟩ = H|1⟩ = |−⟩
+Z|−⟩ = HXH|−⟩ = HX|1⟩ = H|0⟩ = |+⟩</div>
+<p>So Z swaps <span class="kt">|+⟩</span> and <span class="kt">|−⟩</span> just as X swaps <span class="kt">|0⟩</span> and <span class="kt">|1⟩</span>. Direct check: Z<span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(<span class="kt">|0⟩</span> + <span class="kt">|1⟩</span>) = <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(<span class="kt">|0⟩</span> − <span class="kt">|1⟩</span>) = <span class="kt">|−⟩</span>.</p>
+<p><strong>Conversely,</strong> multiplying HXH = Z by H on both sides gives HZH = X. On the Hadamard basis X only adds a sign: X<span class="kt">|+⟩</span> = <span class="kt">|+⟩</span> and X<span class="kt">|−⟩</span> = −<span class="kt">|−⟩</span>. The roles of bit flip and phase flip are exchanged.</p>
+</div></div>
+<div class="svg-wrap" id="circ-hxh"><svg viewBox="0 0 373 68" width="417" role="img">
+<line x1="50.6" y1="34.0" x2="236.6" y2="34.0" stroke="#1C1E21" stroke-width="1.5"/>
+<line x1="272.6" y1="34.0" x2="350.6" y2="34.0" stroke="#1C1E21" stroke-width="1.5"/>
+<text x="42.6" y="39.0" text-anchor="end" font-size="14" font-family="JetBrains Mono, monospace" fill="#1C1E21">|ψ⟩</text>
+<text x="358.6" y="39.0" text-anchor="start" font-size="14" font-family="JetBrains Mono, monospace" fill="#1C1E21"></text>
+<rect x="70.6" y="18" width="32.0" height="32" rx="4" fill="#F6E9F0" stroke="#93316B" stroke-width="1.5"/><text x="86.6" y="39.0" text-anchor="middle" font-size="14" font-family="JetBrains Mono, monospace" fill="#93316B">H</text>
+<rect x="126.6" y="18" width="32.0" height="32" rx="4" fill="#F6E9F0" stroke="#93316B" stroke-width="1.5"/><text x="142.6" y="39.0" text-anchor="middle" font-size="14" font-family="JetBrains Mono, monospace" fill="#93316B">X</text>
+<rect x="182.6" y="18" width="32.0" height="32" rx="4" fill="#F6E9F0" stroke="#93316B" stroke-width="1.5"/><text x="198.6" y="39.0" text-anchor="middle" font-size="14" font-family="JetBrains Mono, monospace" fill="#93316B">H</text>
+<text x="254.6" y="41.0" text-anchor="middle" font-size="22" font-family="JetBrains Mono, monospace" fill="#1C1E21">=</text>
+<rect x="294.6" y="18" width="32.0" height="32" rx="4" fill="#F6E9F0" stroke="#93316B" stroke-width="1.5"/><text x="310.6" y="39.0" text-anchor="middle" font-size="14" font-family="JetBrains Mono, monospace" fill="#93316B">Z</text>
+</svg><div class="cap">Fig 15. The identity HXH = Z as circuits.</div></div>
+<a class="backtotop" href="#index">↑ Back to index</a></section>
+<section class="page section" id="u4-multi" style="--accent:var(--plum);--accent-soft:var(--plum-soft);">
+<div class="section-head"><span class="tag">4.4</span><h1>Multi-qubit transformations</h1></div>
+<p class="section-sub">Tensor products of gates, CNOT and controlled gates, and circuit design. Covers CIE-3 Q2b and Q3b. <cite class="src" data-src="N4" data-p="9-12"></cite> <cite class="src" data-src="D4" data-p="18-27"></cite></p>
+<h2>From single-qubit gates</h2>
+<p>If U acts on qubit 1 and V on qubit 2, the joint transformation is U ⊗ V:</p>
+<div class="formula-block">(U ⊗ V)(|a⟩ ⊗ |b⟩) = U|a⟩ ⊗ V|b⟩
+<span class="mx" style="grid-template-columns:repeat(2,auto)"><span>a</span><span>b</span><span>c</span><span>d</span></span> ⊗ V = <span class="mx" style="grid-template-columns:repeat(2,auto)"><span>aV</span><span>bV</span><span>cV</span><span>dV</span></span>   <span class="cm">block form, 4×4</span></div>
+<p>To act on one qubit only, use the identity on the other: U ⊗ I or I ⊗ V.</p>
+<div class="callout key"><span class="label">Gates of the form U ⊗ V cannot change entanglement</span>
+<p><strong>Product stays product:</strong> (U ⊗ V)(<span class="kt">|a⟩</span><span class="kt">|b⟩</span>) = (U<span class="kt">|a⟩</span>)(V<span class="kt">|b⟩</span>). <strong>Entangled stays entangled:</strong> if (U ⊗ V)<span class="kt">|ψ⟩</span> were a product <span class="kt">|a⟩</span><span class="kt">|b⟩</span>, then applying the inverse U<sup>†</sup> ⊗ V<sup>†</sup> would give <span class="kt">|ψ⟩</span> = U<sup>†</sup><span class="kt">|a⟩</span> ⊗ V<sup>†</sup><span class="kt">|b⟩</span>, a product. That contradicts <span class="kt">|ψ⟩</span> being entangled.</p>
+</div>
+<div class="qbox" id="cie-3-q2b"><div class="qmeta"><span class="qsrc">CIE-3 Q2b</span><span class="marks">4 marks</span></div><div class="qtext">Explain how a multiple-qubit transformation is obtained from single-qubit transformations, and why a transformation of the form U ⊗ V cannot change the entanglement of a two-qubit state. Compute (H ⊗ H)|01⟩ in the standard basis.</div><div class="ans-label">Answer</div><div>
+<div class="ans-label">Building it</div>
+<p>If U acts on the first qubit and V on the second, the joint transformation is the tensor product U ⊗ V, defined by (U ⊗ V)(<span class="kt">|a⟩</span> ⊗ <span class="kt">|b⟩</span>) = U<span class="kt">|a⟩</span> ⊗ V<span class="kt">|b⟩</span> and extended linearly. To act on one qubit only, use the identity on the other: U ⊗ I.</p>
+<div class="ans-label">Why entanglement cannot change</div>
+<ul>
+<li><strong>Product stays product:</strong> (U ⊗ V)(<span class="kt">|a⟩</span><span class="kt">|b⟩</span>) = (U<span class="kt">|a⟩</span>)(V<span class="kt">|b⟩</span>), which is again a product.</li>
+<li><strong>Entangled stays entangled:</strong> suppose <span class="kt">|ψ⟩</span> is entangled but (U ⊗ V)<span class="kt">|ψ⟩</span> = <span class="kt">|a⟩</span><span class="kt">|b⟩</span>. Applying the inverse U<sup>†</sup> ⊗ V<sup>†</sup> gives <span class="kt">|ψ⟩</span> = U<sup>†</sup><span class="kt">|a⟩</span> ⊗ V<sup>†</sup><span class="kt">|b⟩</span>, a product. This is a contradiction.</li>
+</ul>
+<div class="ans-label">Calculation</div>
+<div class="formula-block">(H ⊗ H)|01⟩ = H|0⟩ ⊗ H|1⟩ = |+⟩|−⟩
+= <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(|0⟩ + |1⟩) ⊗ <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(|0⟩ − |1⟩)
+= <span class="fr"><span>1</span><span>2</span></span>(|00⟩ − |01⟩ + |10⟩ − |11⟩)</div>
+<p>The result is still a product, as expected: ad − bc = ¼[(1)(−1) − (−1)(1)] = 0. Creating entanglement needs a gate such as CNOT that is not of this form.</p>
+</div></div>
+<h2>The controlled-NOT gate</h2>
+<p>CNOT flips the target if the control is 1: |x, y⟩ → |x, y ⊕ x⟩.</p>
+<div class="formula-block">CNOT = |0⟩⟨0| ⊗ I + |1⟩⟨1| ⊗ X = <span class="mx" style="grid-template-columns:repeat(4,auto)"><span>1</span><span>0</span><span>0</span><span>0</span><span>0</span><span>1</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span><span>1</span><span>0</span><span>0</span><span>1</span><span>0</span></span>
+|00⟩ → |00⟩    |01⟩ → |01⟩    |10⟩ → |11⟩    |11⟩ → |10⟩        CNOT² = I</div>
+<p>CNOT cannot be written as U ⊗ V, because it can create entanglement:</p>
+<div class="formula-block">|00⟩  →(H on qubit 1)→  <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(|00⟩ + |10⟩)  →(CNOT)→  <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(|00⟩ + |11⟩) = |Φ<sup>+</sup>⟩</div>
+<div class="svg-wrap" id="circ-epr"><svg viewBox="0 0 254 118" width="284" role="img">
+<line x1="50.6" y1="34.0" x2="182.6" y2="34.0" stroke="#1C1E21" stroke-width="1.5"/>
+<text x="42.6" y="39.0" text-anchor="end" font-size="14" font-family="JetBrains Mono, monospace" fill="#1C1E21">|0⟩</text>
+<text x="190.6" y="39.0" text-anchor="start" font-size="14" font-family="JetBrains Mono, monospace" fill="#1C1E21"></text>
+<line x1="50.6" y1="84.0" x2="182.6" y2="84.0" stroke="#1C1E21" stroke-width="1.5"/>
+<text x="42.6" y="89.0" text-anchor="end" font-size="14" font-family="JetBrains Mono, monospace" fill="#1C1E21">|0⟩</text>
+<text x="190.6" y="89.0" text-anchor="start" font-size="14" font-family="JetBrains Mono, monospace" fill="#1C1E21"></text>
+<path d="M 190.6 24 C 199.6 24 190.6 59.0 200.6 59.0 C 190.6 59.0 199.6 94 190.6 94" fill="none" stroke="#1C1E21" stroke-width="1.5"/><text x="207.6" y="64.0" text-anchor="start" font-size="14" font-family="JetBrains Mono, monospace" fill="#1C1E21">|Φ⁺⟩</text>
+<rect x="70.6" y="18" width="32.0" height="32" rx="4" fill="#F6E9F0" stroke="#93316B" stroke-width="1.5"/><text x="86.6" y="39.0" text-anchor="middle" font-size="14" font-family="JetBrains Mono, monospace" fill="#93316B">H</text>
+<line x1="142.6" y1="34.0" x2="142.6" y2="84.0" stroke="#1C1E21" stroke-width="1.5"/>
+<circle cx="142.6" cy="34" r="4.5" fill="#1C1E21"/>
+<circle cx="142.6" cy="84" r="10" fill="#FFFFFF" stroke="#1C1E21" stroke-width="1.5"/><line x1="132.6" y1="84.0" x2="152.6" y2="84.0" stroke="#1C1E21" stroke-width="1.5"/><line x1="142.6" y1="74.0" x2="142.6" y2="94.0" stroke="#1C1E21" stroke-width="1.5"/>
+</svg><div class="cap">Fig 16. Creating the Bell state |Φ⁺⟩ with H and CNOT.</div></div>
+<h2>General controlled gates</h2>
+<p>∧Q = <span class="kt">|0⟩</span>⟨0| ⊗ I + <span class="kt">|1⟩</span>⟨1| ⊗ Q applies Q to the target when the control is 1.</p>
+<ul>
+<li><strong>Controlled-Z</strong> = diag(1, 1, 1, −1). It is symmetric: either qubit can be called the control.</li>
+<li><strong>Controlled phase:</strong> if Q = e<sup>iθ</sup>I, the controlled gate equals <span class="mx" style="grid-template-columns:repeat(2,auto)"><span>1</span><span>0</span><span>0</span><span>e<sup>iθ</sup></span></span> on the <strong>control</strong> qubit. A global phase becomes a relative phase once it is controlled.</li>
+<li>CNOT = (I ⊗ H) · CZ · (I ⊗ H), because HZH = X.</li>
+</ul>
+<h2>Swap and reversed CNOT</h2>
+<div class="svg-wrap" id="circ-swap"><svg viewBox="0 0 285 118" width="319" role="img">
+<line x1="50.6" y1="34.0" x2="238.6" y2="34.0" stroke="#1C1E21" stroke-width="1.5"/>
+<text x="42.6" y="39.0" text-anchor="end" font-size="14" font-family="JetBrains Mono, monospace" fill="#1C1E21">|a⟩</text>
+<text x="246.6" y="39.0" text-anchor="start" font-size="14" font-family="JetBrains Mono, monospace" fill="#1C1E21">|b⟩</text>
+<line x1="50.6" y1="84.0" x2="238.6" y2="84.0" stroke="#1C1E21" stroke-width="1.5"/>
+<text x="42.6" y="89.0" text-anchor="end" font-size="14" font-family="JetBrains Mono, monospace" fill="#1C1E21">|b⟩</text>
+<text x="246.6" y="89.0" text-anchor="start" font-size="14" font-family="JetBrains Mono, monospace" fill="#1C1E21">|a⟩</text>
+<line x1="86.6" y1="34.0" x2="86.6" y2="84.0" stroke="#1C1E21" stroke-width="1.5"/>
+<circle cx="86.6" cy="34" r="4.5" fill="#1C1E21"/>
+<circle cx="86.6" cy="84" r="10" fill="#FFFFFF" stroke="#1C1E21" stroke-width="1.5"/><line x1="76.6" y1="84.0" x2="96.6" y2="84.0" stroke="#1C1E21" stroke-width="1.5"/><line x1="86.6" y1="74.0" x2="86.6" y2="94.0" stroke="#1C1E21" stroke-width="1.5"/>
+<line x1="142.6" y1="34.0" x2="142.6" y2="84.0" stroke="#1C1E21" stroke-width="1.5"/>
+<circle cx="142.6" cy="84" r="4.5" fill="#1C1E21"/>
+<circle cx="142.6" cy="34" r="10" fill="#FFFFFF" stroke="#1C1E21" stroke-width="1.5"/><line x1="132.6" y1="34.0" x2="152.6" y2="34.0" stroke="#1C1E21" stroke-width="1.5"/><line x1="142.6" y1="24.0" x2="142.6" y2="44.0" stroke="#1C1E21" stroke-width="1.5"/>
+<line x1="198.6" y1="34.0" x2="198.6" y2="84.0" stroke="#1C1E21" stroke-width="1.5"/>
+<circle cx="198.6" cy="34" r="4.5" fill="#1C1E21"/>
+<circle cx="198.6" cy="84" r="10" fill="#FFFFFF" stroke="#1C1E21" stroke-width="1.5"/><line x1="188.6" y1="84.0" x2="208.6" y2="84.0" stroke="#1C1E21" stroke-width="1.5"/><line x1="198.6" y1="74.0" x2="198.6" y2="94.0" stroke="#1C1E21" stroke-width="1.5"/>
+</svg><div class="cap">Fig 17. Three CNOTs swap two qubits: |a, b⟩ → |b, a⟩.</div></div>
+<div class="formula-block">|a, b⟩ → |a, a⊕b⟩ → |a⊕(a⊕b), a⊕b⟩ = |b, a⊕b⟩ → |b, b⊕(a⊕b)⟩ = |b, a⟩</div>
+<div class="svg-wrap" id="circ-rev"><svg viewBox="0 0 364 118" width="408" role="img">
+<line x1="42.4" y1="34.0" x2="228.4" y2="34.0" stroke="#1C1E21" stroke-width="1.5"/>
+<line x1="264.4" y1="34.0" x2="342.4" y2="34.0" stroke="#1C1E21" stroke-width="1.5"/>
+<text x="34.4" y="39.0" text-anchor="end" font-size="14" font-family="JetBrains Mono, monospace" fill="#1C1E21">q1</text>
+<text x="350.4" y="39.0" text-anchor="start" font-size="14" font-family="JetBrains Mono, monospace" fill="#1C1E21"></text>
+<line x1="42.4" y1="84.0" x2="228.4" y2="84.0" stroke="#1C1E21" stroke-width="1.5"/>
+<line x1="264.4" y1="84.0" x2="342.4" y2="84.0" stroke="#1C1E21" stroke-width="1.5"/>
+<text x="34.4" y="89.0" text-anchor="end" font-size="14" font-family="JetBrains Mono, monospace" fill="#1C1E21">q2</text>
+<text x="350.4" y="89.0" text-anchor="start" font-size="14" font-family="JetBrains Mono, monospace" fill="#1C1E21"></text>
+<rect x="62.4" y="18" width="32.0" height="32" rx="4" fill="#F6E9F0" stroke="#93316B" stroke-width="1.5"/><text x="78.4" y="39.0" text-anchor="middle" font-size="14" font-family="JetBrains Mono, monospace" fill="#93316B">H</text>
+<rect x="62.4" y="68" width="32.0" height="32" rx="4" fill="#F6E9F0" stroke="#93316B" stroke-width="1.5"/><text x="78.4" y="89.0" text-anchor="middle" font-size="14" font-family="JetBrains Mono, monospace" fill="#93316B">H</text>
+<line x1="134.4" y1="34.0" x2="134.4" y2="84.0" stroke="#1C1E21" stroke-width="1.5"/>
+<circle cx="134.4" cy="34" r="4.5" fill="#1C1E21"/>
+<circle cx="134.4" cy="84" r="10" fill="#FFFFFF" stroke="#1C1E21" stroke-width="1.5"/><line x1="124.4" y1="84.0" x2="144.4" y2="84.0" stroke="#1C1E21" stroke-width="1.5"/><line x1="134.4" y1="74.0" x2="134.4" y2="94.0" stroke="#1C1E21" stroke-width="1.5"/>
+<rect x="174.4" y="18" width="32.0" height="32" rx="4" fill="#F6E9F0" stroke="#93316B" stroke-width="1.5"/><text x="190.4" y="39.0" text-anchor="middle" font-size="14" font-family="JetBrains Mono, monospace" fill="#93316B">H</text>
+<rect x="174.4" y="68" width="32.0" height="32" rx="4" fill="#F6E9F0" stroke="#93316B" stroke-width="1.5"/><text x="190.4" y="89.0" text-anchor="middle" font-size="14" font-family="JetBrains Mono, monospace" fill="#93316B">H</text>
+<text x="246.4" y="66.0" text-anchor="middle" font-size="22" font-family="JetBrains Mono, monospace" fill="#1C1E21">=</text>
+<line x1="302.4" y1="34.0" x2="302.4" y2="84.0" stroke="#1C1E21" stroke-width="1.5"/>
+<circle cx="302.4" cy="84" r="4.5" fill="#1C1E21"/>
+<circle cx="302.4" cy="34" r="10" fill="#FFFFFF" stroke="#1C1E21" stroke-width="1.5"/><line x1="292.4" y1="34.0" x2="312.4" y2="34.0" stroke="#1C1E21" stroke-width="1.5"/><line x1="302.4" y1="24.0" x2="302.4" y2="44.0" stroke="#1C1E21" stroke-width="1.5"/>
+</svg><div class="cap">Fig 18. Hadamards on both sides of a CNOT exchange control and target.</div></div>
+<p>In the Hadamard basis the <em>target</em> affects the <em>control</em>: CNOT<span class="kt">|+⟩</span><span class="kt">|−⟩</span> = <span class="kt">|−⟩</span><span class="kt">|−⟩</span>.</p>
+<div class="callout"><span class="label">Three cautions when reading circuits</span>
+<ul>
+<li>The terms <em>control</em> and <em>target</em> depend on the basis. The control qubit can change, as shown above.</li>
+<li>A wire is one qubit moving forward in time. No feedback, no fan-out (no cloning) and no joining of wires is allowed.</li>
+<li>Read circuits left to right, but write operators right to left: H first, then X, is written XH.</li>
+</ul>
+</div>
+<div class="qbox" id="cie-3-q3b"><div class="qmeta"><span class="qsrc">CIE-3 Q3b</span><span class="marks">4 marks</span></div><div class="qtext">Design a circuit using only X, H and CNOT gates that transforms |00⟩ into the Bell state |Ψ⁻⟩ = (|01⟩ − |10⟩)/√2, giving the state after each gate.</div><div class="ans-label">Answer</div>
+<div class="svg-wrap" id="circ-psi"><svg viewBox="0 0 366 118" width="410" role="img">
+<line x1="50.6" y1="34.0" x2="294.6" y2="34.0" stroke="#1C1E21" stroke-width="1.5"/>
+<text x="42.6" y="39.0" text-anchor="end" font-size="14" font-family="JetBrains Mono, monospace" fill="#1C1E21">|0⟩</text>
+<text x="302.6" y="39.0" text-anchor="start" font-size="14" font-family="JetBrains Mono, monospace" fill="#1C1E21"></text>
+<line x1="50.6" y1="84.0" x2="294.6" y2="84.0" stroke="#1C1E21" stroke-width="1.5"/>
+<text x="42.6" y="89.0" text-anchor="end" font-size="14" font-family="JetBrains Mono, monospace" fill="#1C1E21">|0⟩</text>
+<text x="302.6" y="89.0" text-anchor="start" font-size="14" font-family="JetBrains Mono, monospace" fill="#1C1E21"></text>
+<path d="M 302.6 24 C 311.6 24 302.6 59.0 312.6 59.0 C 302.6 59.0 311.6 94 302.6 94" fill="none" stroke="#1C1E21" stroke-width="1.5"/><text x="319.6" y="64.0" text-anchor="start" font-size="14" font-family="JetBrains Mono, monospace" fill="#1C1E21">|Ψ⁻⟩</text>
+<rect x="70.6" y="18" width="32.0" height="32" rx="4" fill="#F6E9F0" stroke="#93316B" stroke-width="1.5"/><text x="86.6" y="39.0" text-anchor="middle" font-size="14" font-family="JetBrains Mono, monospace" fill="#93316B">X</text>
+<rect x="126.6" y="18" width="32.0" height="32" rx="4" fill="#F6E9F0" stroke="#93316B" stroke-width="1.5"/><text x="142.6" y="39.0" text-anchor="middle" font-size="14" font-family="JetBrains Mono, monospace" fill="#93316B">H</text>
+<rect x="182.6" y="68" width="32.0" height="32" rx="4" fill="#F6E9F0" stroke="#93316B" stroke-width="1.5"/><text x="198.6" y="89.0" text-anchor="middle" font-size="14" font-family="JetBrains Mono, monospace" fill="#93316B">X</text>
+<line x1="254.6" y1="34.0" x2="254.6" y2="84.0" stroke="#1C1E21" stroke-width="1.5"/>
+<circle cx="254.6" cy="34" r="4.5" fill="#1C1E21"/>
+<circle cx="254.6" cy="84" r="10" fill="#FFFFFF" stroke="#1C1E21" stroke-width="1.5"/><line x1="244.6" y1="84.0" x2="264.6" y2="84.0" stroke="#1C1E21" stroke-width="1.5"/><line x1="254.6" y1="74.0" x2="254.6" y2="94.0" stroke="#1C1E21" stroke-width="1.5"/>
+</svg><div class="cap">Fig 19. Circuit that makes |Ψ⁻⟩ from |00⟩.</div></div>
+<div class="tw"><table><tr><th>Step</th><th>Gate</th><th>State</th></tr>
+<tr><td>Start</td><td>–</td><td><span class="kt">|00⟩</span></td></tr>
+<tr><td>1</td><td>X on qubit 1</td><td><span class="kt">|10⟩</span></td></tr>
+<tr><td>2</td><td>H on qubit 1</td><td><span class="kt">|−⟩</span><span class="kt">|0⟩</span> = <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(<span class="kt">|00⟩</span> − <span class="kt">|10⟩</span>)</td></tr>
+<tr><td>3</td><td>X on qubit 2</td><td><span class="kt">|−⟩</span><span class="kt">|1⟩</span> = <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(<span class="kt">|01⟩</span> − <span class="kt">|11⟩</span>)</td></tr>
+<tr><td>4</td><td>CNOT, qubit 1 → 2</td><td><span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(<span class="kt">|01⟩</span> − <span class="kt">|10⟩</span>) = <span class="kt">|Ψ<sup>−</sup>⟩</span></td></tr>
+</table></div>
+<p><strong>General rule:</strong> starting from |x y⟩, H on qubit 1 then CNOT gives <span class="kt">|00⟩</span> → Φ<sup>+</sup>, <span class="kt">|01⟩</span> → Ψ<sup>+</sup>, <span class="kt">|10⟩</span> → Φ<sup>−</sup>, <span class="kt">|11⟩</span> → Ψ<sup>−</sup>. So prepare <span class="kt">|11⟩</span> with two X gates and use the Bell circuit.</p>
+</div>
+<a class="backtotop" href="#index">↑ Back to index</a></section>
+<section class="page section" id="u4-dense" style="--accent:var(--plum);--accent-soft:var(--plum-soft);">
+<div class="section-head"><span class="tag">4.5</span><h1>Dense coding</h1></div>
+<p class="section-sub">Sending two classical bits with one qubit. Covers CIE-3 Q3a. <cite class="src" data-src="N4" data-p="13-14"></cite> <cite class="src" data-src="D4" data-p="28-30"></cite></p>
+<p><strong>Goal.</strong> Alice sends Bob <strong>two classical bits</strong> by transmitting <strong>one qubit</strong>, if they already share <span class="kt">|Φ<sup>+</sup>⟩</span>.</p>
+<div class="svg-wrap" id="circ-dense"><svg viewBox="0 0 470 118" width="526" role="img">
+<line x1="50.6" y1="34.0" x2="366.6" y2="34.0" stroke="#1C1E21" stroke-width="1.5"/>
+<line x1="366.6" y1="32.0" x2="406.6" y2="32.0" stroke="#1C1E21" stroke-width="1.5"/>
+<line x1="366.6" y1="36.0" x2="406.6" y2="36.0" stroke="#1C1E21" stroke-width="1.5"/>
+<text x="42.6" y="39.0" text-anchor="end" font-size="14" font-family="JetBrains Mono, monospace" fill="#1C1E21">|0⟩</text>
+<text x="414.6" y="39.0" text-anchor="start" font-size="14" font-family="JetBrains Mono, monospace" fill="#1C1E21">bit 1</text>
+<line x1="50.6" y1="84.0" x2="366.6" y2="84.0" stroke="#1C1E21" stroke-width="1.5"/>
+<line x1="366.6" y1="82.0" x2="406.6" y2="82.0" stroke="#1C1E21" stroke-width="1.5"/>
+<line x1="366.6" y1="86.0" x2="406.6" y2="86.0" stroke="#1C1E21" stroke-width="1.5"/>
+<text x="42.6" y="89.0" text-anchor="end" font-size="14" font-family="JetBrains Mono, monospace" fill="#1C1E21">|0⟩</text>
+<text x="414.6" y="89.0" text-anchor="start" font-size="14" font-family="JetBrains Mono, monospace" fill="#1C1E21">bit 2</text>
+<rect x="70.6" y="18" width="32.0" height="32" rx="4" fill="#F6E9F0" stroke="#93316B" stroke-width="1.5"/><text x="86.6" y="39.0" text-anchor="middle" font-size="14" font-family="JetBrains Mono, monospace" fill="#93316B">H</text>
+<line x1="142.6" y1="34.0" x2="142.6" y2="84.0" stroke="#1C1E21" stroke-width="1.5"/>
+<circle cx="142.6" cy="34" r="4.5" fill="#1C1E21"/>
+<circle cx="142.6" cy="84" r="10" fill="#FFFFFF" stroke="#1C1E21" stroke-width="1.5"/><line x1="132.6" y1="84.0" x2="152.6" y2="84.0" stroke="#1C1E21" stroke-width="1.5"/><line x1="142.6" y1="74.0" x2="142.6" y2="94.0" stroke="#1C1E21" stroke-width="1.5"/>
+<rect x="182.6" y="18" width="32.0" height="32" rx="4" fill="#F6E9F0" stroke="#93316B" stroke-width="1.5"/><text x="198.6" y="39.0" text-anchor="middle" font-size="14" font-family="JetBrains Mono, monospace" fill="#93316B">U</text>
+<line x1="254.6" y1="34.0" x2="254.6" y2="84.0" stroke="#1C1E21" stroke-width="1.5"/>
+<circle cx="254.6" cy="34" r="4.5" fill="#1C1E21"/>
+<circle cx="254.6" cy="84" r="10" fill="#FFFFFF" stroke="#1C1E21" stroke-width="1.5"/><line x1="244.6" y1="84.0" x2="264.6" y2="84.0" stroke="#1C1E21" stroke-width="1.5"/><line x1="254.6" y1="74.0" x2="254.6" y2="94.0" stroke="#1C1E21" stroke-width="1.5"/>
+<rect x="294.6" y="18" width="32.0" height="32" rx="4" fill="#F6E9F0" stroke="#93316B" stroke-width="1.5"/><text x="310.6" y="39.0" text-anchor="middle" font-size="14" font-family="JetBrains Mono, monospace" fill="#93316B">H</text>
+<rect x="349.6" y="18" width="34" height="32" rx="4" fill="#FFFFFF" stroke="#1C1E21" stroke-width="1.5"/><path d="M 356.6 41 Q 366.6 22 376.6 41" fill="none" stroke="#1C1E21" stroke-width="1.5"/><line x1="366.6" y1="41.0" x2="374.6" y2="25.0" stroke="#1C1E21" stroke-width="1.5"/>
+<rect x="349.6" y="68" width="34" height="32" rx="4" fill="#FFFFFF" stroke="#1C1E21" stroke-width="1.5"/><path d="M 356.6 91 Q 366.6 72 376.6 91" fill="none" stroke="#1C1E21" stroke-width="1.5"/><line x1="366.6" y1="91.0" x2="374.6" y2="75.0" stroke="#1C1E21" stroke-width="1.5"/>
+</svg><div class="cap">Fig 20. Dense coding. The first two gates create the shared pair; U is Alice's encoding gate.</div></div>
+<ol class="steps">
+<li><strong>Share.</strong> Alice and Bob each hold one qubit of <span class="kt">|Φ<sup>+</sup>⟩</span>. This can be done long before the message exists.</li>
+<li><strong>Encode.</strong> Alice applies one of four gates to her qubit, depending on her two bits.</li>
+<li><strong>Send.</strong> She sends her single qubit to Bob, who now holds both.</li>
+<li><strong>Decode.</strong> Bob applies CNOT, then H on the first qubit, and measures both.</li>
+</ol>
+<div class="tw"><table><tr><th>Bits</th><th>Alice applies</th><th>Shared state becomes</th><th>After Bob's CNOT</th><th>After H: Bob reads</th></tr>
+<tr><td>00</td><td>I</td><td><span class="kt">|Φ<sup>+</sup>⟩</span> = <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(<span class="kt">|00⟩</span> + <span class="kt">|11⟩</span>)</td><td><span class="kt">|+⟩</span><span class="kt">|0⟩</span></td><td><span class="kt">|00⟩</span></td></tr>
+<tr><td>01</td><td>X</td><td><span class="kt">|Ψ<sup>+</sup>⟩</span> = <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(<span class="kt">|10⟩</span> + <span class="kt">|01⟩</span>)</td><td><span class="kt">|+⟩</span><span class="kt">|1⟩</span></td><td><span class="kt">|01⟩</span></td></tr>
+<tr><td>10</td><td>Z</td><td><span class="kt">|Φ<sup>−</sup>⟩</span> = <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(<span class="kt">|00⟩</span> − <span class="kt">|11⟩</span>)</td><td><span class="kt">|−⟩</span><span class="kt">|0⟩</span></td><td><span class="kt">|10⟩</span></td></tr>
+<tr><td>11</td><td>Y = ZX</td><td><span class="kt">|Ψ<sup>−</sup>⟩</span> = <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(<span class="kt">|01⟩</span> − <span class="kt">|10⟩</span>)</td><td><span class="kt">|−⟩</span><span class="kt">|1⟩</span></td><td><span class="kt">|11⟩</span></td></tr>
+</table></div>
+<p><strong>Why it works.</strong> The four Bell states are orthogonal, so Bob can tell them apart with certainty, and Alice can reach all four by acting on her qubit alone.</p>
+<div class="qbox" id="cie-3-q3a"><div class="qmeta"><span class="qsrc">CIE-3 Q3a</span><span class="marks">6 marks</span></div><div class="qtext">Explain how, in dense coding, Alice conveys two classical bits to Bob by sending only her qubit. If Alice applies Z to her qubit, show that Bob's decoding (CNOT, then H on the first qubit) yields |10⟩.</div><div class="ans-label">Answer</div><div>
+<p>Draw the circuit in <a href="#circ-dense">Fig 20</a>, then explain the steps.</p>
+<div class="ans-label">Protocol</div>
+<ol class="steps">
+<li><strong>Share.</strong> Alice and Bob each hold one qubit of <span class="kt">|Φ<sup>+</sup>⟩</span> = <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(<span class="kt">|00⟩</span> + <span class="kt">|11⟩</span>), delivered in advance.</li>
+<li><strong>Encode.</strong> For the bits 00, 01, 10 or 11, Alice applies I, X, Z or Y = ZX to her qubit. This changes the shared state to <span class="kt">|Φ<sup>+</sup>⟩</span>, <span class="kt">|Ψ<sup>+</sup>⟩</span>, <span class="kt">|Φ<sup>−</sup>⟩</span> or <span class="kt">|Ψ<sup>−</sup>⟩</span>.</li>
+<li><strong>Send.</strong> Alice sends her one qubit to Bob, who now holds both.</li>
+<li><strong>Decode.</strong> Bob applies CNOT, then H on the first qubit, and measures both in the standard basis.</li>
+</ol>
+<p><strong>Why it works.</strong> Alice can reach all four Bell states by acting on her qubit alone. The four are orthogonal, so Bob can tell them apart with certainty. Four distinguishable messages carry two bits.</p>
+<div class="ans-label">Case Z (bits 10)</div>
+<div class="formula-block">Start:                 |Φ<sup>+</sup>⟩ = <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(|00⟩ + |11⟩)
+Alice: Z ⊗ I           <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(|00⟩ − |11⟩) = |Φ<sup>−</sup>⟩   <span class="cm">Z changes the sign of |1⟩</span>
+Bob: CNOT              <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(|00⟩ − |10⟩) = <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(|0⟩ − |1⟩) ⊗ |0⟩ = |−⟩|0⟩
+Bob: H on qubit 1      |1⟩|0⟩ = |10⟩   <span class="cm">H|−⟩ = |1⟩</span></div>
+<p>Bob reads 10 with certainty, which is the pair of bits Alice encoded. The CNOT removes the entanglement, and H turns the relative phase into a readable bit.</p>
+</div></div>
+<div class="callout key"><span class="label">Does this break the one-bit limit?</span>
+<p>No. Two qubits are used in total: one was delivered in advance and one was sent later. Neither carries the message alone. If Eve intercepts Alice's qubit, it gives 0 or 1 with probability ½ whatever Alice encoded.</p>
+</div>
+<a class="backtotop" href="#index">↑ Back to index</a></section>
+<section class="page section" id="u4-tele" style="--accent:var(--plum);--accent-soft:var(--plum-soft);">
+<div class="section-head"><span class="tag">4.6</span><h1>Quantum teleportation</h1></div>
+<p class="section-sub">Moving an unknown state with a shared pair and two classical bits. Covers CIE-3 Q4a. <cite class="src" data-src="N4" data-p="14-16"></cite> <cite class="src" data-src="D4" data-p="31-34"></cite></p>
+<p><strong>Goal.</strong> Alice has a qubit in an <strong>unknown</strong> state <span class="kt">|φ⟩</span> = a<span class="kt">|0⟩</span> + b<span class="kt">|1⟩</span>. She transfers it to Bob using a shared <span class="kt">|Φ<sup>+</sup>⟩</span> pair and <strong>two classical bits</strong>.</p>
+<div class="svg-wrap" id="circ-tele"><svg viewBox="0 0 509 168" width="570" role="img">
+<line x1="50.6" y1="34.0" x2="310.6" y2="34.0" stroke="#1C1E21" stroke-width="1.5"/>
+<line x1="310.6" y1="32.0" x2="462.6" y2="32.0" stroke="#1C1E21" stroke-width="1.5"/>
+<line x1="310.6" y1="36.0" x2="462.6" y2="36.0" stroke="#1C1E21" stroke-width="1.5"/>
+<text x="42.6" y="39.0" text-anchor="end" font-size="14" font-family="JetBrains Mono, monospace" fill="#1C1E21">|φ⟩</text>
+<text x="470.6" y="39.0" text-anchor="start" font-size="14" font-family="JetBrains Mono, monospace" fill="#1C1E21">m₁</text>
+<line x1="50.6" y1="84.0" x2="310.6" y2="84.0" stroke="#1C1E21" stroke-width="1.5"/>
+<line x1="310.6" y1="82.0" x2="462.6" y2="82.0" stroke="#1C1E21" stroke-width="1.5"/>
+<line x1="310.6" y1="86.0" x2="462.6" y2="86.0" stroke="#1C1E21" stroke-width="1.5"/>
+<text x="42.6" y="89.0" text-anchor="end" font-size="14" font-family="JetBrains Mono, monospace" fill="#1C1E21">|0⟩</text>
+<text x="470.6" y="89.0" text-anchor="start" font-size="14" font-family="JetBrains Mono, monospace" fill="#1C1E21">m₂</text>
+<line x1="50.6" y1="134.0" x2="462.6" y2="134.0" stroke="#1C1E21" stroke-width="1.5"/>
+<text x="42.6" y="139.0" text-anchor="end" font-size="14" font-family="JetBrains Mono, monospace" fill="#1C1E21">|0⟩</text>
+<text x="470.6" y="139.0" text-anchor="start" font-size="14" font-family="JetBrains Mono, monospace" fill="#1C1E21">|φ⟩</text>
+<rect x="70.6" y="68" width="32.0" height="32" rx="4" fill="#F6E9F0" stroke="#93316B" stroke-width="1.5"/><text x="86.6" y="89.0" text-anchor="middle" font-size="14" font-family="JetBrains Mono, monospace" fill="#93316B">H</text>
+<line x1="142.6" y1="84.0" x2="142.6" y2="134.0" stroke="#1C1E21" stroke-width="1.5"/>
+<circle cx="142.6" cy="84" r="4.5" fill="#1C1E21"/>
+<circle cx="142.6" cy="134" r="10" fill="#FFFFFF" stroke="#1C1E21" stroke-width="1.5"/><line x1="132.6" y1="134.0" x2="152.6" y2="134.0" stroke="#1C1E21" stroke-width="1.5"/><line x1="142.6" y1="124.0" x2="142.6" y2="144.0" stroke="#1C1E21" stroke-width="1.5"/>
+<line x1="198.6" y1="34.0" x2="198.6" y2="84.0" stroke="#1C1E21" stroke-width="1.5"/>
+<circle cx="198.6" cy="34" r="4.5" fill="#1C1E21"/>
+<circle cx="198.6" cy="84" r="10" fill="#FFFFFF" stroke="#1C1E21" stroke-width="1.5"/><line x1="188.6" y1="84.0" x2="208.6" y2="84.0" stroke="#1C1E21" stroke-width="1.5"/><line x1="198.6" y1="74.0" x2="198.6" y2="94.0" stroke="#1C1E21" stroke-width="1.5"/>
+<rect x="238.6" y="18" width="32.0" height="32" rx="4" fill="#F6E9F0" stroke="#93316B" stroke-width="1.5"/><text x="254.6" y="39.0" text-anchor="middle" font-size="14" font-family="JetBrains Mono, monospace" fill="#93316B">H</text>
+<rect x="293.6" y="18" width="34" height="32" rx="4" fill="#FFFFFF" stroke="#1C1E21" stroke-width="1.5"/><path d="M 300.6 41 Q 310.6 22 320.6 41" fill="none" stroke="#1C1E21" stroke-width="1.5"/><line x1="310.6" y1="41.0" x2="318.6" y2="25.0" stroke="#1C1E21" stroke-width="1.5"/>
+<rect x="293.6" y="68" width="34" height="32" rx="4" fill="#FFFFFF" stroke="#1C1E21" stroke-width="1.5"/><path d="M 300.6 91 Q 310.6 72 320.6 91" fill="none" stroke="#1C1E21" stroke-width="1.5"/><line x1="310.6" y1="91.0" x2="318.6" y2="75.0" stroke="#1C1E21" stroke-width="1.5"/>
+<line x1="364.6" y1="84.0" x2="364.6" y2="134.0" stroke="#1C1E21" stroke-width="1.5"/>
+<line x1="368.6" y1="84.0" x2="368.6" y2="134.0" stroke="#1C1E21" stroke-width="1.5"/>
+<circle cx="366.6" cy="84" r="4.5" fill="#1C1E21"/>
+<rect x="350.6" y="118" width="32.0" height="32" rx="4" fill="#F6E9F0" stroke="#93316B" stroke-width="1.5"/><text x="366.6" y="139.0" text-anchor="middle" font-size="14" font-family="JetBrains Mono, monospace" fill="#93316B">X</text>
+<line x1="420.6" y1="34.0" x2="420.6" y2="134.0" stroke="#1C1E21" stroke-width="1.5"/>
+<line x1="424.6" y1="34.0" x2="424.6" y2="134.0" stroke="#1C1E21" stroke-width="1.5"/>
+<circle cx="422.6" cy="34" r="4.5" fill="#1C1E21"/>
+<rect x="406.6" y="118" width="32.0" height="32" rx="4" fill="#F6E9F0" stroke="#93316B" stroke-width="1.5"/><text x="422.6" y="139.0" text-anchor="middle" font-size="14" font-family="JetBrains Mono, monospace" fill="#93316B">Z</text>
+</svg><div class="cap">Fig 21. Teleportation. Double lines carry classical bits; Bob applies X, then Z, only if the matching bit is 1.</div></div>
+<div class="qbox" id="cie-3-q4a"><div class="qmeta"><span class="qsrc">CIE-3 Q4a</span><span class="marks">6 marks</span></div><div class="qtext">With the help of a circuit diagram, explain the quantum teleportation protocol by which Alice transfers an unknown state |φ⟩ = a|0⟩ + b|1⟩ to Bob, using a shared EPR pair and two classical bits. Show that for each of Alice's four measurement outcomes, Bob recovers |φ⟩ by applying a suitable Pauli transformation.</div><div class="ans-label">Answer</div><div>
+<p>Qubits 1 and 2 are Alice's (<span class="kt">|φ⟩</span> and her half of the pair). Qubit 3 is Bob's.</p>
+<div class="ans-label">Step 1: starting state</div>
+<div class="formula-block">|φ⟩|Φ<sup>+</sup>⟩ = <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(a|000⟩ + a|011⟩ + b|100⟩ + b|111⟩)</div>
+<div class="ans-label">Step 2: Alice applies CNOT from qubit 1 to qubit 2</div>
+<div class="formula-block"><span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(a|000⟩ + a|011⟩ + b|110⟩ + b|101⟩)</div>
+<div class="ans-label">Step 3: Alice applies H to qubit 1, and we group by qubits 1 and 2</div>
+<div class="formula-block"><span class="fr"><span>1</span><span>2</span></span>[ |00⟩(a|0⟩ + b|1⟩)
+ + |01⟩(a|1⟩ + b|0⟩)
+ + |10⟩(a|0⟩ − b|1⟩)
+ + |11⟩(a|1⟩ − b|0⟩) ]</div>
+<div class="ans-label">Step 4: Alice measures qubits 1 and 2, and sends the two bits to Bob</div>
+<p>Each outcome has probability ¼, whatever a and b are.</p>
+<div class="tw"><table><tr><th>Alice gets</th><th>Bob's qubit is</th><th>Bob applies</th><th>Result</th></tr>
+<tr><td>00</td><td>a<span class="kt">|0⟩</span> + b<span class="kt">|1⟩</span></td><td>I</td><td>a<span class="kt">|0⟩</span> + b<span class="kt">|1⟩</span> = <span class="kt">|φ⟩</span></td></tr>
+<tr><td>01</td><td>a<span class="kt">|1⟩</span> + b<span class="kt">|0⟩</span></td><td>X</td><td>a<span class="kt">|0⟩</span> + b<span class="kt">|1⟩</span> = <span class="kt">|φ⟩</span></td></tr>
+<tr><td>10</td><td>a<span class="kt">|0⟩</span> − b<span class="kt">|1⟩</span></td><td>Z</td><td>a<span class="kt">|0⟩</span> + b<span class="kt">|1⟩</span> = <span class="kt">|φ⟩</span></td></tr>
+<tr><td>11</td><td>a<span class="kt">|1⟩</span> − b<span class="kt">|0⟩</span></td><td>Y = ZX (X, then Z)</td><td>a<span class="kt">|0⟩</span> + b<span class="kt">|1⟩</span> = <span class="kt">|φ⟩</span></td></tr>
+</table></div>
+<p>In all four cases Bob's qubit ends in <span class="kt">|φ⟩</span>. ∎</p>
+</div></div>
+<h2>Three points to state</h2>
+<ul>
+<li><strong>No cloning.</strong> Alice's measurement destroys her copy, so only one <span class="kt">|φ⟩</span> exists at the end.</li>
+<li><strong>No faster-than-light communication.</strong> Before the two bits arrive, Bob's qubit is one of four states at random and tells him nothing.</li>
+<li><strong>Nothing is learned about a and b.</strong> Alice's results are random and independent of them.</li>
+</ul>
+<div class="tw"><table><tr><th></th><th>Dense coding</th><th>Teleportation</th></tr>
+<tr><td>Transfers</td><td>2 classical bits</td><td>1 qubit state</td></tr>
+<tr><td>By sending</td><td>1 qubit</td><td>2 classical bits</td></tr>
+<tr><td>Uses up</td><td>1 Bell pair</td><td>1 Bell pair</td></tr>
+<tr><td>Alice does</td><td>Pauli gate (encode)</td><td>CNOT, H, measure</td></tr>
+<tr><td>Bob does</td><td>CNOT, H, measure</td><td>Pauli gate (correct)</td></tr>
+</table></div>
+<p>The two protocols are mirror images of each other.</p>
+<div class="callout clarify"><span class="label">XZ in the slides, ZX in the notes</span>
+<p>For outcome 11 (and for bits 11 in dense coding) the slides use XZ and the class notes use Y = ZX. These satisfy XZ = −ZX. The difference is a global phase of −1, so both are correct.</p>
+</div>
+<a class="backtotop" href="#index">↑ Back to index</a></section>
+<section class="page section" id="u4-solved" style="--accent:var(--plum);--accent-soft:var(--plum-soft);">
+<div class="section-head"><span class="tag">4.7</span><h1>Unit IV solved numericals</h1></div>
+<p class="section-sub">Gate identities, circuits and protocol calculations. <cite class="src" data-src="N4" data-p="17-22"></cite> <cite class="src" data-src="D4" data-p="35-36"></cite></p>
+<div class="qbox" id="u4-notes-e1"><div class="qmeta"><span class="qsrc">Notes E1</span><span class="marks">4 marks</span></div><div class="qtext">Verify that H is unitary by checking its columns. Is it also Hermitian?</div><div class="ans-label">Answer</div>
+<p>A matrix is unitary exactly when its columns are orthonormal. The columns of H are the images H<span class="kt">|0⟩</span> and H<span class="kt">|1⟩</span>.</p>
+<div class="formula-block">first column   <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span><span class="mx" style="grid-template-columns:repeat(1,auto)"><span>1</span><span>1</span></span>       length² = <span class="fr"><span>1</span><span>2</span></span>(1 + 1) = 1
+second column  <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span><span class="mx" style="grid-template-columns:repeat(1,auto)"><span>1</span><span>−1</span></span>      length² = <span class="fr"><span>1</span><span>2</span></span>(1 + 1) = 1
+inner product  <span class="fr"><span>1</span><span>2</span></span>(1·1 + 1·(−1)) = 0</div>
+<p>The columns are orthonormal, so <strong>H is unitary</strong>. H is real and symmetric, so H<sup>†</sup> = H and it is also <strong>Hermitian</strong>. The two facts together give</p>
+<div class="formula-block">HH = H<sup>†</sup>H = <span class="fr"><span>1</span><span>2</span></span><span class="mx" style="grid-template-columns:repeat(2,auto)"><span>1</span><span>1</span><span>1</span><span>−1</span></span><span class="mx" style="grid-template-columns:repeat(2,auto)"><span>1</span><span>1</span><span>1</span><span>−1</span></span> = <span class="fr"><span>1</span><span>2</span></span><span class="mx" style="grid-template-columns:repeat(2,auto)"><span>2</span><span>0</span><span>0</span><span>2</span></span> = I</div>
+<p>So H is its own inverse. As a gate it changes states, and as an observable it could also describe a measurement.</p>
+</div>
+<div class="qbox"><div class="qmeta"><span class="qsrc">Extra practice</span><span class="marks">6 marks</span></div><div class="qtext">Find the output of the Bell circuit (H on qubit 1, then CNOT) for input |10⟩, and check that the same circuit reversed returns |10⟩.</div><div class="ans-label">Answer</div>
+<div class="ans-label">Forward</div>
+<div class="formula-block">Start            |1⟩|0⟩
+H on qubit 1     |−⟩|0⟩ = <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(|00⟩ − |10⟩)
+CNOT             <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(|00⟩ − |11⟩) = |Φ<sup>−</sup>⟩   <span class="cm">|10⟩ becomes |11⟩</span></div>
+<p>The input is a product and the output is entangled: ad − bc = −½ ≠ 0. The CNOT creates the entanglement, because the control is in superposition.</p>
+<div class="ans-label">Reversed</div>
+<p>Each gate is its own inverse, so the inverse circuit applies them in the opposite order: CNOT first, then H.</p>
+<div class="formula-block">CNOT|Φ<sup>−</sup>⟩ = <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(|00⟩ − |10⟩) = |−⟩|0⟩
+H on qubit 1:   |1⟩|0⟩ = |10⟩</div>
+<p><strong>Use.</strong> The forward circuit prepares Bell states: 00 → Φ<sup>+</sup>, 01 → Ψ<sup>+</sup>, 10 → Φ<sup>−</sup>, 11 → Ψ<sup>−</sup>. The reversed circuit is a Bell measurement, used by Bob in dense coding and by Alice in teleportation.</p>
+</div>
+<div class="qbox" id="u4-notes-e17"><div class="qmeta"><span class="qsrc">Notes E17</span><span class="marks">6 marks</span></div><div class="qtext">Design a circuit that constructs the n-qubit cat state (|00…0⟩ + |11…1⟩)/√2 from |00…0⟩.</div><div class="ans-label">Answer</div>
+<p><strong>Design.</strong> H on the first qubit creates an equal superposition of 0 and 1. CNOTs then make every other qubit follow the first. For n = 3:</p>
+<div class="svg-wrap" id="circ-cat"><svg viewBox="0 0 261 168" width="292" role="img">
+<line x1="50.6" y1="34.0" x2="238.6" y2="34.0" stroke="#1C1E21" stroke-width="1.5"/>
+<text x="42.6" y="39.0" text-anchor="end" font-size="14" font-family="JetBrains Mono, monospace" fill="#1C1E21">|0⟩</text>
+<text x="246.6" y="39.0" text-anchor="start" font-size="14" font-family="JetBrains Mono, monospace" fill="#1C1E21"></text>
+<line x1="50.6" y1="84.0" x2="238.6" y2="84.0" stroke="#1C1E21" stroke-width="1.5"/>
+<text x="42.6" y="89.0" text-anchor="end" font-size="14" font-family="JetBrains Mono, monospace" fill="#1C1E21">|0⟩</text>
+<text x="246.6" y="89.0" text-anchor="start" font-size="14" font-family="JetBrains Mono, monospace" fill="#1C1E21"></text>
+<line x1="50.6" y1="134.0" x2="238.6" y2="134.0" stroke="#1C1E21" stroke-width="1.5"/>
+<text x="42.6" y="139.0" text-anchor="end" font-size="14" font-family="JetBrains Mono, monospace" fill="#1C1E21">|0⟩</text>
+<text x="246.6" y="139.0" text-anchor="start" font-size="14" font-family="JetBrains Mono, monospace" fill="#1C1E21"></text>
+<rect x="70.6" y="18" width="32.0" height="32" rx="4" fill="#F6E9F0" stroke="#93316B" stroke-width="1.5"/><text x="86.6" y="39.0" text-anchor="middle" font-size="14" font-family="JetBrains Mono, monospace" fill="#93316B">H</text>
+<line x1="142.6" y1="34.0" x2="142.6" y2="84.0" stroke="#1C1E21" stroke-width="1.5"/>
+<circle cx="142.6" cy="34" r="4.5" fill="#1C1E21"/>
+<circle cx="142.6" cy="84" r="10" fill="#FFFFFF" stroke="#1C1E21" stroke-width="1.5"/><line x1="132.6" y1="84.0" x2="152.6" y2="84.0" stroke="#1C1E21" stroke-width="1.5"/><line x1="142.6" y1="74.0" x2="142.6" y2="94.0" stroke="#1C1E21" stroke-width="1.5"/>
+<line x1="198.6" y1="84.0" x2="198.6" y2="134.0" stroke="#1C1E21" stroke-width="1.5"/>
+<circle cx="198.6" cy="84" r="4.5" fill="#1C1E21"/>
+<circle cx="198.6" cy="134" r="10" fill="#FFFFFF" stroke="#1C1E21" stroke-width="1.5"/><line x1="188.6" y1="134.0" x2="208.6" y2="134.0" stroke="#1C1E21" stroke-width="1.5"/><line x1="198.6" y1="124.0" x2="198.6" y2="144.0" stroke="#1C1E21" stroke-width="1.5"/>
+</svg><div class="cap">Fig 22. Preparing the cat (GHZ) state.</div></div>
+<div class="formula-block">Start             |000⟩
+H on qubit 1      <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(|000⟩ + |100⟩)
+CNOT 1 → 2        <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(|000⟩ + |110⟩)
+CNOT 2 → 3        <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(|000⟩ + |111⟩)</div>
+<p><strong>General n.</strong> Use one H and n − 1 CNOTs. After H the state is <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(<span class="kt">|00…0⟩</span> + <span class="kt">|10…0⟩</span>). Each CNOT flips its target only in the second term, where its control is 1, so after all of them that term is <span class="kt">|11…1⟩</span>. The CNOTs can form a chain (1→2, 2→3, …), as drawn, or can all be controlled by the first qubit. For n = 2 this is the Bell circuit.</p>
+</div>
+<div class="qbox" id="u4-notes-e16"><div class="qmeta"><span class="qsrc">Notes E16</span><span class="marks">6 marks</span></div><div class="qtext">In BB84, Eve applies a CNOT from each photon to her own qubit |0⟩, forwards the photon and measures her qubit. How much does she learn, and how likely is she to be detected?</div><div class="ans-label">Answer</div>
+<div class="ans-label">If Alice used the standard basis</div>
+<p>CNOT<span class="kt">|0⟩</span><span class="kt">|0⟩</span> = <span class="kt">|00⟩</span> and CNOT<span class="kt">|1⟩</span><span class="kt">|0⟩</span> = <span class="kt">|11⟩</span>. Eve's qubit is a perfect copy, so she learns the bit, and Bob's photon is undisturbed. There is no error.</p>
+<div class="ans-label">If Alice used the Hadamard basis</div>
+<div class="formula-block">CNOT|+⟩|0⟩ = <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(|00⟩ + |11⟩) = |Φ<sup>+</sup>⟩</div>
+<p>Eve's qubit is now entangled with the photon. Her measurement gives 0 or 1 at random, so she learns nothing, and Bob's photon collapses to <span class="kt">|0⟩</span> or <span class="kt">|1⟩</span>. When Bob measures in the Hadamard basis he is wrong with probability ½. The case <span class="kt">|−⟩</span> is the same.</p>
+<div class="ans-label">Result</div>
+<div class="formula-block">Information:    <span class="fr"><span>1</span><span>2</span></span> × 1 + <span class="fr"><span>1</span><span>2</span></span> × 0 = <span class="fr"><span>1</span><span>2</span></span> bit per photon on average
+Error rate:     <span class="fr"><span>1</span><span>2</span></span> × 0 + <span class="fr"><span>1</span><span>2</span></span> × <span class="fr"><span>1</span><span>2</span></span> = <span class="fr"><span>1</span><span>4</span></span>
+Detection with s compared bits:   1 − (<span class="fr"><span>3</span><span>4</span></span>)<sup>s</sup></div>
+<p><strong>Comparison.</strong> These figures are the same as for intercept-resend, so the CNOT gains her nothing. Entangling her qubit with the photon disturbs it just as much as measuring it does. This is no-cloning at work: gaining information about an unknown state disturbs that state.</p>
+</div>
+<div class="qbox" id="u4-notes-e21"><div class="qmeta"><span class="qsrc">Notes E21</span><span class="marks">6 marks</span></div><div class="qtext">Design a circuit that tests whether two qubits |ψ⟩ and |φ⟩ are in the same state.</div><div class="ans-label">Answer</div>
+<p><strong>Circuit.</strong> Use Bob's dense-coding decoder: CNOT, then H on the first qubit, then measure both. Answer "different" for the outcome 11 and "same" for anything else.</p>
+<div class="svg-wrap" id="circ-same"><svg viewBox="0 0 261 118" width="292" role="img">
+<line x1="50.6" y1="34.0" x2="198.6" y2="34.0" stroke="#1C1E21" stroke-width="1.5"/>
+<line x1="198.6" y1="32.0" x2="238.6" y2="32.0" stroke="#1C1E21" stroke-width="1.5"/>
+<line x1="198.6" y1="36.0" x2="238.6" y2="36.0" stroke="#1C1E21" stroke-width="1.5"/>
+<text x="42.6" y="39.0" text-anchor="end" font-size="14" font-family="JetBrains Mono, monospace" fill="#1C1E21">|ψ⟩</text>
+<text x="246.6" y="39.0" text-anchor="start" font-size="14" font-family="JetBrains Mono, monospace" fill="#1C1E21"></text>
+<line x1="50.6" y1="84.0" x2="198.6" y2="84.0" stroke="#1C1E21" stroke-width="1.5"/>
+<line x1="198.6" y1="82.0" x2="238.6" y2="82.0" stroke="#1C1E21" stroke-width="1.5"/>
+<line x1="198.6" y1="86.0" x2="238.6" y2="86.0" stroke="#1C1E21" stroke-width="1.5"/>
+<text x="42.6" y="89.0" text-anchor="end" font-size="14" font-family="JetBrains Mono, monospace" fill="#1C1E21">|φ⟩</text>
+<text x="246.6" y="89.0" text-anchor="start" font-size="14" font-family="JetBrains Mono, monospace" fill="#1C1E21"></text>
+<line x1="86.6" y1="34.0" x2="86.6" y2="84.0" stroke="#1C1E21" stroke-width="1.5"/>
+<circle cx="86.6" cy="34" r="4.5" fill="#1C1E21"/>
+<circle cx="86.6" cy="84" r="10" fill="#FFFFFF" stroke="#1C1E21" stroke-width="1.5"/><line x1="76.6" y1="84.0" x2="96.6" y2="84.0" stroke="#1C1E21" stroke-width="1.5"/><line x1="86.6" y1="74.0" x2="86.6" y2="94.0" stroke="#1C1E21" stroke-width="1.5"/>
+<rect x="126.6" y="18" width="32.0" height="32" rx="4" fill="#F6E9F0" stroke="#93316B" stroke-width="1.5"/><text x="142.6" y="39.0" text-anchor="middle" font-size="14" font-family="JetBrains Mono, monospace" fill="#93316B">H</text>
+<rect x="181.6" y="18" width="34" height="32" rx="4" fill="#FFFFFF" stroke="#1C1E21" stroke-width="1.5"/><path d="M 188.6 41 Q 198.6 22 208.6 41" fill="none" stroke="#1C1E21" stroke-width="1.5"/><line x1="198.6" y1="41.0" x2="206.6" y2="25.0" stroke="#1C1E21" stroke-width="1.5"/>
+<rect x="181.6" y="68" width="34" height="32" rx="4" fill="#FFFFFF" stroke="#1C1E21" stroke-width="1.5"/><path d="M 188.6 91 Q 198.6 72 208.6 91" fill="none" stroke="#1C1E21" stroke-width="1.5"/><line x1="198.6" y1="91.0" x2="206.6" y2="75.0" stroke="#1C1E21" stroke-width="1.5"/>
+</svg><div class="cap">Fig 23. Testing whether two qubits are in the same state. Outcome 11 means different.</div></div>
+<p><strong>Analysis.</strong> Let <span class="kt">|ψ⟩</span> = a<span class="kt">|0⟩</span> + b<span class="kt">|1⟩</span> and <span class="kt">|φ⟩</span> = c<span class="kt">|0⟩</span> + d<span class="kt">|1⟩</span>.</p>
+<div class="formula-block">Input:        ac|00⟩ + ad|01⟩ + bc|10⟩ + bd|11⟩
+After CNOT:   ac|00⟩ + ad|01⟩ + bc|11⟩ + bd|10⟩
+After H, amplitude of |11⟩ = <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(ad − bc)
+P(different) = <span class="fr"><span>1</span><span>2</span></span>|ad − bc|² = <span class="fr"><span>1</span><span>2</span></span>(1 − |⟨ψ|φ⟩|²)</div>
+<p>The last step uses |ad − bc|² + |⟨ψ<span class="kt">|φ⟩</span>|² = 1, which holds for any two unit vectors.</p>
+<div class="ans-label">Check</div>
+<ul>
+<li><strong>Identical states:</strong> the overlap is 1, so P(different) = 0. The answer "same" is certain.</li>
+<li><strong>Orthogonal states:</strong> the overlap is 0, so P(different) = ½.</li>
+<li>In between, the closer the states are, the more likely the answer "same" is.</li>
+</ul>
+<p>So 11 proves the states differ, while "same" is not conclusive and the test must be repeated with new copies. No circuit that always accepts identical pairs can reject orthogonal ones with probability above ½.</p>
+<p><strong>Alternative (swap test).</strong> Put an ancilla in <span class="kt">|+⟩</span>, use it to control a swap of the two qubits, apply H to it and measure it. P(1) = ½(1 − |⟨ψ<span class="kt">|φ⟩</span>|²), the same result.</p>
+</div>
+<div class="qbox"><div class="qmeta"><span class="qsrc">Extra practice</span><span class="marks">4 marks</span></div><div class="qtext">Teleport |φ⟩ = 0.6|0⟩ + 0.8|1⟩. Alice measures 11. What does Bob hold, and how does he correct it?</div><div class="ans-label">Answer</div>
+<p>From the general result, outcome 11 leaves Bob with a<span class="kt">|1⟩</span> − b<span class="kt">|0⟩</span>. Here a = 0.6 and b = 0.8. The state has both a bit flip and a sign change, so Bob needs X to undo the flip and Z to undo the sign.</p>
+<div class="formula-block">Bob holds:   0.6|1⟩ − 0.8|0⟩
+Apply X:     0.6|0⟩ − 0.8|1⟩   <span class="cm">swaps |0⟩ and |1⟩</span>
+Apply Z:     0.6|0⟩ + 0.8|1⟩ = |φ⟩   <span class="cm">changes the sign of |1⟩</span></div>
+<p>Outcome 11 had probability ¼, the same as the other three, so it told Alice nothing about 0.6 and 0.8. Bob cannot correct his qubit until her two classical bits arrive.</p>
+</div>
+<div class="qbox" id="u4-notes-set-b-b"><div class="qmeta"><span class="qsrc">Notes, Set B(b)</span><span class="marks">6 marks</span></div><div class="qtext">Define the CNOT gate and give its matrix. Show that it can create entanglement and that it cannot be written as U ⊗ V.</div><div class="ans-label">Answer</div>
+<div class="ans-label">Definition</div>
+<p>CNOT flips the second qubit when the first is <span class="kt">|1⟩</span>: |x, y⟩ → |x, y ⊕ x⟩.</p>
+<div class="formula-block">CNOT = |0⟩⟨0| ⊗ I + |1⟩⟨1| ⊗ X = <span class="mx" style="grid-template-columns:repeat(4,auto)"><span>1</span><span>0</span><span>0</span><span>0</span><span>0</span><span>1</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span><span>1</span><span>0</span><span>0</span><span>1</span><span>0</span></span></div>
+<p>Its columns are orthonormal, so it is unitary. Applying it twice gives y ⊕ x ⊕ x = y, so it is its own inverse.</p>
+<div class="ans-label">Creating entanglement</div>
+<div class="formula-block">CNOT(|+⟩|0⟩) = CNOT <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(|00⟩ + |10⟩) = <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(|00⟩ + |11⟩) = |Φ<sup>+</sup>⟩</div>
+<p>The input is a product, with ad − bc = 0. The output has ad − bc = ½ ≠ 0, so it is entangled. Since CNOT is its own inverse, it can also remove entanglement: CNOT<span class="kt">|Φ<sup>+</sup>⟩</span> = <span class="kt">|+⟩</span><span class="kt">|0⟩</span>.</p>
+<div class="ans-label">Not of the form U ⊗ V</div>
+<p>Suppose CNOT = U ⊗ V. Then CNOT(<span class="kt">|+⟩</span><span class="kt">|0⟩</span>) = U<span class="kt">|+⟩</span> ⊗ V<span class="kt">|0⟩</span>, which is a product. But we have just shown that it is <span class="kt">|Φ<sup>+</sup>⟩</span>, which is entangled. This is a contradiction, so no such U and V exist. ∎</p>
+</div>
+<a class="backtotop" href="#index">↑ Back to index</a></section>
+<section class="page section" id="u4-ex" style="--accent:var(--plum);--accent-soft:var(--plum-soft);">
+<div class="section-head"><span class="tag">4.8</span><h1>Unit IV notes exercises</h1></div>
+<p class="section-sub">The remaining exercises E2 to E23 from the class notes, on gates, cloning and circuit design. <cite class="src" data-src="N4" data-p="24-32"></cite></p>
+<div class="qbox" id="u4-notes-e2"><div class="qmeta"><span class="qsrc">Notes E2</span><span class="marks">4 marks</span></div><div class="qtext">Compute XZ and ZX. Are they equal? What does this say about the order of gates?</div><div class="ans-label">Answer</div>
+<div class="formula-block">XZ = <span class="mx" style="grid-template-columns:repeat(2,auto)"><span>0</span><span>1</span><span>1</span><span>0</span></span><span class="mx" style="grid-template-columns:repeat(2,auto)"><span>1</span><span>0</span><span>0</span><span>−1</span></span> = <span class="mx" style="grid-template-columns:repeat(2,auto)"><span>0</span><span>−1</span><span>1</span><span>0</span></span>          ZX = <span class="mx" style="grid-template-columns:repeat(2,auto)"><span>1</span><span>0</span><span>0</span><span>−1</span></span><span class="mx" style="grid-template-columns:repeat(2,auto)"><span>0</span><span>1</span><span>1</span><span>0</span></span> = <span class="mx" style="grid-template-columns:repeat(2,auto)"><span>0</span><span>1</span><span>−1</span><span>0</span></span></div>
+<p>They are <strong>not equal</strong>: XZ = −ZX. The two operators are said to anticommute.</p>
+<p><strong>Meaning.</strong> The order of gates matters in general, so gates in a circuit cannot be rearranged freely. In the product XZ, the gate Z acts first, because operators act from right to left.</p>
+<p>In this case the two results differ only by the global phase −1, so on a single qubit they give the same physical state. This is why some books use XZ and others ZX in teleportation. For other pairs, such as H and X, the difference is physical: HX<span class="kt">|0⟩</span> = <span class="kt">|−⟩</span> but XH<span class="kt">|0⟩</span> = <span class="kt">|+⟩</span>.</p>
+</div>
+<div class="qbox" id="u4-notes-e4"><div class="qmeta"><span class="qsrc">Notes E4</span><span class="marks">2 marks</span></div><div class="qtext">Compute Z applied to (|0⟩ + |1⟩)/√2 and identify the result.</div><div class="ans-label">Answer</div>
+<p>Z leaves <span class="kt">|0⟩</span> alone and changes the sign of <span class="kt">|1⟩</span>:</p>
+<div class="formula-block">Z|+⟩ = <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(|0⟩ − |1⟩) = |−⟩</div>
+<p>The relative phase changes from 0 to π. In the standard basis this cannot be seen, because both states give 50/50. In the Hadamard basis it is certain: + becomes −. So Z acts as a NOT gate on the Hadamard basis.</p>
+</div>
+<div class="qbox" id="u4-notes-e5"><div class="qmeta"><span class="qsrc">Notes E5</span><span class="marks">2 marks</span></div><div class="qtext">Show that Y = ZX, using the textbook's Y = [[0, 1],[−1, 0]].</div><div class="ans-label">Answer</div>
+<div class="formula-block">ZX = <span class="mx" style="grid-template-columns:repeat(2,auto)"><span>1</span><span>0</span><span>0</span><span>−1</span></span><span class="mx" style="grid-template-columns:repeat(2,auto)"><span>0</span><span>1</span><span>1</span><span>0</span></span> = <span class="mx" style="grid-template-columns:repeat(2,auto)"><span>0</span><span>1</span><span>−1</span><span>0</span></span> = Y</div>
+<p><strong>Check on basis states.</strong> ZX<span class="kt">|0⟩</span> = Z<span class="kt">|1⟩</span> = −<span class="kt">|1⟩</span> and ZX<span class="kt">|1⟩</span> = Z<span class="kt">|0⟩</span> = <span class="kt">|0⟩</span>, which are the columns of Y. So Y is a bit flip followed by a phase flip.</p>
+</div>
+<div class="qbox" id="u4-notes-e6"><div class="qmeta"><span class="qsrc">Notes E6</span><span class="marks">6 marks</span></div><div class="qtext">Show that I, X, Y and Z form a basis for all linear operators on a two-dimensional space.</div><div class="ans-label">Answer</div>
+<p>The operators on a two-dimensional space are the 2 × 2 complex matrices, a space of dimension 4. Show that every matrix can be written in exactly one way as a combination of the four.</p>
+<div class="formula-block">αI + βX + γY + δZ = <span class="mx" style="grid-template-columns:repeat(2,auto)"><span>α + δ</span><span>β + γ</span><span>β − γ</span><span>α − δ</span></span></div>
+<p>Set this equal to an arbitrary matrix <span class="mx" style="grid-template-columns:repeat(2,auto)"><span>a</span><span>b</span><span>c</span><span>d</span></span> and compare entries:</p>
+<div class="formula-block">α + δ = a,  α − δ = d     ⇒   α = <span class="fr"><span>a + d</span><span>2</span></span>     δ = <span class="fr"><span>a − d</span><span>2</span></span>
+β + γ = b,  β − γ = c     ⇒   β = <span class="fr"><span>b + c</span><span>2</span></span>     γ = <span class="fr"><span>b − c</span><span>2</span></span></div>
+<p>A solution always exists, so the four operators <strong>span</strong> the space. It is unique, so they are <strong>linearly independent</strong>: for the zero matrix the only solution is α = β = γ = δ = 0. Hence they form a basis. ∎</p>
+<p><strong>Example.</strong></p>
+<div class="formula-block">|0⟩⟨0| = <span class="fr"><span>1</span><span>2</span></span>(I + Z)     |1⟩⟨1| = <span class="fr"><span>1</span><span>2</span></span>(I − Z)     |0⟩⟨1| = <span class="fr"><span>1</span><span>2</span></span>(X + Y)     |1⟩⟨0| = <span class="fr"><span>1</span><span>2</span></span>(X − Y)
+H = <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(X + Z)</div>
+<p><strong>Why it matters.</strong> Any error on a qubit is a combination of I, X, Y and Z. So a code that corrects bit flips, phase flips and both together can correct every single-qubit error.</p>
+</div>
+<div class="qbox" id="u4-notes-e7"><div class="qmeta"><span class="qsrc">Notes E7</span><span class="marks">6 marks</span></div><div class="qtext">Let U be a linear transformation that takes unit vectors to unit vectors. Show that it preserves orthogonality: if S<sub>1</sub> and S<sub>2</sub> are orthogonal subspaces, so are US<sub>1</sub> and US<sub>2</sub>.</div><div class="ans-label">Answer</div>
+<div class="ans-label">Step 1: U preserves every length</div>
+<p>For <span class="kt">|v⟩</span> ≠ 0, <span class="kt">|v⟩</span>/‖v‖ is a unit vector, so its image has length 1. By linearity ‖U<span class="kt">|v⟩</span>‖ = ‖v‖.</p>
+<div class="ans-label">Step 2: U preserves orthogonality of unit vectors</div>
+<p>Let <span class="kt">|u⟩</span> and <span class="kt">|w⟩</span> be orthogonal unit vectors and put z = ⟨Uu<span class="kt">|Uw⟩</span>. We must show z = 0. Because ⟨u<span class="kt">|w⟩</span> = 0, both <span class="kt">|u⟩</span> + <span class="kt">|w⟩</span> and <span class="kt">|u⟩</span> + i<span class="kt">|w⟩</span> have squared length 2. Their images have the same lengths:</p>
+<div class="formula-block">2 = ‖U|u⟩ + U|w⟩‖² = 1 + 1 + z + z̄ = 2 + 2 Re z          ⇒   Re z = 0
+2 = ‖U|u⟩ + iU|w⟩‖² = 1 + 1 + iz − iz̄ = 2 − 2 Im z       ⇒   Im z = 0</div>
+<p>So z = 0.</p>
+<div class="ans-label">Step 3: subspaces</div>
+<p>Every vector of US<sub>1</sub> is U<span class="kt">|s<sub>1</sub>⟩</span> with <span class="kt">|s<sub>1</sub>⟩</span> in S<sub>1</sub>, and similarly for US<sub>2</sub>. Since <span class="kt">|s<sub>1</sub>⟩</span> and <span class="kt">|s<sub>2</sub>⟩</span> are orthogonal, step 2 applied to the normalised vectors shows that their images are orthogonal. If either is zero, this is immediate. So US<sub>1</sub> ⊥ US<sub>2</sub>. ∎</p>
+<p><strong>Remark.</strong> The second calculation, with the factor i, is needed because inner products are complex. The first alone shows only that the real part is zero. <strong>Consequence:</strong> U preserves all inner products, so U<sup>†</sup>U = I and U is unitary.</p>
+</div>
+<div class="qbox" id="u4-notes-e8"><div class="qmeta"><span class="qsrc">Notes E8</span><span class="marks">8 marks</span></div><div class="qtext">For which of these sets does a cloning operator exist? (a) {|0⟩, |1⟩}; (b) {|+⟩, |−⟩}; (c) {|0⟩, |1⟩, |+⟩, |−⟩}; (d) {|0⟩|+⟩, |0⟩|−⟩, |1⟩|+⟩, |1⟩|−⟩}; (e) all states a|0⟩ + b|1⟩.</div><div class="ans-label">Answer</div>
+<div class="ans-label">The test</div>
+<p>Suppose U clones both <span class="kt">|a⟩</span> and <span class="kt">|b⟩</span>. U preserves inner products, so comparing before and after gives</p>
+<div class="formula-block">⟨a|b⟩⟨0|0⟩ = ⟨a|b⟩⟨a|b⟩     ⇒     ⟨a|b⟩ = ⟨a|b⟩²     ⇒     ⟨a|b⟩ = 0 or 1</div>
+<p>So two different states in a clonable set must be <strong>orthogonal</strong>.</p>
+<div class="ans-label">(a) Yes</div>
+<p>CNOT with a blank second qubit: <span class="kt">|0⟩</span><span class="kt">|0⟩</span> → <span class="kt">|00⟩</span> and <span class="kt">|1⟩</span><span class="kt">|0⟩</span> → <span class="kt">|11⟩</span>.</p>
+<div class="ans-label">(b) Yes</div>
+<p>Change to the standard basis, copy, and change back: apply H to qubit 1, then CNOT, then H to both.</p>
+<div class="svg-wrap" id="circ-clonepm"><svg viewBox="0 0 285 118" width="319" role="img">
+<line x1="50.6" y1="34.0" x2="238.6" y2="34.0" stroke="#1C1E21" stroke-width="1.5"/>
+<text x="42.6" y="39.0" text-anchor="end" font-size="14" font-family="JetBrains Mono, monospace" fill="#1C1E21">|±⟩</text>
+<text x="246.6" y="39.0" text-anchor="start" font-size="14" font-family="JetBrains Mono, monospace" fill="#1C1E21">|±⟩</text>
+<line x1="50.6" y1="84.0" x2="238.6" y2="84.0" stroke="#1C1E21" stroke-width="1.5"/>
+<text x="42.6" y="89.0" text-anchor="end" font-size="14" font-family="JetBrains Mono, monospace" fill="#1C1E21">|0⟩</text>
+<text x="246.6" y="89.0" text-anchor="start" font-size="14" font-family="JetBrains Mono, monospace" fill="#1C1E21">|±⟩</text>
+<rect x="70.6" y="18" width="32.0" height="32" rx="4" fill="#F6E9F0" stroke="#93316B" stroke-width="1.5"/><text x="86.6" y="39.0" text-anchor="middle" font-size="14" font-family="JetBrains Mono, monospace" fill="#93316B">H</text>
+<line x1="142.6" y1="34.0" x2="142.6" y2="84.0" stroke="#1C1E21" stroke-width="1.5"/>
+<circle cx="142.6" cy="34" r="4.5" fill="#1C1E21"/>
+<circle cx="142.6" cy="84" r="10" fill="#FFFFFF" stroke="#1C1E21" stroke-width="1.5"/><line x1="132.6" y1="84.0" x2="152.6" y2="84.0" stroke="#1C1E21" stroke-width="1.5"/><line x1="142.6" y1="74.0" x2="142.6" y2="94.0" stroke="#1C1E21" stroke-width="1.5"/>
+<rect x="182.6" y="18" width="32.0" height="32" rx="4" fill="#F6E9F0" stroke="#93316B" stroke-width="1.5"/><text x="198.6" y="39.0" text-anchor="middle" font-size="14" font-family="JetBrains Mono, monospace" fill="#93316B">H</text>
+<rect x="182.6" y="68" width="32.0" height="32" rx="4" fill="#F6E9F0" stroke="#93316B" stroke-width="1.5"/><text x="198.6" y="89.0" text-anchor="middle" font-size="14" font-family="JetBrains Mono, monospace" fill="#93316B">H</text>
+</svg><div class="cap">Fig 24. Cloning the Hadamard basis states |+⟩ and |−⟩.</div></div>
+<div class="formula-block">|+⟩|0⟩ → |0⟩|0⟩ → |00⟩ → |+⟩|+⟩          |−⟩|0⟩ → |1⟩|0⟩ → |11⟩ → |−⟩|−⟩</div>
+<div class="ans-label">(c) No</div>
+<p>⟨0<span class="kt">|+⟩</span> = 1/√2, which is neither 0 nor 1. The set contains non-orthogonal states, so no cloner exists. These are the four BB84 states, which is why Eve cannot copy them.</p>
+<div class="ans-label">(d) Yes</div>
+<p>The four states are mutually orthogonal. The first qubit is always a standard basis state and the second always a Hadamard basis state, so copy them separately with the circuits of (a) and (b). Four qubits are needed.</p>
+<div class="svg-wrap" id="circ-clone4"><svg viewBox="0 0 341 218" width="382" role="img">
+<line x1="50.6" y1="34.0" x2="294.6" y2="34.0" stroke="#1C1E21" stroke-width="1.5"/>
+<text x="42.6" y="39.0" text-anchor="end" font-size="14" font-family="JetBrains Mono, monospace" fill="#1C1E21">|a⟩</text>
+<text x="302.6" y="39.0" text-anchor="start" font-size="14" font-family="JetBrains Mono, monospace" fill="#1C1E21">|a⟩</text>
+<line x1="50.6" y1="84.0" x2="294.6" y2="84.0" stroke="#1C1E21" stroke-width="1.5"/>
+<text x="42.6" y="89.0" text-anchor="end" font-size="14" font-family="JetBrains Mono, monospace" fill="#1C1E21">|b⟩</text>
+<text x="302.6" y="89.0" text-anchor="start" font-size="14" font-family="JetBrains Mono, monospace" fill="#1C1E21">|b⟩</text>
+<line x1="50.6" y1="134.0" x2="294.6" y2="134.0" stroke="#1C1E21" stroke-width="1.5"/>
+<text x="42.6" y="139.0" text-anchor="end" font-size="14" font-family="JetBrains Mono, monospace" fill="#1C1E21">|0⟩</text>
+<text x="302.6" y="139.0" text-anchor="start" font-size="14" font-family="JetBrains Mono, monospace" fill="#1C1E21">|a⟩</text>
+<line x1="50.6" y1="184.0" x2="294.6" y2="184.0" stroke="#1C1E21" stroke-width="1.5"/>
+<text x="42.6" y="189.0" text-anchor="end" font-size="14" font-family="JetBrains Mono, monospace" fill="#1C1E21">|0⟩</text>
+<text x="302.6" y="189.0" text-anchor="start" font-size="14" font-family="JetBrains Mono, monospace" fill="#1C1E21">|b⟩</text>
+<line x1="86.6" y1="34.0" x2="86.6" y2="134.0" stroke="#1C1E21" stroke-width="1.5"/>
+<circle cx="86.6" cy="34" r="4.5" fill="#1C1E21"/>
+<circle cx="86.6" cy="134" r="10" fill="#FFFFFF" stroke="#1C1E21" stroke-width="1.5"/><line x1="76.6" y1="134.0" x2="96.6" y2="134.0" stroke="#1C1E21" stroke-width="1.5"/><line x1="86.6" y1="124.0" x2="86.6" y2="144.0" stroke="#1C1E21" stroke-width="1.5"/>
+<rect x="126.6" y="68" width="32.0" height="32" rx="4" fill="#F6E9F0" stroke="#93316B" stroke-width="1.5"/><text x="142.6" y="89.0" text-anchor="middle" font-size="14" font-family="JetBrains Mono, monospace" fill="#93316B">H</text>
+<line x1="198.6" y1="84.0" x2="198.6" y2="184.0" stroke="#1C1E21" stroke-width="1.5"/>
+<circle cx="198.6" cy="84" r="4.5" fill="#1C1E21"/>
+<circle cx="198.6" cy="184" r="10" fill="#FFFFFF" stroke="#1C1E21" stroke-width="1.5"/><line x1="188.6" y1="184.0" x2="208.6" y2="184.0" stroke="#1C1E21" stroke-width="1.5"/><line x1="198.6" y1="174.0" x2="198.6" y2="194.0" stroke="#1C1E21" stroke-width="1.5"/>
+<rect x="238.6" y="68" width="32.0" height="32" rx="4" fill="#F6E9F0" stroke="#93316B" stroke-width="1.5"/><text x="254.6" y="89.0" text-anchor="middle" font-size="14" font-family="JetBrains Mono, monospace" fill="#93316B">H</text>
+<rect x="238.6" y="168" width="32.0" height="32" rx="4" fill="#F6E9F0" stroke="#93316B" stroke-width="1.5"/><text x="254.6" y="189.0" text-anchor="middle" font-size="14" font-family="JetBrains Mono, monospace" fill="#93316B">H</text>
+</svg><div class="cap">Fig 25. Cloning the four states |a⟩|b⟩ with a in the standard basis and b in the Hadamard basis.</div></div>
+<div class="ans-label">(e) No</div>
+<p>This set contains the set in (c), so no cloner exists. This is the no-cloning theorem.</p>
+<p><strong>General principle.</strong> A set of states can be cloned exactly when its distinct members are mutually orthogonal.</p>
+</div>
+<div class="qbox" id="u4-notes-e9"><div class="qmeta"><span class="qsrc">Notes E9</span><span class="marks">4 marks</span></div><div class="qtext">Find the output of H on qubit 1, then CNOT, then H on qubit 1, applied to |00⟩.</div><div class="ans-label">Answer</div>
+<div class="formula-block">Start          |00⟩
+H on qubit 1   <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(|00⟩ + |10⟩)
+CNOT           <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(|00⟩ + |11⟩)
+H on qubit 1   <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>[<span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(|00⟩ + |10⟩) + <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(|01⟩ − |11⟩)]
+             = <span class="fr"><span>1</span><span>2</span></span>(|00⟩ + |01⟩ + |10⟩ − |11⟩)</div>
+<p><strong>Point to notice.</strong> Reading only the top wire, the two Hadamards seem to cancel, since HH = I. They do not, because the CNOT between them acts on both qubits and entangles them. The output is still entangled: ad − bc = −¼ − ¼ = −½. A circuit cannot be read one wire at a time.</p>
+</div>
+<div class="qbox" id="u4-notes-e10"><div class="qmeta"><span class="qsrc">Notes E10</span><span class="marks">6 marks</span></div><div class="qtext">Show that the three-CNOT circuit swaps |ψ⟩|φ⟩ to |φ⟩|ψ⟩ for all single-qubit states.</div><div class="ans-label">Answer</div>
+<div class="ans-label">Step 1: basis states</div>
+<p>Use CNOT|x, y⟩ = |x, y ⊕ x⟩, with control and target exchanged in the middle gate:</p>
+<div class="formula-block">|x, y⟩ → |x, x⊕y⟩ → |x⊕(x⊕y), x⊕y⟩ = |y, x⊕y⟩ → |y, (x⊕y)⊕y⟩ = |y, x⟩</div>
+<p>So <span class="kt">|00⟩</span> → <span class="kt">|00⟩</span>, <span class="kt">|01⟩</span> → <span class="kt">|10⟩</span>, <span class="kt">|10⟩</span> → <span class="kt">|01⟩</span> and <span class="kt">|11⟩</span> → <span class="kt">|11⟩</span>.</p>
+<div class="ans-label">Step 2: general states</div>
+<p>Let <span class="kt">|ψ⟩</span> = a<span class="kt">|0⟩</span> + b<span class="kt">|1⟩</span> and <span class="kt">|φ⟩</span> = c<span class="kt">|0⟩</span> + d<span class="kt">|1⟩</span>. The circuit is linear, so apply step 1 to each term:</p>
+<div class="formula-block">|ψ⟩|φ⟩ = ac|00⟩ + ad|01⟩ + bc|10⟩ + bd|11⟩
+      →  ac|00⟩ + ad|10⟩ + bc|01⟩ + bd|11⟩
+       = (c|0⟩ + d|1⟩) ⊗ (a|0⟩ + b|1⟩) = |φ⟩|ψ⟩      ∎</div>
+<p><strong>State this explicitly.</strong> Checking the basis states is enough only <em>because</em> the transformation is linear. The states move between wires, but nothing is copied, so no-cloning is respected.</p>
+</div>
+<div class="qbox" id="u4-notes-e11"><div class="qmeta"><span class="qsrc">Notes E11</span><span class="marks">6 marks</span></div><div class="qtext">Find the action of CNOT on the four Hadamard-basis states |++⟩, |+−⟩, |−+⟩ and |−−⟩.</div><div class="ans-label">Answer</div>
+<p><strong>Worked case <span class="kt">|+−⟩</span>.</strong> Expand in the standard basis, apply CNOT (<span class="kt">|10⟩</span> and <span class="kt">|11⟩</span> are exchanged), and factor:</p>
+<div class="formula-block">|+−⟩ = <span class="fr"><span>1</span><span>2</span></span>(|00⟩ − |01⟩ + |10⟩ − |11⟩)
+CNOT:   <span class="fr"><span>1</span><span>2</span></span>(|00⟩ − |01⟩ + |11⟩ − |10⟩) = <span class="fr"><span>1</span><span>2</span></span>(|0⟩ − |1⟩) ⊗ (|0⟩ − |1⟩) = |−−⟩</div>
+<p>The others follow in the same way:</p>
+<div class="tw"><table><tr><th>Input</th><th>Expanded</th><th>After CNOT</th><th>Output</th></tr>
+<tr><td><span class="kt">|++⟩</span></td><td>½(<span class="kt">|00⟩</span> + <span class="kt">|01⟩</span> + <span class="kt">|10⟩</span> + <span class="kt">|11⟩</span>)</td><td>½(<span class="kt">|00⟩</span> + <span class="kt">|01⟩</span> + <span class="kt">|11⟩</span> + <span class="kt">|10⟩</span>)</td><td><span class="kt">|++⟩</span></td></tr>
+<tr><td><span class="kt">|+−⟩</span></td><td>½(<span class="kt">|00⟩</span> − <span class="kt">|01⟩</span> + <span class="kt">|10⟩</span> − <span class="kt">|11⟩</span>)</td><td>½(<span class="kt">|00⟩</span> − <span class="kt">|01⟩</span> + <span class="kt">|11⟩</span> − <span class="kt">|10⟩</span>)</td><td><span class="kt">|−−⟩</span></td></tr>
+<tr><td><span class="kt">|−+⟩</span></td><td>½(<span class="kt">|00⟩</span> + <span class="kt">|01⟩</span> − <span class="kt">|10⟩</span> − <span class="kt">|11⟩</span>)</td><td>½(<span class="kt">|00⟩</span> + <span class="kt">|01⟩</span> − <span class="kt">|11⟩</span> − <span class="kt">|10⟩</span>)</td><td><span class="kt">|−+⟩</span></td></tr>
+<tr><td><span class="kt">|−−⟩</span></td><td>½(<span class="kt">|00⟩</span> − <span class="kt">|01⟩</span> − <span class="kt">|10⟩</span> + <span class="kt">|11⟩</span>)</td><td>½(<span class="kt">|00⟩</span> − <span class="kt">|01⟩</span> − <span class="kt">|11⟩</span> + <span class="kt">|10⟩</span>)</td><td><span class="kt">|+−⟩</span></td></tr>
+</table></div>
+<p><strong>Conclusion.</strong> In this basis the <em>second</em> qubit never changes, and the <em>first</em> is flipped when the second is <span class="kt">|−⟩</span>. The roles of control and target are reversed.</p>
+</div>
+<div class="qbox" id="u4-notes-e12"><div class="qmeta"><span class="qsrc">Notes E12</span><span class="marks">4 marks</span></div><div class="qtext">Show that CNOT applied to (a|0⟩ + b|1⟩)|0⟩ gives a|00⟩ + b|11⟩. Why does this not violate no-cloning?</div><div class="ans-label">Answer</div>
+<div class="formula-block">(a|0⟩ + b|1⟩)|0⟩ = a|00⟩ + b|10⟩   →(CNOT)→   a|00⟩ + b|11⟩</div>
+<p>A true clone would be two independent copies:</p>
+<div class="formula-block">(a|0⟩ + b|1⟩) ⊗ (a|0⟩ + b|1⟩) = a²|00⟩ + ab|01⟩ + ab|10⟩ + b²|11⟩</div>
+<p>The two agree only if ab = 0, that is, when the state is <span class="kt">|0⟩</span> or <span class="kt">|1⟩</span> up to phase. Those states are orthogonal, and copying them is allowed. For any other state the CNOT output is <strong>entangled</strong>, since its determinant is ab ≠ 0, while the clone is a product. Neither qubit alone is in the state a<span class="kt">|0⟩</span> + b<span class="kt">|1⟩</span>, so nothing has been cloned.</p>
+</div>
+<div class="qbox" id="u4-notes-e13"><div class="qmeta"><span class="qsrc">Notes E13</span><span class="marks">4 marks</span></div><div class="qtext">Verify that the four Pauli gates applied to the first qubit of |Φ⁺⟩ give the four Bell states.</div><div class="ans-label">Answer</div>
+<p>Apply each gate to the first bit of <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(<span class="kt">|00⟩</span> + <span class="kt">|11⟩</span>).</p>
+<div class="tw"><table><tr><th>Gate</th><th>Action on qubit 1</th><th>Result</th></tr>
+<tr><td>I</td><td>Nothing</td><td><span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(<span class="kt">|00⟩</span> + <span class="kt">|11⟩</span>) = <span class="kt">|Φ<sup>+</sup>⟩</span></td></tr>
+<tr><td>X</td><td><span class="kt">|0⟩</span> ↔ <span class="kt">|1⟩</span></td><td><span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(<span class="kt">|10⟩</span> + <span class="kt">|01⟩</span>) = <span class="kt">|Ψ<sup>+</sup>⟩</span></td></tr>
+<tr><td>Z</td><td><span class="kt">|1⟩</span> → −<span class="kt">|1⟩</span></td><td><span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(<span class="kt">|00⟩</span> − <span class="kt">|11⟩</span>) = <span class="kt">|Φ<sup>−</sup>⟩</span></td></tr>
+<tr><td>Y = ZX</td><td><span class="kt">|0⟩</span> → −<span class="kt">|1⟩</span>, <span class="kt">|1⟩</span> → <span class="kt">|0⟩</span></td><td><span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(−<span class="kt">|10⟩</span> + <span class="kt">|01⟩</span>) = <span class="kt">|Ψ<sup>−</sup>⟩</span></td></tr>
+</table></div>
+<p>All four Bell states are produced, by acting on one qubit only. These gates cannot create or remove entanglement, so each result is still entangled. This is Alice's encoding step in dense coding: two bits choose one of four gates, and the results are orthogonal, so Bob can tell them apart.</p>
+</div>
+<div class="qbox" id="u4-notes-e14"><div class="qmeta"><span class="qsrc">Notes E14</span><span class="marks">8 marks</span></div><div class="qtext">A vector |ψ⟩ is stabilised by U if U|ψ⟩ = |ψ⟩. Find the vectors stabilised by (a) X, (b) Y, (c) Z, (d) X ⊗ X, (e) Z ⊗ X, (f) CNOT.</div><div class="ans-label">Answer</div>
+<p><strong>Method.</strong> The stabilised vectors are the eigenvectors with eigenvalue 1, together with the zero vector, so they form a subspace. Solve U<span class="kt">|ψ⟩</span> = <span class="kt">|ψ⟩</span> in each case.</p>
+<div class="ans-label">(a) X</div>
+<p>X(a, b)ᵀ = (b, a)ᵀ, which equals (a, b)ᵀ when a = b. The set is all multiples of <strong><span class="kt">|+⟩</span></strong>.</p>
+<div class="ans-label">(b) Y</div>
+<p>Y(a, b)ᵀ = (b, −a)ᵀ. We need b = a and −a = b, so a = b = 0. <strong>Only the zero vector.</strong> The reason is that this Y satisfies Y² = −I, so its eigenvalues are ±i and never 1.</p>
+<div class="ans-label">(c) Z</div>
+<p>Z(a, b)ᵀ = (a, −b)ᵀ, so b = 0. The set is all multiples of <strong><span class="kt">|0⟩</span></strong>.</p>
+<div class="ans-label">(d) X ⊗ X</div>
+<p>It exchanges <span class="kt">|00⟩</span> with <span class="kt">|11⟩</span> and <span class="kt">|01⟩</span> with <span class="kt">|10⟩</span>. So the amplitudes must satisfy a<sub>00</sub> = a<sub>11</sub> and a<sub>01</sub> = a<sub>10</sub>. The set is the span of <strong><span class="kt">|Φ⁺⟩</span> and <span class="kt">|Ψ⁺⟩</span></strong>, which is also the span of <span class="kt">|++⟩</span> and <span class="kt">|−−⟩</span>.</p>
+<div class="ans-label">(e) Z ⊗ X</div>
+<p>Write the vector as <span class="kt">|0⟩</span><span class="kt">|u⟩</span> + <span class="kt">|1⟩</span><span class="kt">|w⟩</span>. The gate gives <span class="kt">|0⟩</span>X<span class="kt">|u⟩</span> − <span class="kt">|1⟩</span>X<span class="kt">|w⟩</span>. We need X<span class="kt">|u⟩</span> = <span class="kt">|u⟩</span> and X<span class="kt">|w⟩</span> = −<span class="kt">|w⟩</span>, so <span class="kt">|u⟩</span> is a multiple of <span class="kt">|+⟩</span> and <span class="kt">|w⟩</span> of <span class="kt">|−⟩</span>. The set is the span of <strong><span class="kt">|0⟩</span><span class="kt">|+⟩</span> and <span class="kt">|1⟩</span><span class="kt">|−⟩</span></strong>.</p>
+<div class="ans-label">(f) CNOT</div>
+<p>With the same notation, CNOT gives <span class="kt">|0⟩</span><span class="kt">|u⟩</span> + <span class="kt">|1⟩</span>X<span class="kt">|w⟩</span>. There is no condition on <span class="kt">|u⟩</span>, and X<span class="kt">|w⟩</span> = <span class="kt">|w⟩</span>. The set is three-dimensional, the span of <strong><span class="kt">|00⟩</span>, <span class="kt">|01⟩</span> and <span class="kt">|1⟩</span><span class="kt">|+⟩</span></strong>.</p>
+<p><strong>Use.</strong> Describing a state by the operators that stabilise it is the basis of stabiliser codes in quantum error correction.</p>
+</div>
+<div class="qbox" id="u4-notes-e15"><div class="qmeta"><span class="qsrc">Notes E15</span><span class="marks">4 marks</span></div><div class="qtext">What measurement does the operator iY describe?</div><div class="ans-label">Answer</div>
+<div class="formula-block">iY = i<span class="mx" style="grid-template-columns:repeat(2,auto)"><span>0</span><span>1</span><span>−1</span><span>0</span></span> = <span class="mx" style="grid-template-columns:repeat(2,auto)"><span>0</span><span>i</span><span>−i</span><span>0</span></span></div>
+<p>The off-diagonal entries i and −i are conjugates, so iY is Hermitian and is a valid observable. (The textbook's Y itself is not Hermitian.) Find its eigenvectors by trying <span class="kt">|±i⟩</span>:</p>
+<div class="formula-block">iY|i⟩ = <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span><span class="mx" style="grid-template-columns:repeat(2,auto)"><span>0</span><span>i</span><span>−i</span><span>0</span></span><span class="mx" style="grid-template-columns:repeat(1,auto)"><span>1</span><span>i</span></span> = <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span><span class="mx" style="grid-template-columns:repeat(1,auto)"><span>−1</span><span>−i</span></span> = −|i⟩
+iY|−i⟩ = <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span><span class="mx" style="grid-template-columns:repeat(2,auto)"><span>0</span><span>i</span><span>−i</span><span>0</span></span><span class="mx" style="grid-template-columns:repeat(1,auto)"><span>1</span><span>−i</span></span> = <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span><span class="mx" style="grid-template-columns:repeat(1,auto)"><span>1</span><span>−i</span></span> = +|−i⟩</div>
+<p>So iY describes <strong>measurement in the basis {<span class="kt">|i⟩</span>, <span class="kt">|−i⟩</span>}</strong>, with +1 for <span class="kt">|−i⟩</span> and −1 for <span class="kt">|i⟩</span>. Since iY = −σ<sub>y</sub>, it is the same measurement as σ<sub>y</sub> with the two labels exchanged, and labels have no physical meaning.</p>
+</div>
+<div class="qbox" id="u4-notes-e18"><div class="qmeta"><span class="qsrc">Notes E18</span><span class="marks">4 marks</span></div><div class="qtext">Design a circuit that sends |ψ⟩|φ⟩|η⟩ to |φ⟩|η⟩|ψ⟩.</div><div class="ans-label">Answer</div>
+<p>A cyclic permutation can be made from two swaps. Swap qubits 1 and 2, then swap qubits 2 and 3:</p>
+<div class="formula-block">|ψ⟩|φ⟩|η⟩  →  |φ⟩|ψ⟩|η⟩  →  |φ⟩|η⟩|ψ⟩</div>
+<p>Each swap is three CNOTs, so the circuit has six:</p>
+<div class="svg-wrap" id="circ-perm"><svg viewBox="0 0 453 168" width="508" role="img">
+<line x1="50.6" y1="34.0" x2="406.6" y2="34.0" stroke="#1C1E21" stroke-width="1.5"/>
+<text x="42.6" y="39.0" text-anchor="end" font-size="14" font-family="JetBrains Mono, monospace" fill="#1C1E21">|ψ⟩</text>
+<text x="414.6" y="39.0" text-anchor="start" font-size="14" font-family="JetBrains Mono, monospace" fill="#1C1E21">|φ⟩</text>
+<line x1="50.6" y1="84.0" x2="406.6" y2="84.0" stroke="#1C1E21" stroke-width="1.5"/>
+<text x="42.6" y="89.0" text-anchor="end" font-size="14" font-family="JetBrains Mono, monospace" fill="#1C1E21">|φ⟩</text>
+<text x="414.6" y="89.0" text-anchor="start" font-size="14" font-family="JetBrains Mono, monospace" fill="#1C1E21">|η⟩</text>
+<line x1="50.6" y1="134.0" x2="406.6" y2="134.0" stroke="#1C1E21" stroke-width="1.5"/>
+<text x="42.6" y="139.0" text-anchor="end" font-size="14" font-family="JetBrains Mono, monospace" fill="#1C1E21">|η⟩</text>
+<text x="414.6" y="139.0" text-anchor="start" font-size="14" font-family="JetBrains Mono, monospace" fill="#1C1E21">|ψ⟩</text>
+<line x1="86.6" y1="34.0" x2="86.6" y2="84.0" stroke="#1C1E21" stroke-width="1.5"/>
+<circle cx="86.6" cy="34" r="4.5" fill="#1C1E21"/>
+<circle cx="86.6" cy="84" r="10" fill="#FFFFFF" stroke="#1C1E21" stroke-width="1.5"/><line x1="76.6" y1="84.0" x2="96.6" y2="84.0" stroke="#1C1E21" stroke-width="1.5"/><line x1="86.6" y1="74.0" x2="86.6" y2="94.0" stroke="#1C1E21" stroke-width="1.5"/>
+<line x1="142.6" y1="34.0" x2="142.6" y2="84.0" stroke="#1C1E21" stroke-width="1.5"/>
+<circle cx="142.6" cy="84" r="4.5" fill="#1C1E21"/>
+<circle cx="142.6" cy="34" r="10" fill="#FFFFFF" stroke="#1C1E21" stroke-width="1.5"/><line x1="132.6" y1="34.0" x2="152.6" y2="34.0" stroke="#1C1E21" stroke-width="1.5"/><line x1="142.6" y1="24.0" x2="142.6" y2="44.0" stroke="#1C1E21" stroke-width="1.5"/>
+<line x1="198.6" y1="34.0" x2="198.6" y2="84.0" stroke="#1C1E21" stroke-width="1.5"/>
+<circle cx="198.6" cy="34" r="4.5" fill="#1C1E21"/>
+<circle cx="198.6" cy="84" r="10" fill="#FFFFFF" stroke="#1C1E21" stroke-width="1.5"/><line x1="188.6" y1="84.0" x2="208.6" y2="84.0" stroke="#1C1E21" stroke-width="1.5"/><line x1="198.6" y1="74.0" x2="198.6" y2="94.0" stroke="#1C1E21" stroke-width="1.5"/>
+<line x1="254.6" y1="84.0" x2="254.6" y2="134.0" stroke="#1C1E21" stroke-width="1.5"/>
+<circle cx="254.6" cy="84" r="4.5" fill="#1C1E21"/>
+<circle cx="254.6" cy="134" r="10" fill="#FFFFFF" stroke="#1C1E21" stroke-width="1.5"/><line x1="244.6" y1="134.0" x2="264.6" y2="134.0" stroke="#1C1E21" stroke-width="1.5"/><line x1="254.6" y1="124.0" x2="254.6" y2="144.0" stroke="#1C1E21" stroke-width="1.5"/>
+<line x1="310.6" y1="84.0" x2="310.6" y2="134.0" stroke="#1C1E21" stroke-width="1.5"/>
+<circle cx="310.6" cy="134" r="4.5" fill="#1C1E21"/>
+<circle cx="310.6" cy="84" r="10" fill="#FFFFFF" stroke="#1C1E21" stroke-width="1.5"/><line x1="300.6" y1="84.0" x2="320.6" y2="84.0" stroke="#1C1E21" stroke-width="1.5"/><line x1="310.6" y1="74.0" x2="310.6" y2="94.0" stroke="#1C1E21" stroke-width="1.5"/>
+<line x1="366.6" y1="84.0" x2="366.6" y2="134.0" stroke="#1C1E21" stroke-width="1.5"/>
+<circle cx="366.6" cy="84" r="4.5" fill="#1C1E21"/>
+<circle cx="366.6" cy="134" r="10" fill="#FFFFFF" stroke="#1C1E21" stroke-width="1.5"/><line x1="356.6" y1="134.0" x2="376.6" y2="134.0" stroke="#1C1E21" stroke-width="1.5"/><line x1="366.6" y1="124.0" x2="366.6" y2="144.0" stroke="#1C1E21" stroke-width="1.5"/>
+</svg><div class="cap">Fig 26. A cyclic permutation of three qubits built from two swaps.</div></div>
+<p>By <a href="#u4-notes-e10">E10</a> each swap works for arbitrary states, not only basis states, so the whole circuit does too. Reversing the order of the gates gives the opposite permutation.</p>
+</div>
+<div class="qbox" id="u4-notes-e19"><div class="qmeta"><span class="qsrc">Notes E19</span><span class="marks">8 marks</span></div><div class="qtext">Use the circuit below to test whether b<sub>1</sub> and b<sub>0</sub> are equal without learning anything else about them.</div><div class="ans-label">Answer</div>
+<p>The circuit has a CNOT from b<sub>0</sub> to a<sub>1</sub> and one from b<sub>1</sub> to a<sub>0</sub>. We are free to choose the starting state of a<sub>1</sub>a<sub>0</sub>. The right choice is <span class="kt">|Φ<sup>+</sup>⟩</span>, made here by the first two gates.</p>
+<div class="svg-wrap" id="circ-eq"><svg viewBox="0 0 381 218" width="426" role="img">
+<line x1="58.8" y1="34.0" x2="358.8" y2="34.0" stroke="#1C1E21" stroke-width="1.5"/>
+<text x="50.8" y="39.0" text-anchor="end" font-size="14" font-family="JetBrains Mono, monospace" fill="#1C1E21">b₁</text>
+<text x="366.8" y="39.0" text-anchor="start" font-size="14" font-family="JetBrains Mono, monospace" fill="#1C1E21"></text>
+<line x1="58.8" y1="84.0" x2="358.8" y2="84.0" stroke="#1C1E21" stroke-width="1.5"/>
+<text x="50.8" y="89.0" text-anchor="end" font-size="14" font-family="JetBrains Mono, monospace" fill="#1C1E21">b₀</text>
+<text x="366.8" y="89.0" text-anchor="start" font-size="14" font-family="JetBrains Mono, monospace" fill="#1C1E21"></text>
+<line x1="58.8" y1="134.0" x2="318.8" y2="134.0" stroke="#1C1E21" stroke-width="1.5"/>
+<line x1="318.8" y1="132.0" x2="358.8" y2="132.0" stroke="#1C1E21" stroke-width="1.5"/>
+<line x1="318.8" y1="136.0" x2="358.8" y2="136.0" stroke="#1C1E21" stroke-width="1.5"/>
+<text x="50.8" y="139.0" text-anchor="end" font-size="14" font-family="JetBrains Mono, monospace" fill="#1C1E21">a₁=0</text>
+<text x="366.8" y="139.0" text-anchor="start" font-size="14" font-family="JetBrains Mono, monospace" fill="#1C1E21"></text>
+<line x1="58.8" y1="184.0" x2="318.8" y2="184.0" stroke="#1C1E21" stroke-width="1.5"/>
+<line x1="318.8" y1="182.0" x2="358.8" y2="182.0" stroke="#1C1E21" stroke-width="1.5"/>
+<line x1="318.8" y1="186.0" x2="358.8" y2="186.0" stroke="#1C1E21" stroke-width="1.5"/>
+<text x="50.8" y="189.0" text-anchor="end" font-size="14" font-family="JetBrains Mono, monospace" fill="#1C1E21">a₀=0</text>
+<text x="366.8" y="189.0" text-anchor="start" font-size="14" font-family="JetBrains Mono, monospace" fill="#1C1E21"></text>
+<rect x="78.8" y="118" width="32.0" height="32" rx="4" fill="#F6E9F0" stroke="#93316B" stroke-width="1.5"/><text x="94.8" y="139.0" text-anchor="middle" font-size="14" font-family="JetBrains Mono, monospace" fill="#93316B">H</text>
+<line x1="150.8" y1="134.0" x2="150.8" y2="184.0" stroke="#1C1E21" stroke-width="1.5"/>
+<circle cx="150.8" cy="134" r="4.5" fill="#1C1E21"/>
+<circle cx="150.8" cy="184" r="10" fill="#FFFFFF" stroke="#1C1E21" stroke-width="1.5"/><line x1="140.8" y1="184.0" x2="160.8" y2="184.0" stroke="#1C1E21" stroke-width="1.5"/><line x1="150.8" y1="174.0" x2="150.8" y2="194.0" stroke="#1C1E21" stroke-width="1.5"/>
+<line x1="206.8" y1="84.0" x2="206.8" y2="134.0" stroke="#1C1E21" stroke-width="1.5"/>
+<circle cx="206.8" cy="84" r="4.5" fill="#1C1E21"/>
+<circle cx="206.8" cy="134" r="10" fill="#FFFFFF" stroke="#1C1E21" stroke-width="1.5"/><line x1="196.8" y1="134.0" x2="216.8" y2="134.0" stroke="#1C1E21" stroke-width="1.5"/><line x1="206.8" y1="124.0" x2="206.8" y2="144.0" stroke="#1C1E21" stroke-width="1.5"/>
+<line x1="262.8" y1="34.0" x2="262.8" y2="184.0" stroke="#1C1E21" stroke-width="1.5"/>
+<circle cx="262.8" cy="34" r="4.5" fill="#1C1E21"/>
+<circle cx="262.8" cy="184" r="10" fill="#FFFFFF" stroke="#1C1E21" stroke-width="1.5"/><line x1="252.8" y1="184.0" x2="272.8" y2="184.0" stroke="#1C1E21" stroke-width="1.5"/><line x1="262.8" y1="174.0" x2="262.8" y2="194.0" stroke="#1C1E21" stroke-width="1.5"/>
+<rect x="301.8" y="118" width="34" height="32" rx="4" fill="#FFFFFF" stroke="#1C1E21" stroke-width="1.5"/><path d="M 308.8 141 Q 318.8 122 328.8 141" fill="none" stroke="#1C1E21" stroke-width="1.5"/><line x1="318.8" y1="141.0" x2="326.8" y2="125.0" stroke="#1C1E21" stroke-width="1.5"/>
+<rect x="301.8" y="168" width="34" height="32" rx="4" fill="#FFFFFF" stroke="#1C1E21" stroke-width="1.5"/><path d="M 308.8 191 Q 318.8 172 328.8 191" fill="none" stroke="#1C1E21" stroke-width="1.5"/><line x1="318.8" y1="191.0" x2="326.8" y2="175.0" stroke="#1C1E21" stroke-width="1.5"/>
+</svg><div class="cap">Fig 27. Measuring equality of two qubits. The first two gates prepare a₁a₀ in |Φ⁺⟩.</div></div>
+<div class="ans-label">Effect on basis states</div>
+<p>a<sub>1</sub> is flipped if b<sub>0</sub> = 1, and a<sub>0</sub> is flipped if b<sub>1</sub> = 1.</p>
+<div class="tw"><table><tr><th>b<sub>1</sub>b<sub>0</sub></th><th>Flips</th><th>a<sub>1</sub>a<sub>0</sub> becomes</th></tr>
+<tr><td>00</td><td>Neither</td><td><span class="kt">|Φ<sup>+</sup>⟩</span></td></tr>
+<tr><td>11</td><td>Both</td><td><span class="kt">|Φ<sup>+</sup>⟩</span>, since <span class="kt">|00⟩</span> and <span class="kt">|11⟩</span> exchange</td></tr>
+<tr><td>01</td><td>a<sub>1</sub> only</td><td><span class="kt">|Ψ<sup>+</sup>⟩</span></td></tr>
+<tr><td>10</td><td>a<sub>0</sub> only</td><td><span class="kt">|Ψ<sup>+</sup>⟩</span></td></tr>
+</table></div>
+<div class="ans-label">Effect on a general state</div>
+<p>By linearity,</p>
+<div class="formula-block">(c<sub>00</sub>|00⟩ + c<sub>11</sub>|11⟩)|Φ<sup>+</sup>⟩ + (c<sub>01</sub>|01⟩ + c<sub>10</sub>|10⟩)|Ψ<sup>+</sup>⟩</div>
+<div class="ans-label">Reading the result</div>
+<p>Measure a<sub>1</sub> and a<sub>0</sub>. <span class="kt">|Φ<sup>+</sup>⟩</span> gives 00 or 11, and <span class="kt">|Ψ<sup>+</sup>⟩</span> gives 01 or 10. So <strong>equal results mean b<sub>1</sub> = b<sub>0</sub></strong>. This happens with probability |c<sub>00</sub>|² + |c<sub>11</sub>|², and leaves the b register in c<sub>00</sub><span class="kt">|00⟩</span> + c<sub>11</sub><span class="kt">|11⟩</span>, renormalised.</p>
+<div class="ans-label">Why nothing else is learned</div>
+<p>Within each case the two possible results, such as 00 or 11, each have probability ½ whatever the state of b is. So they carry no information about it, and the superposition survives.</p>
+<p><strong>If a<sub>1</sub>a<sub>0</sub> started in <span class="kt">|00⟩</span>,</strong> the circuit would copy b<sub>0</sub> into a<sub>1</sub> and b<sub>1</sub> into a<sub>0</sub>. Reading them would reveal both bits and destroy the superposition.</p>
+</div>
+<div class="qbox" id="u4-notes-e20"><div class="qmeta"><span class="qsrc">Notes E20</span><span class="marks">8 marks</span></div><div class="qtext">Compare two circuits. The top qubit starts in |0⟩ and gets H, controls a gate on |ψ⟩, then gets H again. The controlled gate is X in the first circuit and Z in the second.</div><div class="ans-label">Answer</div>
+<div class="svg-wrap" id="circ-hx"><svg viewBox="0 0 261 118" width="292" role="img">
+<line x1="50.6" y1="34.0" x2="238.6" y2="34.0" stroke="#1C1E21" stroke-width="1.5"/>
+<text x="42.6" y="39.0" text-anchor="end" font-size="14" font-family="JetBrains Mono, monospace" fill="#1C1E21">|0⟩</text>
+<text x="246.6" y="39.0" text-anchor="start" font-size="14" font-family="JetBrains Mono, monospace" fill="#1C1E21"></text>
+<line x1="50.6" y1="84.0" x2="238.6" y2="84.0" stroke="#1C1E21" stroke-width="1.5"/>
+<text x="42.6" y="89.0" text-anchor="end" font-size="14" font-family="JetBrains Mono, monospace" fill="#1C1E21">|ψ⟩</text>
+<text x="246.6" y="89.0" text-anchor="start" font-size="14" font-family="JetBrains Mono, monospace" fill="#1C1E21"></text>
+<rect x="70.6" y="18" width="32.0" height="32" rx="4" fill="#F6E9F0" stroke="#93316B" stroke-width="1.5"/><text x="86.6" y="39.0" text-anchor="middle" font-size="14" font-family="JetBrains Mono, monospace" fill="#93316B">H</text>
+<line x1="142.6" y1="34.0" x2="142.6" y2="84.0" stroke="#1C1E21" stroke-width="1.5"/>
+<circle cx="142.6" cy="34" r="4.5" fill="#1C1E21"/>
+<circle cx="142.6" cy="84" r="10" fill="#FFFFFF" stroke="#1C1E21" stroke-width="1.5"/><line x1="132.6" y1="84.0" x2="152.6" y2="84.0" stroke="#1C1E21" stroke-width="1.5"/><line x1="142.6" y1="74.0" x2="142.6" y2="94.0" stroke="#1C1E21" stroke-width="1.5"/>
+<rect x="182.6" y="18" width="32.0" height="32" rx="4" fill="#F6E9F0" stroke="#93316B" stroke-width="1.5"/><text x="198.6" y="39.0" text-anchor="middle" font-size="14" font-family="JetBrains Mono, monospace" fill="#93316B">H</text>
+</svg><div class="cap">Fig 28. First circuit: controlled-X between two Hadamards.</div></div>
+<div class="svg-wrap" id="circ-hz"><svg viewBox="0 0 261 118" width="292" role="img">
+<line x1="50.6" y1="34.0" x2="238.6" y2="34.0" stroke="#1C1E21" stroke-width="1.5"/>
+<text x="42.6" y="39.0" text-anchor="end" font-size="14" font-family="JetBrains Mono, monospace" fill="#1C1E21">|0⟩</text>
+<text x="246.6" y="39.0" text-anchor="start" font-size="14" font-family="JetBrains Mono, monospace" fill="#1C1E21"></text>
+<line x1="50.6" y1="84.0" x2="238.6" y2="84.0" stroke="#1C1E21" stroke-width="1.5"/>
+<text x="42.6" y="89.0" text-anchor="end" font-size="14" font-family="JetBrains Mono, monospace" fill="#1C1E21">|ψ⟩</text>
+<text x="246.6" y="89.0" text-anchor="start" font-size="14" font-family="JetBrains Mono, monospace" fill="#1C1E21"></text>
+<rect x="70.6" y="18" width="32.0" height="32" rx="4" fill="#F6E9F0" stroke="#93316B" stroke-width="1.5"/><text x="86.6" y="39.0" text-anchor="middle" font-size="14" font-family="JetBrains Mono, monospace" fill="#93316B">H</text>
+<line x1="142.6" y1="34.0" x2="142.6" y2="84.0" stroke="#1C1E21" stroke-width="1.5"/>
+<circle cx="142.6" cy="34" r="4.5" fill="#1C1E21"/>
+<rect x="126.6" y="68" width="32.0" height="32" rx="4" fill="#F6E9F0" stroke="#93316B" stroke-width="1.5"/><text x="142.6" y="89.0" text-anchor="middle" font-size="14" font-family="JetBrains Mono, monospace" fill="#93316B">Z</text>
+<rect x="182.6" y="18" width="32.0" height="32" rx="4" fill="#F6E9F0" stroke="#93316B" stroke-width="1.5"/><text x="198.6" y="39.0" text-anchor="middle" font-size="14" font-family="JetBrains Mono, monospace" fill="#93316B">H</text>
+</svg><div class="cap">Fig 29. Second circuit: controlled-Z between two Hadamards.</div></div>
+<div class="ans-label">General result for a controlled U</div>
+<div class="formula-block">|0⟩|ψ⟩  →(H)→  <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(|0⟩|ψ⟩ + |1⟩|ψ⟩)  →(∧U)→  <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(|0⟩|ψ⟩ + |1⟩U|ψ⟩)
+        →(H)→  <span class="fr"><span>1</span><span>2</span></span>[ |0⟩(|ψ⟩ + U|ψ⟩) + |1⟩(|ψ⟩ − U|ψ⟩) ]</div>
+<div class="ans-label">Second circuit, U = Z</div>
+<p>Write <span class="kt">|ψ⟩</span> = a<span class="kt">|0⟩</span> + b<span class="kt">|1⟩</span>. Then <span class="kt">|ψ⟩</span> + Z<span class="kt">|ψ⟩</span> = 2a<span class="kt">|0⟩</span> and <span class="kt">|ψ⟩</span> − Z<span class="kt">|ψ⟩</span> = 2b<span class="kt">|1⟩</span>.</p>
+<div class="formula-block">output = a|0⟩|0⟩ + b|1⟩|1⟩</div>
+<p>The top qubit records the <strong>standard-basis</strong> value of <span class="kt">|ψ⟩</span>.</p>
+<div class="ans-label">First circuit, U = X</div>
+<p>Write <span class="kt">|ψ⟩</span> = α<span class="kt">|+⟩</span> + β<span class="kt">|−⟩</span>. Since X<span class="kt">|+⟩</span> = <span class="kt">|+⟩</span> and X<span class="kt">|−⟩</span> = −<span class="kt">|−⟩</span>, the sum is 2α<span class="kt">|+⟩</span> and the difference is 2β<span class="kt">|−⟩</span>.</p>
+<div class="formula-block">output = α|0⟩|+⟩ + β|1⟩|−⟩</div>
+<p>The top qubit records the <strong>Hadamard-basis</strong> value of <span class="kt">|ψ⟩</span>.</p>
+<div class="ans-label">Comparison</div>
+<p>Measuring the top qubit measures <span class="kt">|ψ⟩</span> in the standard basis for the second circuit and in the Hadamard basis for the first. The bottom qubit is left in the matching basis state. The two are related by HXH = Z: the first circuit is the second with an H on the bottom qubit before and after. In general, this pattern measures the eigenvalue of any U with eigenvalues ±1.</p>
+</div>
+<div class="qbox" id="u4-notes-e22"><div class="qmeta"><span class="qsrc">Notes E22</span><span class="marks">8 marks</span></div><div class="qtext">Design a circuit that constructs |W<sub>n</sub>⟩ from |00…0⟩, using X, CNOT and the controlled version of G(θ) = <span class="mx" style="grid-template-columns:repeat(2,auto)"><span>cos θ</span><span>−sin θ</span><span>sin θ</span><span>cos θ</span></span>.</div><div class="ans-label">Answer</div>
+<p><strong>Idea.</strong> Put a single 1 on the first qubit, then pass part of its amplitude to the next qubit, step by step.</p>
+<div class="ans-label">Building block B<sub>k</sub>(θ)</div>
+<p>On qubits k and k + 1, apply a controlled G(θ) with control k, then a CNOT with control k + 1 and target k. Only two inputs occur:</p>
+<div class="formula-block">|00⟩ → |00⟩
+|10⟩ → cos θ|10⟩ + sin θ|11⟩ → cos θ|10⟩ + sin θ|01⟩</div>
+<p>So it keeps the 1 on qubit k with amplitude cos θ and moves it to qubit k + 1 with amplitude sin θ.</p>
+<div class="ans-label">Circuit</div>
+<p>Apply X to qubit 1, then B<sub>1</sub>(θ<sub>1</sub>), …, B<sub>n−1</sub>(θ<sub>n−1</sub>) with</p>
+<div class="formula-block">cos θ<sub>k</sub> = <span class="fr"><span>1</span><span>√(n − k + 1)</span></span>          sin θ<sub>k</sub> = √[(n − k)/(n − k + 1)]</div>
+<div class="svg-wrap" id="circ-w"><svg viewBox="0 0 460 168" width="515" role="img">
+<line x1="50.6" y1="34.0" x2="388.6" y2="34.0" stroke="#1C1E21" stroke-width="1.5"/>
+<text x="42.6" y="39.0" text-anchor="end" font-size="14" font-family="JetBrains Mono, monospace" fill="#1C1E21">|0⟩</text>
+<text x="396.6" y="39.0" text-anchor="start" font-size="14" font-family="JetBrains Mono, monospace" fill="#1C1E21"></text>
+<line x1="50.6" y1="84.0" x2="388.6" y2="84.0" stroke="#1C1E21" stroke-width="1.5"/>
+<text x="42.6" y="89.0" text-anchor="end" font-size="14" font-family="JetBrains Mono, monospace" fill="#1C1E21">|0⟩</text>
+<text x="396.6" y="89.0" text-anchor="start" font-size="14" font-family="JetBrains Mono, monospace" fill="#1C1E21"></text>
+<line x1="50.6" y1="134.0" x2="388.6" y2="134.0" stroke="#1C1E21" stroke-width="1.5"/>
+<text x="42.6" y="139.0" text-anchor="end" font-size="14" font-family="JetBrains Mono, monospace" fill="#1C1E21">|0⟩</text>
+<text x="396.6" y="139.0" text-anchor="start" font-size="14" font-family="JetBrains Mono, monospace" fill="#1C1E21"></text>
+<path d="M 396.6 24 C 405.6 24 396.6 84.0 406.6 84.0 C 396.6 84.0 405.6 144 396.6 144" fill="none" stroke="#1C1E21" stroke-width="1.5"/><text x="413.6" y="89.0" text-anchor="start" font-size="14" font-family="JetBrains Mono, monospace" fill="#1C1E21">|W₃⟩</text>
+<rect x="70.6" y="18" width="32.0" height="32" rx="4" fill="#F6E9F0" stroke="#93316B" stroke-width="1.5"/><text x="86.6" y="39.0" text-anchor="middle" font-size="14" font-family="JetBrains Mono, monospace" fill="#93316B">X</text>
+<line x1="152.1" y1="34.0" x2="152.1" y2="84.0" stroke="#1C1E21" stroke-width="1.5"/>
+<circle cx="152.1" cy="34" r="4.5" fill="#1C1E21"/>
+<rect x="123.6" y="68" width="57.0" height="32" rx="4" fill="#F6E9F0" stroke="#93316B" stroke-width="1.5"/><text x="152.1" y="89.0" text-anchor="middle" font-size="14" font-family="JetBrains Mono, monospace" fill="#93316B">G(θ₁)</text>
+<line x1="217.6" y1="34.0" x2="217.6" y2="84.0" stroke="#1C1E21" stroke-width="1.5"/>
+<circle cx="217.6" cy="84" r="4.5" fill="#1C1E21"/>
+<circle cx="217.6" cy="34" r="10" fill="#FFFFFF" stroke="#1C1E21" stroke-width="1.5"/><line x1="207.6" y1="34.0" x2="227.6" y2="34.0" stroke="#1C1E21" stroke-width="1.5"/><line x1="217.6" y1="24.0" x2="217.6" y2="44.0" stroke="#1C1E21" stroke-width="1.5"/>
+<line x1="283.1" y1="84.0" x2="283.1" y2="134.0" stroke="#1C1E21" stroke-width="1.5"/>
+<circle cx="283.1" cy="84" r="4.5" fill="#1C1E21"/>
+<rect x="254.6" y="118" width="57.0" height="32" rx="4" fill="#F6E9F0" stroke="#93316B" stroke-width="1.5"/><text x="283.1" y="139.0" text-anchor="middle" font-size="14" font-family="JetBrains Mono, monospace" fill="#93316B">G(θ₂)</text>
+<line x1="348.6" y1="84.0" x2="348.6" y2="134.0" stroke="#1C1E21" stroke-width="1.5"/>
+<circle cx="348.6" cy="134" r="4.5" fill="#1C1E21"/>
+<circle cx="348.6" cy="84" r="10" fill="#FFFFFF" stroke="#1C1E21" stroke-width="1.5"/><line x1="338.6" y1="84.0" x2="358.6" y2="84.0" stroke="#1C1E21" stroke-width="1.5"/><line x1="348.6" y1="74.0" x2="348.6" y2="94.0" stroke="#1C1E21" stroke-width="1.5"/>
+</svg><div class="cap">Fig 30. The circuit for n = 3, with cos θ₁ = 1/√3 (θ₁ ≈ 54.7°) and θ₂ = 45°.</div></div>
+<div class="ans-label">Check for n = 3</div>
+<div class="formula-block">X:       |100⟩
+B₁:      <span class="fr"><span>1</span><span>√<span class="rt">3</span></span></span>|100⟩ + √(2/3) |010⟩
+B₂:      <span class="fr"><span>1</span><span>√<span class="rt">3</span></span></span>|100⟩ + √(2/3) · <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(|010⟩ + |001⟩) = <span class="fr"><span>1</span><span>√<span class="rt">3</span></span></span>(|100⟩ + |010⟩ + |001⟩) = |W₃⟩</div>
+<div class="ans-label">General n</div>
+<p>Before step k the amplitude still on qubit k is √[(n − k + 1)/n]. Step k leaves a share 1/√n there and passes √[(n − k)/n] on. After step n − 1 every position has amplitude 1/√n. The circuit uses one X, n − 1 controlled G gates and n − 1 CNOTs. For n = 2 it gives <span class="kt">|Ψ<sup>+</sup>⟩</span>.</p>
+</div>
+<div class="qbox" id="u4-notes-e23"><div class="qmeta"><span class="qsrc">Notes E23</span><span class="marks">8 marks</span></div><div class="qtext">Design a circuit that constructs the Hardy state (3|00⟩ + |01⟩ + |10⟩ + |11⟩)/√12 from |00⟩.</div><div class="ans-label">Answer</div>
+<div class="ans-label">Plan</div>
+<p>Group the state by its first qubit:</p>
+<div class="formula-block"><span class="fr"><span>1</span><span>√12</span></span>(3|00⟩ + |01⟩ + |10⟩ + |11⟩) = √(5/6) |0⟩ ⊗ <span class="fr"><span>1</span><span>√10</span></span>(3|0⟩ + |1⟩) + <span class="fr"><span>1</span><span>√<span class="rt">6</span></span></span>|1⟩ ⊗ |+⟩</div>
+<p>So prepare qubit 1 with amplitudes √(5/6) and 1/√6. Then qubit 2 must be <span class="fr"><span>1</span><span>√10</span></span>(3<span class="kt">|0⟩</span> + <span class="kt">|1⟩</span>) if qubit 1 is 0, and <span class="kt">|+⟩</span> if it is 1.</p>
+<div class="ans-label">Angles</div>
+<p>G(θ)<span class="kt">|0⟩</span> = cos θ<span class="kt">|0⟩</span> + sin θ<span class="kt">|1⟩</span>, and G(α)G(β) = G(α + β). Choose</p>
+<div class="formula-block">sin θ<sub>1</sub> = <span class="fr"><span>1</span><span>√<span class="rt">6</span></span></span>  (θ<sub>1</sub> ≈ 24.1°)          sin θ<sub>2</sub> = <span class="fr"><span>1</span><span>√10</span></span>  (θ<sub>2</sub> ≈ 18.4°)</div>
+<div class="svg-wrap" id="circ-hardy"><svg viewBox="0 0 279 118" width="312" role="img">
+<line x1="50.6" y1="34.0" x2="256.6" y2="34.0" stroke="#1C1E21" stroke-width="1.5"/>
+<text x="42.6" y="39.0" text-anchor="end" font-size="14" font-family="JetBrains Mono, monospace" fill="#1C1E21">|0⟩</text>
+<text x="264.6" y="39.0" text-anchor="start" font-size="14" font-family="JetBrains Mono, monospace" fill="#1C1E21"></text>
+<line x1="50.6" y1="84.0" x2="256.6" y2="84.0" stroke="#1C1E21" stroke-width="1.5"/>
+<text x="42.6" y="89.0" text-anchor="end" font-size="14" font-family="JetBrains Mono, monospace" fill="#1C1E21">|0⟩</text>
+<text x="264.6" y="89.0" text-anchor="start" font-size="14" font-family="JetBrains Mono, monospace" fill="#1C1E21"></text>
+<rect x="67.6" y="18" width="57.0" height="32" rx="4" fill="#F6E9F0" stroke="#93316B" stroke-width="1.5"/><text x="96.1" y="39.0" text-anchor="middle" font-size="14" font-family="JetBrains Mono, monospace" fill="#93316B">G(θ₁)</text>
+<rect x="67.6" y="68" width="57.0" height="32" rx="4" fill="#F6E9F0" stroke="#93316B" stroke-width="1.5"/><text x="96.1" y="89.0" text-anchor="middle" font-size="14" font-family="JetBrains Mono, monospace" fill="#93316B">G(θ₂)</text>
+<line x1="189.1" y1="34.0" x2="189.1" y2="84.0" stroke="#1C1E21" stroke-width="1.5"/>
+<circle cx="189.1" cy="34" r="4.5" fill="#1C1E21"/>
+<rect x="143.4" y="68" width="91.4" height="32" rx="4" fill="#F6E9F0" stroke="#93316B" stroke-width="1.5"/><text x="189.1" y="89.0" text-anchor="middle" font-size="14" font-family="JetBrains Mono, monospace" fill="#93316B">G(π/4−θ₂)</text>
+</svg><div class="cap">Fig 31. Preparing the Hardy state.</div></div>
+<div class="ans-label">Check</div>
+<p>After the first two gates the state is (√(5/6)<span class="kt">|0⟩</span> + <span class="fr"><span>1</span><span>√<span class="rt">6</span></span></span><span class="kt">|1⟩</span>) ⊗ <span class="fr"><span>1</span><span>√10</span></span>(3<span class="kt">|0⟩</span> + <span class="kt">|1⟩</span>). The controlled gate acts only on the <span class="kt">|1⟩</span> part, where it completes the rotation to 45°:</p>
+<div class="formula-block">G(π/4 − θ<sub>2</sub>)G(θ<sub>2</sub>)|0⟩ = G(π/4)|0⟩ = |+⟩</div>
+<div class="formula-block">final = √(5/6) · <span class="fr"><span>1</span><span>√10</span></span>(3|00⟩ + |01⟩) + <span class="fr"><span>1</span><span>√<span class="rt">6</span></span></span> · <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(|10⟩ + |11⟩)
+      = <span class="fr"><span>1</span><span>√12</span></span>(3|00⟩ + |01⟩ + |10⟩ + |11⟩)</div>
+<p><strong>Remark.</strong> A two-qubit gate cannot be avoided. The state is entangled, since ad − bc = 3/12 − 1/12 = 1/6 ≠ 0, and single-qubit gates cannot create entanglement.</p>
+</div>
+<a class="backtotop" href="#index">↑ Back to index</a></section>
+<section class="page section" id="u4-sets" style="--accent:var(--plum);--accent-soft:var(--plum-soft);">
+<div class="section-head"><span class="tag">4.9</span><h1>Unit IV set questions</h1></div>
+<p class="section-sub">The parts of Sets A to D in the class notes that are not already solved above. <cite class="src" data-src="N4" data-p="17-22"></cite></p>
+<div class="qbox" id="u4-notes-set-a-a"><div class="qmeta"><span class="qsrc">Notes, Set A(a)</span><span class="marks">6 marks</span></div><div class="qtext">State the conditions a quantum state transformation must satisfy, and derive U†U = I. Give three equivalent tests for a matrix to be unitary.</div><div class="ans-label">Answer</div>
+<div class="ans-label">Conditions</div>
+<ol class="steps">
+<li><strong>Linearity.</strong> A superposition goes to the superposition of the images: U(a<sub>1</sub><span class="kt">|ψ<sub>1</sub>⟩</span> + … + a<sub>k</sub><span class="kt">|ψ<sub>k</sub>⟩</span>) = a<sub>1</sub>U<span class="kt">|ψ<sub>1</sub>⟩</span> + … + a<sub>k</sub>U<span class="kt">|ψ<sub>k</sub>⟩</span>.</li>
+<li><strong>Preservation of inner products.</strong> Unit vectors go to unit vectors, so probabilities still add to 1, and orthogonal states go to orthogonal states, so distinguishable states stay distinguishable.</li>
+</ol>
+<div class="ans-label">Derivation</div>
+<p>The images of <span class="kt">|φ⟩</span> and <span class="kt">|ψ⟩</span> are U<span class="kt">|φ⟩</span> and U<span class="kt">|ψ⟩</span>, and the bra of the first is ⟨φ|U<sup>†</sup>. Condition 2 says that for <strong>all</strong> <span class="kt">|φ⟩</span> and <span class="kt">|ψ⟩</span></p>
+<div class="formula-block">⟨φ|U<sup>†</sup>U|ψ⟩ = ⟨φ|ψ⟩</div>
+<p>Choose basis vectors <span class="kt">|i⟩</span> and <span class="kt">|j⟩</span>. Then ⟨i|U<sup>†</sup>U<span class="kt">|j⟩</span> = ⟨i<span class="kt">|j⟩</span>, which is 1 if i = j and 0 otherwise. So every matrix entry of U<sup>†</sup>U equals that of the identity, and</p>
+<div class="formula-block">U<sup>†</sup>U = I,   that is,   U<sup>†</sup> = U<sup>−1</sup></div>
+<p>Conversely, any U with U<sup>†</sup>U = I satisfies both conditions. So the allowed transformations are exactly the unitary ones, and every one of them is reversible.</p>
+<div class="ans-label">Three tests</div>
+<ol class="steps">
+<li>The <strong>columns</strong> are orthonormal. Column i is the image U<span class="kt">|i⟩</span> of a basis vector.</li>
+<li>The <strong>rows</strong> are orthonormal, because U<sup>†</sup> is unitary whenever U is.</li>
+<li>U sends <strong>some orthonormal basis to an orthonormal basis</strong>.</li>
+</ol>
+<p><strong>Example.</strong> The columns of H are <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(1, 1) and <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(1, −1), which are orthonormal, so H passes. <span class="mx" style="grid-template-columns:repeat(2,auto)"><span>1</span><span>1</span><span>0</span><span>1</span></span> fails, because its second column has length √2.</p>
+</div>
+<div class="qbox" id="u4-notes-set-a-c"><div class="qmeta"><span class="qsrc">Notes, Set A(c)</span><span class="marks">6 marks</span></div><div class="qtext">Explain how the no-cloning principle underlies the security of BB84.</div><div class="ans-label">Answer</div>
+<div class="ans-label">Eve's difficulty</div>
+<p>Eve must send each photon on to Bob <em>before</em> Alice and Bob announce their bases. At that time she does not know which basis to measure in. If she guesses wrongly she disturbs the photon, which produces a 25% error rate on the kept bits and reveals her.</p>
+<div class="ans-label">The attack that cloning would allow</div>
+<ol class="steps">
+<li>Copy each photon.</li>
+<li>Send the undisturbed original to Bob.</li>
+<li>Keep the copy until the bases are announced.</li>
+<li>Measure each copy in the correct basis.</li>
+</ol>
+<p>She would learn the whole key and cause no errors.</p>
+<div class="ans-label">Why it fails</div>
+<p>The four BB84 states <span class="kt">|↑⟩</span>, <span class="kt">|→⟩</span>, <span class="kt">|↗&#xFE0E;⟩</span> and <span class="kt">|↖&#xFE0E;⟩</span> are not all orthogonal. A cloner exists only for sets of orthogonal states, so no device can copy all four. A CNOT copies the standard-basis states correctly, but it turns <span class="kt">|↗&#xFE0E;⟩</span><span class="kt">|0⟩</span> into an entangled pair. Bob's photon is then disturbed and the 25% error rate returns.</p>
+<div class="ans-label">Conclusion</div>
+<p>No-cloning forces Eve to act while the photon is in her hands, without knowing the basis. Her guessing is what makes her detectable. If cloning were possible, BB84 would be completely insecure.</p>
+</div>
+<div class="qbox" id="u4-notes-set-b-a"><div class="qmeta"><span class="qsrc">Notes, Set B(a)</span><span class="marks">6 marks</span></div><div class="qtext">Define the Pauli transformations and the Hadamard transformation. Give their Dirac and matrix forms and describe the action of each.</div><div class="ans-label">Answer</div>
+<div class="tw"><table><tr><th>Gate</th><th>Dirac form</th><th>Matrix</th><th>Action on a|0⟩ + b|1⟩</th></tr>
+<tr><td>I</td><td><span class="kt">|0⟩</span>⟨0| + <span class="kt">|1⟩</span>⟨1|</td><td><span class="mx" style="grid-template-columns:repeat(2,auto)"><span>1</span><span>0</span><span>0</span><span>1</span></span></td><td>Unchanged</td></tr>
+<tr><td>X</td><td><span class="kt">|1⟩</span>⟨0| + <span class="kt">|0⟩</span>⟨1|</td><td><span class="mx" style="grid-template-columns:repeat(2,auto)"><span>0</span><span>1</span><span>1</span><span>0</span></span></td><td>b<span class="kt">|0⟩</span> + a<span class="kt">|1⟩</span>: bit flip, the classical NOT</td></tr>
+<tr><td>Z</td><td><span class="kt">|0⟩</span>⟨0| − <span class="kt">|1⟩</span>⟨1|</td><td><span class="mx" style="grid-template-columns:repeat(2,auto)"><span>1</span><span>0</span><span>0</span><span>−1</span></span></td><td>a<span class="kt">|0⟩</span> − b<span class="kt">|1⟩</span>: phase flip</td></tr>
+<tr><td>Y = ZX</td><td>−<span class="kt">|1⟩</span>⟨0| + <span class="kt">|0⟩</span>⟨1|</td><td><span class="mx" style="grid-template-columns:repeat(2,auto)"><span>0</span><span>1</span><span>−1</span><span>0</span></span></td><td>b<span class="kt">|0⟩</span> − a<span class="kt">|1⟩</span>: both flips</td></tr>
+<tr><td>H</td><td><span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(<span class="kt">|0⟩</span>⟨0| + <span class="kt">|1⟩</span>⟨0| + <span class="kt">|0⟩</span>⟨1| − <span class="kt">|1⟩</span>⟨1|)</td><td><span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span><span class="mx" style="grid-template-columns:repeat(2,auto)"><span>1</span><span>1</span><span>1</span><span>−1</span></span></td><td><span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>[(a + b)<span class="kt">|0⟩</span> + (a − b)<span class="kt">|1⟩</span>]</td></tr>
+</table></div>
+<p><strong>The Pauli gates.</strong> All are unitary. X, Z and I are their own inverses, while this Y satisfies Y² = −I. X changes the measurement probabilities in the standard basis, whereas Z changes only the relative phase. Many books use σ<sub>y</sub> = −iY, which is the same gate up to a global phase.</p>
+<p><strong>The Hadamard gate.</strong> H sends <span class="kt">|0⟩</span> to <span class="kt">|+⟩</span> and <span class="kt">|1⟩</span> to <span class="kt">|−⟩</span>, so it makes an equal superposition from either basis state. HH = I, so it also sends <span class="kt">|+⟩</span> back to <span class="kt">|0⟩</span> and <span class="kt">|−⟩</span> to <span class="kt">|1⟩</span>. It exchanges the standard and Hadamard bases, and HXH = Z.</p>
+<p><strong>Example.</strong> H<span class="kt">|1⟩</span> = <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(<span class="kt">|0⟩</span> − <span class="kt">|1⟩</span>) = <span class="kt">|−⟩</span>, then Z<span class="kt">|−⟩</span> = <span class="kt">|+⟩</span>, then H<span class="kt">|+⟩</span> = <span class="kt">|0⟩</span>. So HZH<span class="kt">|1⟩</span> = <span class="kt">|0⟩</span>, the same as X<span class="kt">|1⟩</span>.</p>
+</div>
+<div class="qbox" id="u4-notes-set-b-c"><div class="qmeta"><span class="qsrc">Notes, Set B(c)</span><span class="marks">6 marks</span></div><div class="qtext">Explain, with an example, why "control qubit" and "target qubit" are basis-dependent notions.</div><div class="ans-label">Answer</div>
+<p>The names come from the classical gate. They describe what CNOT does to <strong>standard basis</strong> states: the first qubit is unchanged and the second is flipped if the first is 1.</p>
+<div class="ans-label">Example in the Hadamard basis</div>
+<div class="formula-block">CNOT|++⟩ = |++⟩       CNOT|+−⟩ = |−−⟩
+CNOT|−+⟩ = |−+⟩       CNOT|−−⟩ = |+−⟩</div>
+<p>Here the <strong>second</strong> qubit never changes, and the <strong>first</strong> is flipped exactly when the second is <span class="kt">|−⟩</span>. Control and target have exchanged roles. The transformation is the same; only the basis used to describe it is different.</p>
+<div class="ans-label">A useful identity</div>
+<p>Putting H on both qubits before and after a CNOT changes basis and changes back. The result is a CNOT with control and target reversed, as in <a href="#circ-rev">Fig 18</a>.</p>
+<div class="ans-label">A stronger statement</div>
+<p>In most bases neither name fits. CNOT applied to <span class="kt">|+⟩</span><span class="kt">|0⟩</span> gives <span class="kt">|Φ<sup>+</sup>⟩</span>. Neither qubit then has a state of its own, so we cannot say that one was left alone while the other was flipped. In general, then, CNOT is a joint operation on two qubits. It is wrong to assume that the control qubit is never affected.</p>
+</div>
+<div class="qbox" id="u4-notes-set-c-b"><div class="qmeta"><span class="qsrc">Notes, Set C(b)</span><span class="marks">6 marks</span></div><div class="qtext">Why does dense coding not contradict the result that only one classical bit can be extracted from a qubit?</div><div class="ans-label">Answer</div>
+<p>The one-bit limit applies to <strong>one qubit measured on its own</strong>. In dense coding Bob measures <strong>two</strong> qubits together, so the limit is two bits, and two bits are what he gets.</p>
+<div class="ans-label">Where the two qubits come from</div>
+<ul>
+<li>One qubit was given to Bob when the pair was shared. This can happen long before Alice knows what she wants to send.</li>
+<li>The other is sent by Alice after she has encoded her message.</li>
+</ul>
+<p>The total is two qubits for two bits.</p>
+<div class="ans-label">Neither qubit holds the message alone</div>
+<p>After encoding, the pair is in one of the four Bell states. If only Alice's qubit is examined, it gives 0 or 1 with probability ½ in every one of the four cases. So someone who intercepts it learns nothing. The two bits are stored in the <em>relation</em> between the qubits, and only a joint measurement can read them.</p>
+<div class="ans-label">What is really gained</div>
+<p>Dense coding saves transmission <strong>at the time of sending</strong>: if entanglement was shared in advance, one qubit is enough then. It does not increase how much information a qubit can hold. The shared pair is used up, so a new one is needed for each message.</p>
+</div>
+<div class="qbox" id="u4-notes-set-c-c"><div class="qmeta"><span class="qsrc">Notes, Set C(c)</span><span class="marks">4 marks</span></div><div class="qtext">State the relationship between dense coding and quantum teleportation.</div><div class="ans-label">Answer</div>
+<p>They are inverses of each other, in two senses.</p>
+<div class="tw"><table><tr><th></th><th>Dense coding</th><th>Teleportation</th></tr>
+<tr><td>Transfers</td><td>2 classical bits</td><td>1 qubit state</td></tr>
+<tr><td>By sending</td><td>1 qubit</td><td>2 classical bits</td></tr>
+<tr><td>Uses up</td><td>1 EPR pair</td><td>1 EPR pair</td></tr>
+<tr><td>Sender applies</td><td>I, X, Z or Y</td><td>CNOT, then H, then measures</td></tr>
+<tr><td>Receiver applies</td><td>CNOT, then H, then measures</td><td>I, X, Z or Y</td></tr>
+</table></div>
+<p><strong>Resources.</strong> Each one sends what the other transfers. <strong>Circuits.</strong> Alice's encoding in one is Bob's decoding in the other.</p>
+<p><strong>Why both work.</strong> The four Pauli gates applied to one half of <span class="kt">|Φ<sup>+</sup>⟩</span> give the four orthogonal Bell states, and the CNOT-then-H circuit turns those four states into <span class="kt">|00⟩</span>, <span class="kt">|01⟩</span>, <span class="kt">|10⟩</span> and <span class="kt">|11⟩</span>.</p>
+</div>
+<div class="qbox" id="u4-notes-set-d-b"><div class="qmeta"><span class="qsrc">Notes, Set D(b)</span><span class="marks">6 marks</span></div><div class="qtext">Explain why teleportation does not violate the no-cloning principle and does not permit faster-than-light communication.</div><div class="ans-label">Answer</div>
+<div class="ans-label">No cloning</div>
+<p>Alice measures both of her qubits. This projects her original qubit onto <span class="kt">|0⟩</span> or <span class="kt">|1⟩</span>, so it no longer contains a or b. The state reappears at Bob's side only after hers has been destroyed. At no time do two copies of <span class="kt">|φ⟩</span> exist: the state is <strong>moved</strong>, not copied.</p>
+<p>Alice also learns nothing about a and b. Her four outcomes each have probability ¼ whatever the state is. This agrees with the fact that an unknown state cannot be found from one copy.</p>
+<div class="ans-label">No faster-than-light communication</div>
+<p>When Alice measures, Bob's qubit becomes one of four states:</p>
+<div class="formula-block">a|0⟩ + b|1⟩      a|1⟩ + b|0⟩      a|0⟩ − b|1⟩      a|1⟩ − b|0⟩</div>
+<p>He does not know which one it is, so he cannot choose the right correction. No measurement on his qubit alone can tell him, because averaged over the four cases his results are 50/50 in every basis, exactly as they were before Alice acted.</p>
+<p>He needs Alice's <strong>two classical bits</strong>, and these travel no faster than light. Only then can he apply I, X, Z or Y and recover <span class="kt">|φ⟩</span>. The entanglement provides correlation; the classical message provides the information.</p>
+</div>
+<div class="qbox" id="u4-notes-set-d-c"><div class="qmeta"><span class="qsrc">Notes, Set D(c)</span><span class="marks">4 marks</span></div><div class="qtext">Why is a controlled phase shift non-trivial, although a global phase shift has no physical effect?</div><div class="ans-label">Answer</div>
+<p>A global phase shift e<sup>iθ</sup>I multiplies the <em>whole</em> state by e<sup>iθ</sup>. States that differ only by such a factor give the same probabilities in every measurement, so it cannot be detected.</p>
+<p>In the controlled version, the phase is applied only when the control is <span class="kt">|1⟩</span>, that is, to <strong>part of a superposition</strong>. It then becomes a <strong>relative phase</strong> between the terms, which is physical:</p>
+<div class="formula-block"><span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(|00⟩ + |11⟩)   →   <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(|00⟩ + e<sup>iθ</sup>|11⟩)</div>
+<p>For θ = π this turns <span class="kt">|Φ<sup>+</sup>⟩</span> into <span class="kt">|Φ<sup>−</sup>⟩</span>. These are orthogonal, so a measurement can tell them apart with certainty.</p>
+<p><strong>Another way to see it.</strong> The controlled gate is diag(1, 1, e<sup>iθ</sup>, e<sup>iθ</sup>), which equals <span class="mx" style="grid-template-columns:repeat(2,auto)"><span>1</span><span>0</span><span>0</span><span>e<sup>iθ</sup></span></span> acting on the <em>control</em> qubit. For θ = π this is Z on the control, which turns <span class="kt">|+⟩</span> into <span class="kt">|−⟩</span>.</p>
+</div>
+<a class="backtotop" href="#index">↑ Back to index</a></section>
+<section class="page section" id="revise" style="--accent:var(--ink);--accent-soft:var(--line-soft);">
+<div class="section-head"><span class="tag">R.1</span><h1>Quick revision</h1></div>
+<p class="section-sub">Formula sheet, one-line answers and exam planning for the last evening.</p>
+<h2>How the marks are distributed</h2>
+<div class="tw"><table><tr><th>Paper</th><th>Units it tested</th><th>Heaviest topics</th></tr>
+<tr><td>CIE-1</td><td>Unit I, plus direct sum and tensor product from Unit II</td><td>Four concepts (10), BB84 (6 + 4), measurement (6), polaroids (6)</td></tr>
+<tr><td>CIE-2</td><td>Units II and III, plus Dirac notation</td><td>QKD with Bell states (6 + 6), partial measurement (6), state space (6), Hermitian operator (6)</td></tr>
+<tr><td>CIE-3</td><td>Unit IV and the first half of Unit V</td><td>No-cloning (6), teleportation (6), dense coding (6), HXH = Z (6), reversibility (6)</td></tr>
+</table></div>
+<div class="callout key"><span class="label">What this suggests for the semester exam</span>
+<p>Your notes describe the semester paper as: Part A of short objective questions over the whole syllabus; Unit I compulsory; and one question from a pair for each of Units III, IV and V. That leaves Question 3 for Unit II, which the notes do not state directly. EPR and Bell's theorem, and all of the NISQ, tools, applications and hardware half of Unit V, appear in no CIE paper. They are in the syllabus, so prepare them. This is a reading of past papers, not a prediction.</p>
+</div>
+<h2>Formula sheet</h2>
+<h3>Unit IV</h3>
+<div class="formula-block">U<sup>†</sup>U = I      HH = I    HXH = Z    HZH = X    Y = ZX      CNOT|x, y⟩ = |x, x ⊕ y⟩
+Bell circuit (H on 1, CNOT):  00 → Φ<sup>+</sup>    01 → Ψ<sup>+</sup>    10 → Φ<sup>−</sup>    11 → Ψ<sup>−</sup>
+Dense coding and teleportation:  00 → I    01 → X    10 → Z    11 → Y = ZX</div>
+<h2>Rapid-fire questions for Part A</h2>
+<p>Objective questions from the class notes for this unit.</p>
+<h3>Unit IV</h3>
+<div class="tw"><table><tr><th>Question</th><th>Answer</th></tr>
+<tr><td>Inverse of a unitary U?</td><td>U<sup>†</sup></td></tr>
+<tr><td>Who can be cloned by one device?</td><td>Only states that are identical or orthogonal</td></tr>
+<tr><td>Matrix diag(1, 1, 1, −1) is which gate?</td><td>Controlled-Z</td></tr>
+<tr><td>How many CNOTs make a swap?</td><td>Three</td></tr>
+<tr><td>Can U ⊗ V create entanglement?</td><td>No</td></tr>
+<tr><td>What must Alice send in teleportation?</td><td>Two classical bits</td></tr>
+<tr><td>What does Bob apply for outcome 01?</td><td>X</td></tr>
+<tr><td>Condition for U to be unitary?</td><td>U<sup>†</sup>U = I</td></tr>
+<tr><td>Is measurement a unitary transformation?</td><td>No. It is probabilistic and irreversible</td></tr>
+<tr><td>Quick test for unitarity using columns?</td><td>The columns are orthonormal</td></tr>
+<tr><td>Is a linear combination of two unitaries always unitary?</td><td>No. For example, X + (−X) = 0</td></tr>
+<tr><td>Why is every quantum transformation reversible?</td><td>Because U<sup>†</sup> = U<sup>−1</sup> always exists</td></tr>
+<tr><td>State the no-cloning principle.</td><td>No unitary sends <span class="kt">|a⟩</span><span class="kt">|0⟩</span> to <span class="kt">|a⟩</span><span class="kt">|a⟩</span> for every state <span class="kt">|a⟩</span></td></tr>
+<tr><td>Which property alone proves no-cloning?</td><td>Linearity</td></tr>
+<tr><td>Effect of X on <span class="kt">|0⟩</span> and <span class="kt">|1⟩</span>?</td><td>It exchanges them</td></tr>
+<tr><td>H<span class="kt">|0⟩</span>, H<span class="kt">|1⟩</span> and HH?</td><td><span class="kt">|+⟩</span>, <span class="kt">|−⟩</span> and I</td></tr>
+<tr><td>Matrix of CNOT?</td><td><span class="mx" style="grid-template-columns:repeat(4,auto)"><span>1</span><span>0</span><span>0</span><span>0</span><span>0</span><span>1</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span><span>1</span><span>0</span><span>0</span><span>1</span><span>0</span></span></td></tr>
+<tr><td>CNOT(<span class="kt">|+⟩</span><span class="kt">|0⟩</span>) = ?</td><td><span class="kt">|Φ<sup>+</sup>⟩</span></td></tr>
+<tr><td>Can CNOT be written as U ⊗ V?</td><td>No, because it creates entanglement</td></tr>
+<tr><td>Bits conveyed and qubits sent in dense coding?</td><td>Two classical bits, one qubit</td></tr>
+<tr><td>Which gate does Bob apply for bits 10 in teleportation?</td><td>Z</td></tr>
+<tr><td>Block matrix of ∧Q?</td><td><span class="mx" style="grid-template-columns:repeat(2,auto)"><span>I</span><span>0</span><span>0</span><span>Q</span></span></td></tr>
+<tr><td>Can a controlled global phase change measurement results?</td><td>Yes. It becomes a relative phase</td></tr>
+<tr><td>Does Alice learn a and b in teleportation?</td><td>No. Her four outcomes are always equally likely</td></tr>
+</table></div>
+<h2>Common mistakes</h2>
+<ul>
+<li>Not naming the basis when quoting a probability.</li>
+<li>Forgetting to renormalise after a partial measurement.</li>
+<li>Forgetting to conjugate the bra: ⟨i| has −i in it.</li>
+<li>Calling a superposition a mixture, or any sum of terms entangled.</li>
+<li>Saying a projector or observable is "applied" by measurement. The state is projected and renormalised.</li>
+<li>Reading UV as U first. V acts first.</li>
+<li>Saying teleportation is instant or copies the state.</li>
+<li>Saying Bell's theorem rules out <em>all</em> hidden variables. It rules out local ones.</li>
+</ul>
+<a class="backtotop" href="#index">↑ Back to index</a></section>
+<section class="page section" id="qbank" style="--accent:var(--ink);--accent-soft:var(--line-soft);">
+<div class="section-head"><span class="tag">R.2</span><h1>Question bank</h1></div>
+<p class="section-sub">CIE questions for this unit, with links to the worked answers.</p>
+<h2>CIE-3 (16 December 2026)</h2>
+<div class="tw"><table><tr><th>No. and marks</th><th>Question</th><th>Answer</th></tr>
+<tr><td>1.a (6)</td><td>State and prove the no-cloning principle.</td><td><a href="#cie-3-q1a">Solved in 4.2</a></td></tr>
+<tr><td>1.b (4)</td><td>Define a unitary transformation. Determine which of the following can represent a quantum state transformation, and write the inverse of each one that can: A = (1/√2)[[1,i],[i,1]] and B = [[1,1],[0,1]].</td><td><a href="#cie-3-q1b">Solved in 4.1</a></td></tr>
+<tr><td>2.a (6)</td><td>Show that HXH = Z, and hence explain why Z acts as a NOT gate on the Hadamard basis {<span class="kt">|+⟩</span>, <span class="kt">|−⟩</span>}.</td><td><a href="#cie-3-q2a">Solved in 4.3</a></td></tr>
+<tr><td>2.b (4)</td><td>Explain how a multiple-qubit transformation is obtained from single-qubit transformations, and why a transformation of the form U ⊗ V cannot change the entanglement of a two-qubit state. Compute (H ⊗ H)<span class="kt">|01⟩</span> and express the result in the standard basis.</td><td><a href="#cie-3-q2b">Solved in 4.4</a></td></tr>
+<tr><td>3.a (6)</td><td>Alice and Bob share the EPR pair <span class="kt">|Φ⁺⟩</span>. Explain how, in dense coding, Alice conveys two classical bits to Bob by sending only her qubit. If Alice applies Z to her qubit, show that Bob's decoding (CNOT, then H on the first qubit) yields <span class="kt">|10⟩</span>.</td><td><a href="#cie-3-q3a">Solved in 4.5</a></td></tr>
+<tr><td>3.b (4)</td><td>Design a circuit using only X, H and CNOT gates that transforms <span class="kt">|00⟩</span> into the Bell state <span class="kt">|Ψ⁻⟩</span> = (<span class="kt">|01⟩</span> − <span class="kt">|10⟩</span>)/√2, giving the state after each gate.</td><td><a href="#cie-3-q3b">Solved in 4.4</a></td></tr>
+<tr><td>4.a (6)</td><td>With the help of a circuit diagram, explain the quantum teleportation protocol by which Alice transfers an unknown state <span class="kt">|φ⟩</span> = a<span class="kt">|0⟩</span> + b<span class="kt">|1⟩</span> to Bob, using a shared EPR pair and two classical bits. Show that for each of Alice's four measurement outcomes, Bob recovers <span class="kt">|φ⟩</span> by applying a suitable Pauli transformation.</td><td><a href="#cie-3-q4a">Solved in 4.6</a></td></tr></table></div>
+<a class="backtotop" href="#index">↑ Back to index</a></section>
+<section class="page section" id="nindex" style="--accent:var(--ink);--accent-soft:var(--line-soft);">
+<div class="section-head"><span class="tag">R.3</span><h1>Index of class-notes questions</h1></div>
+<p class="section-sub">Every exercise and set question in the class notes, with a link to its answer.</p>
+<div class="callout"><span class="label">How to use this</span>
+<p>Questions that also appear in a CIE paper are answered once, and both entries link to the same place. The class notes do not give marks for these questions, so the marks shown on their answers are this guide's suggestion, based on the 4 and 6 mark questions in your CIE papers. Use them to judge length.</p>
+</div>
+<h2>Unit IV</h2>
+<div class="tw"><table><tr><th>No.</th><th>Question</th><th>Answer</th></tr>
+<tr><td>E1</td><td>Verify that H is unitary by checking its columns. Is it also Hermitian?</td><td><a href="#u4-notes-e1">Solved here</a></td></tr>
+<tr><td>E2</td><td>Compute XZ and ZX. Are they equal? What does this say about the order of gates?</td><td><a href="#u4-notes-e2">Solved here</a></td></tr>
+<tr><td>E3</td><td>Show that HXH = Z and HZH = X.</td><td><a href="#cie-3-q2a">Solved in 4.3</a> (same as CIE-3 Q2a)</td></tr>
+<tr><td>E4</td><td>Compute Z applied to (<span class="kt">|0⟩</span> + <span class="kt">|1⟩</span>)/√2 and identify the result.</td><td><a href="#u4-notes-e4">Solved here</a></td></tr>
+<tr><td>E5</td><td>Show that Y = ZX, using the textbook's Y = [[0, 1],[−1, 0]].</td><td><a href="#u4-notes-e5">Solved here</a></td></tr>
+<tr><td>E6</td><td>Show that I, X, Y and Z form a basis for all linear operators on a two-dimensional space.</td><td><a href="#u4-notes-e6">Solved here</a></td></tr>
+<tr><td>E7</td><td>Let U be a linear transformation that takes unit vectors to unit vectors. Show that it preserves orthogonality: if S<sub>1</sub> and S<sub>2</sub> are orthogonal subspaces, so are US<sub>1</sub> and US<sub>2</sub>.</td><td><a href="#u4-notes-e7">Solved here</a></td></tr>
+<tr><td>E8</td><td>For which of these sets does a cloning operator exist? (a) {<span class="kt">|0⟩</span>, <span class="kt">|1⟩</span>}; (b) {<span class="kt">|+⟩</span>, <span class="kt">|−⟩</span>}; (c) {<span class="kt">|0⟩</span>, <span class="kt">|1⟩</span>, <span class="kt">|+⟩</span>, <span class="kt">|−⟩</span>}; (d) {<span class="kt">|0⟩</span><span class="kt">|+⟩</span>, <span class="kt">|0⟩</span><span class="kt">|−⟩</span>, <span class="kt">|1⟩</span><span class="kt">|+⟩</span>, <span class="kt">|1⟩</span><span class="kt">|−⟩</span>}; (e) all states a<span class="kt">|0⟩</span> + b<span class="kt">|1⟩</span>.</td><td><a href="#u4-notes-e8">Solved here</a></td></tr>
+<tr><td>E9</td><td>Find the output of H on qubit 1, then CNOT, then H on qubit 1, applied to <span class="kt">|00⟩</span>.</td><td><a href="#u4-notes-e9">Solved here</a></td></tr>
+<tr><td>E10</td><td>Show that the three-CNOT circuit swaps <span class="kt">|ψ⟩</span><span class="kt">|φ⟩</span> to <span class="kt">|φ⟩</span><span class="kt">|ψ⟩</span> for all single-qubit states.</td><td><a href="#u4-notes-e10">Solved here</a></td></tr>
+<tr><td>E11</td><td>Find the action of CNOT on the four Hadamard-basis states <span class="kt">|++⟩</span>, <span class="kt">|+−⟩</span>, <span class="kt">|−+⟩</span> and <span class="kt">|−−⟩</span>.</td><td><a href="#u4-notes-e11">Solved here</a></td></tr>
+<tr><td>E12</td><td>Show that CNOT applied to (a<span class="kt">|0⟩</span> + b<span class="kt">|1⟩</span>)<span class="kt">|0⟩</span> gives a<span class="kt">|00⟩</span> + b<span class="kt">|11⟩</span>. Why does this not violate no-cloning?</td><td><a href="#u4-notes-e12">Solved here</a></td></tr>
+<tr><td>E13</td><td>Verify that the four Pauli gates applied to the first qubit of <span class="kt">|Φ⁺⟩</span> give the four Bell states.</td><td><a href="#u4-notes-e13">Solved here</a></td></tr>
+<tr><td>E14</td><td>A vector <span class="kt">|ψ⟩</span> is stabilised by U if U<span class="kt">|ψ⟩</span> = <span class="kt">|ψ⟩</span>. Find the vectors stabilised by (a) X, (b) Y, (c) Z, (d) X ⊗ X, (e) Z ⊗ X, (f) CNOT.</td><td><a href="#u4-notes-e14">Solved here</a></td></tr>
+<tr><td>E15</td><td>What measurement does the operator iY describe?</td><td><a href="#u4-notes-e15">Solved here</a></td></tr>
+<tr><td>E16</td><td>In BB84, Eve applies a CNOT from each photon to her own qubit <span class="kt">|0⟩</span>, forwards the photon and measures her qubit. How much does she learn, and how likely is she to be detected?</td><td><a href="#u4-notes-e16">Solved here</a></td></tr>
+<tr><td>E17</td><td>Design a circuit that constructs the n-qubit cat state (<span class="kt">|00…0⟩</span> + <span class="kt">|11…1⟩</span>)/√2 from <span class="kt">|00…0⟩</span>.</td><td><a href="#u4-notes-e17">Solved here</a></td></tr>
+<tr><td>E18</td><td>Design a circuit that sends <span class="kt">|ψ⟩</span><span class="kt">|φ⟩</span><span class="kt">|η⟩</span> to <span class="kt">|φ⟩</span><span class="kt">|η⟩</span><span class="kt">|ψ⟩</span>.</td><td><a href="#u4-notes-e18">Solved here</a></td></tr>
+<tr><td>E19</td><td>Use the circuit below to test whether b<sub>1</sub> and b<sub>0</sub> are equal without learning anything else about them.</td><td><a href="#u4-notes-e19">Solved here</a></td></tr>
+<tr><td>E20</td><td>Compare two circuits. The top qubit starts in <span class="kt">|0⟩</span> and gets H, controls a gate on <span class="kt">|ψ⟩</span>, then gets H again. The controlled gate is X in the first circuit and Z in the second.</td><td><a href="#u4-notes-e20">Solved here</a></td></tr>
+<tr><td>E21</td><td>Design a circuit that tests whether two qubits <span class="kt">|ψ⟩</span> and <span class="kt">|φ⟩</span> are in the same state.</td><td><a href="#u4-notes-e21">Solved here</a></td></tr>
+<tr><td>E22</td><td>Design a circuit that constructs <span class="kt">|W<sub>n</sub>⟩</span> from <span class="kt">|00…0⟩</span>, using X, CNOT and the controlled version of G(θ) = <span class="mx" style="grid-template-columns:repeat(2,auto)"><span>cos θ</span><span>−sin θ</span><span>sin θ</span><span>cos θ</span></span>.</td><td><a href="#u4-notes-e22">Solved here</a></td></tr>
+<tr><td>E23</td><td>Design a circuit that constructs the Hardy state (3<span class="kt">|00⟩</span> + <span class="kt">|01⟩</span> + <span class="kt">|10⟩</span> + <span class="kt">|11⟩</span>)/√12 from <span class="kt">|00⟩</span>.</td><td><a href="#u4-notes-e23">Solved here</a></td></tr>
+<tr><td>Set A(a)</td><td>State the conditions a quantum state transformation must satisfy, and derive U†U = I. Give three equivalent tests for a matrix to be unitary.</td><td><a href="#u4-notes-set-a-a">Solved here</a></td></tr>
+<tr><td>Set A(b)</td><td>State and prove the no-cloning principle. What does it forbid?</td><td><a href="#cie-3-q1a">Solved in 4.2</a> (same as CIE-3 Q1a)</td></tr>
+<tr><td>Set A(c)</td><td>Explain how the no-cloning principle underlies the security of BB84.</td><td><a href="#u4-notes-set-a-c">Solved here</a></td></tr>
+<tr><td>Set B(a)</td><td>Define the Pauli transformations and the Hadamard transformation. Give their Dirac and matrix forms and describe the action of each.</td><td><a href="#u4-notes-set-b-a">Solved here</a></td></tr>
+<tr><td>Set B(b)</td><td>Define the CNOT gate and give its matrix. Show that it can create entanglement and that it cannot be written as U ⊗ V.</td><td><a href="#u4-notes-set-b-b">Solved here</a></td></tr>
+<tr><td>Set B(c)</td><td>Explain, with an example, why "control qubit" and "target qubit" are basis-dependent notions.</td><td><a href="#u4-notes-set-b-c">Solved here</a></td></tr>
+<tr><td>Set C(a)</td><td>Describe the dense coding protocol and trace all four cases.</td><td><a href="#cie-3-q3a">Solved in 4.5</a> (same as CIE-3 Q3a)</td></tr>
+<tr><td>Set C(b)</td><td>Why does dense coding not contradict the result that only one classical bit can be extracted from a qubit?</td><td><a href="#u4-notes-set-c-b">Solved here</a></td></tr>
+<tr><td>Set C(c)</td><td>State the relationship between dense coding and quantum teleportation.</td><td><a href="#u4-notes-set-c-c">Solved here</a></td></tr>
+<tr><td>Set D(a)</td><td>Describe the teleportation protocol with all steps and the decoding table.</td><td><a href="#cie-3-q4a">Solved in 4.6</a> (same as CIE-3 Q4a)</td></tr>
+<tr><td>Set D(b)</td><td>Explain why teleportation does not violate the no-cloning principle and does not permit faster-than-light communication.</td><td><a href="#u4-notes-set-d-b">Solved here</a></td></tr>
+<tr><td>Set D(c)</td><td>Why is a controlled phase shift non-trivial, although a global phase shift has no physical effect?</td><td><a href="#u4-notes-set-d-c">Solved here</a></td></tr>
+</table></div>
+<a class="backtotop" href="#index">↑ Back to index</a></section></div></div>
+<script>
+const sections=document.querySelectorAll('.section[id]'),navLinks=document.querySelectorAll('.navlink');
+const setActive=()=>{let cur='';const y=window.scrollY+140;sections.forEach(s=>{if(s.offsetTop<=y)cur=s.id});
+navLinks.forEach(l=>{l.style.color='';l.style.fontWeight='';if(l.getAttribute('href')==='#'+cur){l.style.color='var(--blue)';l.style.fontWeight='600'}})};
+window.addEventListener('scroll',setActive);setActive();
+(function(){var r=document.documentElement,b=document.getElementById('themeToggle'),i=document.getElementById('themeIco'),l=document.getElementById('themeLbl');
+function paint(){var d=r.getAttribute('data-theme')==='dark';i.textContent=d?'☀️':'🌙';l.textContent=d?'Light':'Dark';b.setAttribute('aria-pressed',d)}
+b.addEventListener('click',function(){r.setAttribute('data-theme',r.getAttribute('data-theme')==='dark'?'light':'dark');paint()});paint()})();
+</script></body></html>

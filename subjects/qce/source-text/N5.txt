@@ -1,0 +1,1434 @@
+Quantum Computing Essentials
+Course Code: CS236AT · Semester III
+UNIT V
+Quantum Versions of Classical Computations
+& Quantum Computing Platforms
+Dr. Venugopal K.
+Assistant Professor
+Department of Mathematics
+RV College of Engineering
+Part A aligned to: Rieffel & Polak, Quantum Computing: A Gentle Introduction
+Part B compiled from current sources; see Section 14.Quantum Computing Essentials (CS236AT) Unit V
+Contents
+Before you begin 3
+1 From Reversible Classical Computation to Quantum Computation 4
+1.1 The problem . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+1.2 Reversible computations are permutations . . . . . . . . . . . . . . . . . . . . . . . 4
+1.3 The standard reversible embedding . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+1.4 Efficiency: the two-part strategy . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5
+2 Reversible and Quantum Versions of Simple Gates 6
+2.1 The gates . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+2.2 The Toffoli gate is universal for classical logic . . . . . . . . . . . . . . . . . . . . . 7
+2.3 The Fredkin gate . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+2.4 A worked circuit: the one-bit full adder . . . . . . . . . . . . . . . . . . . . . . . . 8
+3 Reversible Implementations of Classical Circuits 9
+3.1 The naive construction . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9
+3.2 Uncomputing . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9
+3.3 The general construction and its bounds . . . . . . . . . . . . . . . . . . . . . . . . 10
+3.4 Why uncomputing matters more for qubits . . . . . . . . . . . . . . . . . . . . . . 11
+4 A Language for Quantum Implementations 12
+5 Example Programs for Arithmetic Operations 13
+5.1 An efficient and . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 13
+5.2 Efficient multiply-controlled gates . . . . . . . . . . . . . . . . . . . . . . . . . . . . 14
+5.3 Addition and modular arithmetic . . . . . . . . . . . . . . . . . . . . . . . . . . . . 15
+6 The NISQ Era and Its Limitations 18
+6.1 The term and where it came from . . . . . . . . . . . . . . . . . . . . . . . . . . . 18
+6.2 Why noise limits circuit depth . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 18
+6.3 Error mitigation versus error correction . . . . . . . . . . . . . . . . . . . . . . . . 19
+6.4 Where the field stands . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 19
+7 Quantum Simulators and Tools 21
+7.1 Why simulation stops at about 30 qubits . . . . . . . . . . . . . . . . . . . . . . . . 21
+7.2 The main frameworks . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 22
+8 Applications 23
+8.1 Cryptography . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 23
+8.2 Optimisation . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 24
+8.3 Chemistry and materials simulation . . . . . . . . . . . . . . . . . . . . . . . . . . 24
+8.4 Artificial intelligence . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 24
+9 Quantum Hardware: Goals and Challenges 26
+9.1 The DiVincenzo criteria . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 26
+9.2 The main platforms . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 26
+9.3 The overhead problem . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 27
+9.4 Open challenges . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 27
+10 Solved Examination Questions 29
+1Quantum Computing Essentials (CS236AT) Unit V
+11 Objective Questions (Part A Practice) 35
+12 Exercises 36
+12.1 Level 1 — Reversible gates . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 36
+12.2 Level 2 — Uncomputing and circuits . . . . . . . . . . . . . . . . . . . . . . . . . . 36
+12.3 Level 3 — Assessment and analysis . . . . . . . . . . . . . . . . . . . . . . . . . . . 36
+13 Solutions to Exercises 37
+14 Sources for Part B 41
+15 Summary of Unit V 42
+2Quantum Computing Essentials (CS236AT) Unit V
+Before you begin
+This unit has two halves that sit oddly together, and it is worth saying so plainly.
+Part A (Sections 1–5) completes the theory. Unit IV established that every quantum gate
+must be reversible, while ordinary classical gates such as and are not. Part A resolves that tension
+and shows that quantum computers can do everything classical computers can, with comparable
+efficiency. This material is settled, forty years old, and follows the textbook closely.
+Part B (Sections 6–9) is about machines that exist today. None of the three prescribed
+references covers it: the textbook is from 2011, Kaye from 2010, Yanofsky from 2013, and the
+term “NISQ” was not coined until 2018. Part B is therefore compiled from current sources, listed
+in Section 14 with dates.
+Read Part B differently from Part A
+Part A is mathematics. It will be true in fifty years.
+Part B is a snapshot of a field that changes every few months, reported partly through
+company announcements and press releases. Specific figures — qubit counts, error rates,
+roadmap dates — should be treated as illustrative of scale, not as durable facts, and
+checked against current sources before being quoted anywhere that matters. The concepts in
+Part B are stable; the numbers are not.
+What you need from earlier units. Cnot and singly controlled gates (Unit IV); unitarity,
+the tests for it, and reversibility (Unit IV); entanglement (Unit II); measurement and collapse
+(Units I and III). The Toffoli and Fredkin gates are introduced in Section 2 of this unit.
+3Quantum Computing Essentials (CS236AT) Unit V
+1 From Reversible Classical Computation to Quantum Computa￾tion
+1.1 The problem
+Unit IV established that any sequence of quantum gates effects a unitary U, and that U
+−1 = U
+†
+is
+itself a legal transformation. So before any measurement is made, every quantum computation
+is reversible: the input can always be recovered from the output.
+Classical computation is not. The gate not is reversible, but and, or and nand are not: from
+the output 0 of an and gate you cannot tell whether the input was 00, 01 or 10. Information has
+been destroyed.
+The question this unit answers
+If quantum gates must be reversible and classical gates generally are not, can a quantum
+computer run ordinary classical algorithms at all — and if so, at what cost?
+Yes, and at negligible cost. The result is due to Bennett, Fredkin and Toffoli, and —
+importantly — it is a purely classical theorem, proved before quantum computing existed.
+1.2 Reversible computations are permutations
+From permutation to unitary
+A classical reversible computation on n bits simply permutes the N = 2n bit strings, so it
+corresponds to a permutation π : ZN → ZN .
+Any such π defines a quantum transformation
+Uπ :
+N
+X−1
+x=0
+ax |x⟩ 7−→
+N
+X−1
+x=0
+ax |π(x)⟩,
+which acts on the standard basis exactly as π acts on bit strings. Uπ is unitary, because
+it merely reorders an orthonormal basis — and Unit IV showed that any map taking an
+orthonormal basis to an orthonormal basis is unitary.
+So reversible classical computations translate into quantum ones immediately. The work is in
+getting to a reversible classical computation in the first place.
+1.3 The standard reversible embedding
+Making any function reversible
+A classical computation with n input and m output bits is a function f : ZN → ZM. Extend it
+to a reversible function on n + m bits, split into an input register and an output register:
+πf : (x, y) 7−→ (x, y ⊕ f(x)),
+where ⊕ is bitwise exclusive-or. The corresponding unitary is
+Uf : |x, y⟩ 7−→ |x, y ⊕ f(x)⟩
+4Quantum Computing Essentials (CS236AT) Unit V
+|x⟩
+Uf
+|x⟩
+|y⟩ |y ⊕ f(x)⟩
+Worked Example 1.1 — why this is reversible
+Apply Uf twice:
+|x, y⟩ 7→ |x, y ⊕ f(x)⟩ 7→ |x, (y ⊕ f(x)) ⊕ f(x)⟩ = |x, y⟩,
+since a ⊕ a = 0 for any bit string a. So Uf is its own inverse, hence certainly reversible.
+Setting y = 0 gives |x, 0⟩ 7→ |x, f(x)⟩ — the function is computed into the output register
+while the input is retained. Keeping the input is exactly what makes it reversible,
+and it is the price paid: m extra bits.
+Common error 1 — Uf is not the only reversible version
+Many reversible extensions of a given f exist, and for a particular function there may be one
+using fewer bits. The construction above is chosen because it always works, not because it
+is optimal.
+1.4 Efficiency: the two-part strategy
+A general unitary on many qubits can need exponentially many simple gates to implement, which
+would be useless here. Uf is not a general unitary, however:
+The key claim
+Uf has an efficient implementation whenever f has an efficient classical circuit. The con￾struction has two parts:
+1. Build an efficient reversible classical circuit for f. (The hard part — Section 3.)
+2. Substitute the corresponding quantum gate for each reversible gate. (Trivial —
+Section 2.)
+5Quantum Computing Essentials (CS236AT) Unit V
+2 Reversible and Quantum Versions of Simple Gates
+Quantum versions of reversible gates act on standard basis states exactly as the classical gates act
+on bit strings. Their action on superpositions then follows from linearity. This correspondence is
+so tight that the same notation is used for both, with the understanding that quantum gates may
+be applied to superpositions.
+2.1 The gates
+not
+Already reversible. The gate is X = |0⟩ ⟨1| + |1⟩ ⟨0| from Unit IV.
+xor
+The Cnot gate performs xor. It keeps b1 and replaces b0 with b1 ⊕ b0:
+Cnot |b1, b0⟩ = |b1, b1 ⊕ b0⟩.
+b1 b1
+b0 b1 ⊕ b0
+and — needs three bits
+It is impossible to perform a reversible and with only two bits. A two-bit reversible
+gate is a permutation of four strings, but and maps three of the four inputs to output 0, so
+it is not injective.
+A third bit solves this. The gate that uses it is the Toffoli gate, defined next.
+Toffoli gate (controlled-controlled-not)
+The Toffoli gate T acts on three qubits. It flips the third qubit exactly when the first two
+are both |1⟩:
+T |b1, b0, c⟩ = |b1, b0, c ⊕ (b1 ∧ b0)⟩.
+In operator form,
+T =
+
+I ⊗ I − |11⟩ ⟨11|
+
+⊗ I + |11⟩ ⟨11| ⊗ X.
+b1 b1
+b0 b0
+c c ⊕ (b1 ∧ b0)
+It is the two-control version of the singly controlled gates ∧ Q of Unit IV. Writing ∧ kQ
+for “apply Q to the target when k control qubits are all |1⟩”, we have T = ∧ 2X, while
+Cnot = ∧ 1X.
+T is unitary. It fixes six of the eight basis states and exchanges |110⟩ and |111⟩. It therefore
+permutes the standard basis, and by Section 1.2 it is unitary. Applying it twice flips the third
+bit twice, so T
+2 = I: the Toffoli gate is its own inverse.
+and. With the third bit set to 0,
+T |b1, b0, 0⟩ = |b1, b0, b1 ∧ b0⟩,
+and with it set to 1, T |b1, b0, 1⟩ = |b1, b0, 1 ⊕ (b1 ∧ b0)⟩.
+6Quantum Computing Essentials (CS236AT) Unit V
+2.2 The Toffoli gate is universal for classical logic
+By fixing some inputs, one gate does everything.
+Worked Example 2.1 — all four connectives from T
+T |1, 1, x⟩ = |1, 1, ¬x⟩ not
+T |x, y, 0⟩ = |x, y, x ∧ y⟩ and
+T |1, x, y⟩ = |1, x, x ⊕ y⟩ xor
+T |x, y, 1⟩ = |x, y, ¬(x ∧ y)⟩ nand
+Check the first line. With b1 = b0 = 1 the conjunction is 1, so the third bit is flipped:
+x 7→ 1 ⊕ x = ¬x.
+Check the third line. With b1 = 1 the conjunction equals x, so the third bit becomes y ⊕ x.
+Consequence
+Since {not, and} is a complete set of Boolean connectives, and T implements both, any
+combinatorial circuit can be built from Toffoli gates alone. Note also that Cnot and
+X are special cases of T with extra inputs fixed at 1, so constructions written with X and
+Cnot can always be rewritten in terms of T only.
+2.3 The Fredkin gate
+Fredkin gate — controlled swap
+The Fredkin gate F acts on three qubits. It exchanges the second and third qubits when
+the first is |1⟩, and does nothing otherwise:
+F |0, x, y⟩ = |0, x, y⟩, F |1, x, y⟩ = |1, y, x⟩.
+c c
+x x or y
+y y or x
+Writing S for the two-qubit swap |xy⟩ 7→ |yx⟩ of Unit IV, F = ∧ 1S: one control qubit, with
+a two-qubit gate as target. F exchanges |101⟩ and |110⟩ and fixes the other six basis states,
+so it permutes the standard basis; it is therefore unitary, and it is its own inverse.
+Like T, it is universal:
+F |x, 0, 1⟩ = |x, x, ¬x⟩ fanout and not
+F |x, y, 1⟩ = |x, y ∨ x, y ∨ ¬x⟩ or
+F |x, 0, y⟩ = |x, y ∧ x, y ∧ ¬x⟩ and
+The Fredkin gate has the additional property of conserving the number of 1s in its input, which
+matters for certain physical implementations.
+7Quantum Computing Essentials (CS236AT) Unit V
+2.4 A worked circuit: the one-bit full adder
+Worked Example 2.2 — reversible full adder
+Inputs: data bits a and b, incoming carry c. Outputs: sum s = a ⊕ b ⊕ c (modulo 2) and
+outgoing carry c
+′
+. The circuit is built from two blocks.
+The Carry block — two Toffoli gates and one Cnot, writing the outgoing carry into a fresh
+bit:
+c c
+a a
+b a ⊕ b
+0 c
+′
+After the first Toffoli, c
+′ = a ∧ b. After the Cnot, the third line holds a ⊕ b. After the second
+Toffoli,
+c
+′ = (a ∧ b) ⊕
+
+c ∧ (a ⊕ b)
+
+= maj(a, b, c),
+using the standard identity for the carry. Check it on (1, 1, 0): 1 ⊕ 0 = 1, and the majority is
+1.
+The Sum block — two Cnot gates:
+c c
+a a
+b a ⊕ b ⊕ c
+A side effect to note now. Carry leaves the b line holding a ⊕ b rather than b, while
+Sum expects the original b. Any circuit using both must restore b in between — which is
+uncomputing, appearing before we have named it. Section 5 writes the two blocks out as a
+program and handles the restoration explicitly.
+Several one-bit adders strung together give full n-bit addition, which is the basis for the
+arithmetic circuits of Section 5.
+The essential point: nothing here is quantum. This is a classical reversible circuit. Replacing
+each classical gate by the corresponding quantum gate gives a quantum adder of identical
+size.
+8Quantum Computing Essentials (CS236AT) Unit V
+3 Reversible Implementations of Classical Circuits
+We now handle arbitrary circuits, not just single gates. The target is a reversible version of
+comparable cost in both time (gate count) and space (bit count).
+3.1 The naive construction
+Model a classical machine as a register of bits plus a processing unit that applies one- or two￾bit Boolean operations, storing each result back into the register. Reusing register bits is what
+destroys information.
+The naive fix
+Never reuse a bit. Assign every operation’s result to a fresh bit, using a Toffoli gate to
+compute each conjunction into a bit initially set to 0.
+Since not is reversible and {not,and} is complete, this turns any Boolean computation into
+a reversible one.
+Why the naive fix is not good enough
+It needs one extra bit for every and performed. A computation of t steps needs up to t
+additional bits — catastrophic for long computations.
+Worse, those bits are left holding junk values, not 0. They cannot be reused, and they
+cannot simply be reset: a reset operation destroys information and is therefore not
+reversible. Reversible computations cannot reclaim space by resetting.
+3.2 Uncomputing
+Uncomputing
+A bit set during a reversible computation can be returned to 0 by running in reverse the
+part of the computation that produced it.
+Concretely: compute, copy the result you want to an output register, then run every step
+of the computation backwards. All temporary bits return to 0 and the inputs are recovered,
+while the output register retains the answer.
+Worked Example 3.1 — four-bit conjunction
+To compute n3 ∧ n2 ∧ n1 ∧ n0:
+1. Toffoli: t1 ← n3 ∧ n2.
+2. Toffoli: t2 ← t1 ∧ n1.
+3. Toffoli: m0 ← t2 ∧ n0 (the output).
+4. Toffoli: undo step 2, resetting t2 to 0.
+5. Toffoli: undo step 1, resetting t1 to 0.
+The temporary bits t1, t2 are reclaimed, at the cost of roughly doubling the gate count.
+This time–space trade-off is the recurring theme of the section.
+9Quantum Computing Essentials (CS236AT) Unit V
+Worked Example 3.2 — eight-bit conjunction, done cleverly
+Naively extending the above to eight bits needs six temporaries plus one output bit.
+Better: use the four-bit circuit of Worked Example 3.1 four times and combine the results.
+Because each four-bit block uncomputes its own temporaries, those two bits are returned to 0
+and can be reused by the next block. The whole eight-way conjunction then needs only four
+temporary bits in total — at the cost of more gates.
+There is genuine craft in deciding when to uncompute what: too little and you run out of
+space, too much and you run out of time.
+3.3 The general construction and its bounds
+Main theorem
+Any classical circuit using t gates and s bits has a reversible counterpart using
+O(t
+1+ϵ
+) gates and O(s log t) bits,
+for any ϵ > 0. Compare the naive construction’s s + t bits: for t ≫ s this is a very large
+saving in space for a very small increase in time.
+Sketch of the construction
+Step 1 — chop into blocks. Partition the circuit in time into r = ⌈t/s⌉ subcircuits
+C = C1C2 · · · Cr, each with at most s consecutive gates.
+Step 2 — make each block reversible. Each Ci becomes a reversible Ri using at most s
+extra bits and at most 3s gates, by the three-part recipe:
+ compute all outputs reversibly (one Toffoli or not per original gate);
+ copy the needed outputs to an output register;
+ run the first step’s gates in reverse, resetting all temporaries to 0 and recovering the
+inputs.
+Step 3 — compose recursively. Rather than running R1R2 · · · Rr straight through, apply
+the recursion
+B(R1, . . . , Rri+1 ) = B(R1, . . . , Rri
+) B(R1+ri
+, . . . , Rri+1 )
+
+B(R1, . . . , Rri
+)
+ −1
+,
+which computes the first half, uses it to compute the second half, then uncomputes the first
+half to reclaim its space. The inverse block acts on the same bits and so needs no new space.
+Counting. Space satisfies S(i) ≤ s + S(i − 1) with S(1) ≤ 2s, giving S ≤ s(log2
+r + 1). Gate
+count satisfies T(i) = 3T(i − 1), giving 3log2
+r = r
+log2 3 blocks — hence O(t
+log2 3
+) gates and
+O(s log t) bits.
+Improving the exponent. Splitting into m pieces instead of two replaces each block by
+2m−1 blocks, giving r
+logm(2m−1) ≈ r
+1+1/ log2 m. Choosing m large enough makes the exponent
+1 + ϵ for any desired ϵ > 0, with the space bound unchanged.
+What has been proved
+Any classical computation can be run on a quantum computer with comparable efficiency
+in both time and space. Quantum computation is at least as powerful as classical
+computation.
+10Quantum Computing Essentials (CS236AT) Unit V
+Bennett showed the same for Turing machines, so the result is not an artefact of the circuit
+model.
+3.4 Why uncomputing matters more for qubits
+Common error 2 — “just measure the temporary qubits and reset them”
+This is tempting and wrong. Temporary qubits are typically entangled with the output
+qubits. Measuring them collapses the joint state and therefore alters the result you were
+trying to compute.
+Uncomputing disentangles the temporaries from the rest of the system without disturbing it.
+That is a strictly stronger requirement than the classical one — classically, temporaries only
+waste space; quantum mechanically, leaving them around corrupts the answer.
+This is the sharpest classical–quantum difference in the whole unit. Classically, uncomputing
+is an optimisation. Quantum mechanically, it is a correctness requirement.
+11Quantum Computing Essentials (CS236AT) Unit V
+4 A Language for Quantum Implementations
+Circuit diagrams become unwieldy for parameterised families of circuits — an adder for 24-bit num￾bers differs from one for 12-bit numbers, and a diagram cannot express the relationship precisely.
+The textbook therefore uses a compact program-like notation.
+The rules
+ Both classical and quantum variables appear.
+ Classical control structures — loops, recursion, conditionals — determine the order in
+which quantum gates are applied.
+ Classical information may parameterise quantum transformations; quantum informa￾tion may never be used in classical control structures.
+ A program is a classical prescription for a sequence of quantum gates acting on one
+global quantum register.
+Efficiency is measured by counting simple gates. This count is the circuit complexity.
+A note on this notation
+This is the textbook’s own pseudocode, designed in 2011. It is not a standard and you will not
+meet it elsewhere. In practice, circuits today are written in Qiskit, Cirq or similar (Section
+7).
+Learn the notation well enough to read Section 5, and treat the underlying ideas — uncomput￾ing, temporary registers, controlled subroutines — as the transferable content. Those ideas
+appear in every real quantum programming framework.
+12Quantum Computing Essentials (CS236AT) Unit V
+5 Example Programs for Arithmetic Operations
+These build up, from an efficient and, to modular exponentiation. Each has a classical analogue
+of comparable efficiency, so nothing here is a quantum algorithm in the interesting sense — but
+all of it is machinery that quantum algorithms need.
+5.1 An efficient and
+The goal: an m-way conjunction using a linear number of gates and just one temporary qubit.
+The Flip transformation
+Flip acts on an m-qubit register a and an (m − 1)-qubit register b, negating bi exactly when
+the conjunction Vi+1
+j=0 aj is true.
+define Flip |a[2]⟩ |b[1]⟩ = (m = 2)
+T |a1⟩ |a0⟩ |b⟩
+define Flip |a[m]⟩ |b[m − 1]⟩ = (m ≥ 3)
+T |am−1⟩ |bm−3⟩ |bm−2⟩
+Flip |am−2 · · · a0⟩ |bm−3 · · · b0⟩
+T |am−1⟩ |bm−3⟩ |bm−2⟩
+Flip uses 2(m − 2) + 1 Toffoli gates — linear in m.
+AndTemp
+AndTemp places the conjunction of register a into single-qubit register b, using register c of
+m − 2 qubits temporarily.
+define AndTemp |a[2]⟩ |b[1]⟩ = T |a1⟩ |a0⟩ |b⟩ (m = 2)
+define AndTemp |a[m]⟩ |b[1]⟩ |c[m − 2]⟩ = (m ≥ 3)
+Flip |a⟩(|b⟩ |c⟩) compute conjunction into b
+Flip |am−2 · · · a0⟩ |c⟩ reset c
+Total: 4m − 8 gates.
+The property that makes AndTemp valuable
+The m − 2 qubits of register c may be in any state at the start, and are returned to that
+same state at the end. They need not be blank.
+So if the computation already has enough qubits lying around (n ≥ 2m − 2), the conjunction
+costs no fresh space at all. This is what the next construction exploits.
+13Quantum Computing Essentials (CS236AT) Unit V
+And — one temporary qubit
+Let k = ⌈m/2⌉. The high half am−1 · · · ak has m − k bits and the low half ak−1 · · · a0 has k
+bits.
+define And |a[1]⟩ |b⟩ = Cnot |a0⟩ |b⟩ (m = 1)
+define And |a[2]⟩ |b⟩ = T |a1⟩ |a0⟩ |b⟩ (m = 2)
+define And |a[m]⟩ |b⟩ = (m ≥ 3)
+qubit t[1] one temporary qubit
+AndTemp |am−1 · · · ak⟩ |t⟩ |am−k−3 · · · a0⟩ (1)
+AndTemp (|t⟩ |ak−1 · · · a0⟩)|b⟩ |a2k−2 · · · ak⟩ (2)
+AndTemp |am−1 · · · ak⟩ |t⟩ |am−k−3 · · · a0⟩ (3)
+When the high half has two bits (m = 4, 5) the borrowed register in (1) is empty and step (1)
+is a single Toffoli gate; when it has one bit (m = 3) step (1) is Cnot |a2⟩ |t⟩.
+Total: 6m − 20 gates for even m ≥ 6 and 6m − 22 for odd m ≥ 7; for example 8 + 12 + 8 = 28
+when m = 8.
+Correction to the textbook’s indices
+The textbook (Section 6.4.1) writes the borrowed registers using j = k − 2 for even m and
+j = k − 1 for odd m: step (1) borrows aj · · · a0, and step (2) takes |t⟩ |aj · · · a0⟩ as inputs and
+borrows ak+j−2 · · · ak. With these indices the borrowed registers do not have the n − 2 qubits
+that AndTemp on n inputs requires (for m = 8, step (1) gets 3 where 2 are needed and step
+(2) gets 1 where 2 are needed), and for even m the bit ak−1 is an input of no step at all. The
+version above keeps the textbook’s k, its high and low halves and its three steps; only the
+borrowed registers and the inputs of step (2) are changed.
+Reading the trick
+Step (1) computes the conjunction of the high half into t, using the low half as scratch. Step
+(2) computes the conjunction of the low half together with t into b, using the high half as
+scratch. Step (3) repeats step (1), which undoes it (each AndTemp is its own inverse here),
+restoring t to 0.
+Each half serves as the other’s workspace. Because AndTemp restores whatever it borrowed,
+no data is lost. The result is an m-way and in linearly many gates using a single extra qubit.
+5.2 Efficient multiply-controlled gates
+The linear and gives an efficient way to apply a single-qubit gate Q under many controls. (The
+general construction of ∧ kQ in textbook §5.4.3, which is outside this course, needs 5k
+single-qubit
+gates for k controls.)
+14Quantum Computing Essentials (CS236AT) Unit V
+Conditional(z, Q)
+Given a bit string z, let X(z) apply X at every position where z has a 0 and I where z has a
+1. Then Conditional(z, Q) applies Q to qubit b exactly when register a matches z:
+qubit t (1)
+X(z)|a⟩ if a matches z, a becomes all 1s (2)
+And |a⟩ |t⟩ conjunction of a (3)
+|t⟩ control Q |b⟩ apply Q if matched (4)
+And |a⟩ |t⟩ uncompute (5)
+X(z)|a⟩ uncompute match (6)
+Cost: 2 extra qubits and O(m) gates, against 5k gates for the textbook’s general construc￾tion.
+Notice the shape: compute, act, uncompute. Steps (5) and (6) mirror (3) and (2). This pattern
+recurs throughout the remaining programs.
+5.3 Addition and modular arithmetic
+The Carry and Sum blocks
+Carry acts on (c, a, b, c′
+) with c
+′
+initially 0, and writes the outgoing carry into c
+′
+:
+T(a, b; c
+′
+), Cnot(a; b), T(c, b; c
+′
+),
+leaving
+c
+′ = (a ∧ b) ⊕
+
+c ∧ (a ⊕ b)
+
+= maj(a, b, c), b = a ⊕ b.
+Two Toffoli gates and one Cnot.
+Sum acts on (c, a, b) and writes the sum bit into b:
+Cnot(a; b), Cnot(c; b), giving b = a ⊕ b ⊕ c.
+Two Cnot gates.
+Note the side effect. Carry leaves b holding a ⊕ b, not b. Sum expects the original b. Every
+use of the two blocks together must restore b in between.
+In-place addition
+Add : |c⟩ |a⟩ |b⟩ 7−→ |c⟩ |a⟩ |(a + b + c) mod 2n+1⟩
+15Quantum Computing Essentials (CS236AT) Unit V
+with a, c of n qubits and b of n + 1 qubits. Recursive definition using Carry and Sum:
+define Add |c⟩ |a⟩ |b[2]⟩ = (n = 1)
+Carry |c⟩ |a⟩ |b0⟩ |b1⟩ outgoing carry into b1
+Cnot |a⟩ |b0⟩ restore b0
+Sum |c⟩ |a⟩ |b0⟩ low-order bit
+define Add |c[n]⟩ |a[n]⟩ |b[n + 1]⟩ = (n > 1)
+Carry |c0⟩ |a0⟩ |b0⟩ |c1⟩ carry for low bits
+Add |cn−1 · · · c1⟩ |an−1 · · · a1⟩ |bn · · · b1⟩ add high bits
+Carry−1
+|c0⟩ |a0⟩ |b0⟩ |c1⟩ reset the carry, restore b0
+Sum |c0⟩ |a0⟩ |b0⟩ low-order bit
+The Carry−1
+step does two jobs: it resets the carry register, and it undoes the Cnot(a0; b0)
+inside Carry, putting b0 back so that Sum computes a0 ⊕ b0 ⊕ c0 rather than b0 ⊕ c0. The base
+case has no carry register to reset, so a single Cnot does the restoring on its own.
+Worked Example 5.1 — Add traced at n = 1
+Take c = 0, a = 1, b1b0 = 01. Expected: (1 + 1 + 0) mod 4 = 2, that is b1b0 = 10.
+Carry. T(a, b0; b1) gives b1 = 0 ⊕ (1 ∧ 1) = 1. Then Cnot(a; b0) gives b0 = 0. Then T(c, b0; b1)
+does nothing, since c = 0.
+Restore. Cnot(a; b0) gives b0 = 1.
+Sum. Cnot(a; b0) gives b0 = 0; Cnot(c; b0) leaves it at 0.
+Result b1b0 = 10 = 2. Correct.
+Omit the restoring step and Sum would compute (a ⊕ b0) ⊕ a ⊕ c = b0 ⊕ c = 1, giving
+b1b0 = 11 = 3. The step that computes nothing is the step that makes the answer right.
+Modular addition
+AddMod : |a⟩ |b⟩ |M⟩ 7−→ |a⟩ |(b + a) mod M⟩ |M⟩
+qubit t; qubit c[n] (1, 2)
+Add |c⟩ |a⟩ |b⟩ add a to b (3)
+Add−1
+|c⟩ |M⟩ |b⟩ subtract M (4)
+|bn⟩ control X |t⟩ toggle t on underflow (5)
+|t⟩ control Add |c⟩ |M⟩ |b⟩ add M back (6)
+Add−1
+|c⟩ |a⟩ |b⟩ subtract a (7)
+¬ |bn⟩ control X |t⟩ reset t (8)
+Add |c⟩ |a⟩ |b⟩ final result (9)
+Steps 7–9 are the whole lesson of this unit
+Classically, steps (3)–(6) would be the entire algorithm. They compute (b+a) mod M
+correctly.
+Steps (7)–(9) exist only to reset the temporary qubit t. Classically one would simply overwrite
+16Quantum Computing Essentials (CS236AT) Unit V
+it. Quantum mechanically t is entangled with the result, so leaving it set would corrupt the
+output. So the program subtracts a, resets t, and adds a back.
+That is the cost of reversibility, made concrete: three of the nine steps do no computa￾tion at all. They exist to clean up.
+A precondition worth noting
+AddMod requires 0 ≤ a, b < M. Outside that range the map |a, b, M⟩ 7→ |a, b + a mod M, M⟩
+is not reversible and hence not unitary — and the algorithm, which subtracts M at most
+once, would give a wrong answer anyway.
+Modular multiplication
+TimesMod : |a⟩ |b⟩ |M⟩ |p⟩ 7−→ |a⟩ |b⟩ |M⟩ |(p + ba) mod M⟩
+The program iterates over the bits of b, conditionally adding 2ia mod M to the result register
+p, using a Shift operation (multiplication by 2) between iterations. A second loop runs the
+first in reverse to clear temporaries and restore a, leaving only the conditional additions to p.
+Common error 3 — why multiplication cannot be in-place
+The map |a, b, M⟩ 7→ |a, ab mod M, M⟩ is not unitary: both |2, 1, 4⟩ and |2, 3, 4⟩ would
+map to |2, 2, 4⟩. Two inputs to one output is not a permutation.
+Hence the separate result register p. Addition can be done in place; multiplication cannot.
+Modular exponentiation
+ExpMod : |a⟩ |b⟩ |M⟩ |0⟩ 7−→ |a⟩ |b⟩ |M⟩ |a
+b mod M⟩
+implemented by repeated modular squaring and conditional modular multiplication, using
+O(n
+2
+) temporary qubits.
+Where modular exponentiation is going
+This is the most expensive routine in the chapter, and within this course it has no visible
+purpose. Its purpose is Shor’s algorithm for factoring, which is the subject of the fourth￾semester course. Shor’s algorithm is essentially a period-finding procedure applied to the
+function x 7→ a
+x mod M, and ExpMod is what computes that function on a superposition of
+all x at once.
+If the construction feels unmotivated here, that is why. Keep it; you will need it.
+17Quantum Computing Essentials (CS236AT) Unit V
+6 The NISQ Era and Its Limitations
+Part B begins here. None of the three prescribed references covers this material; sources
+are listed in Section 14. Figures are current as of mid-2026 and should be checked before being
+quoted.
+6.1 The term and where it came from
+NISQ
+Noisy Intermediate-Scale Quantum. The term was coined by John Preskill in 2018.
+ Noisy — gates are imperfect and qubits decohere; there is no error correction, so errors
+accumulate.
+ Intermediate-Scale — roughly 50 to a few hundred qubits: too many to simulate
+classically by brute force, too few for error correction.
+Preskill’s assessment was deliberately measured: such devices would be useful for exploring
+many-body quantum physics and might have other applications, but a 100-qubit quantum
+computer would not change the world — it should be regarded as a step towards more powerful
+technology, not as the destination.
+6.2 Why noise limits circuit depth
+This is the central technical constraint, and it follows from one line of arithmetic.
+Worked Example 6.1 — the depth budget
+Suppose each two-qubit gate has error probability p, and a circuit applies d gates in sequence.
+Assuming errors are independent, the probability that no error occurs is
+P(success) ≈ (1 − p)
+d
+.
+For this to be usable we need pd ≪ 1, i.e. roughly
+d ≲ 1/p
+With gate error rates in the range 10−3
+to 10−2
+typical of NISQ hardware, this gives
+d ≲ 100 to 1000 gates deep.
+Compare with Part A. The modular exponentiation of Section 5, on n-bit numbers, needs
+on the order of n
+3 gates. For a cryptographically interesting n = 2048 that is around 1010
+gates — seven orders of magnitude beyond the NISQ depth budget.
+That gap is precisely why quantum error correction is not optional.
+The three limitations, stated together
+1. Shallow circuits only. Depth is capped at roughly 1/p gates.
+2. Decoherence. Qubits hold their state for microseconds to milliseconds; every operation
+must finish inside that window.
+18Quantum Computing Essentials (CS236AT) Unit V
+3. Limited connectivity. On most superconducting hardware, two-qubit gates act only
+on physically adjacent qubits. Operating on distant qubits requires inserting swap net￾works, which consume depth — and depth is the scarce resource. (Trapped-ion machines
+have all-to-all connectivity and so avoid this, at the cost of slower gates.)
+6.3 Error mitigation versus error correction
+Two different things
+Error mitigation accepts the noise and corrects for it statistically — running a circuit many
+times under varied conditions and extrapolating to the zero-noise limit. It needs no extra
+qubits, but the sampling cost grows rapidly with circuit size. It is a NISQ-era workaround.
+Error correction encodes one logical qubit across many physical qubits, detecting and cor￾recting errors as the computation proceeds. It needs many extra qubits, but it scales: with
+physical error rates below a threshold, logical error rates can be pushed arbitrarily low.
+The mechanism is from Unit III
+Error correction works by measuring parity relations among the physical qubits — exactly
+the bit-equality measurement of Unit III, Worked Example 3.3. Such a measurement reveals
+that an error occurred without revealing, and therefore without destroying, the encoded data.
+That is the whole reason multi-dimensional eigenspaces matter. Without them, any error￾detecting measurement would collapse the computation it was trying to protect.
+6.4 Where the field stands
+As of mid-2026, the field is widely described as transitioning out of the pure NISQ era into
+an early error-correction era. Reported milestones include:
+ Google’s Willow processor demonstrating surface-code scaling — logical error rates
+that decrease as the code grows, rather than increase. This is the below-threshold
+behaviour error correction requires, and it is the most significant result conceptually.
+ Microsoft and Quantinuum reporting 12 logical qubits with a logical error rate
+around 2 × 10−3
+, below the underlying physical error rate.
+ IonQ reporting 64 algorithmic qubits on trapped-ion hardware with all-to-all connec￾tivity.
+ Neutral-atom platforms (QuEra, Atom Computing) scaling rapidly, with roadmaps
+targeting around 100 logical qubits.
+ IBM pursuing LDPC codes, with a roadmap of error-correction-enabled modules
+through 2026–2028.
+Read these claims critically — this is an examinable skill
+“Logical qubit” is not a standardised term. Systems differ in:
+ encoding ratio — how many physical qubits per logical qubit;
+ code distance — how many simultaneous errors can be corrected;
+ whether the full gate set is available on the logical qubits, or only some gates;
+19Quantum Computing Essentials (CS236AT) Unit V
+ whether correction is real-time or applied in post-processing.
+Two vendors reporting “100 logical qubits” may not be reporting comparable things. When
+assessing a claim, ask for these four numbers. Assessing a platform means asking exactly
+these questions rather than repeating headline figures.
+20Quantum Computing Essentials (CS236AT) Unit V
+7 Quantum Simulators and Tools
+Nobody learns quantum computing on quantum hardware. Almost all development happens on
+classical simulators.
+7.1 Why simulation stops at about 30 qubits
+Worked Example 7.1 — the memory wall
+An n-qubit state is a vector of 2n
+complex amplitudes. At 16 bytes per double-precision
+complex number:
+Qubits Amplitudes Memory
+10 1,024 16 KB
+20 ≈ 106 16 MB
+30 ≈ 109 16 GB
+40 ≈ 1012 16 TB
+50 ≈ 1015 16 PB
+Every additional qubit doubles the memory. A well-equipped workstation stops around 30
+qubits; a large cluster reaches the low 40s; 50 is out of reach for full state-vector simulation.
+This is Unit II’s exponential state space, seen from the other side. The same 2n
+that makes quantum computing potentially powerful is what makes it hard to simulate —
+which is exactly Feynman’s original observation.
+Not all simulation is state-vector simulation
+Specialised methods go further on restricted circuit classes: tensor-network methods exploit
+limited entanglement, and stabiliser simulation handles Clifford circuits on thousands of qubits
+in polynomial time (the Gottesman–Knill theorem).
+So “n qubits simulated” is meaningless without saying what kind of circuit. A headline about
+simulating many qubits often refers to a restricted circuit class.
+21Quantum Computing Essentials (CS236AT) Unit V
+7.2 The main frameworks
+Framework From Character
+Qiskit IBM Python. Largest ecosystem and the usual teaching
+choice; targets IBM hardware, with error-mitigation
+tooling and pre-built application modules.
+Cirq Google Python. Research-oriented, close to the hardware; built
+around the surface-code stack and Google’s processors.
+Steeper learning curve.
+PennyLane Xanadu Python. Built for quantum machine learning — au￾tomatic differentiation of circuits, integration with Py￾Torch, TensorFlow and NumPy. Hardware-agnostic.
+Q# Microsoft A dedicated language rather than a library; oriented to￾wards resource estimation for large fault-tolerant algo￾rithms.
+Amazon
+Braket
+AWS A cloud service giving access to several vendors’ hard￾ware behind one interface.
+QuTiP open source Not a circuit framework: simulates open quantum sys￾tems, decoherence and master equations. The right tool
+for studying noise rather than algorithms.
+Practical advice
+Start with Qiskit. Everything in Units I–IV of this course can be written and run in it in a
+few lines, on a simulator, for free. Building the Bell state of Unit IV — H then Cnot on |00⟩
+— is a five-line program, and running it 1000 times to see the 50/50 correlation makes the
+content of Unit II concrete in a way no amount of algebra does.
+For the experiential-learning component of the CIE, a Qiskit implementation of a protocol
+from this course (BB84, dense coding, teleportation) is a natural and self-contained project.
+22Quantum Computing Essentials (CS236AT) Unit V
+8 Applications
+Three application areas are named in the syllabus. Each is treated below with what is established,
+what is plausible, and what is not yet demonstrated — because assessing an application requires
+separating these.
+8.1 Cryptography
+This is the best-understood area, because the mathematics is settled.
+The threat, precisely stated
+Shor’s algorithm factors integers and computes discrete logarithms in polynomial time.
+That breaks RSA, Diffie–Hellman and elliptic-curve cryptography — essentially all deployed
+public-key cryptography.
+Grover’s algorithm gives a quadratic speed-up for unstructured search, which halves the
+effective key length of symmetric ciphers. AES-256 retains roughly 128-bit security; AES-128
+does not. This is a manageable problem: double the key length.
+Both algorithms are covered in the fourth-semester course.
+Resource estimates. Breaking RSA-2048 is generally estimated to require on the order of
+4,000 logical qubits at surface-code distance around 31, running Shor’s algorithm end to
+end. Current systems report logical qubits in the tens. The gap is roughly two orders of
+magnitude in logical qubits, plus the requirement of running billion-gate circuits reliably.
+Estimates of when such a machine might exist vary widely. The Global Risk Institute’s expert
+survey, as of 2026, puts the probability of a cryptographically relevant quantum computer
+within ten years at roughly 17–22%.
+Why this matters now, despite the timeline
+Harvest now, decrypt later. An adversary can record encrypted traffic today and decrypt
+it whenever a suitable machine appears. Any data that must stay confidential for a decade
+or more is already at risk.
+This is why migration is under way in advance of the threat. NIST finalised post-quantum
+cryptography standards in 2024 (FIPS 203, 204 and 205), and US federal agencies are working
+to a 2030 migration target. Post-quantum cryptography runs on ordinary classical computers
+— it uses mathematical problems believed hard for quantum computers, and requires no
+quantum hardware.
+Note the contrast with QKD (Units I and II). Quantum key distribution solves key
+exchange using quantum physics and needs special hardware. Post-quantum cryptography
+solves the same problem using classical mathematics and needs none. In practice PQC is
+the mainstream response; QKD occupies niches where its physical guarantees justify the
+infrastructure.
+23Quantum Computing Essentials (CS236AT) Unit V
+8.2 Optimisation
+The main NISQ-era approaches
+QAOA (Quantum Approximate Optimisation Algorithm) — encodes a combinatorial prob￾lem as an energy function, prepares a parameterised state, measures it, and lets a classical
+optimiser adjust the parameters. Hybrid quantum–classical.
+VQE (Variational Quantum Eigensolver) — the same structure applied to finding ground￾state energies, principally in chemistry and materials.
+Quantum annealing — a different model entirely (not gate-based), used by D-Wave. It
+addresses optimisation directly but is not universal.
+An honest assessment
+Variational methods were the great hope of the NISQ era because their shallow circuits fit
+the depth budget. Enthusiasm has cooled. Two problems have proved serious:
+ Barren plateaus — for many ansatz choices, the optimisation landscape becomes
+exponentially flat as the system grows, so the classical optimiser has no gradient to
+follow.
+ Classical competition — classical heuristics and “quantum-inspired” methods have
+repeatedly matched or beaten reported quantum results on the same problems.
+As of 2026 there is no widely accepted demonstration of practical quantum ad￾vantage on a real-world optimisation problem. Saying so is not pessimism; it is the
+accurate state of the field, and being able to say it is part of assessing the field honestly.
+8.3 Chemistry and materials simulation
+The strongest case, and the original one
+Simulating quantum systems is what Feynman proposed quantum computers for in the first
+place, and it remains the most defensible application. The reasoning is structural rather
+than hopeful: molecules are quantum systems, so the exponential cost that defeats classical
+simulation is absent by construction.
+Target problems include catalyst design, nitrogen fixation, battery chemistry and drug bind￾ing — cases where classical methods are forced into approximations of unknown quality.
+Useful instances are generally thought to need error-corrected machines, but the argument
+for eventual advantage is far stronger here than for optimisation.
+8.4 Artificial intelligence
+The area requiring the most caution
+Quantum machine learning is real research with genuine results — quantum kernel methods,
+variational classifiers, quantum neural networks — but the case for practical advantage is the
+weakest of the four areas discussed.
+Two structural difficulties:
+ The input problem. Loading a large classical dataset into a quantum state can cost
+more than the classical computation being replaced. If the data is classical and large,
+getting it in is the bottleneck.
+ The output problem. Measurement yields at most n bits per run (Unit III). A model
+24Quantum Computing Essentials (CS236AT) Unit V
+producing large outputs must be run many times.
+Several early quantum-machine-learning speed-up claims were subsequently “dequantised” —
+classical algorithms were found achieving comparable performance. Treat QML claims with
+more scepticism than chemistry claims, and be able to say why.
+25Quantum Computing Essentials (CS236AT) Unit V
+9 Quantum Hardware: Goals and Challenges
+9.1 The DiVincenzo criteria
+Any candidate technology must satisfy five requirements, formulated by David DiVincenzo.
+The five criteria
+1. A scalable physical system with well-characterised qubits.
+2. The ability to initialise the state to a simple fiducial state such as |00 · · · 0⟩.
+3. Decoherence times much longer than gate operation times.
+4. A universal set of gates: a small set of simple gates from which every unitary trans￾formation can be built or approximated.
+5. The ability to measure specific qubits.
+Two further criteria apply to quantum communication: converting between stationary and
+flying qubits, and transmitting flying qubits reliably.
+Criterion 3 is the hard one
+Criteria 2, 4 and 5 have been demonstrated on several platforms. Criteria 1 and 3 — scala￾bility and coherence — are where every platform struggles, and they pull against each other:
+isolating qubits well enough to preserve coherence conflicts with coupling them well enough
+to run gates and to scale up.
+9.2 The main platforms
+Platform Strengths Difficulties
+Supercon￾ducting (IBM,
+Google)
+Fast gates (nanoseconds); fabricated
+with adapted semiconductor tech￾niques; the most mature.
+Millikelvin cryogenics; short co￾herence times; nearest-neighbour
+connectivity only.
+Trapped ion
+(IonQ, Quantin￾uum)
+Very long coherence; all-to-all con￾nectivity; identical qubits by nature.
+Gates thousands of times slower; scal￾ing a single trap is hard.
+Neutral atom
+(QuEra, Atom
+Computing)
+Large arrays assembled optically;
+reconfigurable connectivity; scaling
+quickly.
+Newer; gate fidelities still improving.
+Photonic
+(PsiQuantum,
+Xanadu)
+Room temperature operation; natu￾ral fit for networking.
+Photons interact weakly, making two￾qubit gates difficult; probabilistic op￾erations.
+Spin / topo￾logical
+Fabrication compatible with exist￾ing semiconductor industry; topolog￾ical qubits would be intrinsically pro￾tected.
+Least mature; topological qubits re￾main largely unrealised.
+26Quantum Computing Essentials (CS236AT) Unit V
+Common error 4 — assuming one platform has won
+No platform is ahead on every measure, and the leaders differ by metric: superconducting
+on physical qubit count and roadmap detail; trapped ion on gate fidelity and connectivity;
+neutral atom on scaling rate. A sensible assessment names the metric before naming a leader.
+9.3 The overhead problem
+Worked Example 9.1 — why error correction is expensive
+The surface code encodes one logical qubit in roughly 2d
+2 physical qubits, where d is the code
+distance and errors up to ⌊(d − 1)/2⌋ are correctable.
+For d = 31 — around the distance estimated for cryptographic applications:
+2 × 312 ≈ 1,900 physical qubits per logical qubit.
+For the roughly 4,000 logical qubits estimated for RSA-2048:
+4,000 × 1,900 ≈ 7.6 × 106 physical qubits,
+before counting the additional overhead of magic-state factories needed for non-Clifford gates.
+Current machines have physical qubits in the hundreds to low thousands. The gap is
+roughly four orders of magnitude. This single calculation explains why timelines are
+measured in decades rather than years, and why reducing the encoding ratio is a central
+research goal.
+9.4 Open challenges
+ Encoding overhead — reducing physical qubits per logical qubit. LDPC codes are
+one promising direction.
+ Real-time decoding — syndrome measurements must be interpreted faster than errors
+accumulate, requiring dedicated classical hardware operating on microsecond timescales.
+ Magic state distillation — error-corrected machines get Clifford gates cheaply but
+need expensive distillation for the non-Clifford gates that make computation universal.
+This often dominates the resource cost.
+ Control electronics — a million-qubit machine needs a million control channels, most
+of them crossing from room temperature into a cryostat. This is a serious engineering
+problem in its own right.
+ Benchmarking — there is no agreed metric. Qubit count, quantum volume, algorith￾mic qubits and logical qubit count all measure different things, and vendors naturally
+report the one that flatters them.
+A defensible summary position for an examination
+Quantum error correction has been demonstrated to work in principle, which is a genuine
+scientific milestone — the field has moved from asking whether it works to engineering how
+much it costs. But no quantum computer has yet solved a commercially valuable problem
+better than a classical computer, and the resource gap to cryptographically or chemically
+interesting problems remains several orders of magnitude.
+27Quantum Computing Essentials (CS236AT) Unit V
+Both halves of that statement matter. Reporting only the first is marketing; reporting only
+the second misses a real change in the field.
+28Quantum Computing Essentials (CS236AT) Unit V
+10 Solved Examination Questions
+Unit V is examined as a choice between two alternative questions, each with at most three sub￾divisions.
+Question 8 (Set A)
+(a) Explain why quantum computations must be reversible while classical computations gen￾erally are not. Describe the standard construction that converts any classical function f into
+a reversible one, and show that the resulting transformation is unitary. [Understanding]
+(b) Show that the Toffoli gate can implement not, and, xor and nand, and explain why a
+reversible and cannot be built with only two bits. [Applying]
+(c) Define the Fredkin gate and give one Boolean operation it implements. [Remembering]
+Solution
+(a) Why quantum computation is reversible. Any sequence of quantum gates effects a unitary U,
+and unitarity means U
+† = U
+−1
+. Since U
+†
+is itself a legal transformation, the input can always be
+recovered from the output — provided no measurement has been made. So quantum computation
+prior to measurement is reversible by construction.
+Why classical computation is not. not is reversible, but and, or and nand are not: from the
+output 0 of an and gate, the input could have been 00, 01 or 10. Information is destroyed.
+The construction. A classical computation with n input and m output bits is a function
+f : ZN → ZM. Extend it to n + m bits, partitioned into an input register and an output register:
+πf : (x, y) 7→ (x, y ⊕ f(x)),
+with corresponding transformation Uf : |x, y⟩ 7→ |x, y ⊕ f(x)⟩. Setting y = 0 gives |x, 0⟩ 7→
+|x, f(x)⟩, so f is computed while the input is retained.
+Unitarity. Applying Uf twice gives
+|x, y⟩ 7→ |x, y ⊕ f(x)⟩ 7→ |x, (y ⊕ f(x)) ⊕ f(x)⟩ = |x, y⟩,
+using a ⊕ a = 0. So Uf is its own inverse and is a bijection on the standard basis — a permutation
+of 2n+m basis vectors. A map that permutes an orthonormal basis takes orthonormal bases to
+orthonormal bases, and is therefore unitary.
+(b) Why two bits are insufficient. A reversible two-bit gate must be a permutation of the four
+bit strings, hence injective. But and maps 00, 01 and 10 all to output 0 — three inputs to one
+output. No injective two-bit gate can compute it, so a third bit is required.
+Toffoli implementations. The gate T = ∧ 2X negates the third bit exactly when the first two
+are both 1:
+T |1, 1, x⟩ = |1, 1, ¬x⟩ not
+T |x, y, 0⟩ = |x, y, x ∧ y⟩ and
+T |1, x, y⟩ = |1, x, x ⊕ y⟩ xor
+T |x, y, 1⟩ = |x, y, ¬(x ∧ y)⟩ nand
+Verification of the first line. With both controls set to 1, the conjunction is 1, so the target is
+flipped: x 7→ 1 ⊕ x = ¬x.
+Verification of the third line. With the first control set to 1, the conjunction equals x, so the
+target becomes y ⊕ x.
+29Quantum Computing Essentials (CS236AT) Unit V
+Consequence. Since {not,and} is a complete set of Boolean connectives and T implements
+both, any combinatorial circuit can be built from Toffoli gates alone.
+(c) The Fredkin gate F = ∧ 1S is a controlled swap: it exchanges the last two bits when the
+first is 1, where S : |xy⟩ 7→ |yx⟩.
+It is universal for Boolean logic. For example,
+F |x, 0, y⟩ = |x, y ∧ x, y ∧ ¬x⟩,
+which computes and. It also gives or via F |x, y, 1⟩ = |x, y ∨ x, y ∨ ¬x⟩, and fan-out with
+negation via F |x, 0, 1⟩ = |x, x, ¬x⟩.
+An additional property: F conserves the number of 1s in its input, which is useful for certain
+physical realisations.
+Question 9 (Set B)
+(a) Describe the naive reversible implementation of a classical circuit and explain its short￾comings. Define uncomputing and explain, with an example, how it addresses them. [Under￾standing / Analysing]
+(b) State the gate and space bounds achieved by the general construction for reversible cir￾cuits, and outline how the construction achieves them. [Understanding]
+(c) Explain why uncomputing is more essential for quantum circuits than for classical re￾versible circuits. [Analysing]
+Solution
+(a) The naive implementation. Model the machine as a register of bits with a processing unit
+applying Boolean operations. Irreversibility arises from reusing register bits, which overwrites
+information. The naive fix is never to reuse a bit: assign every operation’s result to a fresh bit,
+using a Toffoli gate to compute each conjunction into a bit initially 0. Since not is reversible and
+{not,and} is complete, this makes any Boolean computation reversible.
+Shortcomings. One extra bit is needed per and, so a t-step computation needs up to t extra
+bits. Worse, these bits end holding intermediate values rather than 0, so they cannot be reused —
+and they cannot be reset, because a reset destroys information and is therefore not reversible.
+Uncomputing. A bit set during a reversible computation can be returned to 0 by running in
+reverse the part of the computation that produced it. The pattern is: compute, copy the required
+result to an output register, then reverse every step of the computation. All temporaries return to
+0 and the inputs are recovered.
+Example — four-bit conjunction. Compute t1 = n3 ∧ n2, then t2 = t1 ∧ n1, then the output
+m0 = t2 ∧ n0. Now reverse steps two and one, resetting t2 and t1 to 0. The temporaries are
+reclaimed at the cost of roughly doubling the gate count — a time-for-space trade.
+(b) The bounds. Any classical circuit using t gates and s bits has a reversible counterpart using
+O(t
+1+ϵ
+) gates and O(s log t) bits, for any ϵ > 0.
+Compare the naive s + t bits: for t ≫ s this is a large space saving for a small time cost.
+Outline of the construction.
+1. Partition. Split the circuit in time into r = ⌈t/s⌉ subcircuits C1 · · · Cr of at most s gates
+each.
+30Quantum Computing Essentials (CS236AT) Unit V
+2. Make each block reversible. Each Ci becomes an Ri using at most s extra bits and 3s gates:
+compute the outputs reversibly, copy the needed values to an output register, then run the
+computation gates in reverse to reset temporaries and recover inputs.
+3. Compose recursively. Instead of running the blocks straight through, use
+B(R1, . . . , Rri+1 ) = B(R1, . . . , Rri
+) B(R1+ri
+, . . . , Rri+1 )
+
+B(R1, . . . , Rri
+)
+ −1
+,
+which computes the first half, uses it for the second, then uncomputes the first to reclaim its
+space.
+Counting. Space obeys S(i) ≤ s + S(i − 1) with S(1) ≤ 2s, giving S ≤ s(log2
+r + 1); gate count
+obeys T(i) = 3T(i − 1), giving r
+log2 3 blocks. Splitting into m parts instead of two replaces each
+block by 2m − 1 blocks, giving r
+1+1/ log2 m; choosing m large makes the exponent 1 + ϵ.
+(c) Classically, failing to uncompute merely wastes space: the leftover bits hold junk, but the
+answer in the output register is correct.
+Quantum mechanically the situation is worse, because temporary qubits are generally entan￾gled with the output qubits. Leaving them in place means the output is not in a definite state of
+its own — as Unit II established, for an entangled state it is not meaningful to speak of the state
+of a subsystem. Any subsequent operation on the output is then affected by the temporaries.
+One might propose measuring the temporaries and resetting them conditionally. This does not
+work: measuring a qubit entangled with the output collapses the joint state and thereby alters the
+output. The very entanglement that makes cleanup necessary makes measurement an unsafe way
+to do it.
+Uncomputing avoids both problems: running the computation in reverse disentangles the tem￾poraries from the rest of the system without disturbing the state of the rest. Classically uncom￾puting is an optimisation; quantum mechanically it is a correctness requirement.
+Question 8 (Set C)
+(a) Explain what is meant by the NISQ era. Derive the relationship between gate error
+rate and maximum usable circuit depth, and state the principal limitations of NISQ devices.
+[Understanding / Applying]
+(b) Distinguish between quantum error mitigation and quantum error correction. Explain
+how error correction detects errors without destroying the encoded data. [Analysing]
+(c) Explain why classical simulation of quantum circuits becomes infeasible beyond about 30
+qubits. [Applying]
+Solution
+(a) The term. NISQ — Noisy Intermediate-Scale Quantum — was introduced by Preskill in
+2018 to describe devices of roughly 50 to a few hundred qubits with imperfect gates and no error
+correction: too large to simulate classically by brute force, too small to support error correction.
+Depth derivation. Let each two-qubit gate fail with probability p, and let the circuit apply d
+gates in sequence. Assuming independent errors,
+P(success) ≈ (1 − p)
+d
+,
+which is useful only while pd ≪ 1, giving the depth budget
+d ≲ 1/p.
+31Quantum Computing Essentials (CS236AT) Unit V
+With NISQ gate error rates in the range 10−3
+to 10−2
+, usable depth is roughly 100 to 1000 gates.
+For comparison, modular exponentiation on 2048-bit numbers requires on the order of 1010 gates
+— about seven orders of magnitude beyond this budget.
+Principal limitations.
+1. Shallow circuits only, as derived above.
+2. Decoherence — qubits retain their state for microseconds to milliseconds, so the whole com￾putation must complete within that window.
+3. Limited connectivity — on most superconducting hardware, two-qubit gates act only between
+adjacent qubits, so operating on distant qubits requires swap networks that consume the
+scarce depth budget.
+(b) Error mitigation accepts the noise and compensates statistically — for instance by running
+a circuit under deliberately varied noise levels and extrapolating to the zero-noise limit. It requires
+no additional qubits, but the number of repetitions grows rapidly with circuit size, so it does not
+scale. It is a NISQ-era workaround.
+Error correction encodes one logical qubit across many physical qubits and actively detects and
+corrects errors during the computation. It requires large numbers of extra qubits, but it scales:
+provided physical error rates are below a threshold, logical error rates can be driven arbitrarily
+low by increasing the code distance.
+How errors are detected without destroying data. Error correction measures parity relations
+among the physical qubits rather than the qubits themselves — precisely the bit-equality mea￾surement of Unit III. The corresponding observable has multi-dimensional eigenspaces, so the
+measurement projects the state into a subspace rather than onto a single basis vector. The out￾come reveals whether an error occurred, and of what kind, while superposition within the subspace
+survives untouched.
+This is why the projector formalism matters. A measurement that read out the encoded data
+would destroy the computation it was protecting.
+(c) An n-qubit state requires 2n
+complex amplitudes. At 16 bytes per double-precision complex
+number the memory requirement is 16 × 2
+n bytes:
+Qubits Amplitudes Memory
+20 ≈ 106 16 MB
+30 ≈ 109 16 GB
+40 ≈ 1012 16 TB
+50 ≈ 1015 16 PB
+Each additional qubit doubles the requirement, so a workstation reaches about 30 qubits and a
+large cluster the low 40s.
+Note. This is the exponential state space of Unit II viewed from the other side — the same
+2
+n
+that makes quantum computing potentially powerful makes it hard to simulate, which was
+Feynman’s original argument for building quantum computers.
+Qualification. The bound applies to full state-vector simulation. Restricted circuit classes
+do better: tensor-network methods exploit limited entanglement, and by the Gottesman–Knill
+theorem Clifford circuits can be simulated on thousands of qubits in polynomial time. A claim to
+have simulated many qubits should always be checked for which circuit class is meant.
+32Quantum Computing Essentials (CS236AT) Unit V
+Question 9 (Set D)
+(a) State the DiVincenzo criteria and compare at least three quantum hardware platforms
+with respect to their strengths and difficulties. [Understanding / Evaluating]
+(b) Estimate the number of physical qubits required to break RSA-2048, stating your as￾sumptions, and comment on the implications. [Applying /
+Evaluating]
+(c) Assess the current state of quantum computing applications in optimisation and artificial
+intelligence. [Evaluating]
+Solution
+(a) The criteria. Any viable quantum computing technology must provide:
+1. a scalable physical system with well-characterised qubits;
+2. the ability to initialise the state to a fiducial state such as |00 · · · 0⟩;
+3. decoherence times much longer than gate operation times;
+4. a universal set of quantum gates;
+5. the ability to measure specific qubits.
+Two further criteria apply to quantum communication: interconverting stationary and flying
+qubits, and transmitting flying qubits faithfully.
+Criteria 2, 4 and 5 have been demonstrated on several platforms. The difficulty lies in 1 and 3,
+which pull against one another: isolating qubits well enough to preserve coherence conflicts with
+coupling them well enough to run gates and scale up.
+Platform comparison.
+Platform Strengths Difficulties
+Supercon￾ducting
+Nanosecond gates; fabrication
+adapted from semiconductors; most
+mature.
+Millikelvin cryogenics; short co￾herence; nearest-neighbour connect￾ivity only.
+Trapped ion Long coherence; all-to-all connectiv￾ity; naturally identical qubits.
+Gates orders of magnitude slower;
+scaling a single trap is hard.
+Neutral atom Large optically assembled arrays; re￾configurable connectivity; fast scal￾ing.
+Less mature; fidelities still improv￾ing.
+Photonic Room temperature; natural fit for
+networking.
+Weak photon–photon interaction
+makes two-qubit gates hard; prob￾abilistic operations.
+No platform leads on every measure, and any assessment should name the metric before naming
+a leader.
+(b) Assumptions.
+ Breaking RSA-2048 requires roughly 4,000 logical qubits running Shor’s algorithm end to
+end.
+ Surface-code encoding at distance d ≈ 31 is needed for adequate logical error rates.
+ The surface code uses approximately 2d
+2 physical qubits per logical qubit.
+33Quantum Computing Essentials (CS236AT) Unit V
+Calculation.
+2d
+2 = 2 × 312 = 1,922 ≈ 1,900 physical qubits per logical qubit,
+4,000 × 1,900 ≈ 7.6 × 106 physical qubits.
+This excludes the further overhead of magic-state factories required for non-Clifford gates, which
+in detailed estimates often dominates.
+Implications. Current devices have physical qubits in the hundreds to low thousands, so the
+gap is roughly four orders of magnitude. This is why credible timelines are stated in decades
+rather than years, and why reducing the encoding ratio — for example via LDPC codes — is a
+central research objective.
+However, the threat is not purely future. Under harvest now, decrypt later, an adversary
+may record encrypted traffic today and decrypt it once such a machine exists, so any data re￾quiring long-term confidentiality is already exposed. This motivates migration to post-quantum
+cryptography — classical algorithms based on problems believed hard for quantum computers —
+for which NIST finalised standards in 2024.
+(c) Optimisation. The main NISQ-era approaches are QAOA and VQE, both hybrid schemes
+in which a shallow parameterised quantum circuit is optimised by a classical routine. They were
+attractive because their shallow depth fits the NISQ budget. Two problems have limited progress:
+barren plateaus, where the optimisation landscape becomes exponentially flat as system size
+grows, leaving the classical optimiser without usable gradients; and classical competition, with
+classical and quantum-inspired heuristics repeatedly matching reported quantum results. As of
+2026 there is no widely accepted demonstration of practical quantum advantage on a real-world
+optimisation problem.
+Artificial intelligence. Quantum machine learning is active research, but the case for advantage
+is the weakest of the major application areas. Two structural obstacles stand out: the input
+problem, since loading a large classical dataset into a quantum state can cost more than the
+classical computation being replaced; and the output problem, since measurement yields at
+most n classical bits per run, so models with large outputs require many repetitions. Several
+early speed-up claims were subsequently “dequantised” by the discovery of comparable classical
+algorithms.
+Assessment. Both areas should be regarded as unproven. By contrast, quantum simulation
+of chemistry and materials has a structural argument in its favour — molecules are themselves
+quantum systems — and cryptography has a proven algorithm in Shor’s, with only the hardware
+outstanding.
+34Quantum Computing Essentials (CS236AT) Unit V
+11 Objective Questions (Part A Practice)
+O1. Why must every quantum gate be reversible?
+O2. Name two classical logic gates that are not reversible.
+O3. Write the standard reversible extension of a function f.
+O4. Show that Uf applied twice gives the identity.
+O5. How many bits does a reversible and require, and why not two?
+O6. Name the three-bit gate that is universal for classical Boolean logic.
+O7. T |x, y, 1⟩ = .
+O8. The Fredkin gate is a controlled .
+O9. Define uncomputing.
+O10. Why can a reversible computation not simply reset a bit to 0?
+O11. State the gate and space bounds of the general reversible construction.
+O12. Why is uncomputing essential rather than merely economical for qubits?
+O13. Why can modular multiplication not be performed in place?
+O14. What does NISQ stand for, and who coined it?
+O15. If the gate error rate is p, the maximum usable circuit depth is roughly .
+O16. Distinguish error mitigation from error correction in one sentence each.
+O17. How much memory does a 30-qubit state vector require, approximately?
+O18. Name three quantum programming frameworks and their originating organisations.
+O19. Approximately how many physical qubits per logical qubit does a distance-31 surface code
+need?
+O20. Name the five DiVincenzo criteria.
+Answers. O1. Because every quantum transformation is unitary, and U
+† = U
+−1
+is itself a
+legal transformation. O2. and and or (also nand). O3. πf : (x, y) 7→ (x, y ⊕ f(x)),
+giving Uf : |x, y⟩ 7→ |x, y ⊕ f(x)⟩. O4. |x,(y ⊕ f(x)) ⊕ f(x)⟩ = |x, y⟩ since a⊕a = 0. O5.
+Three. With two bits the gate must be a permutation of four strings, but and sends three
+inputs to output 0. O6. The Toffoli gate T = ∧ 2X. O7. |x, y, ¬(x ∧ y)⟩ — nand. O8.
+Swap. O9. Returning a temporary bit to 0 by running in reverse the computation that set it.
+O10. A reset destroys information and is therefore not reversible. O11. O(t
+1+ϵ
+) gates and
+O(s log t) bits. O12. Temporaries are entangled with the outputs, so leaving them corrupts
+the result, and measuring them collapses it. O13. The map |a, b, M⟩ 7→ |a, ab mod M, M⟩
+is not injective — e.g. |2, 1, 4⟩ and |2, 3, 4⟩ both give |2, 2, 4⟩ — so it is not unitary. O14.
+Noisy Intermediate-Scale Quantum; John Preskill, 2018. O15. 1/p. O16. Mitigation
+compensates statistically for noise without extra qubits and does not scale; correction encodes
+logical qubits in many physical ones and does scale. O17. About 16 GB (16 × 2
+30 bytes).
+O18. Qiskit (IBM), Cirq (Google), PennyLane (Xanadu); also Q# (Microsoft). O19.
+About 2d
+2 = 2 × 312 ≈ 1,900. O20. Scalable well-characterised qubits; initialisation to a
+fiducial state; long decoherence times relative to gate times; a universal gate set; qubit-specific
+measurement.
+35Quantum Computing Essentials (CS236AT) Unit V
+12 Exercises
+12.1 Level 1 — Reversible gates
+E1. Write out the full truth table of the Toffoli gate and verify it is a permutation of the eight
+bit strings.
+E2. Show that Cnot computes xor and that applying it twice gives the identity.
+E3. Show that the Fredkin gate conserves the number of 1s in its input.
+E4. Using Uf with f(x) = x ∧ 1, state what Uf |x, 0⟩ gives.
+E5. Explain why the fanout operation x 7→ (x, x) is reversible on inputs of the form (x, 0) but
+not in general.
+12.2 Level 2 — Uncomputing and circuits
+E6. Draw a reversible circuit computing n3 ∧ n2 ∧ n1 ∧ n0 that leaves both temporary bits at 0,
+and count the Toffoli gates used.
+E7. Using the eight-bit strategy of Worked Example 3.2, state how many temporary bits and
+roughly how many gates an eight-way conjunction requires, and compare with the naive
+approach.
+E8. In AddMod, explain the purpose of each of steps (7), (8) and (9), and state what would go
+wrong if they were omitted.
+E9. Verify that the And construction of Section 5.1 leaves the temporary qubit t in state |0⟩ at
+the end.
+E10. Suppose a classical circuit uses t = 106 gates and s = 100 bits. Compare the space required
+by the naive reversible construction with that of the general construction.
+12.3 Level 3 — Assessment and analysis
+E11. A device has a two-qubit gate error rate of 5×10−3
+. Estimate the maximum circuit depth at
+which the success probability exceeds 1/2, and compare with the depth needed for a 100-gate
+algorithm run on 50 qubits.
+E12. A vendor announces “50 logical qubits.” List four questions you would ask before assessing
+the claim, and explain why each matters.
+E13. Estimate the memory needed to simulate 45 qubits by state-vector simulation. Comment on
+whether a large computing cluster could do this.
+E14. Explain why post-quantum cryptography, rather than quantum key distribution, is the main￾stream response to the quantum threat to public-key cryptography.
+E15. A student proposes a project applying QAOA to a scheduling problem, claiming it will beat
+classical solvers. Give a balanced assessment of this proposal.
+E16. Explain why quantum simulation of chemistry has a stronger claim to eventual quantum
+advantage than quantum machine learning does.
+36Quantum Computing Essentials (CS236AT) Unit V
+13 Solutions to Exercises
+E1. The Toffoli gate flips the third bit exactly when the first two are 1:
+In Out In Out
+000 000 100 100
+001 001 101 101
+010 010 110 111
+011 011 111 110
+Only 110 and 111 are exchanged; the other six strings are fixed. Every output appears exactly
+once, so the map is a bijection on the eight strings — a permutation, and therefore reversible.
+E2. Cnot |b1, b0⟩ = |b1, b1 ⊕ b0⟩: the first bit is retained and the second becomes the xor.
+Applying it again gives
+|b1, b1 ⊕ (b1 ⊕ b0)⟩ = |b1, (b1 ⊕ b1) ⊕ b0⟩ = |b1, b0⟩,
+using associativity of ⊕ and b1 ⊕ b1 = 0.
+E3. F either leaves the last two bits alone (control 0) or swaps them (control 1). Swapping
+does not change how many 1s are present, and the control bit is never altered. So the total count
+of 1s in the three-bit output equals that in the input, in both cases.
+Why this matters: in a physical realisation where 1s correspond to conserved quantities such
+as particles or energy quanta, a conserving gate can be implemented without a source or sink.
+E4. f(x) = x ∧ 1 = x, so f is the identity function. Then
+Uf |x, 0⟩ = |x, 0 ⊕ x⟩ = |x, x⟩.
+This is fan-out — copying a classical bit into a blank register. It does not contradict no-cloning,
+which concerns unknown quantum states: applied to a superposition, this same gate gives a |00⟩ +
+b |11⟩, an entangled state, not a copy (compare Unit IV, E10).
+E5. On inputs of the form (x, 0) the map (x, 0) 7→ (x, x) is injective: distinct x give distinct
+outputs, and the input is recoverable from either output coordinate.
+On general inputs (x, y) 7→ (x, x) it is not: (0, 0) and (0, 1) both map to (0, 0), so y is destroyed.
+This is why the reversible construction insists on the output register being initialised to 0 — and
+why the correct reversible form is (x, y) 7→ (x, y ⊕ x), which is injective for all y.
+E6. Five Toffoli gates:
+1. t1 ← n3 ∧ n2
+2. t2 ← t1 ∧ n1
+3. m0 ← t2 ∧ n0 (output)
+4. undo (2), resetting t2 ← 0
+5. undo (1), resetting t1 ← 0
+Three gates would suffice if the temporaries could be left dirty; the extra two are the price of
+reclaiming them. The gate count roughly doubles, minus the output step which is never undone.
+E7. Naive. Seven conjunctions in a chain need six temporaries plus one output bit: 7 extra
+bits, about 7 gates.
+Clever. Use the four-bit circuit of E6 four times, then combine. Each four-bit block returns
+its two temporaries to 0, so the same two bits serve all four blocks. Adding two bits to hold the
+37Quantum Computing Essentials (CS236AT) Unit V
+intermediate results gives 4 extra bits in total, at roughly 4 × 5+ combining gates, so on the
+order of 25–30 gates.
+Trade. Roughly half the space for roughly four times the gates. Which is preferable depends
+on which resource is scarcer — and on current hardware, qubits are far scarcer than gates, so the
+clever version wins.
+E8. Steps (3)–(6) alone compute (b+a) mod M correctly: add a, subtract M, detect underflow
+in the high bit bn and record it in t, add M back if underflow occurred.
+The difficulty is that t now holds a value that depends on the data, and t is entangled with the
+result register. Steps (7)–(9) exist to clear it:
+ (7) subtracts a again, returning b to a value from which the underflow condition can be
+recomputed;
+ (8) toggles t conditionally on ¬bn, which resets t to 0;
+ (9) adds a back to restore the intended result.
+If omitted: t would remain entangled with the output. Any subsequent use of the result
+— for instance inside TimesMod, which calls AddMod repeatedly — would be corrupted, and the
+accumulated garbage qubits would eventually destroy interference effects in whatever algorithm
+the routine serves.
+E9. The construction is
+(1) AndTemp |am−1 · · · ak⟩ |t⟩ |am−k−3 · · · a0⟩
+(2) AndTemp (|t⟩ |ak−1 · · · a0⟩)|b⟩ |a2k−2 · · · ak⟩
+(3) AndTemp |am−1 · · · ak⟩ |t⟩ |am−k−3 · · · a0⟩
+Steps (1) and (3) are identical. AndTemp writes its result into the target by a sequence of Toffoli
+gates, each of which is its own inverse, and it restores its scratch register. Applying the same
+operation twice therefore flips t twice, returning it to its initial value |0⟩.
+Step (2) has already used t to compute the full conjunction into b, so the information is safely
+stored before t is cleared. This is the compute–use–uncompute pattern in its purest form.
+E10. Naive: s + t = 100 + 106 ≈ 106 bits.
+General construction: O(s log2
+t) = 100 × log2
+(106
+) ≈ 100 × 20 = 2,000 bits.
+A factor of roughly 500 in space, at the cost of raising the gate count from 106
+to O((106
+)
+1+ϵ
+)
+— for small ϵ, a modest multiple. Given that qubits are the scarce resource on real hardware, this
+is an excellent trade.
+E11. Success probability (1 − p)
+d > 1/2 requires approximately pd < ln 2 ≈ 0.69, so
+d < 0.69
+5 × 10−3
+≈ 138 gates.
+A 100-gate algorithm on 50 qubits sounds comfortably inside this — but “100 gates” usually
+means 100 gates per qubit or 100 layers of depth. If each of 50 qubits participates in around 100
+two-qubit gates, the total gate count is a few thousand, and pd ≈ 5 × 10−3 × 2500 ≈ 12, giving a
+success probability around e
+−12 ≈ 10−5
+.
+Moral: what matters is the total number of noisy operations, not the nominal “depth” quoted
+for an algorithm. Always check which quantity is being reported.
+E12. Four questions:
+1. What is the encoding ratio? How many physical qubits per logical qubit? Fifty logical
+qubits at 20:1 is a very different machine from fifty at 1000:1, and low ratios often indicate
+weaker codes.
+38Quantum Computing Essentials (CS236AT) Unit V
+2. What is the code distance? How many simultaneous errors can be corrected? Distance
+3 corrects one error; cryptographic applications need distance around 31.
+3. Is the full gate set available on logical qubits? Clifford gates are comparatively cheap
+under error correction; non-Clifford gates require magic-state distillation and often dominate
+the cost. A system offering only Clifford operations is not universal.
+4. Is correction real-time? Syndromes must be decoded faster than errors accumulate. Post￾processed correction demonstrates the principle but cannot support a long computation.
+A fifth worth adding: is the logical error rate actually below the physical error rate? If
+not, the encoding is costing more than it delivers.
+E13. 16 × 2
+45 bytes = 16 × 3.52 × 1013 ≈ 5.6 × 1014 bytes ≈ 563 TB.
+This exceeds the memory of essentially any single machine, but is within reach of a large dis￾tributed cluster — and simulations at this scale have been performed. However, the communication
+cost between nodes becomes the dominant expense, since gates on high-order qubits require data
+exchange across the whole distributed state vector.
+Each additional qubit doubles both the memory and the communication burden, so 50 qubits
+(≈ 18 PB) is beyond current full state-vector simulation. This is why 50 qubits was Preskill’s
+rough boundary for the intermediate-scale regime.
+E14. Three reasons.
+Scope. PQC replaces the vulnerable public-key algorithms directly, including digital signatures.
+QKD addresses only key exchange and provides no signature mechanism, so it cannot replace the
+full public-key infrastructure.
+Infrastructure. PQC runs as software on existing classical hardware and can be deployed by
+updating libraries. QKD requires dedicated optical links, is distance-limited without trusted relays,
+and cannot traverse the existing internet.
+Authentication. As Unit I established, QKD is vulnerable to a man-in-the-middle attack and
+must be combined with an authentication mechanism — which is itself typically a classical public￾key scheme. So QKD does not eliminate the dependence on classical cryptography.
+NIST accordingly standardised PQC algorithms in 2024, and migration is proceeding on that
+basis. QKD retains value in specific settings — short high-security links where the physical guar￾antee justifies the infrastructure — but it is a complement, not a replacement.
+E15. What is reasonable about the proposal. QAOA is a legitimate algorithm, well suited to
+NISQ hardware because its shallow circuits fit the depth budget, and scheduling problems map
+naturally onto the required cost-function form. As a learning exercise — formulating the problem,
+building the circuit, running the hybrid loop — it is entirely sound.
+What is not defensible. The claim that it will beat classical solvers is very unlikely to survive
+contact with evidence. Classical scheduling solvers are mature and highly optimised. QAOA at
+accessible problem sizes runs on instances a classical solver handles instantly, and barren plateaus
+impede scaling to instances where classical methods struggle. No accepted demonstration of prac￾tical quantum advantage on a real optimisation problem exists as of 2026.
+Constructive redirection. Reframe the objective: implement QAOA, benchmark it honestly
+against a classical baseline on the same instances, and report where and why it falls short. That
+is a stronger project than an unsupported advantage claim, and it demonstrates exactly the kind
+of assessment this unit is about.
+E16. Chemistry. The argument is structural. Molecules are quantum systems, so their
+state spaces grow exponentially with the number of particles — the same 2n
+that limits classical
+simulation to about 30 qubits (E13). A quantum computer represents such a state natively, with
+no exponential overhead. This was Feynman’s original argument, and it does not depend on any
+algorithmic cleverness: the mismatch between classical resources and quantum systems is the point.
+39Quantum Computing Essentials (CS236AT) Unit V
+Machine learning. The argument is not structural but hopeful, and two bottlenecks work
+against it. The input problem: classical data must be loaded into quantum states, and for large
+datasets this can cost more than the classical computation being replaced. The output problem:
+measurement returns at most n classical bits per run (Unit III), so a model with substantial output
+requires many repetitions. Neither difficulty arises in chemistry, where the input is a compact
+molecular description and the output is typically a single number such as a ground-state energy.
+Evidence. Several quantum machine learning speed-ups have been “dequantised” — classical
+algorithms found matching them. No comparable dequantisation exists for the quantum simulation
+of quantum systems, and there are complexity-theoretic reasons to expect none.
+40Quantum Computing Essentials (CS236AT) Unit V
+14 Sources for Part B
+Part A follows Rieffel & Polak, Chapter 6. Part B is not covered by any of the three prescribed
+references, all of which predate the material. The following were used.
+Primary
+ J. Preskill, “Quantum Computing in the NISQ era and beyond,” Quantum 2, 79 (2018).
+arXiv:1801.00862. The source of the term NISQ and still the best short statement of
+what these devices can and cannot do.
+ NIST post-quantum cryptography standards FIPS 203, 204 and 205, finalised 2024.
+Current status (accessed mid-2026)
+Figures on logical qubit counts, error rates and hardware roadmaps were drawn from vendor
+announcements and industry surveys published between January and July 2026, including
+reporting on Google’s Willow surface-code results, the Microsoft–Quantinuum logical qubit
+demonstration, IonQ’s algorithmic qubit figures, and the IBM and QuEra hardware roadmaps.
+Resource estimates for RSA-2048 and the Global Risk Institute’s expert-survey probabilities
+are as reported in mid-2026 surveys of the fault-tolerance roadmap.
+Tools
+Framework descriptions reflect the state of Qiskit, Cirq, PennyLane, Q#, Amazon Braket and
+QuTiP as of 2026.
+For students
+Any figure in Part B should be re-checked before being quoted in an assignment, a seminar
+or an interview. The concepts are stable; the numbers move every few months, and some of
+the sources are vendor communications with an interest in favourable presentation.
+Being able to say where a number came from, and how confident it is, is part of
+assessing this field properly.
+41Quantum Computing Essentials (CS236AT) Unit V
+15 Summary of Unit V
+Part A — reversible and quantum computation
+ Quantum computation is reversible before measurement; classical computation generally
+is not.
+ A reversible computation is a permutation of bit strings, and any permutation gives a
+unitary Uπ.
+ Standard embedding: Uf : |x, y⟩ 7→ |x, y ⊕ f(x)⟩, its own inverse.
+ not = X; xor = Cnot; and needs three bits — the Toffoli gate T = ∧ 2X.
+ T alone implements not, and, xor and nand, hence any Boolean circuit. The Fredkin
+gate is likewise universal and conserves the number of 1s.
+ Naive reversibility costs t extra bits, left dirty; resetting is not reversible.
+ Uncomputing — run the computation backwards — reclaims temporaries at roughly
+double the gates.
+ General construction: O(t
+1+ϵ
+) gates, O(s log t) bits. Quantum computation is at least
+as powerful as classical.
+ For qubits, uncomputing is a correctness requirement, not an optimisation: temporaries
+are entangled with outputs, and measuring them corrupts the result.
+ Arithmetic circuits: linear and with one temporary qubit; O(m) multiply-controlled
+gates; Add, AddMod, TimesMod, ExpMod. Multiplication cannot be in place.
+Part B — platforms and applications
+ NISQ: roughly 50–few hundred qubits, no error correction. Coined by Preskill, 2018.
+ Depth budget d ≲ 1/p; with p ∼ 10−3
+to 10−2
+, roughly 100–1000 gates.
+ Error mitigation is statistical and does not scale; error correction encodes logical qubits
+and does.
+ Error correction detects faults by measuring parity relations — multi-dimensional
+eigenspaces from Unit III — so data survives the measurement.
+ State-vector simulation needs 16 × 2
+n bytes: about 16 GB at 30 qubits, 16 PB at 50.
+ Tools: Qiskit (IBM), Cirq (Google), PennyLane (Xanadu), Q# (Microsoft), Braket
+(AWS), QuTiP.
+ Cryptography: Shor breaks RSA and ECC; Grover halves symmetric key strength. RSA￾2048 needs roughly 4,000 logical qubits, around 7.6 × 106 physical — four orders of
+magnitude away. Post-quantum cryptography, standardised 2024, is the mainstream
+response.
+ Optimisation and AI: no accepted demonstration of practical advantage. Chemistry has
+the strongest structural case.
+ DiVincenzo criteria; superconducting, trapped ion, neutral atom, photonic platforms
+each lead on different metrics.
+ Open challenges: encoding overhead, real-time decoding, magic state distillation, control
+electronics, benchmarking.
+42Quantum Computing Essentials (CS236AT) Unit V
+Looking back, and forward
+This completes the course. You began with a single qubit and a laser pointer, and you end able
+to state precisely what a quantum computer is, what it can do that a classical computer cannot,
+and how far the engineering has to go.
+What the fourth-semester course does with all this
+Everything built here is machinery. The algorithms course uses it:
+ Quantum circuits (Unit IV) are the language every algorithm is written in.
+ Uf (this unit) is how a classical function gets evaluated on a superposition of all inputs
+at once.
+ Interference, controlled by relative phase (Units I and II), is how the wrong answers
+are made to cancel — because as Unit III established, a superposition of all answers is
+useless if measuring it returns a random one.
+ Modular exponentiation (Section 5) is the workhorse inside Shor’s algorithm.
+The characteristic move of a quantum algorithm is: put the input register into superposition
+with Hadamards, evaluate Uf once, then use interference to concentrate amplitude on the
+answer you want before measuring. Every algorithm you meet next semester is a variation on
+that theme.
+Reference. Part A follows E. Rieffel and W. Polak, Quantum Computing: A Gentle Introduction,
+MIT Press, 2011, Chapter 6. Part B is compiled from the sources listed in Section 14.
+43

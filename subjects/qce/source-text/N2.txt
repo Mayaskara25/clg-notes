@@ -1,0 +1,2765 @@
+Quantum Computing Essentials
+Unit II – Multiple-Qubit Systems
+Chapter 3
+Multiple-Qubit Systems
+Prof. Rushikesh Padaki
+Assistant Professor
+Department of AI & ML
+RV College of EngineeringContents
+Chapter 3 – Multiple-Qubit Systems
+3.1 Quantum State Spaces . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 1
+3.1.1 Introduction . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 1
+3.1.2 Direct Sums of Vector Spaces . . . . . . . . . . . . . . . . . . . . . . . . . . . 1
+3.1.3 Tensor Products of Vector Spaces . . . . . . . . . . . . . . . . . . . . . . . . . 2
+3.1.4 Direct Sum versus Tensor Product . . . . . . . . . . . . . . . . . . . . . . . . . 4
+3.1.5 The State Space of an 𝑛-Qubit System . . . . . . . . . . . . . . . . . . . . . . . 4
+3.1.6 Binary and Decimal Notation . . . . . . . . . . . . . . . . . . . . . . . . . . . 5
+3.1.7 General State of an 𝑛-Qubit System . . . . . . . . . . . . . . . . . . . . . . . . 5
+3.1.8 Bell Basis . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+3.1.9 Global Phase in Multi-Qubit States . . . . . . . . . . . . . . . . . . . . . . . . 7
+3.1.10 Global Phase in Tensor Products . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+3.1.11 Projective State Space . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+3.2 Entangled States . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9
+3.2.1 Introduction . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9
+3.2.2 Product States and Entangled States . . . . . . . . . . . . . . . . . . . . . . . . 9
+3.2.3 Examples of Two-Qubit Entangled States . . . . . . . . . . . . . . . . . . . . . 10
+3.2.4 Bell States . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 11
+3.2.5 Formal Definition of Entanglement . . . . . . . . . . . . . . . . . . . . . . . . 11
+3.2.6 Multiple Meanings of Entanglement . . . . . . . . . . . . . . . . . . . . . . . . 12
+3.2.7 Entanglement and Basis Independence . . . . . . . . . . . . . . . . . . . . . . 13
+3.2.8 Superposition in Multi-Qubit Systems . . . . . . . . . . . . . . . . . . . . . . . 13
+3.2.9 Significance of Entanglement in Quantum Computing . . . . . . . . . . . . . . 14
+3.3 Basics of Multi-Qubit Measurement . . . . . . . . . . . . . . . . . . . . . . . . . . 15
+3.3.1 Introduction . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 15
+3.3.2 Measurement and Direct Sum Decomposition . . . . . . . . . . . . . . . . . . 15
+3.3.3 General Measurement Rule . . . . . . . . . . . . . . . . . . . . . . . . . . . . 16
+3.3.4 Measurement in the Standard Basis . . . . . . . . . . . . . . . . . . . . . . . . 16
+3.3.5 Measurement in the Hadamard Basis . . . . . . . . . . . . . . . . . . . . . . . 17
+3.3.6 Measurement of the First Qubit of a Two-Qubit System . . . . . . . . . . . . . . 18
+3.3.7 Measurement of the First Qubit in the Hadamard Basis . . . . . . . . . . . . . . 19
+3.3.8 Important Observations About Multi-Qubit Measurement . . . . . . . . . . . . 21
+3.4 Quantum Key Distribution Using Entangled States . . . . . . . . . . . . . . . . . 23
+3.4.1 Introduction . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 23
+3.4.2 Entangled Pairs Used in the E91 Protocol . . . . . . . . . . . . . . . . . . . . . 23
+3.4.3 Measurement Bases . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 23
+iQuantum Computing Essentials Chapter 3 – Multiple-Qubit Systems
+3.4.4 Measurement Correlations of the Bell State . . . . . . . . . . . . . . . . . . . . 24
+3.4.5 Steps of the Ekert 91 Protocol . . . . . . . . . . . . . . . . . . . . . . . . . . . 25
+3.4.6 Why the Protocol Provides Security . . . . . . . . . . . . . . . . . . . . . . . . 26
+3.4.7 Testing the Security Using Bell Inequalities . . . . . . . . . . . . . . . . . . . . 26
+3.4.8 Advantages and Practical Limitation . . . . . . . . . . . . . . . . . . . . . . . . 26
+3.6 Exercises . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 28
+iiQuantum Computing Essentials Chapter 3 – Multiple-Qubit Systems
+3.1 Quantum State Spaces
+3.1.1 Introduction
+A quantum system may consist of one or more particles, such as electrons, photons or atoms. Each
+particle can exist in different quantum states. When multiple systems are combined, their joint state
+space is constructed mathematically.
+In classical physics, the state of a collection of objects can often be described by specifying the
+state of each object separately. Quantum systems are different because their combined states can
+exhibit superposition and entanglement.
+Two important operations for combining vector spaces are:
+1. Direct sum: combines vector spaces by adding their dimensions.
+2. Tensor product: combines the state spaces of quantum systems by multiplying their dimensions.
+3.1.2 Direct Sums of Vector Spaces
+The direct sum of two vector spaces 𝑉 and 𝑊 is represented by 𝑉 ⊕ 𝑊. If 𝑉 and 𝑊 have bases
+𝐴 = {|𝛼1⟩, . . . , |𝛼𝑛⟩}, 𝐵 = {|𝛽1⟩, . . . , |𝛽𝑚⟩},
+then a basis for the direct sum is obtained by combining the two basis sets. Hence,
+dim(𝑉 ⊕ 𝑊) = 𝑛 + 𝑚.
+An element of the direct sum has the form
+|𝑥⟩ = |𝑣⟩ ⊕ |𝑤⟩,
+where |𝑣⟩ ∈ 𝑉 and |𝑤⟩ ∈ 𝑊.
+3.1.2.1 Operations in a Direct Sum
+Addition and scalar multiplication are performed separately in the two component spaces:
+(|𝑣1⟩ ⊕ |𝑤1⟩) + (|𝑣2⟩ ⊕ |𝑤2⟩)
+= (|𝑣1⟩ + |𝑣2⟩) ⊕ (|𝑤1⟩ + |𝑤2⟩),
+and
+𝑎(|𝑣⟩ ⊕ |𝑤⟩) = 𝑎|𝑣⟩ ⊕ 𝑎|𝑤⟩.
+For inner-product spaces,
+⟨𝑣2 ⊕ 𝑤2|𝑣1 ⊕ 𝑤1⟩ = ⟨𝑣2|𝑣1⟩ + ⟨𝑤2|𝑤1⟩.
+3.1.2.2 Example: Direct Sum of Classical Systems
+Suppose each of three classical objects 𝑂1, 𝑂2, 𝑂3 is described by position 𝑥𝑖 and momentum 𝑝𝑖
+. The
+state of each object is
+(︃
+𝑥𝑖
+𝑝𝑖
+)︃
+.
+1Quantum Computing Essentials Chapter 3 – Multiple-Qubit Systems
+The combined state is
+(︃
+𝑥1
+𝑝1
+)︃
+⊕
+(︃
+𝑥2
+𝑝2
+)︃
+⊕
+(︃
+𝑥3
+𝑝3
+)︃
+=
+©
+­
+­
+­
+­
+­
+­
+­
+­
+«
+𝑥1
+𝑝1
+𝑥2
+𝑝2
+𝑥3
+𝑝3
+ª
+®
+®
+®
+®
+®
+®
+®
+®
+¬
+.
+Each object contributes two parameters, so the total dimension is 2 + 2 + 2 = 6. In general, for 𝑛 such
+objects,
+dim(𝑉1 ⊕ · · · ⊕ 𝑉𝑛) = 2𝑛.
+Thus, the dimension grows linearly with the number of objects.
+3.1.3 Tensor Products of Vector Spaces
+The tensor product combines the state spaces of quantum systems and is represented by 𝑉 ⊗ 𝑊.
+If 𝑉 and 𝑊 have dimensions 𝑛 and 𝑚, with bases
+𝐴 = {|𝛼1⟩, . . . , |𝛼𝑛⟩}, 𝐵 = {|𝛽1⟩, . . . , |𝛽𝑚⟩},
+then the tensor-product basis contains every pairwise combination:
+{|𝛼𝑖⟩ ⊗ |𝛽𝑗⟩ : 1 ≤ 𝑖 ≤ 𝑛, 1 ≤ 𝑗 ≤ 𝑚}.
+Therefore,
+dim(𝑉 ⊗ 𝑊) = 𝑛𝑚.
+3.1.3.1 Tensor Product of Two Qubits
+The computational basis of one qubit is {|0⟩, |1⟩}. For two qubits,
+|0⟩ ⊗ |0⟩ = |00⟩,
+|0⟩ ⊗ |1⟩ = |01⟩,
+|1⟩ ⊗ |0⟩ = |10⟩,
+|1⟩ ⊗ |1⟩ = |11⟩.
+Thus, the two-qubit computational basis is
+{|00⟩, |01⟩, |10⟩, |11⟩}.
+Its dimension is 2 × 2 = 4.
+3.1.3.2 Properties of Tensor Products
+1. Distributive property
+(|𝑣1⟩ + |𝑣2⟩) ⊗ |𝑤⟩ = |𝑣1⟩ ⊗ |𝑤⟩ + |𝑣2⟩ ⊗ |𝑤⟩,
+|𝑣⟩ ⊗ (|𝑤1⟩ + |𝑤2⟩) = |𝑣⟩ ⊗ |𝑤1⟩ + |𝑣⟩ ⊗ |𝑤2⟩.
+2Quantum Computing Essentials Chapter 3 – Multiple-Qubit Systems
+2. Scalar multiplication
+(𝑎|𝑣⟩) ⊗ |𝑤⟩ = |𝑣⟩ ⊗ (𝑎|𝑤⟩) = 𝑎(|𝑣⟩ ⊗ |𝑤⟩).
+3. Inner product
+(⟨𝑣2| ⊗ ⟨𝑤2|) (|𝑣1⟩ ⊗ |𝑤1⟩)
+= ⟨𝑣2|𝑣1⟩⟨𝑤2|𝑤1⟩.
+4. Orthonormality and normalization
+If the individual bases are orthonormal, their tensor-product basis is also orthonormal. The tensor
+product of two normalized states is normalized because
+⟨𝑣 ⊗ 𝑤|𝑣 ⊗ 𝑤⟩ = ⟨𝑣|𝑣⟩⟨𝑤|𝑤⟩
+= 1 × 1 = 1.
+3.1.3.3 Tensor Product of General Qubit States
+Let
+|𝑞1⟩ = 𝑎1|0⟩ + 𝑏1|1⟩, |𝑞2⟩ = 𝑎2|0⟩ + 𝑏2|1⟩.
+Their combined state is
+|𝑞1⟩ ⊗ |𝑞2⟩ = 𝑎1𝑎2|00⟩ + 𝑎1𝑏2|01⟩
++ 𝑏1𝑎2|10⟩ + 𝑏1𝑏2|11⟩.
+Thus, two qubits can form a superposition of four computational basis states.
+3.1.3.4 Tensor Product of Two Superposition States
+For
+|+⟩ =
+1
+√
+2
+(|0⟩ + |1⟩),
+the combined state of two such qubits is
+|+⟩ ⊗ |+⟩ =
+1
+2
+(|0⟩ + |1⟩) ⊗ (|0⟩ + |1⟩)
+=
+1
+2
+(|00⟩ + |01⟩ + |10⟩ + |11⟩).
+Each computational-basis amplitude is 1/2. Therefore, each outcome has probability
+𝑃 =
+
+
+
+
+1
+2
+
+
+
+
+2
+=
+1
+4
+.
+3Quantum Computing Essentials Chapter 3 – Multiple-Qubit Systems
+3.1.4 Direct Sum versus Tensor Product
+Feature Direct Sum Tensor Product
+Notation 𝑉 ⊕ 𝑊 𝑉 ⊗ 𝑊
+Dimension dim(𝑉) + dim(𝑊) dim(𝑉) dim(𝑊)
+Basis Combines the basis vec￾tors
+Forms all pairwise combi￾nations
+Purpose Additive combination of
+spaces
+Describes composite
+quantum systems
+Typical context Classical objects in this
+comparison
+Multiple qubits
+Growth for 𝑛 two￾dimensional
+spaces
+2𝑛 2
+𝑛
+3.1.4.1 Example: Three Two-Dimensional Systems
+For three spaces, each of dimension 2, the direct-sum dimension is
+dim(𝑉 ⊕ 𝑉 ⊕ 𝑉) = 2 + 2 + 2 = 6.
+The tensor-product dimension is
+dim(𝑉 ⊗ 𝑉 ⊗ 𝑉) = 2 × 2 × 2 = 8.
+Hence,
+dim(𝑉
+⊕3
+) = 6, dim(𝑉
+⊗3
+) = 8.
+3.1.5 The State Space of an 𝑛-Qubit System
+A single qubit has two computational basis states, |0⟩ and |1⟩, so its state space is two-dimensional.
+Multiple qubits combine through tensor products.
+For two qubits,
+𝑉2 = 𝑉1 ⊗ 𝑉0.
+For three qubits,
+𝑉3 = 𝑉2 ⊗ 𝑉1 ⊗ 𝑉0.
+In general,
+𝑉
+⊗𝑛 = 𝑉𝑛−1 ⊗ · · · ⊗ 𝑉1 ⊗ 𝑉0.
+Since each qubit contributes dimension 2,
+dim(𝑉
+⊗𝑛
+) = 2
+𝑛
+.
+3.1.5.1 Computational Basis of an 𝑛-Qubit System
+For two qubits,
+B2 = {|00⟩, |01⟩, |10⟩, |11⟩}.
+4Quantum Computing Essentials Chapter 3 – Multiple-Qubit Systems
+For three qubits,
+B3 = {|000⟩, |001⟩, |010⟩, |011⟩,
+|100⟩, |101⟩, |110⟩, |111⟩}.
+An 𝑛-qubit system has 2𝑛
+computational basis states.
+Qubits Dimension Basis states
+1 2
+1 2
+2 2
+2 4
+3 2
+3 8
+4 2
+4 16
+5 2
+5 32
+10 2
+10 1024
+20 2
+20 1,048,576
+3.1.6 Binary and Decimal Notation
+An 𝑛-qubit computational basis state can be written as
+|𝑏𝑛−1𝑏𝑛−2 · · · 𝑏1𝑏0⟩, 𝑏𝑖 ∈ {0, 1}.
+Its decimal value is
+𝑥 =
+∑︁𝑛−1
+𝑖=0
+𝑏𝑖2
+𝑖
+.
+Thus, the binary basis state can also be denoted by |𝑥⟩.
+3.1.7 General State of an 𝑛-Qubit System
+An 𝑛-qubit state can be a superposition of its 2𝑛
+computational basis states:
+|𝜓⟩ =
+2
+𝑛∑︁−1
+𝑥=0
+𝑎𝑥 |𝑥⟩.
+Here, 𝑎𝑥 is the complex probability amplitude of basis state |𝑥⟩. The normalization condition is
+2
+𝑛∑︁−1
+𝑥=0
+|𝑎𝑥 |
+2 = 1.
+When measured in the computational basis, the probability of outcome 𝑥 is
+𝑃(𝑥) = |𝑎𝑥 |
+2
+.
+5Quantum Computing Essentials Chapter 3 – Multiple-Qubit Systems
+3.1.7.1 General State of a Two-Qubit System
+A two-qubit system has four computational basis states. Its general state is
+|𝜓⟩ = 𝑎00|00⟩ + 𝑎01|01⟩ + 𝑎10|10⟩ + 𝑎11|11⟩.
+The normalization condition is
+|𝑎00|
+2 + |𝑎01|
+2 + |𝑎10|
+2 + |𝑎11|
+2 = 1.
+For example, the probability of measuring |01⟩ is |𝑎01|
+2
+.
+3.1.7.2 Matrix Representation of a Multi-Qubit State
+For a two-qubit system, choose the basis ordering
+{|00⟩, |01⟩, |10⟩, |11⟩}.
+Then
+|𝜓⟩ = 𝑎00|00⟩ + 𝑎01|01⟩
++ 𝑎10|10⟩ + 𝑎11|11⟩
+has column-vector representation
+|𝜓⟩ =
+©
+­
+­
+­
+­
+«
+𝑎00
+𝑎01
+𝑎10
+𝑎11
+ª
+®
+®
+®
+®
+¬
+.
+The coefficient order must match the chosen basis ordering.
+3.1.8 Bell Basis
+The computational basis is not the only basis for a two-qubit system. An important alternative
+orthonormal basis is the Bell basis, consisting of four Bell states:
+|Φ
++
+⟩ =
+1
+√
+2
+(|00⟩ + |11⟩)
+|Φ
+−
+⟩ =
+1
+√
+2
+(|00⟩ − |11⟩)
+|Ψ
++
+⟩ =
+1
+√
+2
+(|01⟩ + |10⟩)
+|Ψ
+−
+⟩ =
+1
+√
+2
+(|01⟩ − |10⟩).
+3.1.8.1 Properties of the Bell Basis
+1. Each Bell state is normalized.
+2. Distinct Bell states are mutually orthogonal.
+3. The four states span the complete four-dimensional two-qubit state space.
+6Quantum Computing Essentials Chapter 3 – Multiple-Qubit Systems
+4. All four Bell states are entangled.
+Their orthonormality is expressed as
+⟨𝐵𝑖
+|𝐵𝑗⟩ = 𝛿𝑖 𝑗 .
+The Bell basis is important in quantum teleportation, superdense coding and other quantum information
+protocols.
+3.1.9 Global Phase in Multi-Qubit States
+Two vectors that differ only by an overall phase factor represent the same physical quantum state. If
+|𝜓
+′
+⟩ = 𝑒
+𝑖𝜙|𝜓⟩,
+then
+|𝜓
+′
+⟩ ∼ |𝜓⟩.
+Here, 𝜙 is real and 𝑒
+𝑖𝜙 is called the global phase factor.
+For example,
+|𝜓⟩ =
+1
+√
+2
+(|00⟩ + |11⟩)
+and
+|𝜓
+′
+⟩ =
+1
+√
+2
+(−|00⟩ − |11⟩)
+satisfy |𝜓
+′
+⟩ = −|𝜓⟩. Since −1 = 𝑒
+𝑖𝜋, they differ only by a global phase and represent the same physical
+state.
+3.1.9.1 Global Phase versus Relative Phase
+Global phase: A phase factor multiplying the entire state does not change the physical state:
+1
+√
+2
+(|00⟩ + |11⟩) and 𝑒
+𝑖𝜙
+√
+2
+(|00⟩ + |11⟩)
+represent the same physical state.
+Relative phase: A phase factor applied to only one component changes the relative phase:
+|𝜓⟩ =
+1
+√
+2
+(|00⟩ + |11⟩),
+|𝜓
+′
+⟩ =
+1
+√
+2
+(𝑒
+𝑖𝜙|00⟩ + |11⟩).
+These generally represent different physical states. Relative phase can affect measurement outcomes
+in another basis or after further quantum operations.
+3.1.10 Global Phase in Tensor Products
+For two states |𝑣⟩ and |𝑤⟩,
+|𝑣⟩ ⊗ (𝑒
+𝑖𝜙|𝑤⟩) = 𝑒
+𝑖𝜙 (|𝑣⟩ ⊗ |𝑤⟩),
+and
+(𝑒
+𝑖𝜙|𝑣⟩) ⊗ |𝑤⟩ = 𝑒
+𝑖𝜙 (|𝑣⟩ ⊗ |𝑤⟩).
+7Quantum Computing Essentials Chapter 3 – Multiple-Qubit Systems
+Therefore,
+|𝑣⟩ ⊗ (𝑒
+𝑖𝜙|𝑤⟩) = (𝑒
+𝑖𝜙|𝑣⟩) ⊗ |𝑤⟩.
+In both expressions, the phase multiplies the complete tensor-product state. However, changing the
+phase of only one term in a superposition is generally a relative-phase change, not a global-phase
+change.
+3.1.11 Projective State Space
+A quantum state is represented by a normalized vector in a complex vector space. However, vectors
+differing only by a global phase represent the same physical state:
+|𝜓
+′
+⟩ = 𝑒
+𝑖𝜙|𝜓⟩.
+Consequently, the vector-space description contains multiple mathematical representatives of the same
+physical state.
+To describe physically distinct states, vectors that differ only by a nonzero complex scalar are
+identified as equivalent. The resulting space is called complex projective space.
+For an 𝑁-dimensional complex vector space, the corresponding projective space has complex
+dimension
+𝑁 − 1.
+An 𝑛-qubit state vector belongs to a space of dimension 2
+𝑛
+. Therefore, its projective state space has
+complex dimension
+2
+𝑛 − 1.
+For example,
+𝑛 = 1 : 21 − 1 = 1,
+𝑛 = 2 : 22 − 1 = 3,
+𝑛 = 3 : 23 − 1 = 7.
+Quantum calculations are usually performed using state vectors because vector spaces are
+convenient for mathematical operations. When interpreting the results, however, it is important to
+remember that vectors differing only by a global phase represent the same physical state.
+8Quantum Computing Essentials Chapter 3 – Multiple-Qubit Systems
+3.2 Entangled States
+3.2.1 Introduction
+A single-qubit state can be represented using two complex probability amplitudes:
+|𝜓⟩ = 𝑎|0⟩ + 𝑏|1⟩, |𝑎|
+2 + |𝑏|
+2 = 1.
+For a system of 𝑛 qubits, a general state requires 2𝑛
+complex probability amplitudes:
+|𝜓⟩ =
+2
+𝑛∑︁−1
+𝑥=0
+𝑎𝑥 |𝑥⟩.
+If the qubits are independent, their combined state can be written as a tensor product of the
+individual single-qubit states. However, many multi-qubit states cannot be expressed in this way.
+A multi-qubit state that cannot be written as a tensor product of the states of its individual qubits
+is called an entangled state.
+For example, the state
+|Φ
++
+⟩ =
+1
+√
+2
+(|00⟩ + |11⟩)
+is entangled because it cannot be expressed as a product of two single-qubit states.
+The number of amplitudes required to describe a general 𝑛-qubit state increases exponentially as
+2
+𝑛
+. This is one of the important features of multi-qubit quantum systems.
+3.2.2 Product States and Entangled States
+Consider a two-qubit system. If the first qubit is in state
+|𝑞1⟩ = 𝑎1|0⟩ + 𝑏1|1⟩
+and the second qubit is in state
+|𝑞2⟩ = 𝑎2|0⟩ + 𝑏2|1⟩,
+their combined state is
+|𝜓⟩ = |𝑞1⟩ ⊗ |𝑞2⟩
+= (𝑎1|0⟩ + 𝑏1|1⟩) ⊗ (𝑎2|0⟩ + 𝑏2|1⟩)
+= 𝑎1𝑎2|00⟩ + 𝑎1𝑏2|01⟩
++ 𝑏1𝑎2|10⟩ + 𝑏1𝑏2|11⟩.
+A state that can be expressed in this form, as a tensor product of two single-qubit states, is called a
+product state or separable state.
+A two-qubit state is entangled if it cannot be expressed as a product of two single-qubit states.
+3.2.2.1 Identifying an Entangled State
+Consider the Bell state
+|Φ
++
+⟩ =
+1
+√
+2
+(|00⟩ + |11⟩).
+Assume that it can be expressed as a product state:
+(𝑎1|0⟩ + 𝑏1|1⟩) ⊗ (𝑎2|0⟩ + 𝑏2|1⟩).
+9Quantum Computing Essentials Chapter 3 – Multiple-Qubit Systems
+Expanding,
+|𝜓⟩ = 𝑎1𝑎2|00⟩ + 𝑎1𝑏2|01⟩
++ 𝑏1𝑎2|10⟩ + 𝑏1𝑏2|11⟩.
+Comparing this expression with
+1
+√
+2
+|00⟩ + 0|01⟩ + 0|10⟩ + 1
+√
+2
+|11⟩,
+we obtain
+𝑎1𝑎2 =
+1
+√
+2
+, 𝑎1𝑏2 = 0,
+𝑏1𝑎2 = 0, 𝑏1𝑏2 =
+1
+√
+2
+.
+Since 𝑎1𝑎2 and 𝑏1𝑏2 are nonzero, all four individual coefficients 𝑎1, 𝑎2, 𝑏1, 𝑏2 must be nonzero.
+But this contradicts the conditions
+𝑎1𝑏2 = 0, 𝑏1𝑎2 = 0.
+Therefore, the assumed product-state representation is impossible.
+Hence,
+|Φ
++
+⟩ =
+1
+√
+2
+(|00⟩ + |11⟩) is entangled.
+3.2.3 Examples of Two-Qubit Entangled States
+The following are examples of entangled two-qubit states:
+|Ψ
++
+⟩ =
+1
+√
+2
+(|01⟩ + |10⟩),
+|𝜓2⟩ =
+1
+√
+2
+(|00⟩ − 𝑖|11⟩),
+|𝜓3⟩ =
+𝑖
+10
+|00⟩ +
+√
+99
+10
+|11⟩,
+and
+|𝜓4⟩ =
+7
+10
+|00⟩ + 1
+10
+|01⟩
++
+1
+10
+|10⟩ + 7
+10
+|11⟩.
+Each state is a valid normalized state. For example, for |𝜓3⟩,
+
+
+
+
+𝑖
+10
+
+
+
+
+2
++
+
+
+
+
+
+√
+99
+10
+
+
+
+
+
+2
+=
+1
+100
++
+99
+100
+= 1.
+These states illustrate that entanglement is not limited to states having equal real coefficients.
+10Quantum Computing Essentials Chapter 3 – Multiple-Qubit Systems
+3.2.4 Bell States
+The four maximally entangled two-qubit states are called Bell states. They form an orthonormal basis
+for the two-qubit state space.
+|Φ
++
+⟩ =
+1
+√
+2
+(|00⟩ + |11⟩)
+|Φ
+−
+⟩ =
+1
+√
+2
+(|00⟩ − |11⟩)
+|Ψ
++
+⟩ =
+1
+√
+2
+(|01⟩ + |10⟩)
+|Ψ
+−
+⟩ =
+1
+√
+2
+(|01⟩ − |10⟩)
+The Bell states have the following properties:
+• Each Bell state is normalized.
+• Any two distinct Bell states are orthogonal.
+• Each Bell state is entangled.
+• They form a complete basis for a two-qubit system.
+Bell states are important in quantum information processing. They are used in applications such
+as quantum teleportation and superdense coding.
+The two particles in a Bell state are sometimes referred to as an EPR pair, named after Einstein,
+Podolsky and Rosen.
+3.2.5 Formal Definition of Entanglement
+Entanglement is defined with respect to a particular decomposition of a quantum system into
+subsystems.
+Suppose the state space of a quantum system is
+𝑉 = 𝑉1 ⊗ 𝑉2 ⊗ · · · ⊗ 𝑉𝑛,
+where each 𝑉𝑖 represents the state space of one subsystem.
+A state |𝜓⟩ is called separable with respect to this decomposition if it can be written as
+|𝜓⟩ = |𝑣1⟩ ⊗ |𝑣2⟩ ⊗ · · · ⊗ |𝑣𝑛⟩,
+where |𝑣𝑖⟩ ∈ 𝑉𝑖
+.
+If no such product representation exists, the state is called entangled with respect to that
+decomposition.
+For an 𝑛-qubit system, unless another decomposition is specified, entanglement is understood with
+respect to the decomposition into the individual qubits.
+3.2.5.1 Important Points
+1. A product state can be described by specifying the state of each subsystem separately.
+11Quantum Computing Essentials Chapter 3 – Multiple-Qubit Systems
+2. An entangled state cannot be described as a tensor product of the states of its individual subsystems.
+3. Entanglement is not an absolute property of a state. It depends on how the complete system is
+divided into subsystems.
+4. A state may be entangled with respect to one decomposition and separable with respect to another.
+3.2.6 Multiple Meanings of Entanglement
+Consider the four-qubit state
+|𝜓⟩ =
+1
+2
+(|00⟩ + |11⟩ + |22⟩ + |33⟩) ,
+where the two-bit labels are
+|0⟩ = |00⟩, |1⟩ = |01⟩, |2⟩ = |10⟩, |3⟩ = |11⟩.
+Therefore, the state can be written as
+|𝜓⟩ =
+1
+2
+(|0000⟩ + |0101⟩ + |1010⟩ + |1111⟩) .
+This state cannot be expressed as a tensor product of four individual single-qubit states. Hence, it
+is entangled with respect to the decomposition into four individual qubits.
+However, consider a different decomposition of the system:
+𝐴 = (qubits 1 and 3), 𝐵 = (qubits 2 and 4).
+Rearranging the same state according to these two subsystems gives
+|𝜓⟩ =
+1
+2
+(︁
+|0⟩1|0⟩3|0⟩2|0⟩4
++ |0⟩1|0⟩3|1⟩2|1⟩4
++ |1⟩1|1⟩3|0⟩2|0⟩4
++ |1⟩1|1⟩3|1⟩2|1⟩4
+)︁
+.
+Factoring the terms,
+|𝜓⟩ =
+1
+√
+2
+(|0⟩1|0⟩3 + |1⟩1|1⟩3)
+⊗
+1
+√
+2
+(|0⟩2|0⟩4 + |1⟩2|1⟩4) .
+Thus, the state is separable with respect to the decomposition into the subsystem containing qubits
+1 and 3 and the subsystem containing qubits 2 and 4.
+On the other hand, it is entangled with respect to the decomposition into the first two qubits and
+the last two qubits.
+This example demonstrates that the same quantum state can be entangled with respect to one
+subsystem decomposition and separable with respect to another.
+12Quantum Computing Essentials Chapter 3 – Multiple-Qubit Systems
+3.2.7 Entanglement and Basis Independence
+Entanglement depends on the tensor-product decomposition of the system, but it does not depend on
+the choice of basis used to represent the states.
+A basis is simply a set of vectors used to describe a quantum state. Changing the basis changes the
+mathematical representation, but it does not change whether a state is entangled with respect to a fixed
+subsystem decomposition.
+Therefore:
+• Basis choice: does not determine whether a state is entangled.
+• Subsystem decomposition: determines whether a state is entangled or separable.
+Different bases may make calculations easier, but they do not change the entanglement property
+for a fixed decomposition.
+3.2.8 Superposition in Multi-Qubit Systems
+A quantum state is said to be in superposition when it is expressed as a nontrivial linear combination
+of basis states.
+For a multi-qubit system, superposition is also basis-dependent. A state may be a superposition
+with respect to one basis but may not be a superposition with respect to another basis.
+For example, the state
+|𝜓⟩ =
+1
+√
+2
+(|00⟩ + |11⟩)
+is a superposition of the computational basis states |00⟩ and |11⟩.
+However, using the Bell basis,
+|Φ
++
+⟩ =
+1
+√
+2
+(|00⟩ + |11⟩),
+the same state is simply one of the basis vectors.
+Thus, whether a state is described as a superposition depends on the basis selected for its
+representation.
+3.2.8.1 Relative Phase in Multi-Qubit Superposition
+Consider the two states
+|𝜓1⟩ =
+1
+√
+2
+(|00⟩ + |11⟩)
+and
+|𝜓2⟩ =
+1
+√
+2
+(|00⟩ + 𝑖|11⟩).
+These states differ in the relative phase between their two components.
+The second state is not obtained by multiplying the entire first state by a common phase factor.
+Therefore, they represent different quantum states.
+In contrast,
+|𝜓3⟩ =
+𝑒
+𝑖𝜙
+√
+2
+(|00⟩ + |11⟩)
+differs from |𝜓1⟩ only by a global phase factor. Hence, |𝜓1⟩ and |𝜓3⟩ represent the same physical state.
+The relative phase can influence the behavior of a quantum state under quantum operations and
+measurements in different bases.
+13Quantum Computing Essentials Chapter 3 – Multiple-Qubit Systems
+3.2.9 Significance of Entanglement in Quantum Computing
+Entanglement is one of the fundamental features of quantum computing and quantum information
+processing.
+1. Large quantum state spaces: Entangled states demonstrate that the state of a multi-qubit system
+cannot always be described by considering each qubit independently.
+2. Quantum communication: Entangled particles can be used to establish correlations between
+distant quantum systems.
+3. Quantum teleportation: Entangled pairs are an essential resource in quantum teleportation.
+4. Superdense coding: Entanglement enables communication protocols in which quantum resources
+are used to transmit classical information efficiently.
+5. Quantum algorithms: Entanglement is an important resource in several quantum algorithms
+and helps distinguish quantum information processing from classical computation.
+Entanglement and quantum measurement are two important quantum properties used in quantum
+information processing.
+14Quantum Computing Essentials Chapter 3 – Multiple-Qubit Systems
+3.3 Basics of Multi-Qubit Measurement
+3.3.1 Introduction
+Measurement is the process of obtaining information about the state of a quantum system. When
+a quantum system is measured, the measurement outcome is probabilistic in general, and the state
+changes according to the outcome obtained.
+The same principle applies to systems containing multiple qubits. However, the number of possible
+outcomes and the mathematical description of the measurement become larger as the number of qubits
+increases.
+For an 𝑛-qubit system, the state space has dimension
+𝑁 = 2
+𝑛
+.
+A measurement device divides this state space into a collection of mutually orthogonal subspaces.
+The measurement outcome identifies one of these subspaces, and the state changes to a state within
+the selected subspace.
+3.3.2 Measurement and Direct Sum Decomposition
+Let 𝑉 be the 𝑁-dimensional vector space associated with an 𝑛-qubit system, where
+𝑁 = 2
+𝑛
+.
+A measurement device acting on this system is associated with a direct sum decomposition
+𝑉 = 𝑆1 ⊕ 𝑆2 ⊕ · · · ⊕ 𝑆𝑘 ,
+where 𝑆1, 𝑆2, . . . , 𝑆𝑘 are mutually orthogonal subspaces of 𝑉.
+Here:
+• 𝑉 is the complete state space of the system.
+• 𝑆𝑖 represents one possible measurement subspace.
+• 𝑘 is the number of possible measurement outcomes for that device.
+• The subspaces are mutually orthogonal, so a state belonging to one subspace is orthogonal to
+every state belonging to another.
+The number of possible outcomes depends on the measurement device and its associated
+decomposition. It need not be equal to the dimension 𝑁 of the complete state space.
+3.3.2.1 Measurement of a Single Qubit
+For a single qubit, the state space is two-dimensional. A measurement device must specify an
+orthonormal basis, say
+{|𝑣1⟩, |𝑣2⟩}.
+The corresponding direct sum decomposition is
+𝑉 = 𝑆1 ⊕ 𝑆2,
+15Quantum Computing Essentials Chapter 3 – Multiple-Qubit Systems
+where
+𝑆1 = span{|𝑣1⟩}, 𝑆2 = span{|𝑣2⟩}.
+Thus, the two possible measurement outcomes correspond to the two basis states. Each subspace
+is one-dimensional.
+3.3.3 General Measurement Rule
+Suppose a measurement device is associated with the decomposition
+𝑉 = 𝑆1 ⊕ 𝑆2 ⊕ · · · ⊕ 𝑆𝑘 .
+Any normalized state |𝜓⟩ can be uniquely expressed as
+|𝜓⟩ = 𝑎1|𝜓1⟩ + 𝑎2|𝜓2⟩ + · · · + 𝑎𝑘 |𝜓𝑘 ⟩,
+where:
+• |𝜓𝑖⟩ is a unit vector belonging to the subspace 𝑆𝑖
+.
+• 𝑎𝑖
+is a real, non-negative amplitude.
+• The vectors |𝜓𝑖⟩ belong to mutually orthogonal subspaces.
+Since |𝜓⟩ is normalized,
+∑︁
+𝑘
+𝑖=1
+𝑎
+2
+𝑖 = 1.
+When the system is measured, the following rules apply:
+1. The measurement produces one of the outcomes corresponding to the subspaces 𝑆1, 𝑆2, . . . , 𝑆𝑘 .
+2. The probability of obtaining outcome 𝑖 is the square of the amplitude associated with 𝑆𝑖
+:
+𝑃(𝑖) = 𝑎
+2
+𝑖
+.
+3. If outcome 𝑖 is obtained, the state changes to |𝜓𝑖⟩, which belongs to the corresponding subspace
+𝑆𝑖
+.
+The probability rule can also be written using the squared norm of the component of the state in
+each subspace. If |𝜓˜︁𝑖⟩ is the unnormalized component in 𝑆𝑖
+, then
+𝑃(𝑖) = ⟨𝜓˜︁𝑖
+|𝜓˜︁𝑖⟩,
+and the normalized state after obtaining outcome 𝑖 is
+|𝜓𝑖⟩ =
+|𝜓˜︁𝑖⟩
+√︁
+𝑃(𝑖)
+.
+3.3.4 Measurement in the Standard Basis
+Consider a single qubit in an arbitrary normalized state
+|𝜓⟩ = 𝑎|0⟩ + 𝑏|1⟩,
+16Quantum Computing Essentials Chapter 3 – Multiple-Qubit Systems
+where
+|𝑎|
+2 + |𝑏|
+2 = 1.
+A measurement in the standard or computational basis uses the basis
+{|0⟩, |1⟩}.
+The corresponding subspaces are
+𝑆0 = span{|0⟩}, 𝑆1 = span{|1⟩}.
+The possible outcomes are:
+Measurement outcome Probability State after measurement
+|0⟩ |𝑎|
+2
+|0⟩
+|1⟩ |𝑏|
+2
+|1⟩
+Therefore,
+𝑃(0) = |𝑎|
+2
+, 𝑃(1) = |𝑏|
+2
+.
+After measurement, the qubit is no longer in its original superposition. It is in the basis state
+corresponding to the outcome obtained.
+3.3.5 Measurement in the Hadamard Basis
+A quantum measurement need not be performed only in the standard basis. A device can measure a
+qubit using any orthonormal basis.
+The Hadamard basis is
+|+⟩ =
+1
+√
+2
+(|0⟩ + |1⟩), |−⟩ =
+1
+√
+2
+(|0⟩ − |1⟩).
+These two states are orthonormal:
+⟨+|+⟩ = 1, ⟨−|−⟩ = 1, ⟨+|−⟩ = 0.
+An arbitrary qubit state
+|𝜓⟩ = 𝑎|0⟩ + 𝑏|1⟩
+can be rewritten in the Hadamard basis using
+|0⟩ =
+1
+√
+2
+(|+⟩ + |−⟩),
+|1⟩ =
+1
+√
+2
+(|+⟩ − |−⟩).
+Substituting,
+|𝜓⟩ = 𝑎
+|+⟩ + |−⟩
+√
+2
++ 𝑏
+|+⟩ − |−⟩
+√
+2
+=
+𝑎 + 𝑏
+√
+2
+|+⟩ + 𝑎 − 𝑏
+√
+2
+|−⟩.
+17Quantum Computing Essentials Chapter 3 – Multiple-Qubit Systems
+Therefore, the measurement probabilities are
+𝑃(+) =
+|𝑎 + 𝑏|
+2
+2
+and
+𝑃(−) =
+|𝑎 − 𝑏|
+2
+2
+.
+The state changes to |+⟩ or |−⟩, depending on the outcome obtained.
+3.3.6 Measurement of the First Qubit of a Two-Qubit System
+A two-qubit system has a four-dimensional state space with computational basis
+{|00⟩, |01⟩, |10⟩, |11⟩}.
+Consider the general two-qubit state
+|𝜓⟩ = 𝑎00|00⟩ + 𝑎01|01⟩ + 𝑎10|10⟩ + 𝑎11|11⟩,
+where the normalization condition is
+|𝑎00|
+2 + |𝑎01|
+2 + |𝑎10|
+2 + |𝑎11|
+2 = 1.
+Suppose a device measures only the first qubit in the standard basis. The second qubit is not
+measured.
+The measurement has two possible outcomes: the first qubit is found in |0⟩ or |1⟩.
+The associated subspaces are
+𝑆0 = span{|00⟩, |01⟩}
+and
+𝑆1 = span{|10⟩, |11⟩}.
+Thus,
+𝑉 = 𝑆0 ⊕ 𝑆1.
+Regrouping the state according to these subspaces,
+|𝜓⟩ = (𝑎00|00⟩ + 𝑎01|01⟩)
++ (𝑎10|10⟩ + 𝑎11|11⟩).
+The unnormalized component corresponding to outcome 0 is
+|𝜓˜︁0⟩ = 𝑎00|00⟩ + 𝑎01|01⟩.
+Its norm is
+𝑐1 =
+√︁
+|𝑎00|
+2 + |𝑎01|
+2
+.
+Therefore, the probability of obtaining outcome 0 is
+𝑃(0) = |𝑎00|
+2 + |𝑎01|
+2
+.
+18Quantum Computing Essentials Chapter 3 – Multiple-Qubit Systems
+If this outcome occurs, the normalized state becomes
+|𝜓0⟩ =
+𝑎00|00⟩ + 𝑎01|01⟩
+√︁
+|𝑎00|
+2 + |𝑎01|
+2
+.
+Similarly, the unnormalized component corresponding to outcome 1 is
+|𝜓˜︁1⟩ = 𝑎10|10⟩ + 𝑎11|11⟩.
+Its norm is
+𝑐2 =
+√︁
+|𝑎10|
+2 + |𝑎11|
+2
+.
+The probability of obtaining outcome 1 is
+𝑃(1) = |𝑎10|
+2 + |𝑎11|
+2
+.
+If this outcome occurs, the normalized state becomes
+|𝜓1⟩ =
+𝑎10|10⟩ + 𝑎11|11⟩
+√︁
+|𝑎10|
+2 + |𝑎11|
+2
+.
+The two probabilities satisfy
+𝑃(0) + 𝑃(1) = 1.
+3.3.6.1 Measurement of the Bell State
+Consider the Bell state
+|Φ
++
+⟩ =
+1
+√
+2
+(|00⟩ + |11⟩).
+When the first qubit is measured in the standard basis, the two possible outcomes are:
+Outcome 0 : |00⟩, 𝑃(0) =
+1
+2
+,
+Outcome 1 : |11⟩, 𝑃(1) =
+1
+2
+.
+Thus, the measurement produces either |00⟩ or |11⟩, each with probability 1/2.
+Notice that although only the first qubit is measured, the resulting two-qubit state is determined.
+If the first qubit is found in |0⟩, the second qubit is also in |0⟩. If the first qubit is found in |1⟩, the
+second qubit is also in |1⟩.
+3.3.7 Measurement of the First Qubit in the Hadamard Basis
+The first qubit of a two-qubit system can also be measured in the Hadamard basis
+{|+⟩, |−⟩}.
+The two measurement subspaces are
+𝑆+ = span{|+⟩|0⟩, |+⟩|1⟩}
+19Quantum Computing Essentials Chapter 3 – Multiple-Qubit Systems
+and
+𝑆− = span{|−⟩|0⟩, |−⟩|1⟩}.
+The complete state space is therefore
+𝑉 = 𝑆+ ⊕ 𝑆−.
+Consider again the arbitrary two-qubit state
+|𝜓⟩ = 𝑎00|00⟩ + 𝑎01|01⟩ + 𝑎10|10⟩ + 𝑎11|11⟩.
+Using
+|0⟩ =
+|+⟩ + |−⟩
+√
+2
+, |1⟩ =
+|+⟩ − |−⟩
+√
+2
+,
+we obtain
+|𝜓⟩ = 𝑎00
+|+⟩ + |−⟩
+√
+2
+|0⟩
++ 𝑎01
+|+⟩ + |−⟩
+√
+2
+|1⟩
++ 𝑎10
+|+⟩ − |−⟩
+√
+2
+|0⟩
++ 𝑎11
+|+⟩ − |−⟩
+√
+2
+|1⟩.
+Collecting the terms corresponding to |+⟩ and |−⟩,
+|𝜓⟩ = |+⟩ ⊗ [︃
+𝑎00 + 𝑎10
+√
+2
+|0⟩ + 𝑎01 + 𝑎11
+√
+2
+|1⟩
+]︃
++ |−⟩ ⊗ [︃
+𝑎00 − 𝑎10
+√
+2
+|0⟩ + 𝑎01 − 𝑎11
+√
+2
+|1⟩
+]︃
+.
+The unnormalized state of the second qubit associated with outcome + is
+|𝜓˜︁+⟩ =
+𝑎00 + 𝑎10
+√
+2
+|0⟩ + 𝑎01 + 𝑎11
+√
+2
+|1⟩.
+Its normalization factor is
+𝑐
+′
++ =
+√︂
+|𝑎00 + 𝑎10|
+2 + |𝑎01 + 𝑎11|
+2
+2
+.
+Hence,
+𝑃(+) =
+|𝑎00 + 𝑎10|
+2 + |𝑎01 + 𝑎11|
+2
+2
+.
+If the outcome is +, the normalized two-qubit state is
+|𝜓+⟩ = |+⟩ ⊗ |𝜓˜︁+⟩
+𝑐
+′
++
+.
+Similarly, the unnormalized state of the second qubit associated with outcome − is
+|𝜓˜︁−⟩ =
+𝑎00 − 𝑎10
+√
+2
+|0⟩ + 𝑎01 − 𝑎11
+√
+2
+|1⟩.
+20Quantum Computing Essentials Chapter 3 – Multiple-Qubit Systems
+Its normalization factor is
+𝑐
+′
+− =
+√︂
+|𝑎00 − 𝑎10|
+2 + |𝑎01 − 𝑎11|
+2
+2
+.
+Therefore,
+𝑃(−) =
+|𝑎00 − 𝑎10|
+2 + |𝑎01 − 𝑎11|
+2
+2
+.
+If the outcome is −, the normalized two-qubit state is
+|𝜓−⟩ = |−⟩ ⊗ |𝜓˜︁−⟩
+𝑐
+′
+−
+.
+The probabilities of the two outcomes satisfy
+𝑃(+) + 𝑃(−) = 1.
+3.3.7.1 Measurement of the Bell State in the Hadamard Basis
+Consider
+|Φ
++
+⟩ =
+1
+√
+2
+(|00⟩ + |11⟩).
+Using the Hadamard-basis representation,
+|0⟩ =
+|+⟩ + |−⟩
+√
+2
+, |1⟩ =
+|+⟩ − |−⟩
+√
+2
+,
+we can write
+|Φ
++
+⟩ =
+1
+√
+2
+[︃
+|+⟩ + |−⟩
+√
+2
+|0⟩ + |+⟩ − |−⟩
+√
+2
+|1⟩
+]︃
+=
+1
+2
+[|+⟩ (|0⟩ + |1⟩) + |−⟩ (|0⟩ − |1⟩)]
+=
+1
+√
+2
+(|+⟩|+⟩ + |−⟩|−⟩) .
+Therefore, measuring the first qubit in the Hadamard basis gives
+Outcome + : |+⟩|+⟩, 𝑃(+) =
+1
+2
+,
+Outcome − : |−⟩|−⟩, 𝑃(−) =
+1
+2
+.
+The two qubits again give correlated outcomes: if the first qubit is measured as |+⟩, the second
+qubit is also in |+⟩; if the first is measured as |−⟩, the second is also in |−⟩.
+3.3.8 Important Observations About Multi-Qubit Measurement
+1. A measurement device is associated with a particular orthogonal decomposition of the state space.
+2. The measurement basis or subspace decomposition must be specified before measurement
+probabilities can be calculated.
+3. The probability of an outcome is determined by the squared norm of the component of the state in
+the corresponding subspace.
+21Quantum Computing Essentials Chapter 3 – Multiple-Qubit Systems
+4. Measurement changes the state. After an outcome is obtained, the state is normalized within the
+corresponding subspace.
+5. Measuring one qubit of an entangled system can determine the state of the other qubits, even
+when those qubits are not directly measured.
+6. The measurement outcome is generally probabilistic, but a state that already belongs to one of the
+measurement subspaces gives that outcome with probability one.
+22Quantum Computing Essentials Chapter 3 – Multiple-Qubit Systems
+3.4 Quantum Key Distribution Using Entangled States
+3.4.1 Introduction
+Quantum Key Distribution (QKD) is a method that allows two parties to establish a shared secret key
+using the principles of quantum mechanics. The key can later be used for secure communication.
+In 1991, Artur Ekert introduced a quantum key distribution protocol known as the Ekert 91
+protocol (E91). Unlike the BB84 protocol, which encodes information in individual quantum states,
+E91 uses pairs of entangled qubits.
+The protocol is based on the special properties of entangled states. Alice and Bob each receive
+one qubit from an entangled pair and perform measurements on their respective qubits. They then
+communicate over a classical channel to compare the measurement bases they used.
+The security of the protocol is related to the correlations between measurements on entangled
+particles. These correlations can also be used to test whether the shared pairs have the expected
+quantum properties.
+3.4.2 Entangled Pairs Used in the E91 Protocol
+The E91 protocol begins with the preparation of a sequence of two-qubit systems, each in the Bell state
+|Φ
++
+⟩ =
+1
+√
+2
+(|00⟩ + |11⟩) .
+Each pair contains two entangled qubits:
+• Alice receives the first qubit of each pair.
+• Bob receives the second qubit of each pair.
+The two qubits are entangled, so their measurement outcomes are correlated. Although Alice and
+Bob hold separate qubits, the pair must be treated as a single combined quantum system.
+3.4.3 Measurement Bases
+Alice and Bob independently and randomly choose one of two measurement bases for each qubit:
+1. Standard basis (computational basis):
+{|0⟩, |1⟩}.
+2. Hadamard basis:
+|+⟩ =
+1
+√
+2
+(|0⟩ + |1⟩), |−⟩ =
+1
+√
+2
+(|0⟩ − |1⟩).
+The measurement outcomes are converted into classical bits using the convention
+|0⟩ → 0, |1⟩ → 1,
+and
+|+⟩ → 0, |−⟩ → 1.
+Thus, both the standard basis and the Hadamard basis can be used to generate classical bit values.
+23Quantum Computing Essentials Chapter 3 – Multiple-Qubit Systems
+3.4.4 Measurement Correlations of the Bell State
+The important feature of the Bell state
+|Φ
++
+⟩ =
+1
+√
+2
+(|00⟩ + |11⟩)
+is that Alice and Bob obtain correlated outcomes when they measure in the same basis.
+3.4.4.1 Case 1: Both Measure in the Standard Basis
+If Alice and Bob both measure their qubits in the standard basis, the state is already expressed in that
+basis:
+|Φ
++
+⟩ =
+1
+√
+2
+(|00⟩ + |11⟩).
+The possible outcomes are
+Joint outcome Probability
+|00⟩
+1
+2
+|11⟩
+1
+2
+Therefore:
+• If Alice obtains |0⟩, Bob also obtains |0⟩.
+• If Alice obtains |1⟩, Bob also obtains |1⟩.
+Their classical bits are identical.
+3.4.4.2 Case 2: Both Measure in the Hadamard Basis
+Using
+|0⟩ =
+1
+√
+2
+(|+⟩ + |−⟩), |1⟩ =
+1
+√
+2
+(|+⟩ − |−⟩),
+the Bell state can be rewritten as
+|Φ
++
+⟩ =
+1
+√
+2
+(|00⟩ + |11⟩)
+=
+1
+√
+2
+(|+⟩|+⟩ + |−⟩|−⟩) .
+The possible outcomes are
+Joint outcome Probability
+| + +⟩ 1
+2
+| − −⟩ 1
+2
+Therefore:
+• If Alice obtains |+⟩, Bob also obtains |+⟩.
+• If Alice obtains |−⟩, Bob also obtains |−⟩.
+Using the agreed bit encoding, Alice and Bob again obtain identical classical bits.
+24Quantum Computing Essentials Chapter 3 – Multiple-Qubit Systems
+3.4.4.3 Case 3: Alice and Bob Measure in Different Bases
+If Alice measures in the standard basis and Bob measures in the Hadamard basis, their outcomes are
+not perfectly correlated.
+For example, if Alice obtains |0⟩, the pair collapses to
+|00⟩.
+Expressing Bob’s qubit in the Hadamard basis,
+|0⟩ =
+1
+√
+2
+(|+⟩ + |−⟩).
+Therefore, Bob obtains
+|+⟩ with probability 1
+2
+,
+or
+|−⟩ with probability 1
+2
+.
+Similarly, if Alice obtains |1⟩, Bob’s qubit is in |1⟩, and
+|1⟩ =
+1
+√
+2
+(|+⟩ − |−⟩).
+Bob again obtains |+⟩ or |−⟩ with equal probability.
+Thus, when Alice and Bob choose different bases, their classical bit values agree only with
+probability 1/2.
+The same conclusion holds when Alice uses the Hadamard basis and Bob uses the standard basis.
+3.4.5 Steps of the Ekert 91 Protocol
+The E91 protocol can be described through the following steps.
+1. Preparation of entangled pairs: A source prepares a sequence of entangled qubit pairs, each in
+the Bell state
+|Φ
++
+⟩ =
+1
+√
+2
+(|00⟩ + |11⟩).
+2. Distribution of qubits: Alice receives one qubit from every pair, while Bob receives the other
+qubit.
+3. Random basis selection: For each received qubit, Alice and Bob independently and randomly
+choose either the standard basis or the Hadamard basis.
+4. Measurement: Both parties measure their qubits using their selected bases and record the
+outcomes.
+5. Classical communication: Alice and Bob communicate over a public classical channel and
+compare the bases they used. They do not reveal the actual measurement outcomes at this stage.
+6. Basis matching: They identify the positions for which they used the same basis. The outcomes
+corresponding to different bases are discarded.
+25Quantum Computing Essentials Chapter 3 – Multiple-Qubit Systems
+7. Key generation: The retained measurement outcomes are converted into classical bits using the
+agreed encoding. Since the initial pairs are entangled and the bases match, Alice and Bob obtain
+the same bit values.
+8. Security testing: A suitable subset of the measurement data is used to test the expected correlations
+of the entangled pairs. The test helps Alice and Bob detect possible interference or errors. Data
+used for testing are not retained as secret key bits.
+3.4.6 Why the Protocol Provides Security
+The security of E91 is based on the correlations produced by entangled quantum states.
+In the protocol, Alice and Bob do not exchange the actual quantum states through the classical
+channel. Instead, each party measures their own half of an entangled pair. They later compare only
+the measurement bases over the public channel.
+An eavesdropper, Eve, who listens to the classical communication alone, learns which bases were
+used but does not learn the secret key values from this information.
+If Eve attempts to obtain information by interacting with the quantum particles, she may disturb
+the entangled correlations. Such disturbance can be detected by testing the measurement results.
+The protocol therefore uses the behavior of entangled states not only to generate correlated key
+bits but also to test whether the quantum channel has been disturbed.
+3.4.7 Testing the Security Using Bell Inequalities
+A central feature of the E91 protocol is that the correlations between entangled particles can be tested
+using Bell inequalities.
+Bell inequalities provide limits on the correlations that can be explained by local classical models.
+Quantum entangled states can produce correlations that violate these inequalities.
+Alice and Bob can use selected measurement settings and compare suitable measurement statistics
+to test whether the observed correlations are consistent with the expected quantum behavior.
+If the expected correlations are not observed, it may indicate noise, imperfections or possible
+eavesdropping. Alice and Bob can then decide not to use the generated data as a secret key.
+The Bell-inequality test is an important security feature of E91 because it allows the parties to
+examine the behavior of the entangled pairs rather than relying only on the secrecy of the classical
+communication channel.
+3.4.8 Advantages and Practical Limitation
+3.4.8.1 Advantages
+• The protocol uses entangled pairs to establish correlated measurement outcomes.
+• Alice and Bob do not need to transmit the actual measurement outcomes over the classical channel.
+• Eavesdropping attempts can disturb the expected quantum correlations.
+• Bell-inequality tests provide a method to examine the quality and security of the shared entangled
+pairs.
+• The protocol provides a way to establish a shared key without directly transmitting the key bits as
+classical information.
+26Quantum Computing Essentials Chapter 3 – Multiple-Qubit Systems
+3.4.8.2 Practical Limitation
+In principle, Alice and Bob can generate shared key bits whenever they need them, without having to
+store a previously generated classical key for a long time.
+However, in practice, this requires the ability to store entangled pairs reliably until they are needed.
+Long-term storage of entangled states without losing their quantum properties is difficult. Reliable
+long-term quantum memories remain a practical challenge.
+27Quantum Computing Essentials Chapter 3 – Multiple-Qubit Systems
+3.6 Exercises
+The following exercises are based on Chapter 3. Detailed step-by-step solutions are provided for
+practice and revision.
+Exercise 3.1
+Let
+𝑉 = R
+3
+with the given basis
+B = {(1, 0, 0), (0, 1, 0), (0, 0, 1)}.
+Let
+𝑒1 = (1, 0, 0), 𝑒2 = (0, 1, 0), 𝑒3 = (0, 0, 1).
+The tensor product space 𝑉 ⊗ 𝑉 has dimension
+dim(𝑉 ⊗ 𝑉) = dim(𝑉) dim(𝑉) = 3 × 3 = 9.
+Therefore, any set of nine linearly independent vectors in 𝑉 ⊗ 𝑉 forms a basis.
+First basis: The tensor products of the given basis vectors form a basis:
+B1 = {𝑒1 ⊗ 𝑒1, 𝑒1 ⊗ 𝑒2, 𝑒1 ⊗ 𝑒3,
+𝑒2 ⊗ 𝑒1, 𝑒2 ⊗ 𝑒2, 𝑒2 ⊗ 𝑒3,
+𝑒3 ⊗ 𝑒1, 𝑒3 ⊗ 𝑒2, 𝑒3 ⊗ 𝑒3}.
+Second basis: Choose another basis of 𝑉:
+𝑓1 = 𝑒1 + 𝑒2, 𝑓2 = 𝑒2, 𝑓3 = 𝑒3.
+These three vectors are linearly independent and hence form a basis of 𝑉.
+The tensor products of these vectors give a second basis:
+B2 = { 𝑓1 ⊗ 𝑓1, 𝑓1 ⊗ 𝑓2, 𝑓1 ⊗ 𝑓3,
+𝑓2 ⊗ 𝑓1, 𝑓2 ⊗ 𝑓2, 𝑓2 ⊗ 𝑓3,
+𝑓3 ⊗ 𝑓1, 𝑓3 ⊗ 𝑓2, 𝑓3 ⊗ 𝑓3}.
+Since { 𝑓1, 𝑓2, 𝑓3} is a basis of 𝑉, its pairwise tensor products form a basis of 𝑉 ⊗ 𝑉. Thus, both sets
+are valid and distinct bases.
+Exercise 3.2
+We show by an example that a linear combination of entangled states need not be entangled.
+Consider the two Bell states
+|Φ
++
+⟩ =
+1
+√
+2
+(|00⟩ + |11⟩)
+and
+|Φ
+−
+⟩ =
+1
+√
+2
+(|00⟩ − |11⟩).
+28Quantum Computing Essentials Chapter 3 – Multiple-Qubit Systems
+Both are entangled states.
+Consider their normalized linear combination:
+|𝜓⟩ =
+1
+√
+2
+(︁
+|Φ
++
+⟩ + |Φ
+−
+⟩
+)︁
+=
+1
+√
+2
+[︃
+|00⟩ + |11⟩
+√
+2
++
+|00⟩ − |11⟩
+√
+2
+]︃
+= |00⟩.
+But
+|00⟩ = |0⟩ ⊗ |0⟩
+is a product state and is therefore not entangled.
+Hence, a linear combination of entangled states is not necessarily entangled.
+Exercise 3.3
+Show that the state
+|𝑊𝑛⟩ =
+1
+√
+𝑛
+(|0 · · · 001⟩ + |0 · · · 010⟩ + · · · + |1 · · · 000⟩)
+is entangled for every 𝑛 > 1.
+Solution:
+The state |𝑊𝑛⟩ is an equal superposition of all computational basis states containing exactly one
+qubit in state |1⟩ and the remaining qubits in state |0⟩.
+Separate the first qubit from the remaining 𝑛 − 1 qubits. The state can be written as
+|𝑊𝑛⟩ =
+1
+√
+𝑛
+⎡
+⎢
+⎢
+⎢
+⎢
+⎣
+|1⟩|0 · · · 0⟩ + |0⟩
+∑︁𝑛
+𝑗=2
+|0 · · · 1𝑗
+· · · 0⟩
+⎤
+⎥
+⎥
+⎥
+⎥
+⎦
+.
+Define the normalized state
+|𝜂⟩ =
+1
+√
+𝑛 − 1
+∑︁𝑛
+𝑗=2
+|0 · · · 1𝑗
+· · · 0⟩.
+The terms in this sum are mutually orthogonal, so |𝜂⟩ has unit length.
+Therefore,
+|𝑊𝑛⟩ =
+1
+√
+𝑛
+|1⟩|0 · · · 0⟩ + √︂
+𝑛 − 1
+𝑛
+|0⟩|𝜂⟩.
+The two states |0⟩ and |1⟩ of the first qubit are orthogonal. The two states |0 · · · 0⟩ and |𝜂⟩ of the
+remaining qubits are also orthogonal.
+For 𝑛 > 1, both coefficients are non-zero. Thus, this expression has two non-zero Schmidt terms
+and cannot be written as a product of the first qubit and the remaining qubits.
+Hence, |𝑊𝑛⟩ is entangled with respect to the decomposition into individual qubits for every 𝑛 > 1.
+29Quantum Computing Essentials Chapter 3 – Multiple-Qubit Systems
+Exercise 3.4
+Show that the state
+|𝐺𝐻𝑍𝑛⟩ =
+1
+√
+2
+(|0 · · · 0⟩ + |1 · · · 1⟩)
+is entangled for every 𝑛 > 1.
+Solution:
+Separate the first qubit from the remaining 𝑛 − 1 qubits:
+|𝐺𝐻𝑍𝑛⟩ =
+1
+√
+2
+[|0⟩|0 · · · 0⟩ + |1⟩|1 · · · 1⟩] .
+The first-qubit states |0⟩ and |1⟩ are orthogonal. The remaining states |0 · · · 0⟩ and |1 · · · 1⟩ are
+also orthogonal.
+Both terms have non-zero coefficients. Therefore, the state has Schmidt rank two across the
+partition consisting of the first qubit and the remaining qubits. It cannot be expressed as a product
+across this partition.
+Thus, the state is entangled for every 𝑛 > 1.
+Exercise 3.5
+Determine whether the state
+|𝜓⟩ =
+1
+√
+2
+(|0⟩|+⟩ + |1⟩|−⟩)
+is entangled.
+Solution:
+Using the definitions
+|+⟩ =
+|0⟩ + |1⟩
+√
+2
+, |−⟩ =
+|0⟩ − |1⟩
+√
+2
+,
+we obtain
+|𝜓⟩ =
+1
+√
+2
+[︃
+|0⟩
+|0⟩ + |1⟩
+√
+2
++ |1⟩
+|0⟩ − |1⟩
+√
+2
+]︃
+=
+1
+2
+(|00⟩ + |01⟩ + |10⟩ − |11⟩) .
+A general two-qubit state
+𝑎|00⟩ + 𝑏|01⟩ + 𝑐|10⟩ + 𝑑|11⟩
+is a product state only if
+𝑎𝑑 − 𝑏𝑐 = 0.
+For the given state,
+𝑎 =
+1
+2
+, 𝑏 =
+1
+2
+, 𝑐 =
+1
+2
+, 𝑑 = −
+1
+2
+.
+Hence,
+𝑎𝑑 − 𝑏𝑐 = −
+1
+4
+−
+1
+4
+= −
+1
+2
+≠ 0.
+Therefore, the state cannot be expressed as a tensor product of two single-qubit states.
+The given state is entangled.
+30Quantum Computing Essentials Chapter 3 – Multiple-Qubit Systems
+Exercise 3.6
+If someone asks whether the state |+⟩ is entangled, what is the answer?
+Solution:
+Entanglement is a property of a composite quantum system consisting of two or more subsystems.
+A single qubit cannot be entangled by itself.
+The state
+|+⟩ =
+1
+√
+2
+(|0⟩ + |1⟩)
+is a superposition of the standard basis states |0⟩ and |1⟩.
+It is therefore a single-qubit superposition state, not an entangled state.
+|+⟩ is not entangled.
+Exercise 3.7
+Write the following states in terms of the Bell basis.
+The Bell basis is
+|Φ
++
+⟩ =
+1
+√
+2
+(|00⟩ + |11⟩),
+|Φ
+−
+⟩ =
+1
+√
+2
+(|00⟩ − |11⟩),
+|Ψ
++
+⟩ =
+1
+√
+2
+(|01⟩ + |10⟩),
+|Ψ
+−
+⟩ =
+1
+√
+2
+(|01⟩ − |10⟩).
+The computational basis states can be expressed as
+|00⟩ =
+1
+√
+2
+(|Φ
++
+⟩ + |Φ
+−
+⟩),
+|11⟩ =
+1
+√
+2
+(|Φ
++
+⟩ − |Φ
+−
+⟩),
+|01⟩ =
+1
+√
+2
+(|Ψ
++
+⟩ + |Ψ
+−
+⟩),
+|10⟩ =
+1
+√
+2
+(|Ψ
++
+⟩ − |Ψ
+−
+⟩).
+(a) |00⟩
+Using the first relation,
+|00⟩ =
+1
+√
+2
+(︁
+|Φ
++
+⟩ + |Φ
+−
+⟩
+)︁
+.
+(b) |+⟩|−⟩
+First expand the state:
+|+⟩|−⟩ =
+1
+2
+(|0⟩ + |1⟩) (|0⟩ − |1⟩)
+=
+1
+2
+(|00⟩ − |01⟩ + |10⟩ − |11⟩).
+31Quantum Computing Essentials Chapter 3 – Multiple-Qubit Systems
+Substituting the Bell-basis expressions,
+|+⟩|−⟩ =
+1
+2
+√
+2
+[︁
+|Φ
++
+⟩ + |Φ
+−
+⟩ − |Ψ
++
+⟩ − |Ψ
+−
+⟩
++ |Ψ
++
+⟩ − |Ψ
+−
+⟩ − |Φ
++
+⟩ + |Φ
+−
+⟩
+]︁
+.
+After cancellation,
+|+⟩|−⟩ =
+1
+√
+2
+(|Φ
+−
+⟩ − |Ψ
+−
+⟩) .
+(c) 1
+√
+3
+(|00⟩ + |01⟩ + |10⟩)
+Substituting the Bell-basis expressions,
+|𝜓⟩ =
+1
+√
+3
+[︃
+|Φ+
+⟩ + |Φ−
+⟩
+√
+2
++
+|Ψ+
+⟩ + |Ψ−
+⟩
+√
+2
++
+|Ψ+
+⟩ − |Ψ−
+⟩
+√
+2
+]︃
+=
+1
+√
+6
+(︁
+|Φ
++
+⟩ + |Φ
+−
+⟩ + 2|Ψ
++
+⟩
+)︁
+.
+Therefore,
+|𝜓⟩ =
+1
+√
+6
+(︁
+|Φ
++
+⟩ + |Φ
+−
+⟩ + 2|Ψ
++
+⟩
+)︁
+.
+Exercise 3.8
+(a) Show that
+1
+√
+2
+(|00⟩ + |11⟩) =
+1
+√
+2
+(| + +⟩ + | − −⟩).
+Solution:
+Using
+|+⟩ =
+|0⟩ + |1⟩
+√
+2
+, |−⟩ =
+|0⟩ − |1⟩
+√
+2
+,
+we get
+| + +⟩ =
+1
+2
+(|00⟩ + |01⟩ + |10⟩ + |11⟩)
+and
+| − −⟩ =
+1
+2
+(|00⟩ − |01⟩ − |10⟩ + |11⟩).
+Adding these expressions,
+| + +⟩ + | − −⟩ = |00⟩ + |11⟩.
+Therefore,
+1
+√
+2
+(|00⟩ + |11⟩) =
+1
+√
+2
+(| + +⟩ + | − −⟩).
+(b) Show that
+1
+√
+2
+(|00⟩ − |11⟩) =
+1
+√
+2
+(|𝑖⟩|𝑖⟩ + | − 𝑖⟩| − 𝑖⟩).
+Here,
+|𝑖⟩ =
+1
+√
+2
+(|0⟩ + 𝑖|1⟩), | − 𝑖⟩ =
+1
+√
+2
+(|0⟩ − 𝑖|1⟩).
+32Quantum Computing Essentials Chapter 3 – Multiple-Qubit Systems
+Expanding,
+|𝑖⟩|𝑖⟩ =
+1
+2
+(|00⟩ + 𝑖|01⟩ + 𝑖|10⟩ − |11⟩)
+and
+| − 𝑖⟩| − 𝑖⟩ =
+1
+2
+(|00⟩ − 𝑖|01⟩ − 𝑖|10⟩ − |11⟩).
+Adding,
+|𝑖⟩|𝑖⟩ + | − 𝑖⟩| − 𝑖⟩ = |00⟩ − |11⟩.
+Hence,
+1
+√
+2
+(|00⟩ − |11⟩) =
+1
+√
+2
+(|𝑖⟩|𝑖⟩ + | − 𝑖⟩| − 𝑖⟩).
+Exercise 3.9
+(a) Show that any 𝑛-qubit state can be represented as
+|𝜓⟩ = 𝑎0|0 · · · 0⟩ + 𝑎1|0 · · · 01⟩ + · · · + 𝑎2
+𝑛−1|1 · · · 1⟩,
+where the first non-zero 𝑎𝑖
+is real and non-negative.
+Solution:
+The state space of an 𝑛-qubit system has dimension 2
+𝑛
+. Therefore, its computational basis contains
+2
+𝑛 basis vectors.
+An arbitrary normalized state can be written as
+|𝜓⟩ =
+2
+𝑛∑︁−1
+𝑗=0
+𝑎 𝑗
+| 𝑗⟩,
+where
+2
+𝑛∑︁−1
+𝑗=0
+|𝑎 𝑗
+|
+2 = 1.
+Let the first non-zero coefficient be
+𝑎𝑘 = |𝑎𝑘 |𝑒
+𝑖𝜃
+.
+Multiplying the entire state by the global phase 𝑒
+−𝑖𝜃 gives
+|𝜓
+′
+⟩ = 𝑒
+−𝑖𝜃 |𝜓⟩.
+The new coefficient corresponding to |𝑘⟩ is
+𝑒
+−𝑖𝜃𝑎𝑘 = |𝑎𝑘 |,
+which is real and non-negative.
+Multiplication by a global phase does not change the physical quantum state. Thus, every quantum
+state has a representation in which its first non-zero coefficient is real and non-negative.
+(b) Show that this representation is unique.
+33Quantum Computing Essentials Chapter 3 – Multiple-Qubit Systems
+Suppose two normalized vectors in this form represent the same quantum state:
+|𝜓⟩ =
+∑︁
+𝑗
+𝑎 𝑗
+| 𝑗⟩, |𝜙⟩ =
+∑︁
+𝑗
+𝑏 𝑗
+| 𝑗⟩.
+If they represent the same physical state, they can differ only by a global phase:
+|𝜓⟩ = 𝑒
+𝑖𝜃 |𝜙⟩.
+The first non-zero coefficients of both vectors are real and non-negative. Therefore, the phase
+factor must be
+𝑒
+𝑖𝜃 = 1.
+Hence,
+𝑎 𝑗 = 𝑏 𝑗
+for every 𝑗, and
+|𝜓⟩ = |𝜙⟩.
+Therefore, the representation is unique.
+Exercise 3.10
+Let
+B = {|𝛽1⟩, |𝛽2⟩, . . . , |𝛽𝑛⟩}
+be an orthonormal basis, and let
+|𝑣⟩ = 𝑎1|𝛽1⟩ + · · · + 𝑎𝑛|𝛽𝑛⟩
+and
+|𝑤⟩ = 𝑐1|𝛽1⟩ + · · · + 𝑐𝑛|𝛽𝑛⟩.
+(a) Show that
+⟨𝑣|𝑤⟩ = 𝑎1𝑐1 + 𝑎2𝑐2 + · · · + 𝑎𝑛𝑐𝑛.
+Solution:
+Taking the conjugate transpose of |𝑣⟩,
+⟨𝑣| = 𝑎1⟨𝛽1| + 𝑎2⟨𝛽2| + · · · + 𝑎𝑛⟨𝛽𝑛|.
+Therefore,
+⟨𝑣|𝑤⟩ =
+(︄∑︁𝑛
+𝑖=1
+𝑎𝑖⟨𝛽𝑖
+|
+)︄
+©
+­
+«
+∑︁𝑛
+𝑗=1
+𝑐 𝑗
+|𝛽𝑗⟩
+ª
+®
+¬
+=
+∑︁𝑛
+𝑖=1
+∑︁𝑛
+𝑗=1
+𝑎𝑖𝑐 𝑗⟨𝛽𝑖
+|𝛽𝑗⟩.
+Since the basis is orthonormal,
+⟨𝛽𝑖
+|𝛽𝑗⟩ = 𝛿𝑖 𝑗 .
+34Quantum Computing Essentials Chapter 3 – Multiple-Qubit Systems
+All terms with 𝑖 ≠ 𝑗 vanish. Hence,
+⟨𝑣|𝑤⟩ =
+∑︁𝑛
+𝑖=1
+𝑎𝑖𝑐𝑖
+.
+(b) Show that
+∥ |𝑣⟩ ∥2 = |𝑎1|
+2 + |𝑎2|
+2 + · · · + |𝑎𝑛|
+2
+.
+Solution:
+The squared length of a vector is
+∥ |𝑣⟩ ∥2 = ⟨𝑣|𝑣⟩.
+Using the result from part (a), with |𝑤⟩ = |𝑣⟩,
+⟨𝑣|𝑣⟩ =
+∑︁𝑛
+𝑖=1
+𝑎𝑖𝑎𝑖
+=
+∑︁𝑛
+𝑖=1
+|𝑎𝑖
+|
+2
+.
+Therefore,
+∥ |𝑣⟩ ∥2 = |𝑎1|
+2 + |𝑎2|
+2 + · · · + |𝑎𝑛|
+2
+.
+Exercise 3.11
+Let |𝜓⟩ be an 𝑛-qubit state. Show that
+∑︁
+𝑗
+∥ |𝜓⟩ − | 𝑗⟩ ∥ ≥ 𝐶,
+where | 𝑗⟩ are the standard basis vectors. Specify a positive constant 𝐶 in terms of 𝑛.
+Solution:
+The dimension of the state space is
+𝑁 = 2
+𝑛
+.
+Write the normalized state as
+|𝜓⟩ =
+𝑁
+∑︁−1
+𝑗=0
+𝑎 𝑗
+| 𝑗⟩,
+𝑁
+∑︁−1
+𝑗=0
+|𝑎 𝑗
+|
+2 = 1.
+For each standard basis vector | 𝑗⟩,
+∥ |𝜓⟩ − | 𝑗⟩ ∥
+2 = ⟨𝜓 − 𝑗|𝜓 − 𝑗⟩
+= ⟨𝜓|𝜓⟩ + ⟨𝑗| 𝑗⟩ − ⟨𝜓| 𝑗⟩ − ⟨𝑗|𝜓⟩
+= 2 − 𝑎 𝑗 − 𝑎 𝑗
+= 2 − 2 Re(𝑎 𝑗).
+Therefore,
+𝑁
+∑︁−1
+𝑗=0
+∥ |𝜓⟩ − | 𝑗⟩ ∥
+2 = 2𝑁 − 2 Re ©
+­
+«
+𝑁
+∑︁−1
+𝑗=0
+𝑎 𝑗
+ª
+®
+¬
+.
+35Quantum Computing Essentials Chapter 3 – Multiple-Qubit Systems
+By the Cauchy–Schwarz inequality,
+
+
+
+
+
+
+𝑁
+∑︁−1
+𝑗=0
+𝑎 𝑗
+
+
+
+
+
+
+≤
+√
+𝑁
+⌜⃓⎷𝑁
+∑︁−1
+𝑗=0
+|𝑎 𝑗
+|
+2 =
+√
+𝑁.
+Thus,
+𝑁
+∑︁−1
+𝑗=0
+∥ |𝜓⟩ − | 𝑗⟩ ∥
+2 ≥ 2𝑁 − 2
+√
+𝑁.
+For non-negative numbers, the sum is at least the square root of the sum of their squares. Hence,
+𝑁
+∑︁−1
+𝑗=0
+∥ |𝜓⟩ − | 𝑗⟩ ∥ ≥
+⌜⃓⎷𝑁
+∑︁−1
+𝑗=0
+∥ |𝜓⟩ − | 𝑗⟩ ∥
+2
+≥
+√︃
+2𝑁 − 2
+√
+𝑁.
+Substituting 𝑁 = 2
+𝑛
+,
+𝐶 =
+√︃
+2
+(︁
+2
+𝑛 − 2
+𝑛/2
+)︁
+.
+This constant is positive for every 𝑛 ≥ 1, and it depends only on 𝑛.
+Exercise 3.12
+Give an example of a two-qubit state that is a superposition with respect to the standard basis but is
+not entangled.
+Solution:
+Consider the state
+|𝜓⟩ = |+⟩|0⟩.
+Using
+|+⟩ =
+1
+√
+2
+(|0⟩ + |1⟩),
+we obtain
+|𝜓⟩ =
+1
+√
+2
+(|00⟩ + |10⟩).
+This is a superposition of two standard-basis states, |00⟩ and |10⟩.
+However,
+|𝜓⟩ = |+⟩ ⊗ |0⟩
+is explicitly a tensor product of two single-qubit states.
+Therefore, it is a product state and is not entangled.
+Exercise 3.13
+(a) Show that the four-qubit state
+|𝜓⟩ =
+1
+2
+(|0000⟩ + |0101⟩ + |1010⟩ + |1111⟩)
+36Quantum Computing Essentials Chapter 3 – Multiple-Qubit Systems
+is entangled with respect to the decomposition into two subsystems consisting of the first and second
+qubits and the third and fourth qubits.
+Solution:
+Group the first two qubits and the last two qubits:
+|𝜓⟩ =
+1
+2
+(|00⟩|00⟩ + |01⟩|01⟩ + |10⟩|10⟩ + |11⟩|11⟩) .
+This is a Schmidt decomposition across the partition
+(1, 2) | (3, 4).
+The four states of the first subsystem,
+|00⟩, |01⟩, |10⟩, |11⟩,
+are mutually orthogonal. The corresponding four states of the second subsystem are also mutually
+orthogonal.
+All four Schmidt coefficients are non-zero and equal to 1/2. Therefore, the Schmidt rank is four.
+A product state across this partition would have Schmidt rank one. Hence, the given state is
+entangled with respect to the partition of the first two qubits and the last two qubits.
+(b) Determine whether the state is entangled or unentangled with respect to each of the four
+decompositions into one and three qubits.
+Solution:
+Consider separating the first qubit from the remaining three:
+|𝜓⟩ =
+1
+2
+[︁
+|0⟩ (|000⟩ + |101⟩)
++|1⟩ (|010⟩ + |111⟩)]︁
+.
+Define
+|𝛼⟩ =
+1
+√
+2
+(|000⟩ + |101⟩),
+|𝛽⟩ =
+1
+√
+2
+(|010⟩ + |111⟩).
+These states are normalized and orthogonal. Therefore,
+|𝜓⟩ =
+1
+√
+2
+(|0⟩|𝛼⟩ + |1⟩|𝛽⟩) .
+This has Schmidt rank two, so the state is entangled across the partition 1| (2, 3, 4).
+The same argument applies to any of the four choices of a single qubit:
+1| (2, 3, 4),
+2| (1, 3, 4),
+3| (1, 2, 4),
+4| (1, 2, 3).
+37Quantum Computing Essentials Chapter 3 – Multiple-Qubit Systems
+For each choice, the terms with the selected qubit equal to |0⟩ and |1⟩ have non-zero coefficients,
+and the corresponding states of the remaining three qubits are orthogonal.
+Hence, the state is entangled with respect to all four one-qubit-versus-three-qubit decompositions.
+Exercise 3.14
+Consider the orthonormal basis
+B =
+{︃
+1
+√
+2
+(|0⟩ + 𝑖|1⟩),
+1
+√
+2
+(|0⟩ − 𝑖|1⟩)}︃
+.
+For convenience, denote its basis vectors by
+|𝑏+⟩ =
+1
+√
+2
+(|0⟩ + 𝑖|1⟩), |𝑏−⟩ =
+1
+√
+2
+(|0⟩ − 𝑖|1⟩).
+(a) Find the probability of each outcome when the second qubit of |00⟩ is measured in the
+standard basis, Hadamard basis and basis B.
+Solution:
+The initial state is
+|𝜓⟩ = |00⟩ = |0⟩ ⊗ |0⟩.
+Only the second qubit is measured. Its initial state is |0⟩.
+Standard basis: The measurement basis is {|0⟩, |1⟩}. Since the second qubit is already in |0⟩,
+𝑃(0) = 1, 𝑃(1) = 0.
+Hadamard basis: Using
+|0⟩ =
+1
+√
+2
+(|+⟩ + |−⟩),
+the probabilities are
+𝑃(+) =
+1
+2
+, 𝑃(−) =
+1
+2
+.
+Basis B: Since
+|0⟩ =
+1
+√
+2
+(|𝑏+⟩ + |𝑏−⟩),
+the probabilities are
+𝑃(𝑏+) =
+1
+2
+, 𝑃(𝑏−) =
+1
+2
+.
+(b) Find the probabilities when the second qubit is first measured in the Hadamard basis
+and then in basis B.
+Solution:
+Initially, the second qubit is in state |0⟩.
+The first measurement is in the Hadamard basis:
+|0⟩ =
+1
+√
+2
+(|+⟩ + |−⟩).
+38Quantum Computing Essentials Chapter 3 – Multiple-Qubit Systems
+Thus,
+𝑃(+) =
+1
+2
+, 𝑃(−) =
+1
+2
+.
+After this measurement, the qubit collapses to either |+⟩ or |−⟩.
+Now measure in basis B. The relevant inner products have magnitudes
+|⟨𝑏+|+⟩| = |⟨𝑏−|+⟩| =
+1
+√
+2
+,
+and
+|⟨𝑏+|−⟩| = |⟨𝑏−|−⟩| =
+1
+√
+2
+.
+Therefore, irrespective of whether the first outcome was + or −, the second measurement gives 𝑏+
+and 𝑏− with equal probability.
+The joint probabilities for the two successive measurements are
+𝑃(+, 𝑏+) =
+1
+4
+,
+𝑃(+, 𝑏−) =
+1
+4
+,
+𝑃(−, 𝑏+) =
+1
+4
+,
+𝑃(−, 𝑏−) =
+1
+4
+.
+Each possible sequence of outcomes has probability 1/4.
+(c) Find the probabilities when the second qubit is first measured in basis B and then in the
+standard basis.
+Solution:
+The initial state is |0⟩. Express it in basis B:
+|0⟩ =
+1
+√
+2
+(|𝑏+⟩ + |𝑏−⟩).
+The first measurement gives
+𝑃(𝑏+) =
+1
+2
+, 𝑃(𝑏−) =
+1
+2
+.
+After the first measurement, the qubit is in either |𝑏+⟩ or |𝑏−⟩.
+For the standard-basis measurement,
+|𝑏+⟩ =
+1
+√
+2
+(|0⟩ + 𝑖|1⟩),
+|𝑏−⟩ =
+1
+√
+2
+(|0⟩ − 𝑖|1⟩).
+In either state, the probabilities of obtaining 0 and 1 are equal:
+𝑃(0) =
+1
+2
+, 𝑃(1) =
+1
+2
+.
+39Quantum Computing Essentials Chapter 3 – Multiple-Qubit Systems
+Thus, the joint probabilities are
+𝑃(𝑏+, 0) =
+1
+4
+,
+𝑃(𝑏+, 1) =
+1
+4
+,
+𝑃(𝑏−, 0) =
+1
+4
+,
+𝑃(𝑏−, 1) =
+1
+4
+.
+Each possible sequence of outcomes has probability 1/4.
+Exercise 3.15
+This exercise considers possible attacks by an eavesdropper, Eve, on the Ekert entangled-state quantum
+key distribution protocol.
+(a) Eve measures Bob’s half of every EPR pair before it reaches him.
+Suppose Eve always measures Bob’s qubit in the standard basis.
+Case 1: Eve always measures in the standard basis.
+Alice and Bob independently choose either the standard basis or the Hadamard basis. After
+measurement, they publicly compare their bases and retain only those positions where their bases
+agree.
+To test for Eve’s interference, Alice and Bob should compare a sample of the retained bits for
+which both used the Hadamard basis.
+Consider one such pair:
+|Φ
++
+⟩ =
+1
+√
+2
+(|00⟩ + |11⟩).
+Eve measures Bob’s qubit in the standard basis. This collapses the entangled pair to either
+|00⟩ or |11⟩.
+Alice and Bob subsequently measure in the Hadamard basis. Since
+|0⟩ =
+1
+√
+2
+(|+⟩ + |−⟩),
+and
+|1⟩ =
+1
+√
+2
+(|+⟩ − |−⟩),
+each party obtains + or − with equal probability after Eve’s measurement.
+The outcomes are no longer perfectly correlated. The probability that Alice and Bob obtain
+different outcomes is
+𝑃(different outcomes) =
+1
+2
+.
+Therefore, for each tested Hadamard-basis bit, the probability that Eve’s interference remains
+undetected is
+1 −
+1
+2
+=
+1
+2
+.
+40Quantum Computing Essentials Chapter 3 – Multiple-Qubit Systems
+If Alice and Bob compare 𝑠 such bits, the probability that all of them agree by chance is
+𝑃(Eve undetected) =
+(︃
+1
+2
+)︃𝑠
+= 2
+−𝑠
+.
+Thus, increasing the number of tested bits exponentially reduces the probability of failing to detect
+this attack.
+Case 2: Eve randomly chooses either the standard or Hadamard basis.
+Suppose Eve chooses each of these two bases with equal probability.
+Alice and Bob use matching Hadamard-basis positions for their security test.
+For each tested pair:
+• With probability 1/2, Eve chooses the Hadamard basis. Her measurement does not disturb the
+correlations relevant to this test.
+• With probability 1/2, Eve chooses the standard basis. In this case, Alice and Bob obtain different
+outcomes with probability 1/2.
+Therefore, the probability of detecting Eve on one tested bit is
+𝑃(detection) =
+1
+2
+×
+1
+2
+=
+1
+4
+.
+The probability of not detecting Eve on one tested bit is
+𝑃(no detection) = 1 −
+1
+4
+=
+3
+4
+.
+For 𝑠 independently tested bits,
+𝑃(Eve undetected) =
+(︃
+3
+4
+)︃𝑠
+.
+Case 3: Eve uniformly chooses a basis from all possible qubit measurement bases.
+A projective measurement basis for a qubit can be represented by an axis on the Bloch sphere.
+Suppose Eve chooses this axis uniformly at random over the Bloch sphere.
+Alice and Bob again test positions where both use the Hadamard basis. This corresponds to
+measurement along the 𝑥-axis of the Bloch sphere.
+Let Eve’s measurement axis be represented by the unit vector
+n = (𝑛𝑥, 𝑛𝑦, 𝑛𝑧).
+For the Bell state |Φ+
+⟩, after Eve’s measurement, the correlation between Alice’s and Bob’s
+outcomes when both measure along the 𝑥-axis is 𝑛
+2
+𝑥
+. Hence, the probability of different outcomes is
+𝑃(different | n) =
+1 − 𝑛
+2
+𝑥
+2
+.
+For a uniformly random direction on the sphere, symmetry gives
+E[𝑛
+2
+𝑥
+] = E[𝑛
+2
+𝑦
+] = E[𝑛
+2
+𝑧
+].
+41Quantum Computing Essentials Chapter 3 – Multiple-Qubit Systems
+Since
+𝑛
+2
+𝑥 + 𝑛
+2
+𝑦 + 𝑛
+2
+𝑧 = 1,
+we have
+E[𝑛
+2
+𝑥
+] =
+1
+3
+.
+The average probability of detecting Eve on one tested bit is therefore
+𝑃(detection) =
+1 − E[𝑛
+2
+𝑥
+]
+2
+=
+1 −
+1
+3
+2
+=
+1
+3
+.
+Thus, the probability of not detecting Eve on one tested bit is
+𝑃(no detection) = 1 −
+1
+3
+=
+2
+3
+.
+For 𝑠 independently tested bits,
+𝑃(Eve undetected) =
+(︃
+2
+3
+)︃𝑠
+.
+(b) Eve sends a random mixture of the product states
+|00⟩, |11⟩, | + +⟩, | − −⟩.
+Determine the average fraction of Alice’s and Bob’s purported shared key bits that agree, and the
+average number of bits Eve knows.
+Solution:
+Unlike the E91 protocol, Eve does not send entangled pairs. Instead, she randomly prepares one
+of the following product states:
+|00⟩, |11⟩, | + +⟩, | − −⟩.
+Alice and Bob independently choose either the standard basis or the Hadamard basis. They retain
+only the positions for which their bases agree.
+Consider the four possible states sent by Eve.
+Case 1: Eve sends |00⟩ or |11⟩.
+If Alice and Bob both measure in the standard basis, they obtain the same bit with certainty:
+|00⟩ → 00, |11⟩ → 11.
+If both measure in the Hadamard basis, each qubit is measured in a basis in which |0⟩ and |1⟩
+give random outcomes. Since the two qubits are in a product state, the outcomes are independent.
+42Quantum Computing Essentials Chapter 3 – Multiple-Qubit Systems
+Therefore, their bits agree with probability
+𝑃(agreement) =
+1
+2
+.
+Case 2: Eve sends | + +⟩ or | − −⟩.
+If Alice and Bob both measure in the Hadamard basis, they obtain the same bit with certainty:
+| + +⟩ → 00, | − −⟩ → 11,
+where the bit encoding is |+⟩ ↦→ 0 and |−⟩ ↦→ 1.
+If both measure in the standard basis, the outcomes are independent and agree with probability
+𝑃(agreement) =
+1
+2
+.
+Since Alice and Bob choose their matching basis randomly, half of the retained positions use the
+standard basis and half use the Hadamard basis, on average.
+For any of the four states sent by Eve:
+𝑃(agreement) =
+1
+2
+(1) + 1
+2
+(︃
+1
+2
+)︃
+=
+1
+2
++
+1
+4
+=
+3
+4
+.
+Therefore,
+Average fraction of agreeing key bits =
+3
+4
+= 75%.
+How many bits does Eve know?
+Eve knows which state she prepared.
+• If she sends |00⟩ or |11⟩, she knows the bit with certainty when Alice and Bob use the standard
+basis.
+• If she sends | ++⟩ or | −−⟩, she knows the bit with certainty when Alice and Bob use the Hadamard
+basis.
+However, when Alice and Bob use the other basis, their measurement outcomes are random, and
+Eve cannot know the resulting bit with certainty.
+Since the two bases are chosen with equal probability, Eve knows the value of half of the retained
+bits on average.
+Fraction of key bits known to Eve =
+1
+2
+= 50%.
+Thus, Eve’s strategy produces an average agreement of 75% between Alice and Bob, but she
+knows only 50% of their retained bits with certainty. The imperfect correlations provide evidence that
+the pairs were not the expected entangled pairs.
+43

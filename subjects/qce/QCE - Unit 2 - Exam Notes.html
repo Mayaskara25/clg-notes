@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QCE Unit 2 — Multiple-Qubit Systems — Exam Notes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Newsreader:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../site/guide-base.css" data-guide-base>
+<style>
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.2;font-size:.86em;margin:0 .15em}
+.fr>span:first-child{border-bottom:1px solid currentColor;padding:0 .25em 1px}.fr>span:last-child{padding:1px .25em 0}
+.rt{border-top:1px solid currentColor;padding:0 .1em}
+.mx{display:inline-grid;vertical-align:middle;gap:1px 12px;padding:2px 9px;margin:0 3px;line-height:1.4;text-align:center;border-left:1.5px solid currentColor;border-right:1.5px solid currentColor;border-radius:9px;font-size:.92em}
+sup,sub{font-size:.72em;line-height:0}
+.tw{overflow-x:auto;margin:18px 0}.tw table{margin:0}
+.qbox p:last-child,.callout p:last-child{margin-bottom:0}.callout ul{margin-bottom:0}
+.formula-block sup,.formula-block sub{line-height:0}
+@media(max-width:760px){.svg-wrap svg.wide{min-width:620px}.cover{padding:60px 20px}.cover h1{font-size:34px}}
+@media print{.sidebar,.theme-toggle,.backtotop{display:none}.qbox,.svg-wrap,.callout{break-inside:avoid}}
+
+/* override: keep case-sensitive quantum state labels in table headers */
+th{text-transform:none;font-size:13px;letter-spacing:0}
+/* override: keep formula annotations together */
+.formula-block .cm{display:inline-block}
+.formula-block .fr{margin-top:4px;margin-bottom:4px}
+.formula-block .mx{margin-top:4px;margin-bottom:4px}
+
+/* override: retain the case of symbols in worked answer headings */
+.qbox .ans-label{text-transform:none;letter-spacing:.01em;font-size:13.5px;color:var(--ink-soft)}
+.section .formula-block strong,.section .formula-block em{color:inherit}
+.kt{white-space:nowrap}
+
+</style>
+<meta name="color-scheme" content="light dark">
+<script>(function(){var m=false;try{m=matchMedia('(prefers-color-scheme: dark)').matches}catch(e){}
+document.documentElement.setAttribute('data-theme',m?'dark':'light')})();</script></head>
+<body><button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle light and dark mode"><span class="ico" id="themeIco">🌙</span><span id="themeLbl">Dark</span></button>
+<div class="shell"><nav class="sidebar"><div class="brand"><span class="eyebrow">CS236AT · Semester III</span><span class="title">Quantum Computing Essentials</span><span class="sub">Unit 2 · Multiple-Qubit Systems</span></div>
+<a class="navlink top-of-part" href="#index"><span class="dot"></span>Index</a><a class="navlink top-of-part" href="#syllabus"><span class="dot"></span>Syllabus map</a><div class="navgroup"><div class="part-label">Topics</div>
+<a class="navlink" href="#u2-spaces"><span class="dot"></span>2.1 Direct sum and tensor product</a>
+<a class="navlink" href="#u2-nqubit"><span class="dot"></span>2.2 State space of an n-qubit system</a>
+<a class="navlink" href="#u2-bell"><span class="dot"></span>2.3 The Bell basis</a>
+<a class="navlink" href="#u2-ent"><span class="dot"></span>2.4 Entangled and separable states</a>
+<a class="navlink" href="#u2-measure"><span class="dot"></span>2.5 Measuring one qubit of a multi-qubit system</a>
+<a class="navlink" href="#u2-e91"><span class="dot"></span>2.6 Quantum key distribution using entangled states (E91)</a>
+</div><div class="navgroup"><div class="part-label">Worked questions</div>
+<a class="navlink" href="#u2-solved"><span class="dot"></span>2.7 Unit II solved numericals</a>
+<a class="navlink" href="#u2-ex"><span class="dot"></span>2.8 Unit II notes exercises</a>
+</div><div class="navgroup"><div class="part-label">Revision</div>
+<a class="navlink" href="#revise"><span class="dot"></span>Quick revision</a>
+<a class="navlink" href="#qbank"><span class="dot"></span>Question bank</a>
+<a class="navlink" href="#nindex"><span class="dot"></span>Index of class-notes questions</a>
+</div></nav>
+<div class="main"><section class="cover section" id="index">
+<div class="kicker">Quantum Computing Essentials · CS236AT · Unit 2</div><h1>Multiple-Qubit Systems</h1>
+<p class="desc">Tensor products, Bell states, entanglement, partial measurement and E91.</p>
+<div class="meta"><span><b>8</b> topic sections</span><span><b>27</b> solved questions</span><span><b>3</b> diagrams</span></div>
+<div class="part-divider">Topics</div><div class="index-grid">
+<a class="index-card" style="--card-color:var(--indigo)" href="#u2-spaces"><span class="num">2.1</span><h3>Direct sum and tensor product</h3><p>Two ways to combine vector spaces, and why quantum systems use the second. Covers CIE-1 Q4b.</p></a>
+<a class="index-card" style="--card-color:var(--indigo)" href="#u2-nqubit"><span class="num">2.2</span><h3>State space of an n-qubit system</h3><p>Basis labels, normalisation, and how two qubits differ from one. Covers CIE-2 Q2a.</p></a>
+<a class="index-card" style="--card-color:var(--indigo)" href="#u2-bell"><span class="num">2.3</span><h3>The Bell basis</h3><p>Four entangled states that form an orthonormal basis. Covers CIE-2 Q3b.</p></a>
+<a class="index-card" style="--card-color:var(--indigo)" href="#u2-ent"><span class="num">2.4</span><h3>Entangled and separable states</h3><p>Definition, the quick test, examples, and what entanglement depends on. Covers CIE-2 Q4b.</p></a>
+<a class="index-card" style="--card-color:var(--indigo)" href="#u2-measure"><span class="num">2.5</span><h3>Measuring one qubit of a multi-qubit system</h3><p>Partial measurement as a split into subspaces, with the full method. Covers CIE-2 Q3a.</p></a>
+<a class="index-card" style="--card-color:var(--indigo)" href="#u2-e91"><span class="num">2.6</span><h3>Quantum key distribution using entangled states (E91)</h3><p>Ekert's protocol, a numerical example, and how it compares with BB84. Covers CIE-2 Q1a and Q4a.</p></a>
+</div><div class="part-divider">Worked questions</div><div class="index-grid">
+<a class="index-card" style="--card-color:var(--indigo)" href="#u2-solved"><span class="num">2.7</span><h3>Unit II solved numericals</h3><p>Bell-basis expansions, partial measurement, and attacks on E91.</p></a>
+<a class="index-card" style="--card-color:var(--indigo)" href="#u2-ex"><span class="num">2.8</span><h3>Unit II notes exercises</h3><p>The remaining exercises 3.1 to 3.14 from the class notes, worked in full.</p></a>
+</div><div class="part-divider">Revision</div><div class="index-grid">
+<a class="index-card" style="--card-color:var(--ink)" href="#revise"><span class="num">R.1</span><h3>Quick revision</h3><p>Formula sheet, one-line answers and exam planning for the last evening.</p></a>
+<a class="index-card" style="--card-color:var(--ink)" href="#qbank"><span class="num">R.2</span><h3>Question bank</h3><p>CIE questions for this unit and links to their answers.</p></a>
+<a class="index-card" style="--card-color:var(--ink)" href="#nindex"><span class="num">R.3</span><h3>Index of class-notes questions</h3><p>Every exercise and set question in the class notes, with a link to its answer.</p></a>
+</div></section>
+<section class="page section" id="syllabus" style="--accent:var(--ink);--accent-soft:var(--line-soft);">
+<div class="section-head"><span class="tag">MAP</span><h1>Syllabus map</h1></div>
+<p class="section-sub">Where to find the Unit II syllabus topics in this guide.</p>
+<div class="tw"><table><tr><th>Unit</th><th>Syllabus topic</th><th>Section</th></tr>
+<tr><td rowspan="5"><strong>II</strong> (9 h)<br>Multiple-qubit systems</td><td>Quantum state spaces; Direct sums; Tensor products</td><td><a href="#u2-spaces">2.1</a></td></tr>
+<tr><td>State space of an n-qubit system</td><td><a href="#u2-nqubit">2.2</a></td></tr>
+<tr><td>Entangled states</td><td><a href="#u2-bell">2.3</a>, <a href="#u2-ent">2.4</a></td></tr>
+<tr><td>Multi-qubit measurement</td><td><a href="#u2-measure">2.5</a></td></tr>
+<tr><td>QKD using entangled states</td><td><a href="#u2-e91">2.6</a></td></tr>
+</table></div>
+<div class="callout clarify"><span class="label">How the sources combine, and where this guide fills gaps</span>
+<ul><li>The class notes are the main source for all five units. The slides add material to Units I, III and IV. No slides were supplied for Units II and V.</li>
+<li>Errors found in the notes and slides are corrected in purple boxes next to the topic.</li>
+<li>Questions marked "Extra practice" were written for this guide. Those marked "Notes" come from your class notes. The <a href="#nindex">exercise index</a> links to the solutions for this unit. The marks on "Notes" questions are suggested, because the class notes do not give any.</li></ul></div>
+<a class="backtotop" href="#index">↑ Back to index</a></section>
+<section class="page section" id="u2-spaces" style="--accent:var(--indigo);--accent-soft:var(--indigo-soft);">
+<div class="section-head"><span class="tag">2.1</span><h1>Direct sum and tensor product</h1></div>
+<p class="section-sub">Two ways to combine vector spaces, and why quantum systems use the second. Covers CIE-1 Q4b. <cite class="src" data-src="N2" data-p="4-8"></cite></p>
+<p>A classical system and a quantum system combine in different ways. This is the source of the exponential size of quantum state spaces.</p>
+<h2>Direct sum V ⊕ W</h2>
+<p>Let V have basis A = {<span class="kt">|α<sub>1</sub>⟩</span>, …, <span class="kt">|α<sub>n</sub>⟩</span>} and W have basis B = {<span class="kt">|β<sub>1</sub>⟩</span>, …, <span class="kt">|β<sub>m</sub>⟩</span>}. The direct sum has basis A ∪ B, so</p>
+<div class="formula-block">dim(V ⊕ W) = dim V + dim W = n + m
+inner product:  (v<sub>1</sub> ⊕ w<sub>1</sub>) · (v<sub>2</sub> ⊕ w<sub>2</sub>) = ⟨v<sub>1</sub>|v<sub>2</sub>⟩ + ⟨w<sub>1</sub>|w<sub>2</sub>⟩   <span class="cm">inner products ADD</span></div>
+<p><strong>Classical example.</strong> A particle moving on a line is described by position and momentum (x, p), 2 numbers. For n particles we list all the pairs (x<sub>1</sub>, p<sub>1</sub>, …, x<sub>n</sub>, p<sub>n</sub>), which is 2n numbers. The size grows <em>linearly</em>.</p>
+<h2>Tensor product V ⊗ W</h2>
+<p>The tensor product has a basis made of all pairs <span class="kt">|α<sub>i</sub>⟩</span> ⊗ <span class="kt">|β<sub>j</sub>⟩</span>, so</p>
+<div class="formula-block">dim(V ⊗ W) = dim V × dim W = n·m
+inner product:  (⟨v<sub>1</sub>| ⊗ ⟨w<sub>1</sub>|)(|v<sub>2</sub>⟩ ⊗ |w<sub>2</sub>⟩) = ⟨v<sub>1</sub>|v<sub>2</sub>⟩ ⟨w<sub>1</sub>|w<sub>2</sub>⟩   <span class="cm">inner products MULTIPLY</span></div>
+<p><strong>Quantum example.</strong> One qubit needs 2 amplitudes, two qubits need 4, and n qubits need 2<sup>n</sup>. The size grows <em>exponentially</em>.</p>
+<p><strong>Rules of ⊗</strong></p>
+<ul>
+<li>Distributes on the left: (<span class="kt">|v<sub>1</sub>⟩</span> + <span class="kt">|v<sub>2</sub>⟩</span>) ⊗ <span class="kt">|w⟩</span> = <span class="kt">|v<sub>1</sub>⟩</span> ⊗ <span class="kt">|w⟩</span> + <span class="kt">|v<sub>2</sub>⟩</span> ⊗ <span class="kt">|w⟩</span></li>
+<li>Distributes on the right: <span class="kt">|v⟩</span> ⊗ (<span class="kt">|w<sub>1</sub>⟩</span> + <span class="kt">|w<sub>2</sub>⟩</span>) = <span class="kt">|v⟩</span> ⊗ <span class="kt">|w<sub>1</sub>⟩</span> + <span class="kt">|v⟩</span> ⊗ <span class="kt">|w<sub>2</sub>⟩</span></li>
+<li>Scalars move freely: (a<span class="kt">|v⟩</span>) ⊗ <span class="kt">|w⟩</span> = <span class="kt">|v⟩</span> ⊗ (a<span class="kt">|w⟩</span>) = a(<span class="kt">|v⟩</span> ⊗ <span class="kt">|w⟩</span>)</li>
+<li>Order matters: <span class="kt">|0⟩</span> ⊗ <span class="kt">|1⟩</span> is not <span class="kt">|1⟩</span> ⊗ <span class="kt">|0⟩</span>.</li>
+</ul>
+<p><strong>Column-vector rule.</strong> Multiply each entry of the first vector by the whole second vector:</p>
+<div class="formula-block"><span class="mx" style="grid-template-columns:repeat(1,auto)"><span>a</span><span>b</span></span> ⊗ <span class="mx" style="grid-template-columns:repeat(1,auto)"><span>c</span><span>d</span></span> = <span class="mx" style="grid-template-columns:repeat(1,auto)"><span>ac</span><span>ad</span><span>bc</span><span>bd</span></span></div>
+<div class="svg-wrap" id="fig-dims"><svg viewBox="0 0 620 270" width="620" class="wide" role="img">
+<g font-family="Inter, sans-serif" font-size="13" text-anchor="middle" fill="#1C1E21">
+<line x1="50" y1="220" x2="600" y2="220" stroke="#5B6169" stroke-width="1.4"/>
+<g fill="#A66A0D"><rect x="75" y="208" width="34" height="12"/><rect x="185" y="196" width="34" height="24"/><rect x="295" y="184" width="34" height="36"/><rect x="405" y="172" width="34" height="48"/><rect x="515" y="160" width="34" height="60"/></g>
+<g fill="#4C3F91"><rect x="113" y="208" width="34" height="12"/><rect x="223" y="196" width="34" height="24"/><rect x="333" y="172" width="34" height="48"/><rect x="443" y="124" width="34" height="96"/><rect x="553" y="28" width="34" height="192"/></g>
+<g><text x="92" y="202">2</text><text x="202" y="190">4</text><text x="312" y="178">6</text><text x="422" y="166">8</text><text x="532" y="154">10</text><text x="130" y="202">2</text><text x="240" y="190">4</text><text x="350" y="166">8</text><text x="460" y="118">16</text><text x="570" y="22">32</text></g>
+<g fill="#5B6169"><text x="111" y="240">n = 1</text><text x="221" y="240">n = 2</text><text x="331" y="240">n = 3</text><text x="441" y="240">n = 4</text><text x="551" y="240">n = 5</text></g>
+<rect x="70" y="32" width="14" height="14" fill="#A66A0D"/><text x="92" y="44" text-anchor="start">direct sum, 2n</text><rect x="70" y="56" width="14" height="14" fill="#4C3F91"/><text x="92" y="68" text-anchor="start">tensor product, 2ⁿ</text></g>
+</svg><div class="cap">Fig 7. Number of parameters for n subsystems of dimension 2: direct sum 2n, tensor product 2ⁿ.</div></div>
+<div class="qbox" id="cie-1-q4b"><div class="qmeta"><span class="qsrc">CIE-1 Q4b</span><span class="marks">4 marks</span></div><div class="qtext">Distinguish between direct sum and tensor product of vector spaces with examples.</div><div class="ans-label">Answer</div>
+<p>Both build a larger space from V (dimension n, basis <span class="kt">|α<sub>i</sub>⟩</span>) and W (dimension m, basis <span class="kt">|β<sub>j</sub>⟩</span>). The <strong>direct sum</strong> V ⊕ W places the two bases side by side. The <strong>tensor product</strong> V ⊗ W takes every pairing of a vector from one basis with a vector from the other.</p>
+<div class="tw"><table><tr><th>Point</th><th>Direct sum V ⊕ W</th><th>Tensor product V ⊗ W</th></tr>
+<tr><td>Basis</td><td>Union of the two bases</td><td>All pairs <span class="kt">|α<sub>i</sub>⟩</span> ⊗ <span class="kt">|β<sub>j</sub>⟩</span></td></tr>
+<tr><td>Dimension</td><td>n + m</td><td>n × m</td></tr>
+<tr><td>Inner product</td><td>Adds</td><td>Multiplies</td></tr>
+<tr><td>Growth for n systems of dimension 2</td><td>Linear: 2n</td><td>Exponential: 2<sup>n</sup></td></tr>
+<tr><td>Used for</td><td>Combining classical state spaces; splitting a space into measurement outcomes</td><td>Combining quantum systems</td></tr>
+<tr><td>Element</td><td>Every element is a pair (v, w)</td><td>Most elements are <em>not</em> a single <span class="kt">|v⟩</span> ⊗ <span class="kt">|w⟩</span> (entangled)</td></tr>
+<tr><td>Example</td><td>ℝ² ⊕ ℝ³ has dimension 5</td><td>ℂ² ⊗ ℂ³ has dimension 6</td></tr>
+</table></div>
+<p><strong>Worked example.</strong> (1, 2) ⊕ (3, 4) = (1, 2, 3, 4), whereas (1, 2) ⊗ (3, 4) = (3, 4, 6, 8). For two 2-dimensional spaces both have 4 entries, since 2 + 2 = 2 × 2. Three such spaces show the difference clearly: 6 against 8.</p>
+<p><strong>Why it matters.</strong> Three classical particles, each described by 2 numbers, need 6 numbers together. Three qubits need 8 amplitudes, and 50 qubits need about 10<sup>15</sup>. The tensor product is the source of the large quantum state space and of entanglement.</p>
+</div>
+<a class="backtotop" href="#index">↑ Back to index</a></section>
+<section class="page section" id="u2-nqubit" style="--accent:var(--indigo);--accent-soft:var(--indigo-soft);">
+<div class="section-head"><span class="tag">2.2</span><h1>State space of an n-qubit system</h1></div>
+<p class="section-sub">Basis labels, normalisation, and how two qubits differ from one. Covers CIE-2 Q2a. <cite class="src" data-src="N2" data-p="7-11"></cite></p>
+<p><strong>Definition.</strong> If each qubit has state space ℂ² with basis {<span class="kt">|0⟩</span>, <span class="kt">|1⟩</span>}, the state space of n qubits is the tensor product ℂ² ⊗ ℂ² ⊗ … ⊗ ℂ², of dimension 2<sup>n</sup>. Its standard basis has 2<sup>n</sup> vectors:</p>
+<div class="formula-block">|b<sub>n−1</sub>⟩ ⊗ … ⊗ |b<sub>1</sub>⟩ ⊗ |b<sub>0</sub>⟩ = |b<sub>n−1</sub>…b<sub>1</sub>b<sub>0</sub>⟩ = |x⟩        x = 0, 1, …, 2<sup>n</sup> − 1</div>
+<p>The binary string can be read as a decimal number: for two qubits <span class="kt">|00⟩</span>, <span class="kt">|01⟩</span>, <span class="kt">|10⟩</span>, <span class="kt">|11⟩</span> are <span class="kt">|0⟩</span>, <span class="kt">|1⟩</span>, <span class="kt">|2⟩</span>, <span class="kt">|3⟩</span>. State the number of qubits when using decimal labels, because <span class="kt">|3⟩</span> is <span class="kt">|11⟩</span> for two qubits but <span class="kt">|011⟩</span> for three.</p>
+<p>A general state is</p>
+<div class="formula-block">|ψ⟩ = Σ<sub>x</sub> a<sub>x</sub>|x⟩     with  Σ<sub>x</sub> |a<sub>x</sub>|² = 1
+two qubits:  a<sub>00</sub>|00⟩ + a<sub>01</sub>|01⟩ + a<sub>10</sub>|10⟩ + a<sub>11</sub>|11⟩ = <span class="mx" style="grid-template-columns:repeat(1,auto)"><span>a<sub>00</sub></span><span>a<sub>01</sub></span><span>a<sub>10</sub></span><span>a<sub>11</sub></span></span></div>
+<p><strong>Global phase.</strong> <span class="kt">|v⟩</span> and e<sup>iφ</sup><span class="kt">|v⟩</span> are the same quantum state here too. A phase on one factor can be moved to the other: (e<sup>iφ</sup><span class="kt">|v⟩</span>) ⊗ <span class="kt">|w⟩</span> = e<sup>iφ</sup>(<span class="kt">|v⟩</span> ⊗ <span class="kt">|w⟩</span>). After removing normalisation and global phase, an n-qubit state has 2<sup>n</sup> − 1 complex degrees of freedom.</p>
+<p><strong>Example.</strong> <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(<span class="kt">|00⟩</span> + <span class="kt">|11⟩</span>) and <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(<span class="kt">|00⟩</span> − <span class="kt">|11⟩</span>) differ by a <em>relative</em> phase, so they are different states. They are in fact orthogonal: ½(1 − 1) = 0.</p>
+<div class="qbox" id="cie-2-q2a"><div class="qmeta"><span class="qsrc">CIE-2 Q2a</span><span class="marks">6 marks</span></div><div class="qtext">Define the state space of a multiple-qubit system. Explain how the state space of a two-qubit system differs from that of a single-qubit system.</div><div class="ans-label">Answer</div>
+<p><strong>Definition.</strong> The state space of n qubits is the 2<sup>n</sup>-dimensional complex vector space formed by the tensor product of the n single-qubit spaces. States are unit vectors, and vectors differing by a global phase are the same state.</p>
+<div class="tw"><table><tr><th>Property</th><th>One qubit</th><th>Two qubits</th></tr>
+<tr><td>Space</td><td>ℂ²</td><td>ℂ² ⊗ ℂ² = ℂ⁴</td></tr>
+<tr><td>Dimension</td><td>2</td><td>4</td></tr>
+<tr><td>Standard basis</td><td><span class="kt">|0⟩</span>, <span class="kt">|1⟩</span></td><td><span class="kt">|00⟩</span>, <span class="kt">|01⟩</span>, <span class="kt">|10⟩</span>, <span class="kt">|11⟩</span></td></tr>
+<tr><td>General state</td><td>a<span class="kt">|0⟩</span> + b<span class="kt">|1⟩</span></td><td>a<span class="kt">|00⟩</span> + b<span class="kt">|01⟩</span> + c<span class="kt">|10⟩</span> + d<span class="kt">|11⟩</span></td></tr>
+<tr><td>Normalisation</td><td>|a|² + |b|² = 1</td><td>|a|² + |b|² + |c|² + |d|² = 1</td></tr>
+<tr><td>Real parameters after normalisation and phase</td><td>2 (θ, φ)</td><td>6</td></tr>
+<tr><td>Picture</td><td>Bloch sphere</td><td>No simple picture</td></tr>
+<tr><td>Entanglement</td><td>Not possible</td><td>Possible: most states are entangled</td></tr>
+<tr><td>Partial measurement</td><td>Not possible</td><td>One qubit can be measured while the other is kept</td></tr>
+</table></div>
+<p><strong>The key difference.</strong> Two separate qubits have only 2 + 2 = 4 real parameters, but the two-qubit space needs 6. So there must be states that are <em>not</em> pairs of single-qubit states. These are the entangled states, such as <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(<span class="kt">|00⟩</span> + <span class="kt">|11⟩</span>).</p>
+<p><strong>Example of combining.</strong> <span class="kt">|+⟩</span> ⊗ <span class="kt">|0⟩</span> = <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(<span class="kt">|0⟩</span> + <span class="kt">|1⟩</span>) ⊗ <span class="kt">|0⟩</span> = <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(<span class="kt">|00⟩</span> + <span class="kt">|10⟩</span>).</p>
+</div>
+<a class="backtotop" href="#index">↑ Back to index</a></section>
+<section class="page section" id="u2-bell" style="--accent:var(--indigo);--accent-soft:var(--indigo-soft);">
+<div class="section-head"><span class="tag">2.3</span><h1>The Bell basis</h1></div>
+<p class="section-sub">Four entangled states that form an orthonormal basis. Covers CIE-2 Q3b. <cite class="src" data-src="N2" data-p="9-11"></cite></p>
+<div class="formula-block">|Φ<sup>+</sup>⟩ = <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(|00⟩ + |11⟩)          |Φ<sup>−</sup>⟩ = <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(|00⟩ − |11⟩)
+|Ψ<sup>+</sup>⟩ = <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(|01⟩ + |10⟩)          |Ψ<sup>−</sup>⟩ = <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(|01⟩ − |10⟩)</div>
+<p><strong>How to remember them.</strong> Φ states have <em>equal</em> bits (00, 11) and Ψ states have <em>opposite</em> bits (01, 10). The superscript is the sign between the terms.</p>
+<p><strong>Inverse relations</strong>, used in teleportation and dense coding:</p>
+<div class="formula-block">|00⟩ = <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(|Φ<sup>+</sup>⟩ + |Φ<sup>−</sup>⟩)      |11⟩ = <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(|Φ<sup>+</sup>⟩ − |Φ<sup>−</sup>⟩)
+|01⟩ = <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(|Ψ<sup>+</sup>⟩ + |Ψ<sup>−</sup>⟩)      |10⟩ = <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(|Ψ<sup>+</sup>⟩ − |Ψ<sup>−</sup>⟩)</div>
+<div class="qbox" id="cie-2-q3b"><div class="qmeta"><span class="qsrc">CIE-2 Q3b</span><span class="marks">4 marks</span></div><div class="qtext">Define the four Bell states and explain their significance as an orthonormal basis for a two-qubit system.</div><div class="ans-label">Answer</div><div>
+<div class="ans-label">The four states</div>
+<div class="formula-block">|Φ<sup>+</sup>⟩ = <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(|00⟩ + |11⟩)          |Φ<sup>−</sup>⟩ = <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(|00⟩ − |11⟩)
+|Ψ<sup>+</sup>⟩ = <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(|01⟩ + |10⟩)          |Ψ<sup>−</sup>⟩ = <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(|01⟩ − |10⟩)</div>
+<div class="ans-label">They are orthonormal</div>
+<div class="formula-block">Unit length:   ⟨Φ<sup>+</sup>|Φ<sup>+</sup>⟩ = <span class="fr"><span>1</span><span>2</span></span>(⟨00|00⟩ + ⟨11|11⟩) = <span class="fr"><span>1</span><span>2</span></span>(1 + 1) = 1
+Orthogonal:    ⟨Φ<sup>+</sup>|Φ<sup>−</sup>⟩ = <span class="fr"><span>1</span><span>2</span></span>(1 − 1) = 0       ⟨Ψ<sup>+</sup>|Ψ<sup>−</sup>⟩ = <span class="fr"><span>1</span><span>2</span></span>(1 − 1) = 0
+               ⟨Φ<sup>±</sup>|Ψ<sup>±</sup>⟩ = 0   <span class="cm">no basis vectors in common</span></div>
+<p>Four orthonormal vectors in a four-dimensional space form a basis, so every two-qubit state can be written using Bell states. For example, <span class="kt">|00⟩</span> = <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(<span class="kt">|Φ<sup>+</sup>⟩</span> + <span class="kt">|Φ<sup>−</sup>⟩</span>).</p>
+<div class="ans-label">Significance</div>
+<ul>
+<li>All four are maximally entangled, unlike the standard basis, whose vectors are all products.</li>
+<li>Being orthogonal, they can be told apart perfectly by a joint (Bell) measurement, but not by measuring one qubit alone.</li>
+<li>Any one can be turned into any other by a Pauli gate on <strong>one</strong> qubit. This is the basis of dense coding.</li>
+<li>They are the shared resource in E91 and teleportation.</li>
+</ul>
+</div></div>
+<a class="backtotop" href="#index">↑ Back to index</a></section>
+<section class="page section" id="u2-ent" style="--accent:var(--indigo);--accent-soft:var(--indigo-soft);">
+<div class="section-head"><span class="tag">2.4</span><h1>Entangled and separable states</h1></div>
+<p class="section-sub">Definition, the quick test, examples, and what entanglement depends on. Covers CIE-2 Q4b. <cite class="src" data-src="N2" data-p="12-17"></cite></p>
+<p><strong>Separable (product) state:</strong> can be written as <span class="kt">|ψ<sub>1</sub>⟩</span> ⊗ <span class="kt">|ψ<sub>2</sub>⟩</span> ⊗ … ⊗ <span class="kt">|ψ<sub>n</sub>⟩</span>, one state per qubit. Each qubit has its own definite state.</p>
+<p><strong>Entangled state:</strong> cannot be written that way. The system has a definite state but the individual qubits do not.</p>
+<h2>Proof that |Φ⁺⟩ is entangled</h2>
+<p>Suppose <span class="kt">|Φ<sup>+</sup>⟩</span> = (a<span class="kt">|0⟩</span> + b<span class="kt">|1⟩</span>) ⊗ (c<span class="kt">|0⟩</span> + d<span class="kt">|1⟩</span>) = ac<span class="kt">|00⟩</span> + ad<span class="kt">|01⟩</span> + bc<span class="kt">|10⟩</span> + bd<span class="kt">|11⟩</span>. Compare coefficients:</p>
+<div class="formula-block">ac = 1/√2     ad = 0     bc = 0     bd = 1/√2
+ad = 0  ⇒  a = 0 or d = 0.   If a = 0 then ac = 0.   If d = 0 then bd = 0.   Contradiction.</div>
+<p>So no factorisation exists and <span class="kt">|Φ<sup>+</sup>⟩</span> is entangled.</p>
+<h2>Quick test for two qubits</h2>
+<div class="callout key"><span class="label">Determinant test</span>
+<p>a<span class="kt">|00⟩</span> + b<span class="kt">|01⟩</span> + c<span class="kt">|10⟩</span> + d<span class="kt">|11⟩</span> is <strong>separable if and only if ad − bc = 0</strong>. Here a, b, c, d are the four amplitudes in order.</p>
+</div>
+<div class="tw"><table><tr><th>State</th><th>ad − bc</th><th>Result</th></tr>
+<tr><td><span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(<span class="kt">|00⟩</span> + <span class="kt">|11⟩</span>)</td><td>½ − 0 = ½</td><td>Entangled</td></tr>
+<tr><td>½(<span class="kt">|00⟩</span> + <span class="kt">|01⟩</span> + <span class="kt">|10⟩</span> + <span class="kt">|11⟩</span>)</td><td>¼ − ¼ = 0</td><td>Separable: <span class="kt">|+⟩</span><span class="kt">|+⟩</span></td></tr>
+<tr><td>½(<span class="kt">|00⟩</span> + <span class="kt">|01⟩</span> + <span class="kt">|10⟩</span> − <span class="kt">|11⟩</span>)</td><td>−¼ − ¼ = −½</td><td>Entangled</td></tr>
+<tr><td><span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(<span class="kt">|00⟩</span> + <span class="kt">|01⟩</span>)</td><td>0 − 0 = 0</td><td>Separable: <span class="kt">|0⟩</span><span class="kt">|+⟩</span></td></tr>
+<tr><td><span class="fr"><span>1</span><span>√<span class="rt">3</span></span></span>(<span class="kt">|00⟩</span> + <span class="kt">|01⟩</span> + <span class="kt">|10⟩</span>)</td><td>0 − ⅓ = −⅓</td><td>Entangled</td></tr>
+</table></div>
+<h2>What entanglement depends on</h2>
+<p><strong>It depends on how the system is divided.</strong> Take four qubits in <span class="fr"><span>1</span><span>2</span></span>(<span class="kt">|0000⟩</span> + <span class="kt">|0101⟩</span> + <span class="kt">|1010⟩</span> + <span class="kt">|1111⟩</span>). Grouping qubits (1, 3) and (2, 4), it is <span class="kt">|Φ<sup>+</sup>⟩</span><sub>13</sub> ⊗ <span class="kt">|Φ<sup>+</sup>⟩</span><sub>24</sub>, so it is separable. Grouping (1, 2) and (3, 4), it is entangled.</p>
+<p><strong>It does not depend on the basis</strong> chosen inside each subsystem. Changing the basis of one qubit cannot create or remove entanglement. This is unlike superposition, which <em>is</em> basis-dependent.</p>
+<h2>Entangled states of n qubits</h2>
+<div class="formula-block">|GHZ<sub>n</sub>⟩ = <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(|00…0⟩ + |11…1⟩)   <span class="cm">cat state: maximally connected, fragile</span>
+|W<sub>n</sub>⟩ = <span class="fr"><span>1</span><span>√<span class="rt">n</span></span></span>(|0…01⟩ + |0…10⟩ + … + |1…00⟩)   <span class="cm">single 1: persistent</span></div>
+<p>Measuring one qubit of GHZ destroys all the entanglement. After one qubit of W<sub>3</sub> is measured as 0, the other two are still entangled.</p>
+<div class="qbox" id="cie-2-q4b"><div class="qmeta"><span class="qsrc">CIE-2 Q4b</span><span class="marks">4 marks</span></div><div class="qtext">Discuss the difference between separable and entangled states with examples.</div><div class="ans-label">Answer</div>
+<p>A two-qubit state is <strong>separable</strong> if it can be written as <span class="kt">|ψ<sub>1</sub>⟩</span> ⊗ <span class="kt">|ψ<sub>2</sub>⟩</span>, one state for each qubit. If no such factorisation exists it is <strong>entangled</strong>: the pair has a definite state but neither qubit has a state of its own.</p>
+<div class="tw"><table><tr><th>Point</th><th>Separable</th><th>Entangled</th></tr>
+<tr><td>State of each qubit</td><td>Definite</td><td>Not definite; only the pair has a state</td></tr>
+<tr><td>Measuring one qubit</td><td>Does not change the other</td><td>Changes the state of the other</td></tr>
+<tr><td>Results</td><td>Independent</td><td>Correlated</td></tr>
+<tr><td>Parameters for n qubits</td><td>Grow linearly with n</td><td>Need up to 2<sup>n</sup> amplitudes</td></tr>
+<tr><td>Test (2 qubits)</td><td>ad − bc = 0</td><td>ad − bc ≠ 0</td></tr>
+<tr><td>How created</td><td>Single-qubit gates</td><td>Needs an interaction such as CNOT</td></tr>
+</table></div>
+<p><strong>Separable example.</strong> <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(<span class="kt">|00⟩</span> + <span class="kt">|01⟩</span>) = <span class="kt">|0⟩</span> ⊗ <span class="kt">|+⟩</span>. The first qubit is <span class="kt">|0⟩</span> and the second is <span class="kt">|+⟩</span>.</p>
+<p><strong>Entangled example.</strong> <span class="kt">|Φ<sup>+</sup>⟩</span> = <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(<span class="kt">|00⟩</span> + <span class="kt">|11⟩</span>). Suppose it equalled (a<span class="kt">|0⟩</span> + b<span class="kt">|1⟩</span>) ⊗ (c<span class="kt">|0⟩</span> + d<span class="kt">|1⟩</span>). Comparing coefficients gives</p>
+<div class="formula-block">ac = <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>      ad = 0      bc = 0      bd = <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span></div>
+<p>From ad = 0, either a = 0, which makes ac = 0, or d = 0, which makes bd = 0. Both contradict the first and last equations. So no factorisation exists and <span class="kt">|Φ<sup>+</sup>⟩</span> is entangled. If the first qubit is measured as 0, the second is certain to be 0.</p>
+</div>
+<div class="callout"><span class="label">Common mistakes</span>
+<ul>
+<li>A sum of several terms is not automatically entangled. ½(<span class="kt">|00⟩</span> + <span class="kt">|01⟩</span> + <span class="kt">|10⟩</span> + <span class="kt">|11⟩</span>) has four terms and is a product.</li>
+<li>Entanglement is not communication. Alice cannot choose her outcome, so she cannot send a message through it.</li>
+</ul>
+</div>
+<a class="backtotop" href="#index">↑ Back to index</a></section>
+<section class="page section" id="u2-measure" style="--accent:var(--indigo);--accent-soft:var(--indigo-soft);">
+<div class="section-head"><span class="tag">2.5</span><h1>Measuring one qubit of a multi-qubit system</h1></div>
+<p class="section-sub">Partial measurement as a split into subspaces, with the full method. Covers CIE-2 Q3a. <cite class="src" data-src="N2" data-p="18-25"></cite></p>
+<h2>Measurement as a direct-sum decomposition</h2>
+<p>Any measuring device on a 2<sup>n</sup>-dimensional space V splits it into orthogonal subspaces V = S<sub>1</sub> ⊕ S<sub>2</sub> ⊕ … ⊕ S<sub>k</sub>, one for each possible outcome. For a state <span class="kt">|ψ⟩</span>, write <span class="kt">|ψ⟩</span> = Σ c<sub>i</sub><span class="kt">|ψ<sub>i</sub>⟩</span> with <span class="kt">|ψ<sub>i</sub>⟩</span> a unit vector in S<sub>i</sub>. Then:</p>
+<ol class="steps">
+<li>outcome i occurs with probability |c<sub>i</sub>|², and</li>
+<li>the state after the measurement is <span class="kt">|ψ<sub>i</sub>⟩</span>.</li>
+</ol>
+<h2>Measuring the first of two qubits</h2>
+<div class="formula-block">|ψ⟩ = a<sub>00</sub>|00⟩ + a<sub>01</sub>|01⟩ + a<sub>10</sub>|10⟩ + a<sub>11</sub>|11⟩
+S<sub>0</sub> = |0⟩ ⊗ ℂ²  spanned by |00⟩, |01⟩        S<sub>1</sub> = |1⟩ ⊗ ℂ²  spanned by |10⟩, |11⟩
+
+P(0) = |a<sub>00</sub>|² + |a<sub>01</sub>|²       state after = <span class="fr"><span>a<sub>00</sub>|00⟩ + a<sub>01</sub>|01⟩</span><span>√P(0)</span></span>
+P(1) = |a<sub>10</sub>|² + |a<sub>11</sub>|²       state after = <span class="fr"><span>a<sub>10</sub>|10⟩ + a<sub>11</sub>|11⟩</span><span>√P(1)</span></span></div>
+<div class="svg-wrap" id="fig-sub"><svg viewBox="0 0 640 230" width="640" class="wide" role="img">
+<defs><marker id="as" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#5B6169"/></marker></defs>
+<g font-family="Inter, sans-serif" font-size="13" text-anchor="middle" fill="#1C1E21">
+<g fill="#EEECF7" stroke="#4C3F91" stroke-width="1.5"><rect x="20" y="40" width="90" height="34" rx="6"/><rect x="20" y="82" width="90" height="34" rx="6"/></g>
+<g fill="#F7EEDD" stroke="#A66A0D" stroke-width="1.5"><rect x="20" y="130" width="90" height="34" rx="6"/><rect x="20" y="172" width="90" height="34" rx="6"/></g>
+<text x="65" y="62">a₀₀ |00⟩</text><text x="65" y="104">a₀₁ |01⟩</text><text x="65" y="152">a₁₀ |10⟩</text><text x="65" y="194">a₁₁ |11⟩</text><text x="65" y="24" fill="#5B6169">state |ψ⟩</text>
+<rect x="190" y="50" width="170" height="56" rx="8" fill="#EEECF7" stroke="#4C3F91" stroke-width="1.5"/><text x="275" y="74">S₀ : first qubit = 0</text><text x="275" y="94">keep |00⟩, |01⟩</text>
+<rect x="190" y="140" width="170" height="56" rx="8" fill="#F7EEDD" stroke="#A66A0D" stroke-width="1.5"/><text x="275" y="164">S₁ : first qubit = 1</text><text x="275" y="184">keep |10⟩, |11⟩</text>
+<rect x="440" y="50" width="185" height="56" rx="8" fill="#FFFFFF" stroke="#4C3F91" stroke-width="1.5"/><text x="532" y="74">P(0) = |a₀₀|² + |a₀₁|²</text><text x="532" y="94">then renormalise</text>
+<rect x="440" y="140" width="185" height="56" rx="8" fill="#FFFFFF" stroke="#A66A0D" stroke-width="1.5"/><text x="532" y="164">P(1) = |a₁₀|² + |a₁₁|²</text><text x="532" y="184">then renormalise</text>
+<g stroke="#5B6169" stroke-width="1.6"><line x1="114" y1="78" x2="186" y2="78" marker-end="url(#as)"/><line x1="114" y1="168" x2="186" y2="168" marker-end="url(#as)"/><line x1="362" y1="78" x2="436" y2="78" marker-end="url(#as)"/><line x1="362" y1="168" x2="436" y2="168" marker-end="url(#as)"/></g></g>
+</svg><div class="cap">Fig 8. Measuring the first qubit splits the four-dimensional space into two planes.</div></div>
+<div class="callout key"><span class="label">Three-step method</span>
+<p><strong>Keep</strong> the terms that agree with the outcome. <strong>Add</strong> their squared moduli to get the probability. <strong>Divide</strong> the kept terms by the square root of that probability.</p>
+</div>
+<div class="qbox" id="cie-2-q3a"><div class="qmeta"><span class="qsrc">CIE-2 Q3a</span><span class="marks">6 marks</span></div><div class="qtext">|ψ⟩ = (1/√10)(|00⟩ + |01⟩ + 2|10⟩ + 2|11⟩). The first qubit is measured in the standard basis. Find (i) the possible outcomes, (ii) the probability of each, (iii) the normalized post-measurement state for each.</div><div class="ans-label">Answer</div><div>
+<div class="ans-label">Check normalisation</div>
+<p>(1 + 1 + 4 + 4)/10 = 1, so the state is valid.</p>
+<div class="ans-label">(i) Outcomes</div>
+<p>The first qubit gives <strong>0</strong> or <strong>1</strong>.</p>
+<div class="ans-label">(ii) Probabilities</div>
+<div class="formula-block">P(0) = |1/√10|² + |1/√10|² = 2/10 = 1/5
+P(1) = |2/√10|² + |2/√10|² = 8/10 = 4/5   <span class="cm">sum = 1</span></div>
+<div class="ans-label">(iii) States after measurement</div>
+<div class="formula-block">Outcome 0:  <span class="fr"><span>(1/√10)(|00⟩ + |01⟩)</span><span>√(1/5)</span></span> = <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(|00⟩ + |01⟩) = |0⟩ ⊗ |+⟩
+Outcome 1:  <span class="fr"><span>(2/√10)(|10⟩ + |11⟩)</span><span>√(4/5)</span></span> = <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(|10⟩ + |11⟩) = |1⟩ ⊗ |+⟩</div>
+<p><strong>Interpretation.</strong> The second qubit is <span class="kt">|+⟩</span> in both cases, so measuring the first told us nothing about it. The reason is that the state is separable: ad − bc = (1·2 − 1·2)/10 = 0, and <span class="kt">|ψ⟩</span> = <span class="fr"><span>1</span><span>√<span class="rt">5</span></span></span>(<span class="kt">|0⟩</span> + 2<span class="kt">|1⟩</span>) ⊗ <span class="kt">|+⟩</span>.</p>
+</div></div>
+<h2>Measuring a Bell state</h2>
+<p>Measure the first qubit of <span class="kt">|Φ<sup>+</sup>⟩</span> in the standard basis. It gives 0 with probability ½, leaving <span class="kt">|00⟩</span>, or 1 with probability ½, leaving <span class="kt">|11⟩</span>. The second qubit is then fixed and always agrees with the first.</p>
+<div class="qbox" id="cie-2-q4a-first-part"><div class="qmeta"><span class="qsrc">CIE-2 Q4a, first part</span><span class="marks">3 of 6 marks</span></div><div class="qtext">Show that when Alice and Bob measure |Φ⁺⟩ in the Hadamard basis, their outcomes are correlated.</div><div class="ans-label">Answer</div>
+<p>Substitute <span class="kt">|0⟩</span> = <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(<span class="kt">|+⟩</span> + <span class="kt">|−⟩</span>) and <span class="kt">|1⟩</span> = <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(<span class="kt">|+⟩</span> − <span class="kt">|−⟩</span>):</p>
+<div class="formula-block">|00⟩ = <span class="fr"><span>1</span><span>2</span></span>(|++⟩ + |+−⟩ + |−+⟩ + |−−⟩)
+|11⟩ = <span class="fr"><span>1</span><span>2</span></span>(|++⟩ − |+−⟩ − |−+⟩ + |−−⟩)
+|Φ<sup>+</sup>⟩ = <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(|00⟩ + |11⟩) = <span class="fr"><span>1</span><span>2√2</span></span>(2|++⟩ + 2|−−⟩) = <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(|++⟩ + |−−⟩)</div>
+<p>The <span class="kt">|+−⟩</span> and <span class="kt">|−+⟩</span> terms cancel. Therefore P(+ +) = P(− −) = ½ and P(+ −) = P(− +) = 0. Each person's result is random, but the two results are always the same. The relevance to E91 is explained in the <a href="#u2-e91">next section</a>.</p>
+</div>
+<a class="backtotop" href="#index">↑ Back to index</a></section>
+<section class="page section" id="u2-e91" style="--accent:var(--indigo);--accent-soft:var(--indigo-soft);">
+<div class="section-head"><span class="tag">2.6</span><h1>Quantum key distribution using entangled states (E91)</h1></div>
+<p class="section-sub">Ekert's protocol, a numerical example, and how it compares with BB84. Covers CIE-2 Q1a and Q4a. <cite class="src" data-src="N2" data-p="26-30"></cite></p>
+<p><strong>Idea.</strong> In 1991 Artur Ekert proposed making a key from entangled pairs. Instead of Alice sending prepared photons, a source sends one qubit of each <span class="kt">|Φ<sup>+</sup>⟩</span> pair to Alice and the other to Bob. The key bits do not exist until they measure.</p>
+<div class="svg-wrap" id="fig-e91"><svg viewBox="0 0 640 210" width="640" class="wide" role="img">
+<defs><marker id="a9" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 z" fill="#5B6169"/></marker></defs>
+<g font-family="Inter, sans-serif" font-size="13.5" text-anchor="middle" fill="#1C1E21">
+<rect x="15" y="45" width="140" height="70" rx="10" fill="#EEECF7" stroke="#4C3F91" stroke-width="1.6"/><text x="85" y="75" font-weight="600">Alice</text><text x="85" y="97" font-size="12">basis ⊕ or ⊗</text>
+<rect x="485" y="45" width="140" height="70" rx="10" fill="#EEECF7" stroke="#4C3F91" stroke-width="1.6"/><text x="555" y="75" font-weight="600">Bob</text><text x="555" y="97" font-size="12">basis ⊕ or ⊗</text>
+<rect x="250" y="45" width="140" height="70" rx="10" fill="#F7EEDD" stroke="#A66A0D" stroke-width="1.6"/><text x="320" y="75" font-weight="600">Pair source</text><text x="320" y="97" font-size="12">|Φ⁺⟩</text>
+<g stroke="#5B6169" stroke-width="2"><line x1="247" y1="80" x2="159" y2="80" marker-end="url(#a9)"/><line x1="393" y1="80" x2="481" y2="80" marker-end="url(#a9)"/></g>
+<text x="203" y="70" font-size="12">qubit 1</text><text x="437" y="70" font-size="12">qubit 2</text>
+<path d="M 85 119 L 85 160 L 555 160 L 555 119" fill="none" stroke="#5B6169" stroke-width="1.5" stroke-dasharray="6 4" marker-start="url(#a9)" marker-end="url(#a9)"/>
+<text x="320" y="182" font-size="12.5">public classical channel: compare bases, then test a sample</text></g>
+</svg><div class="cap">Fig 9. E91 set-up. Each party measures in a randomly chosen basis.</div></div>
+<h2>Protocol</h2>
+<ol class="steps">
+<li>The source creates many pairs in <span class="kt">|Φ<sup>+</sup>⟩</span> and sends one qubit of each to Alice and one to Bob.</li>
+<li>For each pair, Alice and Bob independently choose the standard or the Hadamard basis at random and measure.</li>
+<li>They announce their bases over the classical channel, not their results.</li>
+<li>They keep the results where the bases agree and discard the rest, about half.</li>
+<li>They compare a random sample of the kept bits. A high error rate means someone interfered.</li>
+<li>If the sample agrees, the remaining bits form the key.</li>
+</ol>
+<p><strong>Why the results agree.</strong> <span class="kt">|Φ<sup>+</sup>⟩</span> = <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(<span class="kt">|00⟩</span> + <span class="kt">|11⟩</span>) = <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(<span class="kt">|++⟩</span> + <span class="kt">|−−⟩</span>). In either common basis they always get equal outcomes. If the bases differ, the results are uncorrelated.</p>
+<h2>Detecting Eve</h2>
+<p>Suppose Eve measures Bob's qubit on the way in a randomly chosen basis. Her measurement ends the entanglement and leaves a product state such as <span class="kt">|00⟩</span>.</p>
+<div class="formula-block">Eve uses the same basis as Alice and Bob (prob <span class="fr"><span>1</span><span>2</span></span>):    no error
+Eve uses the other basis (prob <span class="fr"><span>1</span><span>2</span></span>):
+    Bob's result is random, wrong with prob <span class="fr"><span>1</span><span>2</span></span>
+error rate = <span class="fr"><span>1</span><span>2</span></span> × 0 + <span class="fr"><span>1</span><span>2</span></span> × <span class="fr"><span>1</span><span>2</span></span> = <span class="fr"><span>1</span><span>4</span></span></div>
+<p><strong>Bell test.</strong> In Ekert's original version they also use a third measurement angle. Results from <em>different</em> angles are checked against a <a href="../unit-3/#u3-bell">Bell inequality</a>. A violation proves that the pairs were truly entangled and not prepared in advance by Eve. If the inequality holds, they abandon the key.</p>
+<div class="qbox" id="cie-2-q1a"><div class="qmeta"><span class="qsrc">CIE-2 Q1a</span><span class="marks">6 marks</span></div><div class="qtext">Analyze the working principles of Quantum Key Distribution and examine the role of entangled Bell states in secure key generation and eavesdropping detection, using a suitable mathematical example.</div><div class="ans-label">Answer</div><div>
+<p><strong>Principle.</strong> QKD lets two parties build a shared random key whose security comes from physics: measurement disturbs a state, unknown states cannot be copied, and entangled pairs give correlated but random outcomes. In E91 the key comes from <span class="kt">|Φ<sup>+</sup>⟩</span> pairs, as in <a href="#fig-e91">Fig 9</a>.</p>
+<div class="ans-label">Working principle of E91</div>
+<ol class="steps">
+<li>A source creates pairs in <span class="kt">|Φ<sup>+</sup>⟩</span> and sends one qubit of each to Alice and the other to Bob.</li>
+<li>For each pair they independently choose the standard or the Hadamard basis at random and measure.</li>
+<li>They announce their bases on the classical channel, but not their results.</li>
+<li>They keep the results where the bases agree, about half, and discard the rest.</li>
+<li>They compare a random sample. Errors reveal an eavesdropper.</li>
+<li>If the sample agrees, the remaining bits are the shared key.</li>
+</ol>
+<div class="ans-label">Mathematical example: key generation</div>
+<div class="tw"><table><tr><th>Pair</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th></tr>
+<tr><td>Alice's basis</td><td>⊕</td><td>⊗</td><td>⊕</td><td>⊗</td><td>⊗</td><td>⊕</td></tr>
+<tr><td>Alice's result</td><td>0</td><td>− (1)</td><td>1</td><td>+ (0)</td><td>− (1)</td><td>1</td></tr>
+<tr><td>Bob's basis</td><td>⊕</td><td>⊗</td><td>⊗</td><td>⊗</td><td>⊕</td><td>⊕</td></tr>
+<tr><td>Bob's result</td><td>0</td><td>− (1)</td><td>+ (0)</td><td>+ (0)</td><td>0</td><td>1</td></tr>
+<tr><td>Kept?</td><td><strong>0</strong></td><td><strong>1</strong></td><td>no</td><td><strong>0</strong></td><td>no</td><td><strong>1</strong></td></tr>
+</table></div>
+<p>The key is 0101. Nobody chose it, and it was never sent.</p>
+<div class="ans-label">Mathematical example: detection</div>
+<p>Eve measures Bob's qubit of <span class="kt">|Φ<sup>+</sup>⟩</span> in the standard basis and gets 0. The pair is now <span class="kt">|00⟩</span>. Alice and Bob both use the Hadamard basis:</p>
+<div class="formula-block">|00⟩ = <span class="fr"><span>1</span><span>2</span></span>(|++⟩ + |+−⟩ + |−+⟩ + |−−⟩)      P(results differ) = <span class="fr"><span>1</span><span>4</span></span> + <span class="fr"><span>1</span><span>4</span></span> = <span class="fr"><span>1</span><span>2</span></span></div>
+<p>Without Eve this probability is 0. Since she guesses the wrong basis half the time, the overall error is ½ × ½ = 25%. Comparing n bits detects her with probability 1 − (¾)<sup>n</sup>, over 99.6% for n = 20.</p>
+<div class="ans-label">Role of the Bell state</div>
+<ul>
+<li><strong>Key generation:</strong> perfectly equal, perfectly random outcomes in both bases.</li>
+<li><strong>Security:</strong> no bit value exists during transmission, so there is nothing for Eve to read.</li>
+<li><strong>Detection:</strong> her measurement destroys the correlation in the other basis and the Bell inequality is no longer violated.</li>
+</ul>
+</div></div>
+<div class="qbox" id="cie-2-q4a-second-part"><div class="qmeta"><span class="qsrc">CIE-2 Q4a, second part</span><span class="marks">3 of 6 marks</span></div><div class="qtext">Explain the relevance of the Hadamard-basis correlation in the E91 protocol.</div><div class="ans-label">Answer</div>
+<ol class="steps">
+<li><strong>It gives a second usable basis.</strong> Outcomes match in both the standard and Hadamard bases, so any pair measured in a common basis produces a shared key bit.</li>
+<li><strong>It lets them choose bases at random.</strong> Eve cannot know which basis will be used. If she guesses wrongly she breaks the correlation, and Alice and Bob see errors in 25% of the kept bits.</li>
+<li><strong>It proves entanglement.</strong> Pairs prepared as <span class="kt">|00⟩</span> or <span class="kt">|11⟩</span> at random also agree every time in the standard basis. In the Hadamard basis they agree only half the time, because <span class="kt">|00⟩</span> = ½(<span class="kt">|++⟩</span> + <span class="kt">|+−⟩</span> + <span class="kt">|−+⟩</span> + <span class="kt">|−−⟩</span>). Agreement in <em>both</em> bases rules out this fake source.</li>
+</ol>
+<p>So the standard basis alone could produce a key, but the Hadamard correlation is what lets Alice and Bob trust it.</p>
+</div>
+<div class="tw"><table><tr><th>Point</th><th>BB84</th><th>E91</th></tr>
+<tr><td>Year and authors</td><td>1984, Bennett and Brassard</td><td>1991, Ekert</td></tr>
+<tr><td>Resource</td><td>Single photons prepared by Alice</td><td>Entangled pairs from a source</td></tr>
+<tr><td>Where the bit comes from</td><td>Alice chooses it</td><td>Created by the measurement</td></tr>
+<tr><td>Security check</td><td>Error rate in a sample</td><td>Error rate and a Bell inequality test</td></tr>
+<tr><td>Trust in the source</td><td>Alice must trust her own device</td><td>The source may be untrusted; the test reveals tampering</td></tr>
+<tr><td>Error from intercept-resend</td><td>25%</td><td>25%</td></tr>
+<tr><td>Difficulty</td><td>Easier to build</td><td>Harder: needs entangled pairs distributed reliably</td></tr>
+</table></div>
+<p><strong>Extra advantage of E91.</strong> In principle the parties could store their entangled qubits and measure only when the key is needed, so there would be no stored key to steal. In practice qubits cannot yet be stored reliably for long, so this advantage is not available today.</p>
+<a class="backtotop" href="#index">↑ Back to index</a></section>
+<section class="page section" id="u2-solved" style="--accent:var(--indigo);--accent-soft:var(--indigo-soft);">
+<div class="section-head"><span class="tag">2.7</span><h1>Unit II solved numericals</h1></div>
+<p class="section-sub">Bell-basis expansions, partial measurement, and attacks on E91. <cite class="src" data-src="N2" data-p="34-36"></cite> <cite class="src" data-src="N2" data-p="40-46"></cite></p>
+<div class="qbox" id="u2-notes-3-7"><div class="qmeta"><span class="qsrc">Notes 3.7</span><span class="marks">6 marks</span></div><div class="qtext">Write |00⟩, |01⟩, |+⟩|−⟩ and (|00⟩ + |01⟩ + |10⟩)/√3 in the Bell basis.</div><div class="ans-label">Answer</div>
+<p><strong>Method.</strong> Add and subtract the definitions of the Bell states to express each standard basis vector in the Bell basis, then substitute.</p>
+<div class="formula-block">|00⟩ = <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(|Φ<sup>+</sup>⟩ + |Φ<sup>−</sup>⟩)        |11⟩ = <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(|Φ<sup>+</sup>⟩ − |Φ<sup>−</sup>⟩)
+|01⟩ = <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(|Ψ<sup>+</sup>⟩ + |Ψ<sup>−</sup>⟩)        |10⟩ = <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(|Ψ<sup>+</sup>⟩ − |Ψ<sup>−</sup>⟩)</div>
+<div class="ans-label">|+⟩|−⟩</div>
+<p>Expand first, then group the equal-bit and opposite-bit terms:</p>
+<div class="formula-block">|+⟩|−⟩ = <span class="fr"><span>1</span><span>2</span></span>(|00⟩ − |01⟩ + |10⟩ − |11⟩)
+       = <span class="fr"><span>1</span><span>2</span></span>(|00⟩ − |11⟩) − <span class="fr"><span>1</span><span>2</span></span>(|01⟩ − |10⟩) = <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(|Φ<sup>−</sup>⟩ − |Ψ<sup>−</sup>⟩)</div>
+<div class="ans-label">The three-term state</div>
+<div class="formula-block"><span class="fr"><span>1</span><span>√<span class="rt">3</span></span></span>(|00⟩ + |01⟩ + |10⟩) = <span class="fr"><span>1</span><span>√<span class="rt">6</span></span></span>(|Φ<sup>+</sup>⟩ + |Φ<sup>−</sup>⟩ + |Ψ<sup>+</sup>⟩ + |Ψ<sup>−</sup>⟩ + |Ψ<sup>+</sup>⟩ − |Ψ<sup>−</sup>⟩)
+                       = <span class="fr"><span>1</span><span>√<span class="rt">6</span></span></span>(|Φ<sup>+</sup>⟩ + |Φ<sup>−</sup>⟩ + 2|Ψ<sup>+</sup>⟩)
+Check:  (1 + 1 + 4)/6 = 1</div>
+<p>A product state such as <span class="kt">|00⟩</span> is a superposition of entangled states here. If it is measured in the Bell basis, it gives Φ<sup>+</sup> or Φ<sup>−</sup> with probability ½ each.</p>
+</div>
+<div class="qbox" id="u2-notes-3-8-b"><div class="qmeta"><span class="qsrc">Notes 3.8(b)</span><span class="marks">4 marks</span></div><div class="qtext">Show that |Φ⁻⟩ = (|i⟩|i⟩ + |−i⟩|−i⟩)/√2.</div><div class="ans-label">Answer</div>
+<p>Start from <span class="kt">|±i⟩</span> = <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(<span class="kt">|0⟩</span> ± i<span class="kt">|1⟩</span>) and expand each product. The <span class="kt">|11⟩</span> term contains (±i)² = −1 in both cases.</p>
+<div class="formula-block">|i⟩|i⟩     = <span class="fr"><span>1</span><span>2</span></span>(|00⟩ + i|01⟩ + i|10⟩ − |11⟩)
+|−i⟩|−i⟩   = <span class="fr"><span>1</span><span>2</span></span>(|00⟩ − i|01⟩ − i|10⟩ − |11⟩)
+Sum       = |00⟩ − |11⟩   <span class="cm">the i terms cancel</span>
+<span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(|i⟩|i⟩ + |−i⟩|−i⟩) = <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(|00⟩ − |11⟩) = |Φ<sup>−</sup>⟩</div>
+<p><strong>Meaning.</strong> Two people who share <span class="kt">|Φ<sup>−</sup>⟩</span> and both measure in {<span class="kt">|i⟩</span>, <span class="kt">|−i⟩</span>} always get equal results. Part (a) of this exercise, <span class="kt">|Φ<sup>+</sup>⟩</span> in the Hadamard basis, is <a href="#cie-2-q4a-first-part">CIE-2 Q4a</a>.</p>
+</div>
+<div class="qbox"><div class="qmeta"><span class="qsrc">Extra practice</span><span class="marks">6 marks</span></div><div class="qtext">For |ψ⟩ = ½|00⟩ + (i/2)|01⟩ + (1/√2)|11⟩, measure the first qubit in the standard basis. Is |ψ⟩ entangled?</div><div class="ans-label">Answer</div>
+<p><strong>Check.</strong> ¼ + ¼ + ½ = 1, so the state is normalised.</p>
+<div class="ans-label">Outcome 0</div>
+<p>Keep the terms whose first bit is 0, add their squared moduli, then renormalise.</p>
+<div class="formula-block">P(0) = |<span class="fr"><span>1</span><span>2</span></span>|² + |i/2|² = <span class="fr"><span>1</span><span>4</span></span> + <span class="fr"><span>1</span><span>4</span></span> = <span class="fr"><span>1</span><span>2</span></span>
+state after = (<span class="fr"><span>1</span><span>2</span></span>|00⟩ + <span class="fr"><span>i</span><span>2</span></span>|01⟩) ÷ <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span> = <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(|00⟩ + i|01⟩) = |0⟩ ⊗ |i⟩</div>
+<div class="ans-label">Outcome 1</div>
+<div class="formula-block">P(1) = |<span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>|² = <span class="fr"><span>1</span><span>2</span></span>          state after = |11⟩ = |1⟩ ⊗ |1⟩</div>
+<div class="ans-label">Entanglement</div>
+<p>Here a = ½, b = i/2, c = 0 and d = 1/√2.</p>
+<div class="formula-block">ad − bc = <span class="fr"><span>1</span><span>2</span></span> · <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span> − 0 = <span class="fr"><span>1</span><span>2√2</span></span> ≠ 0   <span class="cm">entangled</span></div>
+<p><strong>Second reason.</strong> The second qubit is left in <span class="kt">|i⟩</span> after one outcome and <span class="kt">|1⟩</span> after the other. In a product state it would be the same in both cases, so <span class="kt">|ψ⟩</span> must be entangled.</p>
+</div>
+<div class="qbox"><div class="qmeta"><span class="qsrc">Notes, worked example</span><span class="marks">4 marks</span></div><div class="qtext">Measure the first qubit of |Φ⁺⟩ in the Hadamard basis. What happens to the second?</div><div class="ans-label">Answer</div>
+<p>Write the state so that the first qubit appears in the measurement basis:</p>
+<div class="formula-block">|Φ<sup>+</sup>⟩ = <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(|+⟩|+⟩ + |−⟩|−⟩)
+P(+) = |<span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>|² = <span class="fr"><span>1</span><span>2</span></span>     state after: |+⟩|+⟩
+P(−) = |<span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>|² = <span class="fr"><span>1</span><span>2</span></span>     state after: |−⟩|−⟩</div>
+<p>The first result is random. Whichever it is, the second qubit is left in the <strong>same</strong> Hadamard state, so a later Hadamard measurement on it is certain to agree. If the second qubit is measured in the standard basis instead, it gives 0 or 1 with probability ½ each, and the results are uncorrelated.</p>
+</div>
+<div class="qbox" id="u2-notes-3-15-a"><div class="qmeta"><span class="qsrc">Notes 3.15(a)</span><span class="marks">6 marks</span></div><div class="qtext">In E91, Eve measures Bob's half of every pair before it reaches him. How likely is she to stay undetected if she (1) always uses the standard basis, (2) picks standard or Hadamard at random, (3) picks a completely random basis?</div><div class="ans-label">Answer</div>
+<p>Alice and Bob compare s of their kept bits. The notes test only positions where both used the <strong>Hadamard</strong> basis, since that is where strategy 1 shows up.</p>
+<div class="ans-label">Strategy 1: always the standard basis</div>
+<p>Eve's measurement turns <span class="kt">|Φ<sup>+</sup>⟩</span> into <span class="kt">|00⟩</span> or <span class="kt">|11⟩</span>. In the Hadamard basis each qubit of such a product gives + or − at random, so Alice and Bob differ with probability ½. Each tested bit misses her with probability ½, so she survives with probability (½)<sup>s</sup>.</p>
+<div class="ans-label">Strategy 2: standard or Hadamard at random</div>
+<p>With probability ½ she picks the Hadamard basis and causes no error in this test. Otherwise the error is ½. The error per bit is ½ × ½ = ¼, and she survives with probability (¾)<sup>s</sup>.</p>
+<div class="ans-label">Strategy 3: a random direction n on the Bloch sphere</div>
+<p>The Hadamard basis lies along the x-axis. After Eve measures along n, the two results differ with probability (1 − n<sub>x</sub>²)/2. For a uniformly random direction n<sub>x</sub>² + n<sub>y</sub>² + n<sub>z</sub>² = 1, so by symmetry the average of n<sub>x</sub>² is ⅓.</p>
+<div class="formula-block">P(differ) = <span class="fr"><span>1</span><span>2</span></span>(1 − <span class="fr"><span>1</span><span>3</span></span>) = <span class="fr"><span>1</span><span>3</span></span>          survival probability (<span class="fr"><span>2</span><span>3</span></span>)<sup>s</sup></div>
+<div class="tw"><table><tr><th>Strategy</th><th>Error on Hadamard bits</th><th>Error on standard bits</th><th>Average over all kept bits</th></tr>
+<tr><td>1. Always standard</td><td>½</td><td>0</td><td>¼</td></tr>
+<tr><td>2. Random choice of the two</td><td>¼</td><td>¼</td><td>¼</td></tr>
+<tr><td>3. Random direction</td><td>⅓</td><td>⅓</td><td>⅓</td></tr>
+</table></div>
+<p><strong>Conclusion.</strong> In every case the chance of missing Eve falls exponentially with s. Strategy 1 looks safe if only standard bits are tested, so Alice and Bob must test both bases. Guessing between the two real bases gives Eve the lowest error she can achieve among these.</p>
+</div>
+<div class="qbox" id="u2-notes-3-15-b"><div class="qmeta"><span class="qsrc">Notes 3.15(b)</span><span class="marks">6 marks</span></div><div class="qtext">Eve replaces the source and sends |00⟩, |11⟩, |++⟩ or |−−⟩ at random. What fraction of the kept bits agree, and how many does Eve know?</div><div class="ans-label">Answer</div>
+<p>These are product states, so Alice's and Bob's results are independent unless their basis matches the one Eve prepared.</p>
+<div class="ans-label">Agreement</div>
+<div class="tw"><table><tr><th>Eve sends</th><th>Both measure standard</th><th>Both measure Hadamard</th></tr>
+<tr><td><span class="kt">|00⟩</span> or <span class="kt">|11⟩</span></td><td>Always agree</td><td>Random, agree with probability ½</td></tr>
+<tr><td><span class="kt">|++⟩</span> or <span class="kt">|−−⟩</span></td><td>Random, agree with probability ½</td><td>Always agree</td></tr>
+</table></div>
+<p>Alice and Bob's common basis is standard or Hadamard with equal probability, so for any state Eve sends:</p>
+<div class="formula-block">P(agree) = <span class="fr"><span>1</span><span>2</span></span> × 1 + <span class="fr"><span>1</span><span>2</span></span> × <span class="fr"><span>1</span><span>2</span></span> = <span class="fr"><span>3</span><span>4</span></span> = 75%        error rate = 25%</div>
+<div class="ans-label">What Eve knows</div>
+<p>She knows the bit for certain only when their common basis is the one she used, which happens half the time. In the other half their results are random even to her. So she knows <strong>50%</strong> of the kept bits.</p>
+<div class="ans-label">Conclusion</div>
+<p>Real <span class="kt">|Φ<sup>+</sup>⟩</span> pairs would agree 100% of the time in both bases. A 25% error rate shows that the pairs were not entangled, so Alice and Bob abandon the key. Eve gains no more than she would from intercept-resend.</p>
+</div>
+<div class="qbox"><div class="qmeta"><span class="qsrc">Extra practice</span><span class="marks">4 marks</span></div><div class="qtext">For W₃ = (|001⟩ + |010⟩ + |100⟩)/√3, measure the first qubit.</div><div class="ans-label">Answer</div>
+<p>Two of the three terms start with 0 and one starts with 1. Keep the matching terms and renormalise.</p>
+<div class="formula-block">P(0) = <span class="fr"><span>1</span><span>3</span></span> + <span class="fr"><span>1</span><span>3</span></span> = 2/3     state after: |0⟩ ⊗ <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(|01⟩ + |10⟩) = |0⟩ ⊗ |Ψ<sup>+</sup>⟩
+P(1) = 1/3             state after: |1⟩ ⊗ |00⟩</div>
+<p>After outcome 0 the other two qubits are in a Bell state, so they are <strong>still entangled</strong>. After outcome 1 all entanglement is gone. This is different from the GHZ state, where measuring one qubit in the standard basis always destroys the entanglement. The W state is therefore called more persistent.</p>
+</div>
+<a class="backtotop" href="#index">↑ Back to index</a></section>
+<section class="page section" id="u2-ex" style="--accent:var(--indigo);--accent-soft:var(--indigo-soft);">
+<div class="section-head"><span class="tag">2.8</span><h1>Unit II notes exercises</h1></div>
+<p class="section-sub">The remaining exercises 3.1 to 3.14 from the class notes, worked in full. <cite class="src" data-src="N2" data-p="31-46"></cite></p>
+<div class="qbox" id="u2-notes-3-1"><div class="qmeta"><span class="qsrc">Notes 3.1</span><span class="marks">4 marks</span></div><div class="qtext">Let V = ℝ³ with basis {(1,0,0), (0,1,0), (0,0,1)}. Give two different bases for V ⊗ V.</div><div class="ans-label">Answer</div>
+<p>The dimension is 3 × 3 = 9, so any nine linearly independent vectors form a basis. If {f<sub>1</sub>, f<sub>2</sub>, f<sub>3</sub>} is a basis of V, the nine products f<sub>i</sub> ⊗ f<sub>j</sub> are a basis of V ⊗ V.</p>
+<div class="ans-label">First basis</div>
+<p>Use the given vectors e<sub>1</sub>, e<sub>2</sub>, e<sub>3</sub>:</p>
+<div class="formula-block">e₁⊗e₁, e₁⊗e₂, e₁⊗e₃, e₂⊗e₁, e₂⊗e₂, e₂⊗e₃, e₃⊗e₁, e₃⊗e₂, e₃⊗e₃</div>
+<div class="ans-label">Second basis</div>
+<p>Choose another basis of V: f<sub>1</sub> = e<sub>1</sub> + e<sub>2</sub> = (1,1,0), f<sub>2</sub> = e<sub>2</sub>, f<sub>3</sub> = e<sub>3</sub>. These are independent, since e<sub>1</sub> = f<sub>1</sub> − f<sub>2</sub> recovers the original vectors. The nine products f<sub>i</sub> ⊗ f<sub>j</sub> are the second basis. It differs from the first, for example because</p>
+<div class="formula-block">f₁⊗f₁ = (e₁ + e₂)⊗(e₁ + e₂) = e₁⊗e₁ + e₁⊗e₂ + e₂⊗e₁ + e₂⊗e₂</div>
+<p><strong>Compare.</strong> The direct sum V ⊕ V would have dimension only 3 + 3 = 6.</p>
+</div>
+<div class="qbox" id="u2-notes-3-2"><div class="qmeta"><span class="qsrc">Notes 3.2</span><span class="marks">4 marks</span></div><div class="qtext">Show by example that a linear combination of entangled states need not be entangled.</div><div class="ans-label">Answer</div>
+<p>Take the Bell states <span class="kt">|Φ<sup>+</sup>⟩</span> and <span class="kt">|Φ<sup>−</sup>⟩</span>. Both are entangled: ad − bc is ½ for the first and −½ for the second. Add them with equal weights:</p>
+<div class="formula-block"><span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(|Φ<sup>+</sup>⟩ + |Φ<sup>−</sup>⟩) = <span class="fr"><span>1</span><span>2</span></span>(|00⟩ + |11⟩ + |00⟩ − |11⟩) = |00⟩ = |0⟩ ⊗ |0⟩</div>
+<p>The result is a product state, so it is not entangled. The <span class="kt">|11⟩</span> terms cancel by interference.</p>
+<p><strong>Consequence.</strong> The entangled states do not form a subspace. The converse also holds: adding product states can create entanglement, since <span class="kt">|00⟩</span> + <span class="kt">|11⟩</span> is a sum of two products.</p>
+</div>
+<div class="qbox" id="u2-notes-3-3"><div class="qmeta"><span class="qsrc">Notes 3.3</span><span class="marks">6 marks</span></div><div class="qtext">Show that |W<sub>n</sub>⟩ = (|0…001⟩ + |0…010⟩ + … + |1…000⟩)/√n is entangled for every n > 1.</div><div class="ans-label">Answer</div>
+<p><strong>Idea.</strong> If the state were a product of single-qubit states, the first qubit could be separated from the rest. Show that this is impossible.</p>
+<div class="ans-label">Separate the first qubit</div>
+<p>Only one term has first bit 1. The other n − 1 terms have first bit 0.</p>
+<div class="formula-block">|W<sub>n</sub>⟩ = <span class="fr"><span>1</span><span>√<span class="rt">n</span></span></span>|1⟩|0…0⟩ + <span class="fr"><span>√(n − 1)</span><span>√<span class="rt">n</span></span></span>|0⟩|η⟩</div>
+<p>Here <span class="kt">|η⟩</span> is the normalised sum of the n − 1 strings that have a single 1 among the last n − 1 qubits.</p>
+<div class="ans-label">Show it does not factor</div>
+<p>Suppose <span class="kt">|W<sub>n</sub>⟩</span> = (a<span class="kt">|0⟩</span> + b<span class="kt">|1⟩</span>) ⊗ <span class="kt">|χ⟩</span>. Compare the parts with first bit 0 and first bit 1:</p>
+<div class="formula-block">a|χ⟩ = <span class="fr"><span>√(n − 1)</span><span>√<span class="rt">n</span></span></span>|η⟩          b|χ⟩ = <span class="fr"><span>1</span><span>√<span class="rt">n</span></span></span>|0…0⟩</div>
+<p>For n > 1 both right-hand sides are non-zero, so a ≠ 0 and b ≠ 0. Then <span class="kt">|χ⟩</span> is proportional to both <span class="kt">|η⟩</span> and <span class="kt">|0…0⟩</span>. But these are orthogonal, since every string in <span class="kt">|η⟩</span> contains a 1. This is a contradiction, so <span class="kt">|W<sub>n</sub>⟩</span> is entangled. ∎</p>
+<p><strong>Check.</strong> For n = 2 the state is <span class="kt">|Ψ<sup>+</sup>⟩</span>, a Bell state. For n = 1 it is just <span class="kt">|1⟩</span>, and there is nothing to be entangled with.</p>
+</div>
+<div class="qbox" id="u2-notes-3-4"><div class="qmeta"><span class="qsrc">Notes 3.4</span><span class="marks">4 marks</span></div><div class="qtext">Show that |GHZ<sub>n</sub>⟩ = (|0…0⟩ + |1…1⟩)/√2 is entangled for every n > 1.</div><div class="ans-label">Answer</div>
+<p>Separate the first qubit from the other n − 1:</p>
+<div class="formula-block">|GHZ<sub>n</sub>⟩ = <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(|0⟩|0…0⟩ + |1⟩|1…1⟩)</div>
+<p>Suppose this equals (a<span class="kt">|0⟩</span> + b<span class="kt">|1⟩</span>) ⊗ <span class="kt">|χ⟩</span>. Then a<span class="kt">|χ⟩</span> = <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span><span class="kt">|0…0⟩</span> and b<span class="kt">|χ⟩</span> = <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span><span class="kt">|1…1⟩</span>. Neither side is zero, so <span class="kt">|χ⟩</span> would have to be proportional to both <span class="kt">|0…0⟩</span> and <span class="kt">|1…1⟩</span>. These are orthogonal, so this is impossible and the state is entangled. ∎</p>
+<p><strong>In Schmidt terms.</strong> Two orthogonal states of the first qubit are paired with two orthogonal states of the rest, so the Schmidt rank is 2. A product state has rank 1. For n = 2 this is <span class="kt">|Φ<sup>+</sup>⟩</span>.</p>
+</div>
+<div class="qbox" id="u2-notes-3-5"><div class="qmeta"><span class="qsrc">Notes 3.5</span><span class="marks">4 marks</span></div><div class="qtext">Is (|0⟩|+⟩ + |1⟩|−⟩)/√2 entangled?</div><div class="ans-label">Answer</div>
+<p>Write it in the standard basis, then use the determinant test.</p>
+<div class="formula-block"><span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>[|0⟩ <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(|0⟩ + |1⟩) + |1⟩ <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(|0⟩ − |1⟩)] = <span class="fr"><span>1</span><span>2</span></span>(|00⟩ + |01⟩ + |10⟩ − |11⟩)
+a = b = c = <span class="fr"><span>1</span><span>2</span></span>,  d = −<span class="fr"><span>1</span><span>2</span></span>
+ad − bc = −<span class="fr"><span>1</span><span>4</span></span> − <span class="fr"><span>1</span><span>4</span></span> = −<span class="fr"><span>1</span><span>2</span></span> ≠ 0</div>
+<p>The state is <strong>entangled</strong>. In fact it is maximally entangled, since |ad − bc| = ½ is the largest possible value. It can be made from <span class="kt">|Φ<sup>+</sup>⟩</span> by applying H to the second qubit.</p>
+<p><strong>Take care.</strong> With +½ in the last place the state would be <span class="kt">|+⟩</span><span class="kt">|+⟩</span>, a product. A single sign decides between the two.</p>
+</div>
+<div class="qbox" id="u2-notes-3-6"><div class="qmeta"><span class="qsrc">Notes 3.6</span><span class="marks">2 marks</span></div><div class="qtext">Someone asks whether |+⟩ is entangled. What is the answer?</div><div class="ans-label">Answer</div>
+<p>No. Entanglement is a relation between two or more subsystems, and <span class="kt">|+⟩</span> is the state of one qubit, so the question does not apply to it. <span class="kt">|+⟩</span> = <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(<span class="kt">|0⟩</span> + <span class="kt">|1⟩</span>) is a <strong>superposition</strong> in the standard basis. Superposition can occur in a single qubit, while entanglement needs at least two.</p>
+</div>
+<div class="qbox" id="u2-notes-3-9"><div class="qmeta"><span class="qsrc">Notes 3.9</span><span class="marks">6 marks</span></div><div class="qtext">(a) Show that any n-qubit state can be written as a<sub>0</sub>|0…0⟩ + … + a<sub>2ⁿ−1</sub>|1…1⟩ with the first non-zero coefficient real and non-negative. (b) Show that this form is unique.</div><div class="ans-label">Answer</div>
+<div class="ans-label">(a) Existence</div>
+<p>The state space has 2<sup>n</sup> standard basis vectors, so <span class="kt">|ψ⟩</span> = Σ a<sub>j</sub><span class="kt">|j⟩</span> with Σ|a<sub>j</sub>|² = 1. Let a<sub>k</sub> be the first non-zero coefficient and write it in polar form, a<sub>k</sub> = |a<sub>k</sub>|e<sup>iθ</sup>. Multiply the whole state by the global phase e<sup>−iθ</sup>:</p>
+<div class="formula-block">|ψ′⟩ = e<sup>−iθ</sup>|ψ⟩          new k-th coefficient: e<sup>−iθ</sup>|a<sub>k</sub>|e<sup>iθ</sup> = |a<sub>k</sub>| > 0</div>
+<p>Coefficients before a<sub>k</sub> are still zero. A global phase does not change the physical state, so <span class="kt">|ψ′⟩</span> is the same state in the required form.</p>
+<div class="ans-label">(b) Uniqueness</div>
+<p>Let <span class="kt">|ψ⟩</span> = Σ a<sub>j</sub><span class="kt">|j⟩</span> and <span class="kt">|φ⟩</span> = Σ b<sub>j</sub><span class="kt">|j⟩</span> both have this form and be the same physical state. Then <span class="kt">|ψ⟩</span> = e<sup>iθ</sup><span class="kt">|φ⟩</span> for some θ, so a<sub>j</sub> = e<sup>iθ</sup>b<sub>j</sub> for every j. The first non-zero coefficient is therefore in the same place k in both, and a<sub>k</sub> and b<sub>k</sub> are both real and positive:</p>
+<div class="formula-block">e<sup>iθ</sup> = a<sub>k</sub>/b<sub>k</sub> > 0   and   |e<sup>iθ</sup>| = 1    ⇒    e<sup>iθ</sup> = 1</div>
+<p>So a<sub>j</sub> = b<sub>j</sub> for every j, and the form is unique. ∎</p>
+<p><strong>Example.</strong> <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(i<span class="kt">|00⟩</span> − <span class="kt">|11⟩</span>) becomes <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(<span class="kt">|00⟩</span> + i<span class="kt">|11⟩</span>) after multiplying by −i.</p>
+<p><strong>Counting.</strong> This removes one real parameter, and normalisation removes another. So an n-qubit state has 2(2<sup>n</sup> − 1) real parameters: 2 for one qubit, which are θ and φ, and 6 for two.</p>
+</div>
+<div class="qbox" id="u2-notes-3-10"><div class="qmeta"><span class="qsrc">Notes 3.10</span><span class="marks">4 marks</span></div><div class="qtext">In an orthonormal basis let |v⟩ = Σ a<sub>i</sub>|β<sub>i</sub>⟩ and |w⟩ = Σ c<sub>i</sub>|β<sub>i</sub>⟩. Show that (a) ⟨v|w⟩ = Σ ā<sub>i</sub>c<sub>i</sub>, and (b) ‖v‖² = Σ |a<sub>i</sub>|².</div><div class="ans-label">Answer</div>
+<div class="ans-label">(a)</div>
+<p>Forming the bra conjugates the coefficients: ⟨v| = Σ ā<sub>i</sub>⟨β<sub>i</sub>|. Multiply out:</p>
+<div class="formula-block">⟨v|w⟩ = Σ<sub>i</sub> Σ<sub>j</sub> ā<sub>i</sub>c<sub>j</sub> ⟨β<sub>i</sub>|β<sub>j</sub>⟩</div>
+<p>The basis is orthonormal, so ⟨β<sub>i</sub><span class="kt">|β<sub>j</sub>⟩</span> is 1 when i = j and 0 otherwise. Only the terms with i = j survive, which leaves ⟨v<span class="kt">|w⟩</span> = Σ ā<sub>i</sub>c<sub>i</sub>.</p>
+<div class="ans-label">(b)</div>
+<p>Put <span class="kt">|w⟩</span> = <span class="kt">|v⟩</span> in part (a):</p>
+<div class="formula-block">‖v‖² = ⟨v|v⟩ = Σ ā<sub>i</sub>a<sub>i</sub> = Σ |a<sub>i</sub>|²</div>
+<p><strong>Use.</strong> The basis was arbitrary, so inner products and lengths take the same form in <em>every</em> orthonormal basis. This is why the probabilities of a measurement add to 1 in every basis.</p>
+</div>
+<div class="qbox" id="u2-notes-3-11"><div class="qmeta"><span class="qsrc">Notes 3.11</span><span class="marks">6 marks</span></div><div class="qtext">Let |ψ⟩ be an n-qubit state. Show that the sum of its distances from the standard basis vectors is at least a positive constant C that depends only on n: Σ<sub>j</sub> ‖|ψ⟩ − |j⟩‖ ≥ C.</div><div class="ans-label">Answer</div>
+<p>Put N = 2<sup>n</sup> and <span class="kt">|ψ⟩</span> = Σ a<sub>j</sub><span class="kt">|j⟩</span> with Σ|a<sub>j</sub>|² = 1.</p>
+<div class="ans-label">Step 1: one squared distance</div>
+<div class="formula-block">‖|ψ⟩ − |j⟩‖² = ⟨ψ|ψ⟩ + ⟨j|j⟩ − ⟨ψ|j⟩ − ⟨j|ψ⟩ = 2 − ā<sub>j</sub> − a<sub>j</sub> = 2 − 2 Re(a<sub>j</sub>)</div>
+<div class="ans-label">Step 2: add over all j</div>
+<div class="formula-block">Σ<sub>j</sub> ‖|ψ⟩ − |j⟩‖² = 2N − 2 Re(Σ<sub>j</sub> a<sub>j</sub>)</div>
+<div class="ans-label">Step 3: bound the sum of amplitudes</div>
+<p>By the Cauchy-Schwarz inequality, |Σ a<sub>j</sub>| ≤ √N · √(Σ|a<sub>j</sub>|²) = √N. So the sum of squares is at least 2N − 2√N.</p>
+<div class="ans-label">Step 4: from squares to distances</div>
+<p>For non-negative numbers d<sub>j</sub>, (Σ d<sub>j</sub>)² ≥ Σ d<sub>j</sub>², because the cross terms are non-negative. Therefore</p>
+<div class="formula-block">Σ<sub>j</sub> ‖|ψ⟩ − |j⟩‖ ≥ √(2N − 2√N) = √[2(2<sup>n</sup> − 2<sup>n/2</sup>)] = C</div>
+<p>C is positive for every n ≥ 1, since 2<sup>n</sup> > 2<sup>n/2</sup>. ∎</p>
+<p><strong>Meaning.</strong> No state can be close to all the basis states at once. For n = 1, C = √(4 − 2√2) ≈ 1.08.</p>
+</div>
+<div class="qbox" id="u2-notes-3-12"><div class="qmeta"><span class="qsrc">Notes 3.12</span><span class="marks">2 marks</span></div><div class="qtext">Give a two-qubit state that is a superposition in the standard basis but is not entangled.</div><div class="ans-label">Answer</div>
+<div class="formula-block">|+⟩|0⟩ = <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(|0⟩ + |1⟩) ⊗ |0⟩ = <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(|00⟩ + |10⟩)</div>
+<p>It has two non-zero amplitudes, so it is a superposition in the standard basis. It is written as a tensor product, so it is not entangled. The test agrees: ad − bc = <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>·0 − 0·<span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span> = 0. Entangled states are always superpositions in the standard basis, but the reverse is false.</p>
+</div>
+<div class="qbox" id="u2-notes-3-13"><div class="qmeta"><span class="qsrc">Notes 3.13</span><span class="marks">6 marks</span></div><div class="qtext">For |ψ⟩ = ½(|0000⟩ + |0101⟩ + |1010⟩ + |1111⟩), show that (a) it is entangled between qubits (1, 2) and (3, 4), and (b) decide whether each single qubit is entangled with the other three.</div><div class="ans-label">Answer</div>
+<div class="ans-label">(a) Split into (1, 2) and (3, 4)</div>
+<div class="formula-block">|ψ⟩ = <span class="fr"><span>1</span><span>2</span></span>(|00⟩|00⟩ + |01⟩|01⟩ + |10⟩|10⟩ + |11⟩|11⟩)</div>
+<p>Four orthogonal states of the first pair are matched with four orthogonal states of the second pair, all with non-zero coefficients. This is a Schmidt decomposition of rank 4. A product state has rank 1, so the state is <strong>entangled</strong> across this split.</p>
+<div class="ans-label">(b) One qubit against three</div>
+<p>Separate qubit 1:</p>
+<div class="formula-block">|ψ⟩ = <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(|0⟩|α⟩ + |1⟩|β⟩)
+|α⟩ = <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(|000⟩ + |101⟩)          |β⟩ = <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(|010⟩ + |111⟩)</div>
+<p><span class="kt">|α⟩</span> and <span class="kt">|β⟩</span> have no strings in common, so they are orthogonal. The Schmidt rank is 2, so qubit 1 is entangled with the rest. For qubits 2, 3 and 4 the same thing happens: in each case the terms with that qubit equal to 0 and to 1 leave the other three in orthogonal states. So <strong>all four</strong> single-qubit splits are entangled.</p>
+<div class="ans-label">Why this happens</div>
+<p>In every term, bit 1 equals bit 3 and bit 2 equals bit 4. The state is two Bell pairs, <span class="kt">|Φ<sup>+</sup>⟩</span> on qubits (1, 3) and <span class="kt">|Φ<sup>+</sup>⟩</span> on qubits (2, 4). Every split that cuts a pair is entangled. The split (1, 3) against (2, 4) cuts no pair, so there the state is <strong>unentangled</strong>. Entanglement depends on how the system is divided.</p>
+</div>
+<div class="qbox" id="u2-notes-3-14"><div class="qmeta"><span class="qsrc">Notes 3.14</span><span class="marks">6 marks</span></div><div class="qtext">The second qubit of |00⟩ is measured. Let B = {|i⟩, |−i⟩}. Find the probabilities when it is measured (a) once in the standard, Hadamard or B basis; (b) in the Hadamard basis and then B; (c) in B and then the standard basis.</div><div class="ans-label">Answer</div>
+<p>The state is the product <span class="kt">|0⟩</span> ⊗ <span class="kt">|0⟩</span>, so only the second qubit, in state <span class="kt">|0⟩</span>, matters.</p>
+<div class="ans-label">(a) One measurement</div>
+<div class="formula-block">Standard:    |0⟩ = 1·|0⟩ + 0·|1⟩              P(0) = 1     P(1) = 0
+Hadamard:    |0⟩ = <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(|+⟩ + |−⟩)               P(+) = P(−) = <span class="fr"><span>1</span><span>2</span></span>
+Basis B:     |0⟩ = <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(|i⟩ + |−i⟩)              P(i) = P(−i) = <span class="fr"><span>1</span><span>2</span></span></div>
+<div class="ans-label">(b) Hadamard, then B</div>
+<p>The first result is + or − with probability ½, and the qubit is now <span class="kt">|+⟩</span> or <span class="kt">|−⟩</span>. For either one, |⟨±i<span class="kt">|±⟩</span>|² = |½(1 ± i)|² = ½. So each second result has probability ½ whatever the first was, and each of the four sequences has probability ½ × ½ = <strong>¼</strong>.</p>
+<div class="ans-label">(c) B, then standard</div>
+<p>The first result is i or −i with probability ½. Both <span class="kt">|i⟩</span> and <span class="kt">|−i⟩</span> have standard amplitudes of modulus 1/√2, so the second measurement is again 50/50. Each of the four sequences has probability <strong>¼</strong>.</p>
+<p><strong>Point to notice.</strong> A standard measurement alone gives 0 with certainty. After an intermediate measurement in B it gives 1 half the time. The intermediate measurement has changed the state, which is the same effect that reveals Eve in BB84.</p>
+</div>
+<a class="backtotop" href="#index">↑ Back to index</a></section>
+<section class="page section" id="revise" style="--accent:var(--ink);--accent-soft:var(--line-soft);">
+<div class="section-head"><span class="tag">R.1</span><h1>Quick revision</h1></div>
+<p class="section-sub">Formula sheet, one-line answers and exam planning for the last evening.</p>
+<h2>How the marks are distributed</h2>
+<div class="tw"><table><tr><th>Paper</th><th>Units it tested</th><th>Heaviest topics</th></tr>
+<tr><td>CIE-1</td><td>Unit I, plus direct sum and tensor product from Unit II</td><td>Four concepts (10), BB84 (6 + 4), measurement (6), polaroids (6)</td></tr>
+<tr><td>CIE-2</td><td>Units II and III, plus Dirac notation</td><td>QKD with Bell states (6 + 6), partial measurement (6), state space (6), Hermitian operator (6)</td></tr>
+<tr><td>CIE-3</td><td>Unit IV and the first half of Unit V</td><td>No-cloning (6), teleportation (6), dense coding (6), HXH = Z (6), reversibility (6)</td></tr>
+</table></div>
+<div class="callout key"><span class="label">What this suggests for the semester exam</span>
+<p>Your notes describe the semester paper as: Part A of short objective questions over the whole syllabus; Unit I compulsory; and one question from a pair for each of Units III, IV and V. That leaves Question 3 for Unit II, which the notes do not state directly. EPR and Bell's theorem, and all of the NISQ, tools, applications and hardware half of Unit V, appear in no CIE paper. They are in the syllabus, so prepare them. This is a reading of past papers, not a prediction.</p>
+</div>
+<h2>Formula sheet</h2>
+<h3>Unit II</h3>
+<div class="formula-block">dim(V ⊕ W) = n + m      dim(V ⊗ W) = nm      n qubits: 2<sup>n</sup> amplitudes
+|Φ<sup>±</sup>⟩ = <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(|00⟩ ± |11⟩)      |Ψ<sup>±</sup>⟩ = <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(|01⟩ ± |10⟩)      |Φ<sup>+</sup>⟩ = <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(|++⟩ + |−−⟩)
+Separable  ⇔  ad − bc = 0
+Partial measurement:  keep matching terms, add |amplitude|², divide by √p</div>
+<h2>Rapid-fire questions for Part A</h2>
+<p>These questions are extra practice for Unit II.</p>
+<h3>Unit II</h3>
+<div class="tw"><table><tr><th>Question</th><th>Answer</th></tr>
+<tr><td>Dimension of the state space of 5 qubits?</td><td>32</td></tr>
+<tr><td>Dimension of ℂ³ ⊕ ℂ⁴ and ℂ³ ⊗ ℂ⁴?</td><td>7 and 12</td></tr>
+<tr><td>Write <span class="kt">|5⟩</span> for three qubits.</td><td><span class="kt">|101⟩</span></td></tr>
+<tr><td>Is ½(<span class="kt">|00⟩</span> + <span class="kt">|01⟩</span> + <span class="kt">|10⟩</span> + <span class="kt">|11⟩</span>) entangled?</td><td>No, it is <span class="kt">|+⟩</span><span class="kt">|+⟩</span></td></tr>
+<tr><td>Does entanglement depend on the basis?</td><td>No, but it depends on how the system is divided</td></tr>
+<tr><td>Who proposed E91?</td><td>Artur Ekert, 1991</td></tr>
+</table></div>
+<h2>Common mistakes</h2>
+<ul>
+<li>Not naming the basis when quoting a probability.</li>
+<li>Forgetting to renormalise after a partial measurement.</li>
+<li>Forgetting to conjugate the bra: ⟨i| has −i in it.</li>
+<li>Calling a superposition a mixture, or any sum of terms entangled.</li>
+<li>Saying a projector or observable is "applied" by measurement. The state is projected and renormalised.</li>
+<li>Reading UV as U first. V acts first.</li>
+<li>Saying teleportation is instant or copies the state.</li>
+<li>Saying Bell's theorem rules out <em>all</em> hidden variables. It rules out local ones.</li>
+</ul>
+<a class="backtotop" href="#index">↑ Back to index</a></section>
+<section class="page section" id="qbank" style="--accent:var(--ink);--accent-soft:var(--line-soft);">
+<div class="section-head"><span class="tag">R.2</span><h1>Question bank</h1></div>
+<p class="section-sub">CIE questions for this unit, with links to the worked answers.</p>
+<h2>CIE-1 (13 October 2026)</h2>
+<div class="tw"><table><tr><th>No. and marks</th><th>Question</th><th>Answer</th></tr>
+<tr><td>4.b (4)</td><td>Distinguish between direct sum and tensor product of vector spaces with examples.</td><td><a href="#cie-1-q4b">Solved in 2.1</a></td></tr></table></div>
+<h2>CIE-2 (18 November 2026)</h2>
+<div class="tw"><table><tr><th>No. and marks</th><th>Question</th><th>Answer</th></tr>
+<tr><td>1.a (6)</td><td>Analyze the working principles of Quantum Key Distribution and examine the role of entangled Bell states in secure key generation and eavesdropping detection, using a suitable mathematical example.</td><td><a href="#cie-2-q1a">Solved in 2.6</a></td></tr>
+<tr><td>2.a (6)</td><td>Define the state space of a multiple-qubit system. Explain how the state space of a two-qubit system differs from that of a single-qubit system.</td><td><a href="#cie-2-q2a">Solved in 2.2</a></td></tr>
+<tr><td>3.a (6)</td><td><span class="kt">|ψ⟩</span> = (1/√10)(<span class="kt">|00⟩</span> + <span class="kt">|01⟩</span> + 2<span class="kt">|10⟩</span> + 2<span class="kt">|11⟩</span>). The first qubit is measured in the standard basis. Find (i) the possible outcomes, (ii) the probability of each, (iii) the normalized post-measurement state for each.</td><td><a href="#cie-2-q3a">Solved in 2.5</a></td></tr>
+<tr><td>3.b (4)</td><td>Define the four Bell states and explain their significance as an orthonormal basis for a two-qubit system.</td><td><a href="#cie-2-q3b">Solved in 2.3</a></td></tr>
+<tr><td>4.a (6)</td><td>For the Bell state <span class="kt">|Φ⁺⟩</span>, show that when Alice and Bob measure their qubits in the Hadamard basis, their outcomes are correlated. Explain the relevance of this correlation in the E91 protocol.</td><td><a href="#cie-2-q4a-first-part">Proof in 2.5</a> and <a href="#cie-2-q4a-second-part">relevance in 2.6</a></td></tr>
+<tr><td>4.b (4)</td><td>Discuss the difference between separable and entangled states with examples.</td><td><a href="#cie-2-q4b">Solved in 2.4</a></td></tr></table></div>
+<a class="backtotop" href="#index">↑ Back to index</a></section>
+<section class="page section" id="nindex" style="--accent:var(--ink);--accent-soft:var(--line-soft);">
+<div class="section-head"><span class="tag">R.3</span><h1>Index of class-notes questions</h1></div>
+<p class="section-sub">Every exercise and set question in the class notes, with a link to its answer.</p>
+<div class="callout"><span class="label">How to use this</span>
+<p>Questions that also appear in a CIE paper are answered once, and both entries link to the same place. The class notes do not give marks for these questions, so the marks shown on their answers are this guide's suggestion, based on the 4 and 6 mark questions in your CIE papers. Use them to judge length.</p>
+</div>
+<h2>Unit II</h2>
+<div class="tw"><table><tr><th>No.</th><th>Question</th><th>Answer</th></tr>
+<tr><td>3.1</td><td>Let V = ℝ³ with basis {(1,0,0), (0,1,0), (0,0,1)}. Give two different bases for V ⊗ V.</td><td><a href="#u2-notes-3-1">Solved here</a></td></tr>
+<tr><td>3.2</td><td>Show by example that a linear combination of entangled states need not be entangled.</td><td><a href="#u2-notes-3-2">Solved here</a></td></tr>
+<tr><td>3.3</td><td>Show that <span class="kt">|W<sub>n</sub>⟩</span> = (<span class="kt">|0…001⟩</span> + <span class="kt">|0…010⟩</span> + … + <span class="kt">|1…000⟩</span>)/√n is entangled for every n > 1.</td><td><a href="#u2-notes-3-3">Solved here</a></td></tr>
+<tr><td>3.4</td><td>Show that <span class="kt">|GHZ<sub>n</sub>⟩</span> = (<span class="kt">|0…0⟩</span> + <span class="kt">|1…1⟩</span>)/√2 is entangled for every n > 1.</td><td><a href="#u2-notes-3-4">Solved here</a></td></tr>
+<tr><td>3.5</td><td>Is (<span class="kt">|0⟩</span><span class="kt">|+⟩</span> + <span class="kt">|1⟩</span><span class="kt">|−⟩</span>)/√2 entangled?</td><td><a href="#u2-notes-3-5">Solved here</a></td></tr>
+<tr><td>3.6</td><td>Someone asks whether <span class="kt">|+⟩</span> is entangled. What is the answer?</td><td><a href="#u2-notes-3-6">Solved here</a></td></tr>
+<tr><td>3.7</td><td>Write <span class="kt">|00⟩</span>, <span class="kt">|01⟩</span>, <span class="kt">|+⟩</span><span class="kt">|−⟩</span> and (<span class="kt">|00⟩</span> + <span class="kt">|01⟩</span> + <span class="kt">|10⟩</span>)/√3 in the Bell basis.</td><td><a href="#u2-notes-3-7">Solved here</a></td></tr>
+<tr><td>3.8(a)</td><td>Show that <span class="kt">|Φ⁺⟩</span> = (<span class="kt">|++⟩</span> + <span class="kt">|−−⟩</span>)/√2.</td><td><a href="#cie-2-q4a-first-part">Solved in 2.5</a> (same as CIE-2 Q4a)</td></tr>
+<tr><td>3.8(b)</td><td>Show that <span class="kt">|Φ⁻⟩</span> = (<span class="kt">|i⟩</span><span class="kt">|i⟩</span> + <span class="kt">|−i⟩</span><span class="kt">|−i⟩</span>)/√2.</td><td><a href="#u2-notes-3-8-b">Solved here</a></td></tr>
+<tr><td>3.9</td><td>(a) Show that any n-qubit state can be written as a<sub>0</sub><span class="kt">|0…0⟩</span> + … + a<sub>2ⁿ−1</sub><span class="kt">|1…1⟩</span> with the first non-zero coefficient real and non-negative. (b) Show that this form is unique.</td><td><a href="#u2-notes-3-9">Solved here</a></td></tr>
+<tr><td>3.10</td><td>In an orthonormal basis let <span class="kt">|v⟩</span> = Σ a<sub>i</sub><span class="kt">|β<sub>i</sub>⟩</span> and <span class="kt">|w⟩</span> = Σ c<sub>i</sub><span class="kt">|β<sub>i</sub>⟩</span>. Show that (a) ⟨v<span class="kt">|w⟩</span> = Σ ā<sub>i</sub>c<sub>i</sub>, and (b) ‖v‖² = Σ |a<sub>i</sub>|².</td><td><a href="#u2-notes-3-10">Solved here</a></td></tr>
+<tr><td>3.11</td><td>Let <span class="kt">|ψ⟩</span> be an n-qubit state. Show that the sum of its distances from the standard basis vectors is at least a positive constant C that depends only on n: Σ<sub>j</sub> ‖<span class="kt">|ψ⟩</span> − <span class="kt">|j⟩</span>‖ ≥ C.</td><td><a href="#u2-notes-3-11">Solved here</a></td></tr>
+<tr><td>3.12</td><td>Give a two-qubit state that is a superposition in the standard basis but is not entangled.</td><td><a href="#u2-notes-3-12">Solved here</a></td></tr>
+<tr><td>3.13</td><td>For <span class="kt">|ψ⟩</span> = ½(<span class="kt">|0000⟩</span> + <span class="kt">|0101⟩</span> + <span class="kt">|1010⟩</span> + <span class="kt">|1111⟩</span>), show that (a) it is entangled between qubits (1, 2) and (3, 4), and (b) decide whether each single qubit is entangled with the other three.</td><td><a href="#u2-notes-3-13">Solved here</a></td></tr>
+<tr><td>3.14</td><td>The second qubit of <span class="kt">|00⟩</span> is measured. Let B = {<span class="kt">|i⟩</span>, <span class="kt">|−i⟩</span>}. Find the probabilities when it is measured (a) once in the standard, Hadamard or B basis; (b) in the Hadamard basis and then B; (c) in B and then the standard basis.</td><td><a href="#u2-notes-3-14">Solved here</a></td></tr>
+<tr><td>3.15(a)</td><td>In E91, Eve measures Bob's half of every pair before it reaches him. How likely is she to stay undetected if she (1) always uses the standard basis, (2) picks standard or Hadamard at random, (3) picks a completely random basis?</td><td><a href="#u2-notes-3-15-a">Solved here</a></td></tr>
+<tr><td>3.15(b)</td><td>Eve replaces the source and sends <span class="kt">|00⟩</span>, <span class="kt">|11⟩</span>, <span class="kt">|++⟩</span> or <span class="kt">|−−⟩</span> at random. What fraction of the kept bits agree, and how many does Eve know?</td><td><a href="#u2-notes-3-15-b">Solved here</a></td></tr>
+</table></div>
+<a class="backtotop" href="#index">↑ Back to index</a></section></div></div>
+<script>
+const sections=document.querySelectorAll('.section[id]'),navLinks=document.querySelectorAll('.navlink');
+const setActive=()=>{let cur='';const y=window.scrollY+140;sections.forEach(s=>{if(s.offsetTop<=y)cur=s.id});
+navLinks.forEach(l=>{l.style.color='';l.style.fontWeight='';if(l.getAttribute('href')==='#'+cur){l.style.color='var(--blue)';l.style.fontWeight='600'}})};
+window.addEventListener('scroll',setActive);setActive();
+(function(){var r=document.documentElement,b=document.getElementById('themeToggle'),i=document.getElementById('themeIco'),l=document.getElementById('themeLbl');
+function paint(){var d=r.getAttribute('data-theme')==='dark';i.textContent=d?'☀️':'🌙';l.textContent=d?'Light':'Dark';b.setAttribute('aria-pressed',d)}
+b.addEventListener('click',function(){r.setAttribute('data-theme',r.getAttribute('data-theme')==='dark'?'light':'dark');paint()});paint()})();
+</script></body></html>
