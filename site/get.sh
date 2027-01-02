@@ -21,4 +21,3 @@ tar xzf "$T/fonts.tar.gz" -C "$A/fonts"; mv "$T/nreader" "$A/nreader.new"; mv "$
 ln -sf "$A/nreader" "$HOME/.local/bin/college-notes"
 printf '[Desktop Entry]\nType=Application\nName=College notes\nExec="%s"\nIcon=%s\nCategories=Education;\nStartupWMClass=notes-reader\n' "$A/nreader" "$A/fonts/icon.png" > "$D/applications/notes-reader.desktop"
 echo "Installed. Open \"College notes\" from your apps."
-[ -n "${WAYLAND_DISPLAY:-}" ] || echo "Note: it needs a Wayland session (choose one on the login screen)."
