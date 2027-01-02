@@ -165,7 +165,7 @@ T|+⟩|+⟩|0⟩ = <span class="fr"><span>1</span><span>2</span></span>(|000⟩ 
 <circle cx="87.1" cy="34" r="4.5" fill="#1C1E21"/>
 <line x1="81.1" y1="78.0" x2="93.1" y2="90.0" stroke="#1C1E21" stroke-width="2"/><line x1="81.1" y1="90.0" x2="93.1" y2="78.0" stroke="#1C1E21" stroke-width="2"/>
 <line x1="81.1" y1="128.0" x2="93.1" y2="140.0" stroke="#1C1E21" stroke-width="2"/><line x1="81.1" y1="140.0" x2="93.1" y2="128.0" stroke="#1C1E21" stroke-width="2"/>
-</svg><div class="cap">Fig 34. The Fredkin gate swaps x and y when c = 1.</div></div>
+</svg><div class="cap">Fig 34. The Fredkin gate swaps x and y when c = 1: “x or y” is x if c = 0 and y if c = 1.</div></div>
 <p>It exchanges <span class="kt">|101⟩</span> and <span class="kt">|110⟩</span>, fixes the other six, and F² = I. It is universal too:</p>
 <div class="tw"><table><tr><th>Gate</th><th>Setting</th><th>Result</th></tr>
 <tr><td>NOT and fan-out</td><td>F|x, 0, 1⟩</td><td>|x, x, ¬x⟩</td></tr>
@@ -190,7 +190,7 @@ T|+⟩|+⟩|0⟩ = <span class="fr"><span>1</span><span>2</span></span>(|000⟩ 
 </div>
 <h2>Worked circuit: one-bit full adder</h2>
 <p>Inputs a, b and carry-in c. Outputs: sum s = a ⊕ b ⊕ c and carry-out c′ = (a ∧ b) ⊕ (c ∧ (a ⊕ b)), the majority of the three bits.</p>
-<div class="svg-wrap" id="circ-add"><svg viewBox="0 0 343 218" width="384" role="img">
+<div class="svg-wrap" id="circ-add"><svg viewBox="0 0 350 218" width="392" role="img">
 <line x1="34.2" y1="34.0" x2="280.2" y2="34.0" stroke="#1C1E21" stroke-width="1.5"/>
 <text x="26.2" y="39.0" text-anchor="end" font-size="14" font-family="JetBrains Mono, monospace" fill="#1C1E21">c</text>
 <text x="288.2" y="39.0" text-anchor="start" font-size="14" font-family="JetBrains Mono, monospace" fill="#1C1E21">c</text>
@@ -563,7 +563,7 @@ print(Statevector(qc).sample_counts(1000))
 <a class="backtotop" href="#index">↑ Back to contents</a></section>
 <section class="page section" id="u5-solved" style="--accent:var(--amber);--accent-soft:var(--amber-soft);">
 <div class="section-head"><span class="tag">5.9</span><h1>Unit V solved questions</h1></div>
-<p class="section-sub">No CIE paper has tested the NISQ, tools, applications or hardware topics, so practise these for the semester exam. <cite class="src" data-src="N5" data-p="30-35"></cite></p>
+<p class="section-sub">No CIE paper has tested the NISQ, tools, applications or hardware topics, so practise these for the semester exam. <cite class="src" data-src="N5" data-p="30-41"></cite></p>
 <div class="qbox" id="u5-notes-set-c-a"><div class="qmeta"><span class="qsrc">Notes, Set C(a)</span><span class="marks">8 marks</span></div><div class="qtext">Explain the NISQ era. Derive the relationship between gate error rate and usable circuit depth, and state the principal limitations.</div><div class="ans-label">Answer</div>
 <div class="ans-label">Meaning</div>
 <p>NISQ stands for <strong>Noisy Intermediate-Scale Quantum</strong>, a term introduced by John Preskill in 2018.</p>

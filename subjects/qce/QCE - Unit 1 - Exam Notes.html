@@ -69,7 +69,7 @@ document.documentElement.setAttribute('data-theme',m?'dark':'light')})();</scrip
 </div><div class="part-divider">Worked questions</div><div class="index-grid">
 <a class="index-card" style="--card-color:var(--blue)" href="#u1-solved"><span class="num">1.9</span><h3>Unit I solved numericals</h3><p>Further worked problems on normalisation, bases, polaroids and BB84.</p></a>
 <a class="index-card" style="--card-color:var(--blue)" href="#u1-ex"><span class="num">1.10</span><h3>Unit I notes exercises</h3><p>The remaining exercises from the class notes, on normalisation, phase and measurement.</p></a>
-<a class="index-card" style="--card-color:var(--blue)" href="#u1-text"><span class="num">1.11</span><h3>Unit I textbook exercises</h3><p>Exercises 2.1 to 2.14 from the textbook, as set in the class notes.</p></a>
+<a class="index-card" style="--card-color:var(--blue)" href="#u1-text"><span class="num">1.11</span><h3>Unit I textbook exercises</h3><p>Exercises 2.1 to 2.7 and 2.12 to 2.14 from the textbook, as set in the class notes.</p></a>
 <a class="index-card" style="--card-color:var(--blue)" href="#u1-sets"><span class="num">1.12</span><h3>Unit I set questions</h3><p>The parts of Sets A to D in the class notes that are not already solved above.</p></a>
 </div><div class="part-divider">Practice</div><div class="index-grid">
 <a class="index-card" style="--card-color:var(--ink)" href="#revise"><span class="num">R.1</span><h3>Quick revision</h3><p>Formula sheet, one-line answers and exam planning for the last evening.</p></a>
@@ -365,7 +365,7 @@ P(0) = cos²<span class="fr"><span>θ</span><span>2</span></span>        P(1) = 
 <li><strong>Angles double:</strong> |⟨ψ<sub>1</sub><span class="kt">|ψ<sub>2</sub>⟩</span>|² = ½(1 + r<sub>1</sub>·r<sub>2</sub>). <span class="kt">|0⟩</span> and <span class="kt">|1⟩</span> are orthogonal (90° in ℂ²) but 180° apart on the sphere.</li>
 <li><strong>Gates are rotations:</strong> H takes <span class="kt">|0⟩</span> at the north pole to <span class="kt">|+⟩</span> on the equator.</li>
 </ul>
-<p><strong>Other representation.</strong> Mapping a<span class="kt">|0⟩</span> + b<span class="kt">|1⟩</span> to α = b/a gives the extended complex plane ℂ ∪ {∞}, with <span class="kt">|0⟩</span> → 0, <span class="kt">|1⟩</span> → ∞, <span class="kt">|±⟩</span> → ±1 and <span class="kt">|±i⟩</span> → ±i. Stereographic projection of this plane gives the sphere.</p>
+<p><strong>Other representation.</strong> Mapping a<span class="kt">|0⟩</span> + b<span class="kt">|1⟩</span> to α = b/a gives the extended complex plane ℂ ∪ {∞}, with <span class="kt">|0⟩</span> → 0, <span class="kt">|1⟩</span> → ∞, <span class="kt">|±⟩</span> → ±1 and <span class="kt">|±i⟩</span> → ±i. Stereographic projection of this plane gives the sphere: for α = s + it, (x, y, z) = (2s, 2t, 1 − |α|²)/(1 + |α|²), with ∞ → (0, 0, −1).</p>
 <p><strong>Proof that antipodal points are orthogonal.</strong> The antipode of (θ, φ) is (π − θ, φ + π), which is the state sin<span class="fr"><span>θ</span><span>2</span></span><span class="kt">|0⟩</span> − e<sup>iφ</sup>cos<span class="fr"><span>θ</span><span>2</span></span><span class="kt">|1⟩</span>. Its inner product with <span class="kt">|ψ⟩</span> is cos<span class="fr"><span>θ</span><span>2</span></span> sin<span class="fr"><span>θ</span><span>2</span></span> − e<sup>−iφ</sup>e<sup>iφ</sup> sin<span class="fr"><span>θ</span><span>2</span></span> cos<span class="fr"><span>θ</span><span>2</span></span> = 0.</p>
 <a class="backtotop" href="#index">↑ Back to contents</a></section>
 <section class="page section" id="u1-bb84" style="--accent:var(--blue);--accent-soft:var(--blue-soft);">
@@ -385,7 +385,7 @@ P(0) = cos²<span class="fr"><span>θ</span><span>2</span></span>        P(1) = 
 <rect x="495" y="45" width="130" height="110" rx="10" fill="#E8EFF8" stroke="#1D4E89" stroke-width="1.6"/><text x="560" y="85" font-weight="600">Bob</text><text x="560" y="107" font-size="12">random bases</text><text x="560" y="124" font-size="12">measures</text>
 <line x1="148" y1="75" x2="491" y2="75" stroke="#93316B" stroke-width="2.4" marker-end="url(#ab)"/><line x1="149" y1="135" x2="491" y2="135" stroke="#5B6169" stroke-width="1.6" stroke-dasharray="6 4" marker-start="url(#ab)" marker-end="url(#ab)"/>
 <rect x="275" y="88" width="90" height="34" rx="8" fill="#F6E9F0" stroke="#93316B" stroke-width="1.5"/><text x="320" y="110">Eve</text>
-<text x="320" y="62" font-size="12.5">quantum channel: single photons</text><text x="320" y="160" font-size="12.5">classical channel: bases only, never bit values</text></g>
+<text x="320" y="62" font-size="12.5">quantum channel: single photons</text><text x="320" y="160" font-size="12.5">classical channel: bases and a test sample</text></g>
 </svg><div class="cap">Fig 5. BB84 set-up. Eve can observe both channels.</div></div>
 <h2>The protocol</h2>
 <ol class="steps">
@@ -443,7 +443,7 @@ Check:  n = 8 gives 0.8999      n = 9 gives 0.9249</div>
 <a class="backtotop" href="#index">↑ Back to contents</a></section>
 <section class="page section" id="u1-solved" style="--accent:var(--blue);--accent-soft:var(--blue-soft);">
 <div class="section-head"><span class="tag">1.9</span><h1>Unit I solved numericals</h1></div>
-<p class="section-sub">Further worked problems on normalisation, bases, polaroids and BB84. <cite class="src" data-src="N1" data-p="35-39"></cite></p>
+<p class="section-sub">Further worked problems on normalisation, bases, polaroids and BB84. <cite class="src" data-src="N1" data-p="35-39"></cite> <cite class="src" data-src="N1" data-p="41-44"></cite></p>
 <div class="qbox" id="u1-notes-e2-and-e3"><div class="qmeta"><span class="qsrc">Notes E2 and E3</span><span class="marks">4 marks</span></div><div class="qtext">Normalise 2|0⟩ + i|1⟩, and compute ⟨i|+⟩.</div><div class="ans-label">Answer</div>
 <div class="ans-label">Normalising</div>
 <p>A qubit state must have length 1, so find the length and divide by it. Use |i|² = 1, not i² = −1.</p>
@@ -494,7 +494,7 @@ One polaroid at 45°:  (cos²45°)² = <span class="fr"><span>1</span><span>4</s
 ⟨ψ|ψ<sup>⊥</sup>⟩ = 12/25 − 12/25 = 0        lengths: 9/25 + 16/25 = 1 for both</div>
 <p>In the basis {<span class="kt">|ψ⟩</span>, <span class="kt">|ψ<sup>⊥</sup>⟩</span>} the state is 1·<span class="kt">|ψ⟩</span> + 0·<span class="kt">|ψ<sup>⊥</sup>⟩</span>. Only one amplitude is non-zero, so it is not a superposition there, and measuring in this basis gives <span class="kt">|ψ⟩</span> with certainty. This shows that superposition depends on the basis.</p>
 </div>
-<div class="qbox" id="u1-notes-e13-and-e14"><div class="qmeta"><span class="qsrc">Notes E13 and E14</span><span class="marks">6 marks</span></div><div class="qtext">Alice sends 1 0 1 1 0 1 in bases ⊕⊗⊗⊕⊕⊗ and Bob uses ⊕⊗⊕⊕⊗⊗. Find the sifted key. If 20 sifted bits are compared with no errors, how likely was that with Eve present?</div><div class="ans-label">Answer</div>
+<div class="qbox" id="u1-notes-e13-and-e14"><div class="qmeta"><span class="qsrc">Notes E13 and E14</span><span class="marks">6 marks</span></div><div class="qtext">Alice sends 1 0 1 1 0 1 in bases ⊕⊗⊗⊕⊕⊗ and Bob uses ⊕⊗⊕⊕⊗⊗. Find the sifted key. If 20 sifted bits are compared with no errors, how likely was that if Eve attacked every photon? What if she attacked only half?</div><div class="ans-label">Answer</div>
 <div class="ans-label">Sifting</div>
 <div class="tw"><table><tr><th>Position</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th></tr>
 <tr><td>Alice's bit</td><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td></tr>
@@ -556,7 +556,7 @@ Eve attacks half of them:   (<span class="fr"><span>7</span><span>8</span></span
 <div class="ans-label">(b) Different states</div>
 <p>The <span class="kt">|0⟩</span> amplitudes need c = 1, but the <span class="kt">|1⟩</span> amplitudes need c = −1. No single constant works. The states are <span class="kt">|i⟩</span> and <span class="kt">|−i⟩</span>, which are orthogonal. Measuring in {<span class="kt">|i⟩</span>, <span class="kt">|−i⟩</span>} tells them apart with certainty, although in the standard basis both give 50/50.</p>
 <div class="ans-label">(c) Same state</div>
-<div class="formula-block">e<sup>iπ/3</sup> · <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(e<sup>−iπ/3</sup>|0⟩ + |1⟩) = <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(|0⟩ + e<sup>iπ/3</sup>|1⟩)          c = e<sup>iπ/3</sup></div>
+<div class="formula-block"><span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(e<sup>−iπ/3</sup>|0⟩ + |1⟩) = e<sup>−iπ/3</sup> · <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(|0⟩ + e<sup>iπ/3</sup>|1⟩)          c = e<sup>−iπ/3</sup></div>
 <p>The relative phase between <span class="kt">|0⟩</span> and <span class="kt">|1⟩</span> is π/3 in both expressions, and that is what identifies the state.</p>
 </div>
 <div class="qbox" id="u1-notes-e8"><div class="qmeta"><span class="qsrc">Notes E8</span><span class="marks">4 marks</span></div><div class="qtext">A photon in state |↗&#xFE0E;⟩ meets a vertical polaroid. What is the probability that it passes, and what is its state afterwards?</div><div class="ans-label">Answer</div>
@@ -582,7 +582,7 @@ Eve attacks half of them:   (<span class="fr"><span>7</span><span>8</span></span
 <a class="backtotop" href="#index">↑ Back to contents</a></section>
 <section class="page section" id="u1-text" style="--accent:var(--blue);--accent-soft:var(--blue-soft);">
 <div class="section-head"><span class="tag">1.11</span><h1>Unit I textbook exercises</h1></div>
-<p class="section-sub">Exercises 2.1 to 2.14 from the textbook, as set in the class notes. <cite class="src" data-src="N1" data-p="17-21"></cite> <cite class="src" data-src="N1" data-p="41-44"></cite></p>
+<p class="section-sub">Exercises 2.1 to 2.7 and 2.12 to 2.14 from the textbook, as set in the class notes. <cite class="src" data-src="N1" data-p="14"></cite> <cite class="src" data-src="N1" data-p="18-20"></cite> <cite class="src" data-src="N1" data-p="23-29"></cite></p>
 <div class="qbox" id="u1-notes-textbook-2-1"><div class="qmeta"><span class="qsrc">Notes, textbook 2.1</span><span class="marks">6 marks</span></div><div class="qtext">Polaroid B has axis cos θ|→⟩ + sin θ|↑⟩, with A horizontal and C vertical. Each photon from the source has random polarization. What fraction reaches the screen?</div><div class="ans-label">Answer</div>
 <p>Follow one photon through the three polaroids. After each one its state is known exactly, so the probabilities multiply.</p>
 <ol class="steps">
@@ -877,8 +877,8 @@ BB84:  sifting keeps <span class="fr"><span>1</span><span>2</span></span>,  Eve 
 <h2>Unit I</h2>
 <div class="tw"><table><tr><th>No.</th><th>Question</th><th>Answer</th></tr>
 <tr><td>E1</td><td>Verify that (3/5)<span class="kt">|0⟩</span> + (4i/5)<span class="kt">|1⟩</span> is a valid qubit state.</td><td><a href="#u1-notes-e1">Solved here</a></td></tr>
-<tr><td>E2</td><td>Normalise 2<span class="kt">|0⟩</span> + i<span class="kt">|1⟩</span>, and compute ⟨i<span class="kt">|+⟩</span>.</td><td><a href="#u1-notes-e2-and-e3">Solved here</a></td></tr>
-<tr><td>E3</td><td>Normalise 2<span class="kt">|0⟩</span> + i<span class="kt">|1⟩</span>, and compute ⟨i<span class="kt">|+⟩</span>.</td><td><a href="#u1-notes-e2-and-e3">Solved here</a></td></tr>
+<tr><td>E2</td><td>Normalise 2<span class="kt">|0⟩</span> + i<span class="kt">|1⟩</span>.</td><td><a href="#u1-notes-e2-and-e3">Solved here</a></td></tr>
+<tr><td>E3</td><td>Compute ⟨i<span class="kt">|+⟩</span>.</td><td><a href="#u1-notes-e2-and-e3">Solved here</a></td></tr>
 <tr><td>E4</td><td>Express <span class="kt">|0⟩</span> and <span class="kt">|1⟩</span> in terms of <span class="kt">|+⟩</span> and <span class="kt">|−⟩</span>.</td><td><a href="#u1-notes-e4">Solved here</a></td></tr>
 <tr><td>E5</td><td>Show that {<span class="kt">|i⟩</span>, <span class="kt">|−i⟩</span>} is an orthonormal basis.</td><td><a href="#u1-notes-e5">Solved here</a></td></tr>
 <tr><td>E6</td><td>For <span class="kt">|ψ⟩</span> = (<span class="kt">|0⟩</span> + 2<span class="kt">|1⟩</span>)/√5, find the probabilities in the standard and Hadamard bases.</td><td><a href="#u1-notes-e6">Solved here</a></td></tr>
@@ -886,10 +886,10 @@ BB84:  sifting keeps <span class="fr"><span>1</span><span>2</span></span>,  Eve 
 <tr><td>E8</td><td>A photon in state <span class="kt">|↗&#xFE0E;⟩</span> meets a vertical polaroid. What is the probability that it passes, and what is its state afterwards?</td><td><a href="#u1-notes-e8">Solved here</a></td></tr>
 <tr><td>E9</td><td>Find a basis in which (3/5)<span class="kt">|0⟩</span> + (4/5)<span class="kt">|1⟩</span> is not a superposition.</td><td><a href="#u1-notes-e9">Solved here</a></td></tr>
 <tr><td>E10</td><td>Show that measuring a state in a basis and then measuring the result again in the same basis always gives the same outcome.</td><td><a href="#u1-notes-e10">Solved here</a></td></tr>
-<tr><td>E11</td><td>Two polaroids at 30° and 60° are placed between horizontal A and vertical C. What fraction of light leaving A gets through? What happens with n of them?</td><td><a href="#u1-notes-e11-and-e12">Solved here</a></td></tr>
-<tr><td>E12</td><td>Two polaroids at 30° and 60° are placed between horizontal A and vertical C. What fraction of light leaving A gets through? What happens with n of them?</td><td><a href="#u1-notes-e11-and-e12">Solved here</a></td></tr>
-<tr><td>E13</td><td>Alice sends 1 0 1 1 0 1 in bases ⊕⊗⊗⊕⊕⊗ and Bob uses ⊕⊗⊕⊕⊗⊗. Find the sifted key. If 20 sifted bits are compared with no errors, how likely was that with Eve present?</td><td><a href="#u1-notes-e13-and-e14">Solved here</a></td></tr>
-<tr><td>E14</td><td>Alice sends 1 0 1 1 0 1 in bases ⊕⊗⊗⊕⊕⊗ and Bob uses ⊕⊗⊕⊕⊗⊗. Find the sifted key. If 20 sifted bits are compared with no errors, how likely was that with Eve present?</td><td><a href="#u1-notes-e13-and-e14">Solved here</a></td></tr>
+<tr><td>E11</td><td>Two polaroids at 30° and 60° are placed between horizontal A and vertical C. What fraction of light leaving A gets through? Compare with one polaroid at 45°.</td><td><a href="#u1-notes-e11-and-e12">Solved here</a></td></tr>
+<tr><td>E12</td><td>With n equally spaced polaroids between A and C, find the transmitted fraction and its limit as n → ∞.</td><td><a href="#u1-notes-e11-and-e12">Solved here</a></td></tr>
+<tr><td>E13</td><td>Alice sends 1 0 1 1 0 1 in bases ⊕⊗⊗⊕⊕⊗ and Bob uses ⊕⊗⊕⊕⊗⊗. Which positions survive sifting, and what is the sifted key?</td><td><a href="#u1-notes-e13-and-e14">Solved here</a></td></tr>
+<tr><td>E14</td><td>20 sifted bits are compared with no errors. How likely is this if Eve attacked every transmission? What if she attacked only half?</td><td><a href="#u1-notes-e13-and-e14">Solved here</a></td></tr>
 <tr><td>E15</td><td>Why must Bob confirm receipt before the bases are announced?</td><td><a href="#u1-notes-e15">Solved here</a></td></tr>
 <tr><td>E16</td><td>Alice wrongly uses only the standard basis in BB84. Show that Eve can obtain the entire key undetected.</td><td><a href="#u1-notes-e16">Solved here</a></td></tr>
 <tr><td>Textbook 2.1</td><td>Polaroid B has axis cos θ<span class="kt">|→⟩</span> + sin θ<span class="kt">|↑⟩</span>, with A horizontal and C vertical. Each photon from the source has random polarization. What fraction reaches the screen?</td><td><a href="#u1-notes-textbook-2-1">Solved here</a></td></tr>

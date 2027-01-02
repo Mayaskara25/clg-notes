@@ -198,7 +198,7 @@ ad = 0  ⇒  a = 0 or d = 0.   If a = 0 then ac = 0.   If d = 0 then bd = 0.   C
 <h2>Entangled states of n qubits</h2>
 <div class="formula-block">|GHZ<sub>n</sub>⟩ = <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(|00…0⟩ + |11…1⟩)   <span class="cm">cat state: maximally connected, fragile</span>
 |W<sub>n</sub>⟩ = <span class="fr"><span>1</span><span>√<span class="rt">n</span></span></span>(|0…01⟩ + |0…10⟩ + … + |1…00⟩)   <span class="cm">single 1: persistent</span></div>
-<p>Measuring one qubit of GHZ destroys all the entanglement. After one qubit of W<sub>3</sub> is measured as 0, the other two are still entangled.</p>
+<p>Measuring one qubit of GHZ in the standard basis destroys all the entanglement. After one qubit of W<sub>3</sub> is measured as 0, the other two are still entangled.</p>
 <div class="qbox" id="cie-2-q4b"><div class="qmeta"><span class="qsrc">CIE-2 Q4b</span><span class="marks">4 marks</span></div><div class="qtext">Discuss the difference between separable and entangled states with examples.</div><div class="ans-label">Answer</div>
 <p>A two-qubit state is <strong>separable</strong> if it can be written as <span class="kt">|ψ<sub>1</sub>⟩</span> ⊗ <span class="kt">|ψ<sub>2</sub>⟩</span>, one state for each qubit. If no such factorisation exists it is <strong>entangled</strong>: the pair has a definite state but neither qubit has a state of its own.</p>
 <div class="tw"><table><tr><th>Point</th><th>Separable</th><th>Entangled</th></tr>
@@ -271,7 +271,7 @@ Outcome 1:  <span class="fr"><span>(2/√10)(|10⟩ + |11⟩)</span><span>√(4/
 <div class="formula-block">|00⟩ = <span class="fr"><span>1</span><span>2</span></span>(|++⟩ + |+−⟩ + |−+⟩ + |−−⟩)
 |11⟩ = <span class="fr"><span>1</span><span>2</span></span>(|++⟩ − |+−⟩ − |−+⟩ + |−−⟩)
 |Φ<sup>+</sup>⟩ = <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(|00⟩ + |11⟩) = <span class="fr"><span>1</span><span>2√2</span></span>(2|++⟩ + 2|−−⟩) = <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(|++⟩ + |−−⟩)</div>
-<p>The <span class="kt">|+−⟩</span> and <span class="kt">|−+⟩</span> terms cancel. Therefore P(+ +) = P(− −) = ½ and P(+ −) = P(− +) = 0. Each person's result is random, but the two results are always the same. The relevance to E91 is explained in the <a href="#u2-e91">next section</a>.</p>
+<p>The <span class="kt">|+−⟩</span> and <span class="kt">|−+⟩</span> terms cancel. Therefore P(+ +) = P(− −) = ½ and P(+ −) = P(− +) = 0. Each person's result is random, but the two results are always the same. The relevance to E91 is explained in <a href="#u2-e91">section 2.6</a>.</p>
 </div>
 <a class="backtotop" href="#index">↑ Back to contents</a></section>
 <section class="page section" id="u2-e91" style="--accent:var(--indigo);--accent-soft:var(--indigo-soft);">
@@ -325,7 +325,7 @@ error rate = <span class="fr"><span>1</span><span>2</span></span> × 0 + <span c
 <tr><td>Bob's result</td><td>0</td><td>− (1)</td><td>+ (0)</td><td>+ (0)</td><td>0</td><td>1</td></tr>
 <tr><td>Kept?</td><td><strong>0</strong></td><td><strong>1</strong></td><td>no</td><td><strong>0</strong></td><td>no</td><td><strong>1</strong></td></tr>
 </table></div>
-<p>The key is 0101. Nobody chose it, and it was never sent.</p>
+<p>The key is 0101. Nobody chose it, and it was never sent. (As in BB84, ⊕ marks the standard basis and ⊗ the Hadamard basis.)</p>
 <div class="ans-label">Mathematical example: detection</div>
 <p>Eve measures Bob's qubit of <span class="kt">|Φ<sup>+</sup>⟩</span> in the standard basis and gets 0. The pair is now <span class="kt">|00⟩</span>. Alice and Bob both use the Hadamard basis:</p>
 <div class="formula-block">|00⟩ = <span class="fr"><span>1</span><span>2</span></span>(|++⟩ + |+−⟩ + |−+⟩ + |−−⟩)      P(results differ) = <span class="fr"><span>1</span><span>4</span></span> + <span class="fr"><span>1</span><span>4</span></span> = <span class="fr"><span>1</span><span>2</span></span></div>
@@ -359,7 +359,7 @@ error rate = <span class="fr"><span>1</span><span>2</span></span> × 0 + <span c
 <section class="page section" id="u2-solved" style="--accent:var(--indigo);--accent-soft:var(--indigo-soft);">
 <div class="section-head"><span class="tag">2.7</span><h1>Unit II solved numericals</h1></div>
 <p class="section-sub">Bell-basis expansions, partial measurement, and attacks on E91. <cite class="src" data-src="N2" data-p="34-36"></cite> <cite class="src" data-src="N2" data-p="40-46"></cite></p>
-<div class="qbox" id="u2-notes-3-7"><div class="qmeta"><span class="qsrc">Notes 3.7</span><span class="marks">6 marks</span></div><div class="qtext">Write |00⟩, |01⟩, |+⟩|−⟩ and (|00⟩ + |01⟩ + |10⟩)/√3 in the Bell basis.</div><div class="ans-label">Answer</div>
+<div class="qbox" id="u2-notes-3-7"><div class="qmeta"><span class="qsrc">Notes 3.7</span><span class="marks">6 marks</span></div><div class="qtext">Write |00⟩, |+⟩|−⟩ and (|00⟩ + |01⟩ + |10⟩)/√3 in the Bell basis.</div><div class="ans-label">Answer</div>
 <p><strong>Method.</strong> Add and subtract the definitions of the Bell states to express each standard basis vector in the Bell basis, then substitute.</p>
 <div class="formula-block">|00⟩ = <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(|Φ<sup>+</sup>⟩ + |Φ<sup>−</sup>⟩)        |11⟩ = <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(|Φ<sup>+</sup>⟩ − |Φ<sup>−</sup>⟩)
 |01⟩ = <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(|Ψ<sup>+</sup>⟩ + |Ψ<sup>−</sup>⟩)        |10⟩ = <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(|Ψ<sup>+</sup>⟩ − |Ψ<sup>−</sup>⟩)</div>
@@ -415,7 +415,7 @@ P(−) = |<span class="fr"><span>1</span><span>√<span class="rt">2</span></spa
 <tr><td>2. Random choice of the two</td><td>¼</td><td>¼</td><td>¼</td></tr>
 <tr><td>3. Random direction</td><td>⅓</td><td>⅓</td><td>⅓</td></tr>
 </table></div>
-<p><strong>Conclusion.</strong> In every case the chance of missing Eve falls exponentially with s. Strategy 1 looks safe if only standard bits are tested, so Alice and Bob must test both bases. Guessing between the two real bases gives Eve the lowest error she can achieve among these.</p>
+<p><strong>Conclusion.</strong> In every case the chance of missing Eve falls exponentially with s. Strategy 1 looks safe if only standard bits are tested, so Alice and Bob must test both bases. Keeping to the two real bases (strategies 1 and 2) gives Eve the lowest average error, ¼, among these.</p>
 </div>
 <div class="qbox" id="u2-notes-3-15-b"><div class="qmeta"><span class="qsrc">Notes 3.15(b)</span><span class="marks">6 marks</span></div><div class="qtext">Eve replaces the source and sends |00⟩, |11⟩, |++⟩ or |−−⟩ at random. What fraction of the kept bits agree, and how many does Eve know?</div><div class="ans-label">Answer</div>
 <p>These are product states, so Alice's and Bob's results are independent unless their basis matches the one Eve prepared.</p>
@@ -621,7 +621,7 @@ Partial measurement:  keep matching terms, add |amplitude|², divide by √p</di
 <tr><td>3.4</td><td>Show that <span class="kt">|GHZ<sub>n</sub>⟩</span> = (<span class="kt">|0…0⟩</span> + <span class="kt">|1…1⟩</span>)/√2 is entangled for every n > 1.</td><td><a href="#u2-notes-3-4">Solved here</a></td></tr>
 <tr><td>3.5</td><td>Is (<span class="kt">|0⟩</span><span class="kt">|+⟩</span> + <span class="kt">|1⟩</span><span class="kt">|−⟩</span>)/√2 entangled?</td><td><a href="#u2-notes-3-5">Solved here</a></td></tr>
 <tr><td>3.6</td><td>Someone asks whether <span class="kt">|+⟩</span> is entangled. What is the answer?</td><td><a href="#u2-notes-3-6">Solved here</a></td></tr>
-<tr><td>3.7</td><td>Write <span class="kt">|00⟩</span>, <span class="kt">|01⟩</span>, <span class="kt">|+⟩</span><span class="kt">|−⟩</span> and (<span class="kt">|00⟩</span> + <span class="kt">|01⟩</span> + <span class="kt">|10⟩</span>)/√3 in the Bell basis.</td><td><a href="#u2-notes-3-7">Solved here</a></td></tr>
+<tr><td>3.7</td><td>Write <span class="kt">|00⟩</span>, <span class="kt">|+⟩</span><span class="kt">|−⟩</span> and (<span class="kt">|00⟩</span> + <span class="kt">|01⟩</span> + <span class="kt">|10⟩</span>)/√3 in the Bell basis.</td><td><a href="#u2-notes-3-7">Solved here</a></td></tr>
 <tr><td>3.8(a)</td><td>Show that <span class="kt">|Φ⁺⟩</span> = (<span class="kt">|++⟩</span> + <span class="kt">|−−⟩</span>)/√2.</td><td><a href="#cie-2-q4a-first-part">Solved in 2.5</a> (same as CIE-2 Q4a)</td></tr>
 <tr><td>3.8(b)</td><td>Show that <span class="kt">|Φ⁻⟩</span> = (<span class="kt">|i⟩</span><span class="kt">|i⟩</span> + <span class="kt">|−i⟩</span><span class="kt">|−i⟩</span>)/√2.</td><td><a href="#u2-notes-3-8-b">Solved here</a></td></tr>
 <tr><td>3.9</td><td>(a) Show that any n-qubit state can be written as a<sub>0</sub><span class="kt">|0…0⟩</span> + … + a<sub>2ⁿ−1</sub><span class="kt">|1…1⟩</span> with the first non-zero coefficient real and non-negative. (b) Show that this form is unique.</td><td><a href="#u2-notes-3-9">Solved here</a></td></tr>

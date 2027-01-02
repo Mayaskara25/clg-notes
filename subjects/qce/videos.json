@@ -1,0 +1,632 @@
+{
+ "subject": "qce",
+ "checked": "2027-01-02",
+ "units": {
+  "1": [
+   {
+    "section": "u1-intro",
+    "sub": null,
+    "videos": [
+     {
+      "id": "k3O4h-u5b4Q",
+      "title": "1 - Quantum Computing Essentials | Complex numbers",
+      "channel": "Department of Mathematics RVCE",
+      "duration": "49:50",
+      "kind": "topic",
+      "note": ""
+     }
+    ]
+   },
+   {
+    "section": "u1-math",
+    "sub": null,
+    "videos": [
+     {
+      "id": "k3O4h-u5b4Q",
+      "title": "1 - Quantum Computing Essentials | Complex numbers",
+      "channel": "Department of Mathematics RVCE",
+      "duration": "49:50",
+      "kind": "topic",
+      "note": ""
+     },
+     {
+      "id": "bgWvWPu4-Gg",
+      "title": "2 - Quantum Computing Essentials | Linear algebra | Dirac Notation",
+      "channel": "Department of Mathematics RVCE",
+      "duration": "44:23",
+      "kind": "topic",
+      "note": ""
+     }
+    ]
+   },
+   {
+    "section": "u1-qubit",
+    "sub": null,
+    "videos": [
+     {
+      "id": "RysVJnDuKnc",
+      "title": "4 - Quantum Computing Essentials | Qubit",
+      "channel": "Department of Mathematics RVCE",
+      "duration": "33:35",
+      "kind": "topic",
+      "note": ""
+     }
+    ]
+   },
+   {
+    "section": "u1-photon",
+    "sub": null,
+    "videos": [
+     {
+      "id": "DWv5X0Rac7c",
+      "title": "3 - Quantum Computing Essentials | Three polaroid experiment",
+      "channel": "Department of Mathematics RVCE",
+      "duration": "35:00",
+      "kind": "topic",
+      "note": ""
+     }
+    ]
+   },
+   {
+    "section": "u1-measure",
+    "sub": null,
+    "videos": [
+     {
+      "id": "RysVJnDuKnc",
+      "title": "4 - Quantum Computing Essentials | Qubit",
+      "channel": "Department of Mathematics RVCE",
+      "duration": "33:35",
+      "kind": "topic",
+      "note": "",
+      "start": 1680
+     },
+     {
+      "id": "-_3fXNkAW0Q",
+      "title": "5 - Quantum Computing Essentials | Bloch Sphere | Phase",
+      "channel": "Department of Mathematics RVCE",
+      "duration": "1:07:38",
+      "kind": "topic",
+      "note": ""
+     }
+    ]
+   },
+   {
+    "section": "u1-state",
+    "sub": null,
+    "videos": [
+     {
+      "id": "-_3fXNkAW0Q",
+      "title": "5 - Quantum Computing Essentials | Bloch Sphere | Phase",
+      "channel": "Department of Mathematics RVCE",
+      "duration": "1:07:38",
+      "kind": "topic",
+      "note": ""
+     }
+    ]
+   },
+   {
+    "section": "u1-bb84",
+    "sub": null,
+    "videos": [
+     {
+      "id": "VVzFf_vMHsA",
+      "title": "7 - Quantum Computing Essentials | Unit-1 | QKD (BB84)",
+      "channel": "Department of Mathematics RVCE",
+      "duration": "32:34",
+      "kind": "topic",
+      "note": ""
+     }
+    ]
+   },
+   {
+    "section": "u1-solved",
+    "sub": null,
+    "videos": [
+     {
+      "id": "SkNf3slBy-o",
+      "title": "6 - Quantum Computing Essentials | Unit-1 Problems",
+      "channel": "Department of Mathematics RVCE",
+      "duration": "15:36",
+      "kind": "topic",
+      "note": ""
+     }
+    ]
+   }
+  ],
+  "2": [
+   {
+    "section": "u2-spaces",
+    "sub": null,
+    "videos": [
+     {
+      "id": "m6puyZL0LTM",
+      "title": "8 - Quantum Computing Essentials | Unit-2 | Tensor Product",
+      "channel": "Department of Mathematics RVCE",
+      "duration": "33:37",
+      "kind": "topic",
+      "note": ""
+     },
+     {
+      "id": "6bIecgN7S-Y",
+      "title": "9 - Quantum Computing Essentials | Unit-2 | Problems on Tensor Product",
+      "channel": "Department of Mathematics RVCE",
+      "duration": "24:42",
+      "kind": "topic",
+      "note": ""
+     }
+    ]
+   },
+   {
+    "section": "u2-nqubit",
+    "sub": null,
+    "videos": [
+     {
+      "id": "6bIecgN7S-Y",
+      "title": "9 - Quantum Computing Essentials | Unit-2 | Problems on Tensor Product",
+      "channel": "Department of Mathematics RVCE",
+      "duration": "24:42",
+      "kind": "topic",
+      "note": "",
+      "start": 430
+     }
+    ]
+   },
+   {
+    "section": "u2-bell",
+    "sub": null,
+    "videos": [
+     {
+      "id": "BVJmJbKjssk",
+      "title": "10 - Quantum Computing Essentials | Unit-2 | Entanglement | Multi-Qubit Measurement",
+      "channel": "Department of Mathematics RVCE",
+      "duration": "51:57",
+      "kind": "topic",
+      "note": "",
+      "start": 1230
+     }
+    ]
+   },
+   {
+    "section": "u2-ent",
+    "sub": null,
+    "videos": [
+     {
+      "id": "BVJmJbKjssk",
+      "title": "10 - Quantum Computing Essentials | Unit-2 | Entanglement | Multi-Qubit Measurement",
+      "channel": "Department of Mathematics RVCE",
+      "duration": "51:57",
+      "kind": "topic",
+      "note": ""
+     }
+    ]
+   },
+   {
+    "section": "u2-measure",
+    "sub": null,
+    "videos": [
+     {
+      "id": "BVJmJbKjssk",
+      "title": "10 - Quantum Computing Essentials | Unit-2 | Entanglement | Multi-Qubit Measurement",
+      "channel": "Department of Mathematics RVCE",
+      "duration": "51:57",
+      "kind": "topic",
+      "note": "",
+      "start": 1840
+     },
+     {
+      "id": "GJsM1y1owmA",
+      "title": "Quantum Measurement as a Direct Sum: Cutting Space into Rooms | Unit III, Part 1",
+      "channel": "Venugopal Khatavkar",
+      "duration": "5:24",
+      "kind": "topic",
+      "note": ""
+     }
+    ]
+   },
+   {
+    "section": "u2-e91",
+    "sub": null,
+    "videos": [
+     {
+      "id": "yMNAeLhiF64",
+      "title": "11 - Quantum Computing Essentials | Unit-2 | Ekert 91 (E91) Protocol | QKD-2",
+      "channel": "Department of Mathematics RVCE",
+      "duration": "22:47",
+      "kind": "topic",
+      "note": ""
+     }
+    ]
+   }
+  ],
+  "3": [
+   {
+    "section": "u3-linalg",
+    "sub": null,
+    "videos": [
+     {
+      "id": "yDmHv1MEILc",
+      "title": "12 - Quantum Computing Essentials | Unit-3 | Operators | Eigen vectors",
+      "channel": "Department of Mathematics RVCE",
+      "duration": "31:48",
+      "kind": "topic",
+      "note": ""
+     },
+     {
+      "id": "CjSaBJx9HA4",
+      "title": "13 - Quantum Computing Essentials | Unit-3 | Hermitian Operators | Outer Product",
+      "channel": "Department of Mathematics RVCE",
+      "duration": "34:13",
+      "kind": "topic",
+      "note": ""
+     },
+     {
+      "id": "k6G_61hLAIA",
+      "title": "Eigenvectors, Hermitian Operators and Projectors Explained Visually | Quantum Measurement Part 2",
+      "channel": "Venugopal Khatavkar",
+      "duration": "8:50",
+      "kind": "topic",
+      "note": ""
+     }
+    ]
+   },
+   {
+    "section": "u3-dirac",
+    "sub": null,
+    "videos": [
+     {
+      "id": "CjSaBJx9HA4",
+      "title": "13 - Quantum Computing Essentials | Unit-3 | Hermitian Operators | Outer Product",
+      "channel": "Department of Mathematics RVCE",
+      "duration": "34:13",
+      "kind": "topic",
+      "note": "",
+      "start": 1120
+     }
+    ]
+   },
+   {
+    "section": "u3-proj",
+    "sub": null,
+    "videos": [
+     {
+      "id": "D04E_i9JS5k",
+      "title": "14 - Quantum Computing Essentials | Unit-3 | Projectors | Quantum Measurement",
+      "channel": "Department of Mathematics RVCE",
+      "duration": "38:48",
+      "kind": "topic",
+      "note": "",
+      "start": 520
+     },
+     {
+      "id": "GJsM1y1owmA",
+      "title": "Quantum Measurement as a Direct Sum: Cutting Space into Rooms | Unit III, Part 1",
+      "channel": "Venugopal Khatavkar",
+      "duration": "5:24",
+      "kind": "topic",
+      "note": ""
+     }
+    ]
+   },
+   {
+    "section": "u3-herm",
+    "sub": null,
+    "videos": [
+     {
+      "id": "D04E_i9JS5k",
+      "title": "14 - Quantum Computing Essentials | Unit-3 | Projectors | Quantum Measurement",
+      "channel": "Department of Mathematics RVCE",
+      "duration": "38:48",
+      "kind": "topic",
+      "note": "",
+      "start": 770
+     },
+     {
+      "id": "k6G_61hLAIA",
+      "title": "Eigenvectors, Hermitian Operators and Projectors Explained Visually | Quantum Measurement Part 2",
+      "channel": "Venugopal Khatavkar",
+      "duration": "8:50",
+      "kind": "topic",
+      "note": ""
+     }
+    ]
+   },
+   {
+    "section": "u3-epr",
+    "sub": null,
+    "videos": [
+     {
+      "id": "K628_PBbgug",
+      "title": "15 - Quantum Computing Essentials | Unit-3 | EPR Paradox and Bell's Inequality",
+      "channel": "Department of Mathematics RVCE",
+      "duration": "1:02:50",
+      "kind": "topic",
+      "note": ""
+     },
+     {
+      "id": "cpDI9WhAGgk",
+      "title": "EPR and Bell’s Theorem: Can Particles Carry Their Answers in Advance? | Unit III, Part 3",
+      "channel": "Venugopal Khatavkar",
+      "duration": "7:02",
+      "kind": "topic",
+      "note": ""
+     }
+    ]
+   },
+   {
+    "section": "u3-bell",
+    "sub": null,
+    "videos": [
+     {
+      "id": "K628_PBbgug",
+      "title": "15 - Quantum Computing Essentials | Unit-3 | EPR Paradox and Bell's Inequality",
+      "channel": "Department of Mathematics RVCE",
+      "duration": "1:02:50",
+      "kind": "topic",
+      "note": "",
+      "start": 480
+     },
+     {
+      "id": "cpDI9WhAGgk",
+      "title": "EPR and Bell’s Theorem: Can Particles Carry Their Answers in Advance? | Unit III, Part 3",
+      "channel": "Venugopal Khatavkar",
+      "duration": "7:02",
+      "kind": "topic",
+      "note": ""
+     }
+    ]
+   }
+  ],
+  "4": [
+   {
+    "section": "u4-unitary",
+    "sub": null,
+    "videos": [
+     {
+      "id": "ZjDrymUhHII",
+      "title": "16 - Quantum Computing Essentials | Unit-4 | Unitary Gates | No Cloning Theorem",
+      "channel": "Department of Mathematics RVCE",
+      "duration": "29:04",
+      "kind": "topic",
+      "note": ""
+     }
+    ]
+   },
+   {
+    "section": "u4-noclone",
+    "sub": null,
+    "videos": [
+     {
+      "id": "ZjDrymUhHII",
+      "title": "16 - Quantum Computing Essentials | Unit-4 | Unitary Gates | No Cloning Theorem",
+      "channel": "Department of Mathematics RVCE",
+      "duration": "29:04",
+      "kind": "topic",
+      "note": "",
+      "start": 540
+     }
+    ]
+   },
+   {
+    "section": "u4-gates",
+    "sub": null,
+    "videos": [
+     {
+      "id": "ZjDrymUhHII",
+      "title": "16 - Quantum Computing Essentials | Unit-4 | Unitary Gates | No Cloning Theorem",
+      "channel": "Department of Mathematics RVCE",
+      "duration": "29:04",
+      "kind": "topic",
+      "note": "",
+      "start": 1500
+     },
+     {
+      "id": "RLz2r49v8_U",
+      "title": "17 - Quantum Computing Essentials | Unit-4 | Hadamard and CNOT gates | Quantum Circuits",
+      "channel": "Department of Mathematics RVCE",
+      "duration": "33:55",
+      "kind": "topic",
+      "note": ""
+     }
+    ]
+   },
+   {
+    "section": "u4-multi",
+    "sub": null,
+    "videos": [
+     {
+      "id": "RLz2r49v8_U",
+      "title": "17 - Quantum Computing Essentials | Unit-4 | Hadamard and CNOT gates | Quantum Circuits",
+      "channel": "Department of Mathematics RVCE",
+      "duration": "33:55",
+      "kind": "topic",
+      "note": "",
+      "start": 960
+     }
+    ]
+   },
+   {
+    "section": "u4-dense",
+    "sub": null,
+    "videos": [
+     {
+      "id": "mXcgfy9a96o",
+      "title": "18 - Quantum Computing Essentials | Unit-4 | Superdense coding",
+      "channel": "Department of Mathematics RVCE",
+      "duration": "21:58",
+      "kind": "topic",
+      "note": ""
+     }
+    ]
+   },
+   {
+    "section": "u4-tele",
+    "sub": null,
+    "videos": [
+     {
+      "id": "v1FlvpgDyOI",
+      "title": "19 - Quantum Computing Essentials | Unit-4 | Quantum Teleportation",
+      "channel": "Department of Mathematics RVCE",
+      "duration": "25:39",
+      "kind": "topic",
+      "note": ""
+     }
+    ]
+   }
+  ],
+  "5": [
+   {
+    "section": "u5-rev",
+    "sub": null,
+    "videos": [
+     {
+      "id": "p6DqDvDGb-I",
+      "title": "20 - Quantum Computing Essentials | Unit-5 | Introduction to Reversible operations",
+      "channel": "Department of Mathematics RVCE",
+      "duration": "8:20",
+      "kind": "topic",
+      "note": ""
+     },
+     {
+      "id": "ay2ofJPpQxU",
+      "title": "21 - Quantum Computing Essentials | Unit-5 | Universal gates (Toffoli & Fredkin)",
+      "channel": "Department of Mathematics RVCE",
+      "duration": "35:59",
+      "kind": "topic",
+      "note": ""
+     }
+    ]
+   },
+   {
+    "section": "u5-gates",
+    "sub": null,
+    "videos": [
+     {
+      "id": "ay2ofJPpQxU",
+      "title": "21 - Quantum Computing Essentials | Unit-5 | Universal gates (Toffoli & Fredkin)",
+      "channel": "Department of Mathematics RVCE",
+      "duration": "35:59",
+      "kind": "topic",
+      "note": "",
+      "start": 900
+     },
+     {
+      "id": "P1elXqZ-jmw",
+      "title": "22 - Quantum Computing Essentials | Unit-5 | Reversible Full Adder",
+      "channel": "Department of Mathematics RVCE",
+      "duration": "15:30",
+      "kind": "topic",
+      "note": ""
+     }
+    ]
+   },
+   {
+    "section": "u5-circuits",
+    "sub": null,
+    "videos": [
+     {
+      "id": "g7LotL2CZAI",
+      "title": "Reversible Computing and Quantum Oracles: Compute, Copy, Uncompute | Par2 Labs Quantum Physics 5.05",
+      "channel": "PAR2 LABS",
+      "duration": "8:18",
+      "kind": "topic",
+      "note": "Short overview, not from the college"
+     }
+    ]
+   },
+   {
+    "section": "u5-arith",
+    "sub": null,
+    "videos": [
+     {
+      "id": "xgoeLBZYu5w",
+      "title": "How Quantum Computers Add Numbers  | Building a Quantum Adder",
+      "channel": "Chicken Puck's Quantum Computing tutorials",
+      "duration": "8:58",
+      "kind": "topic",
+      "note": "Not from the college; notation differs from your notes"
+     },
+     {
+      "id": "P1elXqZ-jmw",
+      "title": "22 - Quantum Computing Essentials | Unit-5 | Reversible Full Adder",
+      "channel": "Department of Mathematics RVCE",
+      "duration": "15:30",
+      "kind": "topic",
+      "note": ""
+     }
+    ]
+   },
+   {
+    "section": "u5-nisq",
+    "sub": null,
+    "videos": [
+     {
+      "id": "lCXga0QAviE",
+      "title": "mod04lec19 - NISQ-era quantum algorithms",
+      "channel": "NPTEL-NOC IITM",
+      "duration": "15:08",
+      "kind": "topic",
+      "note": ""
+     },
+     {
+      "id": "JCrvxWZEtSY",
+      "title": "Quantum Error Mitigation and the Path to Useful Quantum Computing",
+      "channel": "IBM Technology",
+      "duration": "10:49",
+      "kind": "topic",
+      "note": ""
+     }
+    ]
+   },
+   {
+    "section": "u5-tools",
+    "sub": null,
+    "videos": [
+     {
+      "id": "ZXKYHHPjSK8",
+      "title": "5- Qiskit Lab 1: Introduction to Qiskit 1.x",
+      "channel": "The Quantum Explainer",
+      "duration": "38:05",
+      "kind": "topic",
+      "note": "Covers Qiskit only, not the other tools"
+     }
+    ]
+   },
+   {
+    "section": "u5-apps",
+    "sub": null,
+    "videos": [
+     {
+      "id": "eno8MtHZcuQ",
+      "title": "An introduction to quantum computing applications | Black Opal Applications skill and AI Assistant",
+      "channel": "Q-CTRL",
+      "duration": "54:16",
+      "kind": "topic",
+      "note": "Long webinar, general overview"
+     },
+     {
+      "id": "NqHKr9CGWJ0",
+      "title": "Quantum Machine Learning Explained",
+      "channel": "IBM Technology",
+      "duration": "5:58",
+      "kind": "topic",
+      "note": "Covers only the AI application"
+     }
+    ]
+   },
+   {
+    "section": "u5-hw",
+    "sub": null,
+    "videos": [
+     {
+      "id": "eMCHHFHcjA0",
+      "title": "Five Quantum Computing Hardware Types Compared in 2026",
+      "channel": "Quantum Synergy",
+      "duration": "8:35",
+      "kind": "topic",
+      "note": "Not from the college; goes beyond your notes"
+     }
+    ]
+   }
+  ]
+ }
+}

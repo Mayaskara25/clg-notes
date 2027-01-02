@@ -142,7 +142,7 @@ P(0) = cos²<span class="fr"><span>θ</span><span>2</span></span>        P(1) = 
 <li><strong>Angles double:</strong> |⟨ψ<sub>1</sub><span class="kt">|ψ<sub>2</sub>⟩</span>|² = ½(1 + r<sub>1</sub>·r<sub>2</sub>). <span class="kt">|0⟩</span> and <span class="kt">|1⟩</span> are orthogonal (90° in ℂ²) but 180° apart on the sphere.</li>
 <li><strong>Gates are rotations:</strong> H takes <span class="kt">|0⟩</span> at the north pole to <span class="kt">|+⟩</span> on the equator.</li>
 </ul>
-<p><strong>Other representation.</strong> Mapping a<span class="kt">|0⟩</span> + b<span class="kt">|1⟩</span> to α = b/a gives the extended complex plane ℂ ∪ {∞}, with <span class="kt">|0⟩</span> → 0, <span class="kt">|1⟩</span> → ∞, <span class="kt">|±⟩</span> → ±1 and <span class="kt">|±i⟩</span> → ±i. Stereographic projection of this plane gives the sphere.</p>
+<p><strong>Other representation.</strong> Mapping a<span class="kt">|0⟩</span> + b<span class="kt">|1⟩</span> to α = b/a gives the extended complex plane ℂ ∪ {∞}, with <span class="kt">|0⟩</span> → 0, <span class="kt">|1⟩</span> → ∞, <span class="kt">|±⟩</span> → ±1 and <span class="kt">|±i⟩</span> → ±i. Stereographic projection of this plane gives the sphere: for α = s + it, (x, y, z) = (2s, 2t, 1 − |α|²)/(1 + |α|²), with ∞ → (0, 0, −1).</p>
 <p><strong>Proof that antipodal points are orthogonal.</strong> The antipode of (θ, φ) is (π − θ, φ + π), which is the state sin<span class="fr"><span>θ</span><span>2</span></span><span class="kt">|0⟩</span> − e<sup>iφ</sup>cos<span class="fr"><span>θ</span><span>2</span></span><span class="kt">|1⟩</span>. Its inner product with <span class="kt">|ψ⟩</span> is cos<span class="fr"><span>θ</span><span>2</span></span> sin<span class="fr"><span>θ</span><span>2</span></span> − e<sup>−iφ</sup>e<sup>iφ</sup> sin<span class="fr"><span>θ</span><span>2</span></span> cos<span class="fr"><span>θ</span><span>2</span></span> = 0.</p></div>
 @@end
 
@@ -163,7 +163,7 @@ Describe the BB84 protocol in detail and explain with an example how eavesdroppi
 <rect x="495" y="45" width="130" height="110" rx="10" fill="#E8EFF8" stroke="#1D4E89" stroke-width="1.6"/><text x="560" y="85" font-weight="600">Bob</text><text x="560" y="107" font-size="12">random bases</text><text x="560" y="124" font-size="12">measures</text>
 <line x1="148" y1="75" x2="491" y2="75" stroke="#93316B" stroke-width="2.4" marker-end="url(#ab)"/><line x1="149" y1="135" x2="491" y2="135" stroke="#5B6169" stroke-width="1.6" stroke-dasharray="6 4" marker-start="url(#ab)" marker-end="url(#ab)"/>
 <rect x="275" y="88" width="90" height="34" rx="8" fill="#F6E9F0" stroke="#93316B" stroke-width="1.5"/><text x="320" y="110">Eve</text>
-<text x="320" y="62" font-size="12.5">quantum channel: single photons</text><text x="320" y="160" font-size="12.5">classical channel: bases only, never bit values</text></g>
+<text x="320" y="62" font-size="12.5">quantum channel: single photons</text><text x="320" y="160" font-size="12.5">classical channel: bases and a test sample</text></g>
 </svg><div class="cap">Fig #. BB84 set-up. Eve can observe both channels.</div></div>
 <h2>The protocol</h2>
 <ol class="steps">

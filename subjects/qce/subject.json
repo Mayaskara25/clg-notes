@@ -73,6 +73,18 @@
       ],
       "text": "Same sidebar and layout as the other subjects",
       "detail": "Contributed QCE guides (PR #5, K Karthik Pai) aligned with house conventions: sidebar title, Contents, Practice group, Past questions labelled by paper, Syllabus and sources last."
+    },
+    {
+      "date": "2027-01-02",
+      "units": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "text": "Videos added, and proofreading fixes",
+      "detail": "RVCE Dept. of Mathematics QCE lecture series and V. Khatavkar animations, a few outside videos for Unit 5. Misquoted class-notes questions, one broken reference and small wording errors fixed."
     }
   ],
   "sources": [

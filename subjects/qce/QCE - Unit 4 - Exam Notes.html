@@ -196,7 +196,7 @@ Z|−⟩ = HXH|−⟩ = HX|1⟩ = H|0⟩ = |+⟩</div>
 <div class="callout key"><span class="label">Gates of the form U ⊗ V cannot change entanglement</span>
 <p><strong>Product stays product:</strong> (U ⊗ V)(<span class="kt">|a⟩</span><span class="kt">|b⟩</span>) = (U<span class="kt">|a⟩</span>)(V<span class="kt">|b⟩</span>). <strong>Entangled stays entangled:</strong> if (U ⊗ V)<span class="kt">|ψ⟩</span> were a product <span class="kt">|a⟩</span><span class="kt">|b⟩</span>, then applying the inverse U<sup>†</sup> ⊗ V<sup>†</sup> would give <span class="kt">|ψ⟩</span> = U<sup>†</sup><span class="kt">|a⟩</span> ⊗ V<sup>†</sup><span class="kt">|b⟩</span>, a product. That contradicts <span class="kt">|ψ⟩</span> being entangled.</p>
 </div>
-<div class="qbox" id="cie-3-q2b"><div class="qmeta"><span class="qsrc">CIE-3 Q2b</span><span class="marks">4 marks</span></div><div class="qtext">Explain how a multiple-qubit transformation is obtained from single-qubit transformations, and why a transformation of the form U ⊗ V cannot change the entanglement of a two-qubit state. Compute (H ⊗ H)|01⟩ in the standard basis.</div><div class="ans-label">Answer</div><div>
+<div class="qbox" id="cie-3-q2b"><div class="qmeta"><span class="qsrc">CIE-3 Q2b</span><span class="marks">4 marks</span></div><div class="qtext">Explain how a multiple-qubit transformation is obtained from single-qubit transformations, and why a transformation of the form U ⊗ V cannot change the entanglement of a two-qubit state. Compute (H ⊗ H)|01⟩ and express the result in the standard basis.</div><div class="ans-label">Answer</div><div>
 <div class="ans-label">Building it</div>
 <p>If U acts on the first qubit and V on the second, the joint transformation is the tensor product U ⊗ V, defined by (U ⊗ V)(<span class="kt">|a⟩</span> ⊗ <span class="kt">|b⟩</span>) = U<span class="kt">|a⟩</span> ⊗ V<span class="kt">|b⟩</span> and extended linearly. To act on one qubit only, use the identity on the other: U ⊗ I.</p>
 <div class="ans-label">Why entanglement cannot change</div>
@@ -350,7 +350,7 @@ Z|−⟩ = HXH|−⟩ = HX|1⟩ = H|0⟩ = |+⟩</div>
 <tr><td>11</td><td>Y = ZX</td><td><span class="kt">|Ψ<sup>−</sup>⟩</span> = <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(<span class="kt">|01⟩</span> − <span class="kt">|10⟩</span>)</td><td><span class="kt">|−⟩</span><span class="kt">|1⟩</span></td><td><span class="kt">|11⟩</span></td></tr>
 </table></div>
 <p><strong>Why it works.</strong> The four Bell states are orthogonal, so Bob can tell them apart with certainty, and Alice can reach all four by acting on her qubit alone.</p>
-<div class="qbox" id="cie-3-q3a"><div class="qmeta"><span class="qsrc">CIE-3 Q3a</span><span class="marks">6 marks</span></div><div class="qtext">Explain how, in dense coding, Alice conveys two classical bits to Bob by sending only her qubit. If Alice applies Z to her qubit, show that Bob's decoding (CNOT, then H on the first qubit) yields |10⟩.</div><div class="ans-label">Answer</div><div>
+<div class="qbox" id="cie-3-q3a"><div class="qmeta"><span class="qsrc">CIE-3 Q3a</span><span class="marks">6 marks</span></div><div class="qtext">Alice and Bob share the EPR pair |Φ⁺⟩. Explain how, in dense coding, Alice conveys two classical bits to Bob by sending only her qubit. If Alice applies Z to her qubit, show that Bob's decoding (CNOT, then H on the first qubit) yields |10⟩.</div><div class="ans-label">Answer</div><div>
 <p>Draw the circuit in <a href="#circ-dense">Fig 20</a>, then explain the steps.</p>
 <div class="ans-label">Protocol</div>
 <ol class="steps">
@@ -450,7 +450,7 @@ Bob: H on qubit 1      |1⟩|0⟩ = |10⟩   <span class="cm">H|−⟩ = |1⟩</
 <section class="page section" id="u4-solved" style="--accent:var(--plum);--accent-soft:var(--plum-soft);">
 <div class="section-head"><span class="tag">4.7</span><h1>Unit IV solved numericals</h1></div>
 <p class="section-sub">Gate identities, circuits and protocol calculations. <cite class="src" data-src="N4" data-p="17-22"></cite> <cite class="src" data-src="D4" data-p="35-36"></cite></p>
-<div class="qbox" id="u4-notes-e1"><div class="qmeta"><span class="qsrc">Notes E1</span><span class="marks">4 marks</span></div><div class="qtext">Verify that H is unitary by checking its columns. Is it also Hermitian?</div><div class="ans-label">Answer</div>
+<div class="qbox" id="u4-notes-e1"><div class="qmeta"><span class="qsrc">Notes E1</span><span class="marks">4 marks</span></div><div class="qtext">Verify that H is unitary by checking its columns.</div><div class="ans-label">Answer</div>
 <p>A matrix is unitary exactly when its columns are orthonormal. The columns of H are the images H<span class="kt">|0⟩</span> and H<span class="kt">|1⟩</span>.</p>
 <div class="formula-block">first column   <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span><span class="mx" style="grid-template-columns:repeat(1,auto)"><span>1</span><span>1</span></span>       length² = <span class="fr"><span>1</span><span>2</span></span>(1 + 1) = 1
 second column  <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span><span class="mx" style="grid-template-columns:repeat(1,auto)"><span>1</span><span>−1</span></span>      length² = <span class="fr"><span>1</span><span>2</span></span>(1 + 1) = 1
@@ -497,7 +497,7 @@ CNOT 1 → 2        <span class="fr"><span>1</span><span>√<span class="rt">2</
 CNOT 2 → 3        <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(|000⟩ + |111⟩)</div>
 <p><strong>General n.</strong> Use one H and n − 1 CNOTs. After H the state is <span class="fr"><span>1</span><span>√<span class="rt">2</span></span></span>(<span class="kt">|00…0⟩</span> + <span class="kt">|10…0⟩</span>). Each CNOT flips its target only in the second term, where its control is 1, so after all of them that term is <span class="kt">|11…1⟩</span>. The CNOTs can form a chain (1→2, 2→3, …), as drawn, or can all be controlled by the first qubit. For n = 2 this is the Bell circuit.</p>
 </div>
-<div class="qbox" id="u4-notes-e16"><div class="qmeta"><span class="qsrc">Notes E16</span><span class="marks">6 marks</span></div><div class="qtext">In BB84, Eve applies a CNOT from each photon to her own qubit |0⟩, forwards the photon and measures her qubit. How much does she learn, and how likely is she to be detected?</div><div class="ans-label">Answer</div>
+<div class="qbox" id="u4-notes-e16"><div class="qmeta"><span class="qsrc">Notes E16</span><span class="marks">6 marks</span></div><div class="qtext">In BB84, Eve applies a CNOT from each photon to her own qubit |0⟩, forwards the photon and measures her qubit. How much does she learn, how likely is she to be detected, and how does this compare with intercept-resend?</div><div class="ans-label">Answer</div>
 <div class="ans-label">If Alice used the standard basis</div>
 <p>CNOT<span class="kt">|0⟩</span><span class="kt">|0⟩</span> = <span class="kt">|00⟩</span> and CNOT<span class="kt">|1⟩</span><span class="kt">|0⟩</span> = <span class="kt">|11⟩</span>. Eve's qubit is a perfect copy, so she learns the bit, and Bob's photon is undisturbed. There is no error.</p>
 <div class="ans-label">If Alice used the Hadamard basis</div>
@@ -509,7 +509,7 @@ Error rate:     <span class="fr"><span>1</span><span>2</span></span> × 0 + <spa
 Detection with s compared bits:   1 − (<span class="fr"><span>3</span><span>4</span></span>)<sup>s</sup></div>
 <p><strong>Comparison.</strong> These figures are the same as for intercept-resend, so the CNOT gains her nothing. Entangling her qubit with the photon disturbs it just as much as measuring it does. This is no-cloning at work: gaining information about an unknown state disturbs that state.</p>
 </div>
-<div class="qbox" id="u4-notes-e21"><div class="qmeta"><span class="qsrc">Notes E21</span><span class="marks">6 marks</span></div><div class="qtext">Design a circuit that tests whether two qubits |ψ⟩ and |φ⟩ are in the same state.</div><div class="ans-label">Answer</div>
+<div class="qbox" id="u4-notes-e21"><div class="qmeta"><span class="qsrc">Notes E21</span><span class="marks">6 marks</span></div><div class="qtext">Design a circuit that tests whether two qubits |ψ⟩ and |φ⟩ are in the same state. It should answer “same” if they are identical and “different” if they are orthogonal, and answer “same” more often the closer they are. An ancilla qubit may be used.</div><div class="ans-label">Answer</div>
 <p><strong>Circuit.</strong> Use Bob's dense-coding decoder: CNOT, then H on the first qubit, then measure both. Answer "different" for the outcome 11 and "same" for anything else.</p>
 <div class="svg-wrap" id="circ-same"><svg viewBox="0 0 261 118" width="292" role="img">
 <line x1="50.6" y1="34.0" x2="198.6" y2="34.0" stroke="#1C1E21" stroke-width="1.5"/>
@@ -1051,7 +1051,7 @@ CNOT|−+⟩ = |−+⟩       CNOT|−−⟩ = |+−⟩</div>
 Bell circuit (H on 1, CNOT):  00 → Φ<sup>+</sup>    01 → Ψ<sup>+</sup>    10 → Φ<sup>−</sup>    11 → Ψ<sup>−</sup>
 Dense coding and teleportation:  00 → I    01 → X    10 → Z    11 → Y = ZX</div>
 <h2>Rapid-fire questions for Part A</h2>
-<p>Objective questions from the class notes for this unit.</p>
+<p>Objective questions for this unit, most of them from the class notes.</p>
 <h3>Unit IV</h3>
 <div class="tw"><table><tr><th>Question</th><th>Answer</th></tr>
 <tr><td>Inverse of a unitary U?</td><td>U<sup>†</sup></td></tr>
@@ -1112,7 +1112,7 @@ Dense coding and teleportation:  00 → I    01 → X    10 → Z    11 → Y = 
 </div>
 <h2>Unit IV</h2>
 <div class="tw"><table><tr><th>No.</th><th>Question</th><th>Answer</th></tr>
-<tr><td>E1</td><td>Verify that H is unitary by checking its columns. Is it also Hermitian?</td><td><a href="#u4-notes-e1">Solved here</a></td></tr>
+<tr><td>E1</td><td>Verify that H is unitary by checking its columns.</td><td><a href="#u4-notes-e1">Solved here</a></td></tr>
 <tr><td>E2</td><td>Compute XZ and ZX. Are they equal? What does this say about the order of gates?</td><td><a href="#u4-notes-e2">Solved here</a></td></tr>
 <tr><td>E3</td><td>Show that HXH = Z and HZH = X.</td><td><a href="#cie-3-q2a">Solved in 4.3</a> (same as CIE-3 Q2a)</td></tr>
 <tr><td>E4</td><td>Compute Z applied to (<span class="kt">|0⟩</span> + <span class="kt">|1⟩</span>)/√2 and identify the result.</td><td><a href="#u4-notes-e4">Solved here</a></td></tr>
@@ -1141,7 +1141,7 @@ Dense coding and teleportation:  00 → I    01 → X    10 → Z    11 → Y = 
 <tr><td>Set B(a)</td><td>Define the Pauli transformations and the Hadamard transformation. Give their Dirac and matrix forms and describe the action of each.</td><td><a href="#u4-notes-set-b-a">Solved here</a></td></tr>
 <tr><td>Set B(b)</td><td>Define the CNOT gate and give its matrix. Show that it can create entanglement and that it cannot be written as U ⊗ V.</td><td><a href="#u4-notes-set-b-b">Solved here</a></td></tr>
 <tr><td>Set B(c)</td><td>Explain, with an example, why "control qubit" and "target qubit" are basis-dependent notions.</td><td><a href="#u4-notes-set-b-c">Solved here</a></td></tr>
-<tr><td>Set C(a)</td><td>Describe the dense coding protocol and trace all four cases.</td><td><a href="#cie-3-q3a">Solved in 4.5</a> (same as CIE-3 Q3a)</td></tr>
+<tr><td>Set C(a)</td><td>Describe the dense coding protocol and trace all four cases.</td><td><a href="#u4-dense">Solved in 4.5</a> (all four cases are in its table)</td></tr>
 <tr><td>Set C(b)</td><td>Why does dense coding not contradict the result that only one classical bit can be extracted from a qubit?</td><td><a href="#u4-notes-set-c-b">Solved here</a></td></tr>
 <tr><td>Set C(c)</td><td>State the relationship between dense coding and quantum teleportation.</td><td><a href="#u4-notes-set-c-c">Solved here</a></td></tr>
 <tr><td>Set D(a)</td><td>Describe the teleportation protocol with all steps and the decoding table.</td><td><a href="#cie-3-q4a">Solved in 4.6</a> (same as CIE-3 Q4a)</td></tr>
