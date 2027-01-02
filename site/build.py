@@ -591,21 +591,23 @@ def app_box(url):
                 rows[f[0]] = (int(f[2]), f[5])
     fonts = rows.get("fonts", (0, ""))[0]
     out = []
-    for key, name, cmd in (("android-arm64", "Android", ""), ("windows-x86_64", "Windows", f"irm {url}/get.ps1 | iex"), ("linux-x86_64", "Linux", f"curl -fsSL {url}/get.sh | sh")):
+    for key, name, cmd in (("android-arm64", "Android", ""), ("windows-setup", "Windows", ""), ("linux-x86_64", "Linux", f"curl -fsSL {url}/get.sh | sh")):
         if key not in rows:
             continue
         size, link = rows[key]
         mb = f"{max((size + (fonts if cmd else 0)) / 1048576, .1):.1f} MB"
-        act = (f'<code>{e(cmd)}</code><button type="button" data-copy="{e(cmd)}">Copy</button>' if cmd
+        act = (f'<code>{e(cmd)}</code>' if cmd
                else f'<a class="get" href="{e(link)}">Download</a>')
-        hint = {"Windows": "paste in PowerShell", "Linux": "paste in a terminal"}.get(name, "open the file to install")
-        out.append(f'<li><span><b>{name}</b> {mb}<small>{hint}</small></span>{act}</li>')
+        hint = {"Windows": "open the file to install", "Linux": "paste in a terminal"}.get(name, "open the file to install")
+        # no "Copy" button for a command: pages that put one on the clipboard look like a known scam, and blockers stop them
+        note = ('<small class="wide">If Windows says it protected your PC: More info, then Run anyway. It says so about apps without a paid certificate.</small>'
+                if name == "Windows" else "")
+        out.append(f'<li><span><b>{name}</b> {mb}<small>{hint}</small></span>{act}{note}</li>')
     if not out:
         return ""
     return ('<section class="getapp" id="app"><h2 class="h">Want a native reader?</h2>'
             '<p>A small, fast app. Works offline and updates itself. The notes (@NOTES@) download on first start.</p>'
-            '<ul>' + "".join(out) + '</ul></section>\n<script>document.querySelectorAll("[data-copy]").forEach(function(b){b.onclick=function(){'
-            'navigator.clipboard.writeText(b.dataset.copy).then(function(){b.textContent="Copied \\u2713"},function(){getSelection().selectAllChildren(b.previousElementSibling)})}});</script>')
+            '<ul>' + "".join(out) + '</ul></section>')
 
 
 def study_box(units, up, script, everything=False):

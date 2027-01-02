@@ -112,3 +112,4 @@ footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--line);font-si
 .getapp code{flex:1 1 260px;min-width:0;overflow-x:auto;white-space:nowrap;font-size:12.5px;padding:9px 12px;border-radius:8px;background:var(--paper);color:var(--ink)}
 .getapp button,.getapp .get{font:600 13px 'Inter',system-ui,sans-serif;padding:9px 14px;border-radius:9px;border:1px solid var(--blue);background:var(--surface);color:var(--blue);cursor:pointer;text-decoration:none}
 .getapp .get{margin-left:auto}
+.getapp small.wide{flex:1 0 100%} .getapp code{user-select:all}
